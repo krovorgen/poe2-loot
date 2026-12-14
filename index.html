@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101315">
+  <meta name="description" content="Какие вещи поднимать и продавать в Path of Exile 2. Ориентиры по статам для первых карт, примеры фильтров торговли и план улучшений для Снайпера.">
+  <title>Что стоит продать в PoE 2 · Атлас добычи</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/vault.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script src="items.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.4"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="mark" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#items"><img src="assets/mark.svg" alt="" width="36" height="40">Атлас добычи</a>
+      <nav aria-label="Разделы">
+        <a href="#items" aria-current="location">Предметы</a>
+        <a href="#sell">Как продать</a>
+        <a href="#market">Цены</a>
+        <a href="#build">Для Снайпера</a>
+      </nav>
+      <a id="trade" class="gold-button" target="_blank" rel="noopener" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast">Открыть трейд<svg aria-hidden="true"><use href="#out"/></svg></a>
+    </div>
+  </header>
+
+  <main>
+    <section id="items" aria-labelledby="title">
+      <div class="hero">
+        <div class="wrap">
+          <div class="eyebrow">Path of Exile 2 <b>1.0</b><i></i> Conquerors of Wraeclast</div>
+          <h1 id="title">Что стоит продать?</h1>
+          <p>Памятка для первых карт. Открой карточку,<br class="desktop"> чтобы сверить статы и фильтры для трейда.</p>
+          <div class="searchbox">
+            <svg aria-hidden="true"><use href="#search"/></svg>
+            <input type="search" id="query" placeholder="Найти предмет или стат…" aria-label="Поиск по предметам и свойствам" autocomplete="off" maxlength="100" spellcheck="false">
+            <kbd aria-hidden="true">/</kbd>
+            <button type="button" id="clear" aria-label="Очистить поиск" hidden><svg aria-hidden="true"><use href="#close"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="filters" role="group" aria-label="Фильтры предметов">
+          <button data-group="Все" aria-pressed="true"><svg aria-hidden="true"><use href="#grid"/></svg>Все<span id="total"></span></button>
+          <button data-group="Бижутерия" aria-pressed="false">Бижутерия</button>
+          <button data-group="Броня" aria-pressed="false">Броня</button>
+          <button data-group="Оружие" aria-pressed="false">Оружие</button>
+          <button data-group="Прочее" aria-pressed="false">Прочее</button>
+          <button id="favorites" aria-pressed="false"><svg aria-hidden="true"><use href="#mark"/></svg>Избранное<span id="count"></span></button>
+        </div>
+        <p class="sr" id="status" role="status"></p>
+        <noscript>Для поиска и карточек включи JavaScript. План продажи, цены и советы для Снайпера доступны ниже.</noscript>
+        <div class="cards" id="cards"></div>
+        <div id="empty" hidden>
+          <h2></h2><p></p>
+          <button id="reset" class="gold-button">Показать все вещи</button>
+        </div>
+        <p class="hint">Числа помогают отобрать дроп для оценки. Один сильный редкий мод или хорошая база тоже заслуживают проверки.</p>
+      </div>
+    </section>
+
+    <section id="sell" class="wrap chapter" aria-labelledby="sell-title">
+      <div class="eyebrow">План после карты</div>
+      <h2 id="sell-title">Как оценить и продать</h2>
+      <ol class="steps">
+        <li><h3>Отбери дроп</h3>
+          <p>На карте подбирай в первую очередь бижутерию, сапоги, перчатки, самоцветы и валюту. Громоздкие вещи бери выборочно. Опознай их в убежище.</p>
+          <p>Ищи две-три строки, полезные одному билду. Например, добавленный холод усиливает удар, а скорость атаки даёт больше ударов в секунду. Скорость чар лучнику не поможет.</p>
+        </li>
+        <li><h3>Сравни аналоги</h3>
+          <p>На ПК зажми <strong>Shift + Alt</strong> и кликни левой кнопкой по вещи. В открывшемся поиске оставь тип предмета и два сильных свойства. Проверь лигу и режим мгновенного выкупа.</p>
+          <p>Допустим, на сапогах 30% бега, 112 жизни и 58% сопротивлений суммарно. Начни с 30% и 100 жизни. Затем добавь 50% сопротивлений и сравни выдачу.</p>
+        </li>
+        <li><h3>Назначь цену</h3>
+          <p>Сравни 5–10 свежих предложений в одной валюте. Для быстрой продажи ставь у нижней границы группы похожих цен. Единичное дешёвое объявление может сбить с толку.</p>
+          <p>Нет аналогов? Убери самое слабое условие. Определи минимум, за который готов выставлять вещи. Если все аналоги дешевле, освободи место под следующий дроп.</p>
+        </li>
+        <li><h3>Выставь вещь</h3>
+          <p>У Анге в убежище открой магазин и положи вещь во вкладку торговца. Сверь сумму и валюту до подтверждения. Форма помнит прошлую цену, а покупка возможна и без тебя.</p>
+          <p>Выручку забери в разделе Earnings. Если к концу следующей игровой сессии покупателя нет, сравни рынок ещё раз. Расходники с биржи продавай через обмен валюты.</p>
+        </li>
+      </ol>
+      <details id="bases">
+        <summary>Когда белую или синюю вещь стоит продать под крафт</summary>
+        <p>Зажми Alt и посмотри уровень предмета (ilvl). Требуемый уровень персонажа указан отдельно. В поиске задай точную базу, минимальный ilvl, редкость и состояние осквернения. Сравни встроенное свойство и гнёзда.</p>
+        <ul>
+          <li><strong>Солнечный амулет, ilvl 75+</strong> даёт 10–15 духа на самой базе. С этого уровня возможен обычный бонус +3 к группе умений.</li>
+          <li><strong>Радужное кольцо</strong> с 10% ко всем стихиям уже даёт 30% в сумме. У колец Разлома проверь предел качества.</li>
+          <li><strong>Лук изничтожителя, ilvl 82+</strong> допускает обычный префикс на 170–179% физического урона. Сравни цену чистой базы до траты валюты.</li>
+          <li><strong>Закреплённое свойство</strong> высокого уровня оцени отдельно, даже когда остальные строки слабые. Проверь аналоги с таким же закреплённым модом.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Как читать статы и когда пропустить вещь</summary>
+        <p><strong>Сумма сопротивлений</strong> складывается из огня, холода и молнии. +10% ко всем стихиям и +30% к холоду дают 60% в сумме. Хаос сравни отдельно.</p>
+        <p><strong>Плоский урон</strong> — это строка вроде «добавляет от 17 до 27 урона холодом к атакам». Для оценки оружия бери итоговые числа вверху предмета. Местные бонусы оружия уже учтены.</p>
+        <p><strong>Свободное место под свойство</strong> может добавить цены. У обычной редкой вещи до трёх префиксов и трёх суффиксов. Удерживай Alt для проверки. Две строки описания иногда относятся к одному свойству.</p>
+        <p>Если на заполненной вещи полезна лишь одна средняя строка, база обычная и особых модов нет, пропускай. Например, 100 жизни на медленных сапогах без сопротивлений редко оправдывают поиск.</p>
+      </details>
+      <p class="links"><a href="https://www.pathofexile.com/forum/view-thread/3828185">Торговля у Анге</a><a href="https://www.youtube.com/watch?v=0et2-T69OCk&amp;t=54s">Поиск из игры</a><a href="https://poe2db.tw/us/Modifiers">Таблицы свойств</a></p>
+    </section>
+
+    <section id="market" class="wrap chapter" aria-labelledby="market-title">
+      <div class="eyebrow">Снимок рынка <i></i> 14 декабря 2026</div>
+      <h2 id="market-title">Что проверить перед продажей</h2>
+      <p class="lead">В лиге Conquerors of Wraeclast за 1 божественную сферу (div) на момент снимка давали примерно 21,4 сферы хаоса или 121 сферу возвышения. Перед сделкой проверь текущий курс.</p>
+      <div class="tables">
+        <div>
+          <h3>Биржа и Бездна</h3>
+          <p>Сравни цену за штуку, особенно перед крафтом. Кости Бездны легко пропустить среди расходников.</p>
+          <table>
+            <thead><tr><th>Предмет</th><th>≈ div за шт.</th></tr></thead>
+            <tbody>
+              <tr><td>Раскалывающая сфера</td><td>3,36</td></tr>
+              <tr><td>Совершенная сфера златокузнеца</td><td>1,43</td></tr>
+              <tr><td>Древняя челюсть</td><td>1,33</td></tr>
+              <tr><td>Древнее ребро</td><td>0,78</td></tr>
+              <tr><td>Древняя ключица</td><td>0,75</td></tr>
+              <tr><td>Сохранившаяся ключица</td><td>0,28</td></tr>
+              <tr><td>Сфера удачи</td><td>0,13</td></tr>
+            </tbody>
+          </table>
+          <p class="links"><a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency">Курс на poe.ninja</a><a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/abyssal-bones">Бездна</a></p>
+        </div>
+        <div>
+          <h3>Уникальные украшения</h3>
+          <p>Оценки poe.ninja по объявлениям без осквернения. Итог сделки зависит от значений свойств и качества.</p>
+          <table>
+            <thead><tr><th>Название</th><th>Лотов</th><th>≈ div</th></tr></thead>
+            <tbody>
+              <tr><td>Бремя страданий<small>Yoke of Suffering</small></td><td>286</td><td>8,00</td></tr>
+              <tr><td>Укрощение<small>The Taming</small></td><td>122</td><td>5,58</td></tr>
+              <tr><td>Уловка Берека<small>Berek’s Grip</small></td><td>352</td><td>1,24</td></tr>
+              <tr><td>Круг уязвимости<small>Rondel of Fragility</small></td><td>3 821</td><td>0,012</td></tr>
+            </tbody>
+          </table>
+          <p>У «Бремени страданий» сравни рост получаемого врагом урона за каждый тип стихийного состояния. Показатели 15% и 20% стоит оценить отдельно.</p>
+          <p class="links"><a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/unique-accessories">Украшения на poe.ninja</a></p>
+        </div>
+      </div>
+      <details>
+        <summary>Почему в списке есть вещи для других билдов</summary>
+        <p>Среди 110 551 персонажа торговой лиги в <a href="https://arpgmeta.com/poe-2-builds-tier-list/">выборке за 14 декабря</a> на Master at Arms пришлось 17,68%, на Infiltrator — 12,89%, на Deadeye — 6,99%. Поэтому проверь ещё и хорошее оружие ближнего боя и ловушки. Доли персонажей помогают выбрать, куда смотреть, но не показывают, сколько вещей купили.</p>
+        <p>Первыми в списке стоят компактные вещи и экипировка, которую могут использовать разные билды. Пороги в карточках — ориентиры для сортировки на старте лиги. Данные о ценах взяты из <a href="https://poe.ninja/docs/api">открытых сводок poe.ninja</a> и автоматически не обновляются.</p>
+      </details>
+    </section>
+
+    <section id="build" class="wrap chapter" aria-labelledby="build-title">
+      <div class="eyebrow">Снайпер <i></i> Lightning Arrow</div>
+      <h2 id="build-title">Что оставить себе</h2>
+      <p class="lead">План для 64-го уровня по экипировке на 13 декабря. Сверь цифры в игре перед заменой. Отметки и избранное сохраняются в этом браузере.</p>
+      <div class="checklist">
+        <label><input type="checkbox" value="gloves"><span><strong>Сначала примерь перчатки</strong>У текущих всего 7% скорости атаки и 1–14 молнии. Ищи хотя бы 11% скорости вместе с холодом, физическим уроном или молнией к атакам. Сопротивление холоду особенно полезно.</span></label>
+        <label><input type="checkbox" value="cold"><span><strong>Добери сопротивление холоду</strong>Цель по каждой стихии — 75%. Замена «Круга уязвимости» уберёт штраф −10% ко всем стихиям. Холод вырастет с −8% до 2%, останется добрать 73 пункта. На новом поясе сохрани нынешние 27% холода и 22% молнии, добавь жизнь и силу.</span></label>
+        <label><input type="checkbox" value="spirit"><span><strong>Проверь дух перед покупкой амулета</strong>При 1 свободном духе до Mirage Archer не хватает 59. Проверь награду в Заражённой крипте акта 5. Если +40 духа ещё не получены, забери их, тогда хватит амулета на +30. Если бонус уже учтён, после такого амулета останется добрать 29.</span></label>
+        <label><input type="checkbox" value="stats"><span><strong>Сохрани характеристики для камней</strong>До 35 силы и 25 интеллекта не хватает 3 и 5 соответственно. Сила удобна на поясе, интеллект на кольце или амулете. При замене кольца учти потерю его +8 интеллекта.</span></label>
+        <label><input type="checkbox" value="bow"><span><strong>Потом сравни лук и колчан</strong>У основного лука около 190 физического урона в секунду и +3 к снарядам. В карточке лука есть калькулятор. Проверь также итоговый урон умения и расход маны в игре. На колчане сохрани +1 к снарядам, ищи скорость атаки выше 8% и добавленный урон.</span></label>
+        <label><input type="checkbox" value="jewel"><span><strong>Отложи сапфир с 2% маны за убийство</strong>Поможет на зачистке. На боссе без мелких врагов этот источник маны не работает. Проверь, хватает ли восстановления от фляги.</span></label>
+      </div>
+      <p class="links"><a href="https://mobalytics.gg/poe-2/builds/lightning-arrow-farmer-fubgun?weaponSet=set1">Гайд Fubgun</a><a href="https://mobalytics.gg/poe-2/guides/act-5-campaign-rewards-and-buffs">Награды акта 5</a><a href="https://poe2db.tw/ru/Gemcrust_Skull">Череп с кристальной коркой</a></p>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>Неофициальная памятка по Path of Exile 2. Проект не связан с Grinding Gear Games и не одобрен студией.</span>
+    <a href="#items">Наверх <svg aria-hidden="true"><use href="#up"/></svg></a>
+  </footer>
+
+  <dialog id="detail" aria-labelledby="detail-title">
+    <div class="panel">
+      <button class="close" aria-label="Закрыть" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+      <div id="content"></div>
+    </div>
+  </dialog>
+  <template id="calculator">
+    <fieldset>
+      <legend>Физический урон в секунду</legend>
+      <p>Введи урон и атаки в секунду с самого оружия.</p>
+      <div class="numbers">
+        <label>От<input inputmode="numeric" value="118" maxlength="6"></label>
+        <label>До<input inputmode="numeric" value="212" maxlength="6"></label>
+        <label>Атак/с<input inputmode="decimal" value="1,15" maxlength="6"></label>
+      </div>
+      <output aria-live="polite"></output>
+    </fieldset>
+  </template>
+</body>
+</html>
