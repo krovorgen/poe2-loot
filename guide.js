@@ -72,8 +72,13 @@
     $('#to-top').href = '#' + page
     $('.hero-links').innerHTML = links.map(([to, text]) =>
       `<a href="#${to}">${text} ${icon(section.contains(document.getElementById(to)) ? 'down' : 'arrow')}</a>`).join('')
-    if (page === 'atlas') atlas.showNode(node && Number(id.slice(5)))
-    if (target && target !== section && section.contains(target)) {
+    const sideTree = page === 'atlas' && mechanics.show(id)
+    if (page === 'atlas' && !sideTree) atlas.showNode(node && Number(id.slice(5)))
+    if (sideTree && id.endsWith('-points')) {
+      $('#league-panel .topic-pair').scrollIntoView({block:'start'})
+    } else if (sideTree && /-\d+$/.test(id)) {
+      $('#league-panel').scrollIntoView({block:'start'})
+    } else if (target && target !== section && section.contains(target)) {
       if (target.tagName === 'DETAILS') target.open = true
       target.scrollIntoView({block:'start'})
     } else window.scrollTo(0,0)
@@ -113,6 +118,7 @@
     }
   }
   atlas.entries.forEach(entry => add({...entry, text: 'узел ' + entry.text}))
+  mechanics.entries.forEach(add)
   for (const {item,text} of index) {
     add({id:'item-' + item.id, name:item.name, category:'Предметы', text})
   }

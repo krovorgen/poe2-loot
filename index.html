@@ -10,10 +10,13 @@
   <link rel="preload" href="assets/atlas.webp" as="image">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="guide.css">
+  <link rel="stylesheet" href="mechanics.css">
   <script src="items.js" defer></script>
   <script src="app.js?v=2" defer></script>
   <script src="atlas.js" defer></script>
-  <script src="guide.js" defer></script>
+  <script src="routes.js" defer></script>
+  <script src="mechanics.js" defer></script>
+  <script src="guide.js?v=3" defer></script>
 </head>
 <body data-page="atlas">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -59,6 +62,17 @@
     <noscript>Для интерактивной схемы и поиска включи JavaScript. Ниже доступны текстовые главы справочника.</noscript>
 
     <section id="atlas" class="wrap chapter" aria-label="Атлас">
+      <div class="tree-tabs" role="navigation" aria-label="Деревья Атласа">
+        <a href="#atlas" aria-current="page"><img src="assets/mark.svg" width="22" height="22" alt="">Основное</a>
+        <a href="#atlas-breach"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 13V6a1.5 1.5 0 0 1 3 0v5-8a1.5 1.5 0 0 1 3 0v8-7a1.5 1.5 0 0 1 3 0v8-5a1.5 1.5 0 0 1 3 0v7l2-3q3-2 2 2l-5 8H9l-6-8q-1-4 3 0Z"/></svg>Разлом</a>
+        <a href="#atlas-expedition"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 12C4 5 14-1 16 4c2 5-5 4-2 1M12 12c10-4 11 7 6 6-5-1 0-6 0-2M12 12c-1 11-12 5-8 1 4-3 6 4 2 2"/><circle cx="12" cy="12" r="2"/></svg>Экспедиция</a>
+        <a href="#atlas-delirium"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 3 3h3v3l3 2v5l-3 1-1 4h-3l-2 2-2-2H7l-1-4-3-1v-5l3-2V5h3zM12 6v12M8 10l4 3 4-3"/></svg>Делириум</a>
+        <a href="#atlas-ritual"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 9Q0 10 3 3q0 5 7 3h4q7 2 7-3 3 7-5 6M6 7l1 6 3 3 2 6 2-6 3-3 1-6M9 11l1 1m5-1-1 1"/></svg>Ритуал</a>
+        <a href="#atlas-abyss"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M9 3a9 9 0 0 1 6 0M3 9a9 9 0 0 0 0 6m18 0a9 9 0 0 0 0-6M9 21a9 9 0 0 0 6 0M4 4l2 2m14-2-2 2M4 20l2-2m14 2-2-2"/></svg>Бездна</a>
+        <a href="#atlas-temple"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 2 20h20ZM12 10l-4 7h8Z"/></svg>Храм ваал</a>
+      </div>
+      <div id="league-panel" hidden></div>
+      <p class="tree-note">У каждой вкладки свои очки. На Т10 начни с <a href="#atlas-breach">Разлома</a> и <a href="#atlas-abyss">Бездны</a>. Для каждой механики есть своя схема и порядок прокачки.</p>
       <div class="atlas-top">
         <h2>Первые 15 очков</h2>
         <div id="stages" role="group" aria-label="Этап прокачки">
@@ -140,7 +154,7 @@
           <h3>Что фармить в Бездне</h3>
           <p>Для заработка ставь <strong>Плитку Бездны</strong>. Убивай ослабленных монстров вдоль трещин, закрой провал и проверь клад. У последнего провала ищи вход в Глубины Бездны.</p>
           <p>Цель — область уровня 75 и выше. Это уровень выпадения древней челюсти, древнего ребра и древней ключицы. Он достигается уже на обычной Т11. Древние кости выпадают не каждый раз.</p>
-          <p>Закрывай карты рядом с Колодцем душ для очков отдельного дерева Бездны. Перед крафтом <a href="#market">проверь цену костей</a>.</p>
+          <p>Закрывай карты рядом с Колодцем душ для очков <a href="#atlas-abyss">отдельного дерева Бездны</a>. Перед крафтом <a href="#market">проверь цену костей</a>.</p>
         </article>
         <article id="layouts" class="topic" data-terms="локации степь саванна карты песчаная коса где фармить экспедиция">
           <h3>Где удобнее стрелять</h3>

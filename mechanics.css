@@ -1,0 +1,89 @@
+/* Деревья механик идут в том же порядке, что и вкладки в игре. */
+#atlas{padding-top:20px}
+.tree-tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-bottom:24px}
+.tree-tabs a{
+  background:#14191b;border:1px solid #31383a;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;
+  font-weight:500;font-size:15px;color:#c9cccb
+}
+.tree-tabs a:hover,.tree-tabs a[aria-current]{background:#282219;color:#f4d69e;border-color:#9d7944}
+.tree-tabs a svg{width:22px;height:22px;stroke-width:1.7;filter:drop-shadow(0 0 6px currentColor)}
+.tree-tabs [href="#atlas-breach"] svg{color:#f29cce}
+.tree-tabs [href="#atlas-expedition"] svg{color:#a4d5f4}
+.tree-tabs [href="#atlas-delirium"] svg{color:#c7b8ed}
+.tree-tabs [href="#atlas-ritual"] svg{color:#ec988c}
+.tree-tabs [href="#atlas-abyss"] svg{color:#bcde8a}
+.tree-tabs [href="#atlas-temple"] svg{color:#ecda98}
+.tree-note{margin:-5px 0 22px;color:#c1c7c6;font-size:15px}
+#league-panel:not([hidden])~*{display:none}
+#league-panel,#league-panel .topic-pair{scroll-margin-top:20px}
+#league-panel .atlas-top{flex-wrap:wrap;gap:12px 18px}
+#league-panel .atlas-top h2{font-size:clamp(23px,2.1vw,31px)}
+.ranges{display:flex;gap:5px}
+.ranges button{border:1px solid #3b4143;border-radius:6px;padding:8px 13px;min-height:40px;font-weight:500;font-size:14px;color:#d1d4d3;background:#181d1f}
+.ranges button:hover{border-color:var(--gold)}
+.ranges button[aria-pressed=true]{color:#20180d;background:linear-gradient(135deg,#f5d799,#deb16e);border-color:var(--gold)}
+#branch-progress{color:var(--teal);font-size:14px;margin-left:auto}
+#branch-map{width:100%;height:auto;pointer-events:auto;user-select:none;stroke:none}
+#branch-map line{stroke:#425a5b;stroke-width:8}
+#branch-map .past{stroke:#68938e}
+#branch-map .gold-path{stroke:#edb971;stroke-width:12}
+#branch-map circle{fill:#162628;stroke:#657e7c;stroke-width:7}
+#branch-map .origin circle,#branch-map .anchor circle{fill:#173534;stroke:#89d7ce}
+#branch-map text{fill:#f9f0dd;font:600 68px Golos,sans-serif;stroke:none}
+#branch-map .origin text{font-size:45px}
+#branch-map .active{cursor:pointer}
+#branch-map .active circle{stroke:#edbe75;fill:#382711;stroke-width:9}
+#branch-map .active text{fill:#ffe0a3}
+#branch-map .taken circle{fill:#8ccbbf;stroke:#a2e0d6}
+#branch-map .taken text{fill:#0f2525}
+#branch-map .active.lit circle{fill:#f6cf8d;filter:drop-shadow(0 0 18px #ebaf65aa)}
+#branch-map .active.lit text{fill:#1b150b}
+.branch-legend{max-width:420px;text-align:center;color:#c0cfcd;font-size:14px;margin-top:20px}
+.branch-list{margin:0;list-style:none;padding:0}
+.branch-list li+li{border-top:1px solid var(--line)}
+.branch-list label{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;
+  padding:11px 8px;margin:0 -8px;cursor:pointer;font-weight:500;line-height:1.4;color:var(--ivory)
+}
+.branch-list label.lit,.branch-list label:focus-within{background:#292723;border-radius:5px}
+.branch-list small{display:block;margin-top:3px;color:#b3b9b9;font-size:13.5px;font-weight:400}
+.branch-list .via{display:block;color:var(--gold);font-size:12px;margin-bottom:2px}
+.branch-list input{cursor:pointer;width:18px;height:18px;margin:0;accent-color:var(--teal)}
+.branch-list label:has(input:checked){color:var(--teal)}
+.branch-list label:has(input:checked) .number{background:#1a3432;color:var(--teal);border-color:#5a8b81}
+#league-panel .atlas-foot{margin-bottom:22px}
+@media(max-width:1100px){
+  .tree-tabs a{font-size:14px;gap:6px}
+  .tree-tabs a svg{width:18px;height:18px}
+  .ranges button{padding-inline:9px}
+}
+@media(max-width:970px){
+  .tree-tabs{gap:5px}
+  .tree-tabs a{font-size:13px;flex-direction:column;gap:5px;min-height:64px}
+  #league-panel .ranges{order:3;width:100%}
+  .ranges button{flex:1}
+}
+@media(max-width:710px){
+  #atlas{padding-top:14px}
+  .tree-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:18px}
+  .tree-tabs a{min-height:42px;flex-direction:row;gap:6px;font-size:13px}
+  .tree-tabs a:first-child{grid-column:1/-1;min-height:37px}
+  .tree-tabs a svg{filter:none}
+  #atlas .tree-note{font-size:13px;margin:0 0 19px}
+  #league-panel .atlas-top{gap:12px 4px}
+  #league-panel .atlas-top h2{font-size:21px}
+  #branch-progress{font-size:12px}
+  .ranges{gap:4px}
+  .ranges button{padding:7px 1px;font-size:12px}
+  .branch-list small{font-size:13px}
+  .branch-list label{gap:9px}
+  #league-panel .branch-legend{font-size:13px;margin-top:10px}
+}
+@media(max-width:379px){
+  .tree-tabs a{font-size:11px;gap:4px}
+  .tree-tabs a svg{width:15px;height:15px}
+  #league-panel .atlas-top h2{font-size:18px}
+  #branch-progress{font-size:10.5px}
+  .ranges button{font-size:11px}
+}
