@@ -2,9 +2,9 @@
 
 ;(() => {
   const pages = {
-    t15: ['План фарма Т15', 'Снайпер со Стрелой молнии. Проверь первые три карты, затем сравни Разлом и Бездну. С первой выручки улучши защиту.', ['farm', 'Две серии'], ['earn', 'Доход в час'], ['atlas-plan', 'Атлас и боссы'], ['snapshot', 'Что купить']],
+    t15: ['План фарма Т15', 'Снайпер со Стрелой молнии. Начни с Экспедиции ради журналов. Если предпочитаешь быструю зачистку, проверь Разлом и Делириум.', ['farm', 'Что фармить'], ['earn', 'Доход в час'], ['atlas-plan', 'Атлас и боссы'], ['snapshot', 'Что купить']],
     atlas: ['Прокачка Атласа', $('#intro').textContent, ['points', 'Где брать очки'], ['maps', 'От Т10 до Т15']],
-    maps: ['Карты и фарм', 'Лучшими ключами открывай карты с могучим боссом. Для прохода к ним трать запасные ключи пониже.', ['sustain', 'Где брать ключи'], ['abyss', 'Фарм Бездны']],
+    maps: ['Карты и фарм', 'Лучшими ключами открывай карты с могучим боссом. Для прохода к ним трать запасные ключи пониже.', ['sustain', 'Где брать ключи'], ['farm', 'Сравнение механик'], ['abyss', 'Фарм Бездны']],
     build: ['Снайпер', 'Стрела молнии для зачистки, Громоотвод для боссов. На Т15 сначала проверь защиту, затем урон и расход маны.', ['snapshot', 'Покупки на Т15'], ['gems', 'Связки камней'], ['ascendancy', 'Восхождение']],
     items: ['Оценка предметов', 'Открой карточку, чтобы увидеть пример вещи, нужные свойства и фильтры для поиска на трейде.', ['mods', 'Как читать статы'], ['sell', 'Как продать']],
     sell: ['Продажа добычи', 'Сравнивай вещи с похожими сочетаниями свойств. Сначала проверь два самых ценных, потом добавляй остальные.', ['bases', 'Базы для крафта'], ['market', 'Цены']],
@@ -23,7 +23,7 @@
       ['Проверь урон на Т13', 'Потрать Т12 на могучего босса ради Т13. Если зачистка быстрая, а босс затягивается, проверь связку Громоотвода и порядок атак.'],
       ['Переходи на Т14', 'Оставь несколько Т13 для фарма. Первые Т14 пройди без усиления скорости и урона монстров. Если теряешь опыт, проверь сопротивления и восстановление здоровья.'],
       ['Первая Т15', 'Возьми знакомую открытую карту и простой камень. Если Т15 мало, ставь Т14 на могучих боссов. Две простые Т15 отложи для Залов, когда они откроются.'],
-      ['Сравни доход за час', 'Пройди пять Т15 с Разломом и пять с Бездной. Вычти цену камней и заряды плиток, учти время на продажу. <a href="#earn">Сравнить две серии</a>.']
+      ['Сравни доход за час', 'Выбери <a href="#farm">две механики</a> и пройди по пять Т15 с каждой. Начни с Экспедиции и Разлома. Учти время на продажу и <a href="#earn">сравни чистый доход</a>.']
     ]
     const [title, tip] = plans[tier-10]
     const bonus = tier === 10 ? 40 : 55
@@ -114,7 +114,7 @@
     const more = part.id === 'sell' ? $('#sell .steps').textContent : part.querySelector('.lead')?.textContent
     add({id:part.id, name, category, text:[intro, more].join(' ')})
     for (const t of part.querySelectorAll('article[id],details[id],.tables > div')) {
-      add({id:t.id, name:t.querySelector('h2,h3,summary').textContent,
+      add({id:t.id, name:t.dataset.title || t.querySelector('h2,h3,summary').textContent,
         category, text:[t.dataset.terms, t.textContent].join(' ')})
     }
   }
@@ -134,7 +134,7 @@
     }
     const found = term ? catalogue.filter(e => words.every(w => e.body.includes(w)))
       .sort((a,b) => rank(b) - rank(a))
-      : ['t15','atlas-genesis','earn','snapshot','points','gems','item-ring','item-bow'].map(id => catalogue.find(e => e.id === id))
+      : ['t15','farm','atlas-genesis','earn','snapshot','points','gems','item-ring','item-bow'].map(id => catalogue.find(e => e.id === id))
     $('#matches').textContent = term ? 'Найдено · ' + found.length : 'Быстрые ссылки'
     results.replaceChildren()
     for (const e of found) {
@@ -174,7 +174,7 @@
   $('#finder button').onclick = () => finder.close()
   finder.onclick = e => { if (e.target === finder) finder.close() }
   document.addEventListener('keydown', e => {
-    if (dialog.open || finder.open || e.altKey || e.target.matches('input, textarea')) return
+    if (dialog.open || finder.open || e.altKey || e.target.matches('input, textarea, select')) return
     if ((e.key === '/' && !e.ctrlKey && !e.metaKey) || ((e.ctrlKey || e.metaKey) && e.code === 'KeyK')) {
       e.preventDefault()
       $('#find').click()

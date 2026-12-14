@@ -24,13 +24,79 @@
   for (const input of goals) input.addEventListener('change', progress)
   progress()
 
+  const market = 'https://poe.ninja/poe2/economy/conquerorsofwraeclast/'
+  const forgePrices = 'https://poe.ninja/poe2/api/economy/exchange/current/overview?league=Conquerors%20of%20Wraeclast&type=Forgemarks'
+  const db = 'https://poe2db.tw/ru/'
+  function strategyRow(s) {
+    const links = s.links.map(([key, text]) => {
+      const href = /^[A-Z]/.test(key) ? db + key : '#' + key
+      return `<a href="${href}">${text}</a>`
+    })
+    return `<details class="strategy" id="farm-${s.id}" data-title="${s.name}" data-terms="${s.terms}">
+      <summary><span class="method">${s.name}<small>${s.pace}</small></span>
+        <span class="condition">${s.when}</span>
+        <span class="reward">${s.loot}<b>≈ ${s.price}</b></span></summary>
+      <div class="instructions">
+        <ol>${s.steps.map(step => '<li>' + step + '</li>').join('')}</ol>
+        <p class="links"><a href="#earn" data-compare="${s.id}">В калькулятор</a>${links.join('')}
+          <a href="${db + s.source}">PoE2DB</a><a href="${s.market ? market + s.market : forgePrices}">${s.market ? 'poe.ninja' : 'Цены poe.ninja (JSON)'}</a></p>
+      </div>
+    </details>`
+  }
+  for (const [section, extra] of [['map', false], ['extra', true]]) {
+    const list = strategies.filter(s => !!s.extra === extra)
+    $('#' + section + '-strategies').innerHTML = `
+      <div class="strategy-head" aria-hidden="true"><span>Механика и темп</span><span>Когда выбирать</span><span>Пример · возвышений за штуку</span></div>
+      ${list.map(strategyRow).join('')}`
+  }
+
   const compare = $('#compare-runs')
   const format = n => n.toLocaleString('ru-RU',{maximumFractionDigits:1})
-  const inputs = [...compare.querySelectorAll('input')]
-  const [stored = []] = read('farm-runs')
-  inputs.forEach((field,i) => {
-    if (typeof stored[i] === 'string') field.value = stored[i]
+  const rows = [...compare.querySelectorAll('fieldset')]
+  const names = new Map(strategies.map(s => [s.id, s.name]))
+  const [stored] = read('farm-series')
+  const [legacy] = read('farm-runs')
+  const hasLegacy = Array.isArray(legacy) && legacy.length === 8 && legacy.some(Boolean)
+  const series = stored?.series && typeof stored.series === 'object' && !Array.isArray(stored.series)
+    ? stored.series
+    : hasLegacy ? {breach: legacy.slice(0,4), abyss: legacy.slice(4)} : {}
+  const active = Array.isArray(stored?.active) && stored.active.length === 2 &&
+      stored.active.every(id => names.has(id)) && stored.active[0] !== stored.active[1]
+    ? stored.active
+    : hasLegacy ? ['breach', 'abyss'] : ['expedition', 'breach']
+
+  function loadRows() {
+    rows.forEach((row,i) => {
+      const id = active[i]
+      row.querySelector('select').value = id
+      row.querySelectorAll('input').forEach((field, k) => {
+        const value = series[id]?.[k]
+        field.value = typeof value === 'string' ? value : ''
+      })
+    })
+    compareRuns()
+  }
+  function selectRun(i, id) {
+    if (active[1-i] === id) active[1-i] = active[i]
+    active[i] = id
+    loadRows()
+    save('farm-series', [{active, series}])
+  }
+  rows.forEach((row,i) => {
+    const select = row.querySelector('select')
+    for (const [id, name] of names) select.add(new Option(name, id))
+    select.onchange = () => selectRun(i, select.value)
+    row.oninput = e => {
+      if (!e.target.matches('input')) return
+      series[active[i]] = [...row.querySelectorAll('input')].map(field => field.value)
+      save('farm-series', [{active, series}])
+      compareRuns()
+    }
   })
+  for (const link of document.querySelectorAll('[data-compare]')) {
+    link.onclick = () => selectRun(0, link.dataset.compare)
+  }
+
   function compute(row) {
     const fields = [...row.querySelectorAll('input')]
     const out = row.querySelector('output')
@@ -59,22 +125,18 @@
     return null
   }
   function compareRuns() {
-    const [breach, abyss] = [...compare.querySelectorAll('fieldset')].map(compute)
-    let result = 'Проведи по пять карт с каждой механикой. Время считай вместе с разбором и продажей.'
-    if (breach && abyss) {
-      const adjusted = breach.stable !== null && abyss.stable !== null
-      const diff = adjusted ? breach.stable - abyss.stable : breach.hourly - abyss.hourly
+    const [first, second] = rows.map(compute)
+    let result = 'Для начала сравни по пять похожих Т15. Для Храма, островов и осад засчитывай полный поход.'
+    if (first && second) {
+      const adjusted = first.stable !== null && second.stable !== null
+      const diff = adjusted ? first.stable - second.stable : first.hourly - second.hourly
       const base = adjusted ? 'Без лучшей находки каждой серии' : 'По общей выручке за вычетом расходов'
       result = base + (Math.abs(diff) < .05 ? ' доход одинаковый.' :
-        ' впереди ' + (diff > 0 ? 'Разлом' : 'Бездна') + ' на ' + format(Math.abs(diff)) + ' возвыш. в час.')
-      if (Math.max(breach.hourly,abyss.hourly) <= 0) result += ' Обе серии без прибыли. Уменьши расходы на плитки.'
-      else if (adjusted && Math.abs(diff) >= .05 && (breach.hourly - abyss.hourly) * diff < 0) result += ' Одна находка меняет лидера. Повтори сравнение.'
+        ' впереди ' + names.get(active[diff > 0 ? 0 : 1]) + ' на ' + format(Math.abs(diff)) + ' возвыш. в час.')
+      if (Math.max(first.hourly, second.hourly) <= 0) result += ' Обе серии без прибыли. Проверь расходы.'
+      else if (adjusted && Math.abs(diff) >= .05 && (first.hourly - second.hourly) * diff < 0) result += ' Одна находка меняет лидера. Повтори сравнение.'
     }
     $('#farm-winner').textContent = result
   }
-  compare.oninput = () => {
-    save('farm-runs', [inputs.map(field => field.value)])
-    compareRuns()
-  }
-  compareRuns()
+  loadRows()
 })()

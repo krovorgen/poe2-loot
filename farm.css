@@ -10,7 +10,7 @@ body[data-page=t15] .hero:before{background-image:url(assets/atlas.webp);backgro
 #t15 .checklist strong{margin:0 0 3px;font-size:16px}
 #t15 .checklist input{accent-color:var(--teal)}
 #t15 .checklist label:hover strong{color:var(--gold)}
-.farm-heading,.farm-status,.farm-title{display:flex;align-items:center;gap:14px}
+.farm-heading,.farm-status{display:flex;align-items:center;gap:14px}
 .farm-heading{justify-content:space-between;flex-wrap:wrap}
 .farm-status{font-size:14px;color:var(--teal)}
 .farm-status progress{width:104px;height:8px;accent-color:var(--teal)}
@@ -21,12 +21,9 @@ body[data-page=t15] .hero:before{background-image:url(assets/atlas.webp);backgro
 #roll-choice button[aria-pressed=true]{background:#e6bd7b;color:#241b0d;border-color:#ffda98}
 #roll-choice button:hover{border-color:var(--gold)}
 #roll-tip{color:#dfefec}
-.farm-title .art{width:57px}
-#t15 .mini{font-size:13px;color:var(--teal);line-height:1.5}
 #t15 .topic-pair .links{margin-top:15px;gap:9px 16px}
 #compare-runs{border:0;background:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
 #compare-runs fieldset{padding:8px 20px 18px;margin:0;background:#151b1d;border:1px solid #354043;border-radius:10px;min-width:0}
-#compare-runs legend{color:var(--ivory);font-size:19px;font-weight:550;padding:0 7px}
 #compare-runs label{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0}
 #compare-runs input{width:100px;border:1px solid #404a4a;padding:7px 10px;background:#101416;border-radius:5px;text-align:right}
 #compare-runs input[aria-invalid=true]{border-color:#ec9987}
@@ -63,4 +60,41 @@ body[data-page=t15] .hero:before{background-image:url(assets/atlas.webp);backgro
 .wombs a[aria-current],.wombs a:hover{color:var(--teal);box-shadow:inset 0 -2px var(--teal)}
 @media(max-width:600px){
   .wombs{font-size:13px;gap:0 13px}
+}
+#other-farms{margin-top:30px;scroll-margin-top:24px}
+.strategy-head,.strategy summary{display:grid;grid-template-columns:1fr 1.65fr 1.35fr;gap:24px;align-items:center;padding:14px 20px}
+.strategy-head{margin-top:20px;font-size:13px;color:var(--teal);background:#182526;border-radius:8px 8px 0 0}
+.strategy{padding:0}
+.strategy summary{font-size:16px;list-style:none}
+.strategy summary::-webkit-details-marker{display:none}
+.strategy summary:hover,.strategy[open]{background:#151d1f}
+.method{position:relative;padding-left:22px}
+.method:before{content:'+';position:absolute;left:0;top:0;line-height:1.25;font-size:20px;color:var(--gold)}
+.strategy[open] .method:before{content:'−'}
+.strategy[open] .method,.reward b{color:var(--gold)}
+.method small{display:block;color:var(--dim);font-size:13px;font-weight:400}
+.condition,.reward{font-weight:400;font-size:15px;color:#c6cbca}
+.reward{display:flex;justify-content:space-between;gap:14px;align-items:center}
+.reward b{font-size:16px;white-space:nowrap;font-weight:500;font-variant-numeric:tabular-nums}
+.instructions{margin:0 20px 0 41px;padding:14px 0 20px;border-top:1px solid var(--line);font-size:15px}
+#farm .instructions ol{margin:0;max-width:930px}
+#farm .instructions .links{max-width:none;margin-top:18px}
+.instructions a[data-compare]{color:var(--teal);font-weight:500}
+#compare-runs legend{max-width:100%;padding:0}
+#compare-runs select{border:1px solid #546664;border-radius:6px;background:#162524;color:var(--ivory);padding:7px 9px;max-width:100%;font:500 17px Golos,sans-serif;cursor:pointer}
+#compare-runs select:hover{border-color:var(--gold)}
+@media(max-width:980px){
+  .strategy-head,.strategy summary{grid-template-columns:1fr 1.25fr 1.25fr;gap:16px;padding-inline:12px}
+  .instructions{margin:0 12px 0 34px}
+}
+@media(max-width:760px){
+  .strategy-head{display:none}
+  :is(#map-strategies,#extra-strategies){border-top:1px solid var(--line);margin-top:16px}
+  .strategy summary{grid-template-columns:1fr;gap:6px;padding:15px 6px}
+  .method{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 8px}
+  .condition,.reward{margin-left:22px;font-size:14px}
+  .reward{color:var(--teal)}
+  .reward b{font-size:14px}
+  .instructions{margin:0 8px}
+  #compare-runs select{font-size:16px}
 }
