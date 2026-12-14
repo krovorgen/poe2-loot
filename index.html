@@ -4,15 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101315">
-  <meta name="description" content="Какие вещи поднимать и продавать в Path of Exile 2. Ориентиры по статам для первых карт, примеры фильтров торговли и план улучшений для Снайпера.">
-  <title>Что стоит продать в PoE 2 · Атлас добычи</title>
+  <meta name="description" content="База знаний по Path of Exile 2 для Снайпера. Интерактивная схема Атласа, карты Т10–Т15, связки камней, экипировка и продажа добычи.">
+  <title>Прокачка Атласа · База знаний PoE 2</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/vault.webp" as="image">
+  <link rel="preload" href="assets/atlas.webp" as="image">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="guide.css">
   <script src="items.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=2" defer></script>
+  <script src="atlas.js" defer></script>
+  <script src="guide.js" defer></script>
 </head>
-<body>
+<body data-page="atlas">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.4"/><path d="m16 16 5 5"/></symbol>
@@ -21,36 +24,141 @@
     <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
     <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
     <symbol id="up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
   </svg>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#items"><img src="assets/mark.svg" alt="" width="36" height="40">Атлас добычи</a>
+      <a class="brand" href="#atlas"><img src="assets/mark.svg" alt="" width="36" height="40">База знаний</a>
       <nav aria-label="Разделы">
-        <a href="#items" aria-current="location">Предметы</a>
-        <a href="#sell">Как продать</a>
+        <a href="#atlas" aria-current="page">Атлас</a>
+        <a href="#maps">Карты</a>
+        <a href="#build">Снайпер</a>
+        <a href="#items">Предметы</a>
+        <a href="#sell">Продажа</a>
         <a href="#market">Цены</a>
-        <a href="#build">Для Снайпера</a>
       </nav>
-      <a id="trade" class="gold-button" target="_blank" rel="noopener" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast">Открыть трейд<svg aria-hidden="true"><use href="#out"/></svg></a>
+      <div class="utilities">
+        <button id="find" aria-haspopup="dialog" aria-label="Поиск по всей базе" title="Поиск по всей базе (/)"><svg aria-hidden="true"><use href="#search"/></svg><span>Поиск</span><kbd>/</kbd></button>
+        <a id="trade" class="gold-button" target="_blank" rel="noopener" href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast">Трейд<svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
     </div>
   </header>
 
   <main>
-    <section id="items" aria-labelledby="title">
-      <div class="hero">
-        <div class="wrap">
-          <div class="eyebrow">Path of Exile 2 <b>1.0</b><i></i> Conquerors of Wraeclast</div>
-          <h1 id="title">Что стоит продать?</h1>
-          <p>Памятка для первых карт. Открой карточку,<br class="desktop"> чтобы сверить статы и фильтры для трейда.</p>
-          <div class="searchbox">
-            <svg aria-hidden="true"><use href="#search"/></svg>
-            <input type="search" id="query" placeholder="Найти предмет или стат…" aria-label="Поиск по предметам и свойствам" autocomplete="off" maxlength="100" spellcheck="false">
-            <kbd aria-hidden="true">/</kbd>
-            <button type="button" id="clear" aria-label="Очистить поиск" hidden><svg aria-hidden="true"><use href="#close"/></svg></button>
-          </div>
+    <div class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Path of Exile 2 <b>1.0</b><i></i> Conquerors of Wraeclast</div>
+        <h1 id="title">Прокачка Атласа</h1>
+        <p id="intro">Начни со второй ветки слева. После третьего очка вернись к старту и иди по крайней правой ветке.</p>
+        <div class="hero-links">
+          <a href="#points">Где брать очки <svg aria-hidden="true"><use href="#down"/></svg></a>
+          <a href="#maps">От Т10 до Т15 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
+    </div>
+    <noscript>Для интерактивной схемы и поиска включи JavaScript. Ниже доступны текстовые главы справочника.</noscript>
+
+    <section id="atlas" class="wrap chapter" aria-label="Атлас">
+      <div class="atlas-top">
+        <h2>Первые 15 очков</h2>
+        <div id="stages" role="group" aria-label="Этап прокачки">
+          <button type="button" aria-pressed="true">1–6</button>
+          <button type="button" aria-pressed="false">7–10</button>
+          <button type="button" aria-pressed="false">11–15</button>
+        </div>
+        <span id="progress" role="status"></span>
+      </div>
+      <div class="atlas-grid">
+        <div class="chart">
+          <svg id="tree" role="img" aria-label="Схема веток Атласа"></svg>
+          <p id="bonus"></p>
+        </div>
+        <div class="node-panel">
+          <h3 id="direction" aria-live="polite"></h3>
+          <ol id="path" aria-label="Пассивные умения по порядку"></ol>
+          <p class="fine" id="condition"></p>
+        </div>
+      </div>
+      <div class="atlas-foot">
+        <p class="fine">Нажимай на узлы или ставь галочки. Прогресс сохранится в этом браузере.</p>
+        <a href="https://poe2db.tw/ru/atlas-skill-tree/AAAABgAAD6iX3AFdKwerH4AGVULI6OT1PbWtzPqgho6vy3HjoQAAAAA=">Все 15 узлов на PoE2DB <svg aria-hidden="true"><use href="#out"/></svg></a>
+      </div>
+      <article id="points" class="topic" data-terms="очки пассивки пассивные умения атласа крепость башня значок маяк">
+        <h2>Где взять очки Атласа</h2>
+        <ol class="steps">
+          <li><h3>Найди башню Предтеч</h3><p>Проложи путь к ближайшей башне. Убей босса и активируй маяк наверху, чтобы открыть соседние карты и увидеть путь к крепости Предтеч.</p></li>
+          <li><h3>Выбирай карты со значками</h3><p>Внутри крепости наведи курсор на карту и проверь, даёт ли она очки пассивных умений Атласа. Если значка награды нет, используй карту для прохода дальше.</p></li>
+          <li><h3>Выполняй задания</h3><p>В версии 1.0 на основное дерево нужно 75 очков. Их дают отмеченные карты в крепости и задания после кампании. Таких карт больше, чем нужно для дерева. Неудобные можно обойти.</p></li>
+          <li><h3>Следи за условиями узлов</h3><p>Открытая ветка может не действовать на низком уровне области. Пройди нужное задание и проверь уровень области на путевом камне. У Бездны свои очки и отдельное дерево.</p></li>
+        </ol>
+      </article>
+      <details id="gates" data-terms="открыть ворота блокировка уровень области горящий монолит">
+        <summary>Почему узел закрыт или не работает</summary>
+        <ul>
+          <li><strong>8, 11 и 12.</strong> Пройди Восточные или Западные ворота. Эффекты работают в областях уровня 70 и выше.</li>
+          <li><strong>13.</strong> Нужны Восточный зал загадок, область уровня 70+ и могучий босс карты. Выбери один дополнительный алтарь.</li>
+          <li><strong>14 и 15.</strong> Пройди Горящий монолит. Эффекты работают в областях уровня 75 и выше. Для дополнительных групп узла 14 нужна очищенная область.</li>
+        </ul>
+        <p>При всех 15 взятых узлах и выполненных заданиях бонус к количеству путевых камней с боссов на обычной Т10 составляет +40%, на Т11 — +55%. Это бонус к количеству, он не гарантирует ключ следующего уровня.</p>
+      </details>
+      <details id="choices" data-terms="путь впереди немезида оппоненты ловкость бонус развилки">
+        <summary>Что выбрать в развилках и после 15-го очка</summary>
+        <p>Для быстрой зачистки Стрелой молнии выбирай дополнительные группы и награды. Варианты, усиливающие самих монстров, оставь до уверенного прохождения Т15.</p>
+        <ul>
+          <li><a href="#node-11">Эволюционирующие толпы, узел 11.</a> Увеличь размер волшебной группы на 30%.</li>
+          <li><a href="#node-13">Влияние Повелителя, узел 13.</a> Добавь один алтарь на карты с могучим боссом.</li>
+          <li><strong>Путь впереди.</strong> Возьми 10% к размеру групп монстров.</li>
+          <li><strong>Явление немезиды.</strong> Выбери 15% к редкости предметов с редких монстров.</li>
+          <li><strong>Хорошо снаряженные оппоненты.</strong> Выбери ловкость для снаряжения бродячих изгнанников.</li>
+        </ul>
+        <p>После 15-го очка сначала добирай размер групп, затем редкость предметов. Если ключей не хватает, в приоритете <a href="#sustain">карты с могучими боссами</a>.</p>
+      </details>
+      <p class="links"><a href="https://poe2db.tw/ru/Atlas_passive_skill">Свойства узлов</a><a href="https://poe2db.tw/us/Version_1.0.0">Что изменилось в 1.0</a><a href="#maps">Выбрать следующую карту</a></p>
+    </section>
+
+    <section id="maps" class="wrap chapter" aria-label="Карты и фарм">
+      <article class="topic" id="tiers" data-terms="камни ключи карты тир уровни областей Т10 Т11 Т12 Т13 Т14 Т15 T10 T11 T12 T13 T14 T15">
+        <h2>Как дойти до Т15</h2>
+        <p class="lead">Выбери тир, который уверенно закрываешь. Числа в скобках показывают базовый уровень области без усилений.</p>
+        <div class="tier-buttons" role="group" aria-label="Текущий тир карты"></div>
+        <div class="tier-plan" aria-live="polite"></div>
+      </article>
+      <div class="topic-pair">
+        <article id="sustain" class="topic" data-terms="смотритель могучий босс ключи путевой камень обмен перековать">
+          <h3>Как не остаться без ключей</h3>
+          <p>В проходные карты вставляй путевые камни на один-два тира ниже. Лучшие оставляй для карт с <strong>могучим боссом</strong>. С последнего могучего босса карты может выпасть камень на тир выше.</p>
+          <p><strong>Плитка Смотрителя</strong> усиливает обычного босса до могучего. Если не хватает ключей своего тира, добей последнего редкого монстра на карте. С него может выпасть ещё один.</p>
+          <p>Три лишних камня одного тира перекуй в один следующего. Например, три Т10 дадут одну Т11. Проверь также, что продаёт Дориани.</p>
+        </article>
+        <article id="rolls" class="topic" data-terms="сфера алхимии свойства моды сложность смерти сопротивления">
+          <h3>Как подготовить путевой камень</h3>
+          <p>Для проверки нового тира возьми простой камень. Когда станет легко, примени <strong>сферу алхимии</strong> к белому камню. До запуска прочти свойства и проверь доступные воскрешения.</p>
+          <p>На первых попытках оставляй до пяти свойств. Шесть обычно лишают права на ошибку. Если часто погибаешь, пропусти «−X% максимум сопротивлений игроков» и сочетания усилений скорости и урона врагов.</p>
+          <p>«+X% к сопротивлению монстров стихиям» замедлит зачистку Стрелой молнии. Проверь, что в защите героя огонь, холод и молния доведены до 75% каждый.</p>
+        </article>
+        <article id="abyss" class="topic" data-terms="бездна abyss кости древняя челюсть древнее ребро древняя ключица колодец душ глубины фарм">
+          <h3>Что фармить в Бездне</h3>
+          <p>Для заработка ставь <strong>Плитку Бездны</strong>. Убивай ослабленных монстров вдоль трещин, закрой провал и проверь клад. У последнего провала ищи вход в Глубины Бездны.</p>
+          <p>Цель — область уровня 75 и выше. Это уровень выпадения древней челюсти, древнего ребра и древней ключицы. Он достигается уже на обычной Т11. Древние кости выпадают не каждый раз.</p>
+          <p>Закрывай карты рядом с Колодцем душ для очков отдельного дерева Бездны. Перед крафтом <a href="#market">проверь цену костей</a>.</p>
+        </article>
+        <article id="layouts" class="topic" data-terms="локации степь саванна карты песчаная коса где фармить экспедиция">
+          <h3>Где удобнее стрелять</h3>
+          <p>При прочих равных выбирай <strong>Саванну</strong> и <strong>Степь</strong>. На открытой местности удобно цеплять целые пачки и уходить от ударов. На <strong>Песчаной косе</strong> держись берега.</p>
+          <p>Если цель — очки Атласа, приоритет у отмеченных карт крепости. Если цель — следующий тир, выбирай могучего босса даже на менее удобной карте.</p>
+          <p>На стабильной Т15 сравни несколько заходов в Экспедицию с Бездной. Считай выручку за час за вычетом затрат на плитки и камни.</p>
+        </article>
+      </div>
+      <p class="links"><a href="https://poe2db.tw/ru/Waystones">Путевые камни</a><a href="https://poe2db.tw/ru/Keywords">Правила выпадения</a><a href="https://poe2db.tw/ru/Abyss">Бездна</a><a href="https://poe2db.tw/ru/Ancient_Jawbone">Уровень костей</a><a href="https://www.poe2way.com/atlas">Планировки карт</a><a href="#items">Разобрать добычу</a></p>
+    </section>
+
+    <section id="items" aria-label="Предметы">
       <div class="wrap">
+          <div class="searchbox">
+            <svg aria-hidden="true"><use href="#search"/></svg>
+            <input type="search" id="query" placeholder="Фильтр по предметам и статам…" aria-label="Поиск по предметам и свойствам" autocomplete="off" maxlength="100" spellcheck="false">
+            <button type="button" id="clear" aria-label="Очистить поиск" hidden><svg aria-hidden="true"><use href="#close"/></svg></button>
+          </div>
         <div class="filters" role="group" aria-label="Фильтры предметов">
           <button data-group="Все" aria-pressed="true"><svg aria-hidden="true"><use href="#grid"/></svg>Все<span id="total"></span></button>
           <button data-group="Бижутерия" aria-pressed="false">Бижутерия</button>
@@ -60,7 +168,6 @@
           <button id="favorites" aria-pressed="false"><svg aria-hidden="true"><use href="#mark"/></svg>Избранное<span id="count"></span></button>
         </div>
         <p class="sr" id="status" role="status"></p>
-        <noscript>Для поиска и карточек включи JavaScript. План продажи, цены и советы для Снайпера доступны ниже.</noscript>
         <div class="cards" id="cards"></div>
         <div id="empty" hidden>
           <h2></h2><p></p>
@@ -70,9 +177,8 @@
       </div>
     </section>
 
-    <section id="sell" class="wrap chapter" aria-labelledby="sell-title">
-      <div class="eyebrow">План после карты</div>
-      <h2 id="sell-title">Как оценить и продать</h2>
+    <section id="sell" class="wrap chapter" aria-label="Продажа">
+      <h2>План после карты</h2>
       <ol class="steps">
         <li><h3>Отбери дроп</h3>
           <p>На карте подбирай в первую очередь бижутерию, сапоги, перчатки, самоцветы и валюту. Громоздкие вещи бери выборочно. Опознай их в убежище.</p>
@@ -101,9 +207,9 @@
           <li><strong>Закреплённое свойство</strong> высокого уровня оцени отдельно, даже когда остальные строки слабые. Проверь аналоги с таким же закреплённым модом.</li>
         </ul>
       </details>
-      <details>
+      <details id="mods">
         <summary>Как читать статы и когда пропустить вещь</summary>
-        <p><strong>Сумма сопротивлений</strong> складывается из огня, холода и молнии. +10% ко всем стихиям и +30% к холоду дают 60% в сумме. Хаос сравни отдельно.</p>
+        <p><strong>Сумма сопротивлений</strong> складывается из огня, холода и молнии. +10% ко всем стихиям и +30% к холоду дают 60% в сумме. Хаос сравни отдельно. <a href="#item-ring">Посмотреть строки на кольце</a>.</p>
         <p><strong>Плоский урон</strong> — это строка вроде «добавляет от 17 до 27 урона холодом к атакам». Для оценки оружия бери итоговые числа вверху предмета. Местные бонусы оружия уже учтены.</p>
         <p><strong>Свободное место под свойство</strong> может добавить цены. У обычной редкой вещи до трёх префиксов и трёх суффиксов. Удерживай Alt для проверки. Две строки описания иногда относятся к одному свойству.</p>
         <p>Если на заполненной вещи полезна лишь одна средняя строка, база обычная и особых модов нет, пропускай. Например, 100 жизни на медленных сапогах без сопротивлений редко оправдывают поиск.</p>
@@ -112,11 +218,10 @@
     </section>
 
     <section id="market" class="wrap chapter" aria-labelledby="market-title">
-      <div class="eyebrow">Снимок рынка <i></i> 14 декабря 2026</div>
-      <h2 id="market-title">Что проверить перед продажей</h2>
-      <p class="lead">В лиге Conquerors of Wraeclast за 1 божественную сферу (div) на момент снимка давали примерно 21,4 сферы хаоса или 121 сферу возвышения. Перед сделкой проверь текущий курс.</p>
+      <h2 id="market-title">Снимок рынка 14 декабря 2026</h2>
+      <p class="lead">В лиге Conquerors of Wraeclast за 1 божественную сферу (div) на момент снимка давали примерно 21,4 сферы хаоса или 121 сферу возвышения. Цены на странице не обновляются автоматически. Перед сделкой проверь текущий курс.</p>
       <div class="tables">
-        <div>
+        <div id="bones" data-terms="ancient jawbone rib collarbone preserved fracturing orb currency">
           <h3>Биржа и Бездна</h3>
           <p>Сравни цену за штуку, особенно перед крафтом. Кости Бездны легко пропустить среди расходников.</p>
           <table>
@@ -133,7 +238,7 @@
           </table>
           <p class="links"><a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency">Курс на poe.ninja</a><a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/abyssal-bones">Бездна</a></p>
         </div>
-        <div>
+        <div id="uniques">
           <h3>Уникальные украшения</h3>
           <p>Оценки poe.ninja по объявлениям без осквернения. Итог сделки зависит от значений свойств и качества.</p>
           <table>
@@ -149,33 +254,116 @@
           <p class="links"><a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/unique-accessories">Украшения на poe.ninja</a></p>
         </div>
       </div>
-      <details>
+      <details id="demand">
         <summary>Почему в списке есть вещи для других билдов</summary>
         <p>Среди 110 551 персонажа торговой лиги в <a href="https://arpgmeta.com/poe-2-builds-tier-list/">выборке за 14 декабря</a> на Master at Arms пришлось 17,68%, на Infiltrator — 12,89%, на Deadeye — 6,99%. Поэтому проверь ещё и хорошее оружие ближнего боя и ловушки. Доли персонажей помогают выбрать, куда смотреть, но не показывают, сколько вещей купили.</p>
         <p>Первыми в списке стоят компактные вещи и экипировка, которую могут использовать разные билды. Пороги в карточках — ориентиры для сортировки на старте лиги. Данные о ценах взяты из <a href="https://poe.ninja/docs/api">открытых сводок poe.ninja</a> и автоматически не обновляются.</p>
       </details>
     </section>
 
-    <section id="build" class="wrap chapter" aria-labelledby="build-title">
-      <div class="eyebrow">Снайпер <i></i> Lightning Arrow</div>
-      <h2 id="build-title">Что оставить себе</h2>
-      <p class="lead">План для 64-го уровня по экипировке на 13 декабря. Сверь цифры в игре перед заменой. Отметки и избранное сохраняются в этом браузере.</p>
+    <section id="build" class="wrap chapter" aria-label="Билд Снайпера">
+      <article class="topic" id="rotation" data-terms="босс урон умения зачистка кнопки пачки ротация стрела молнии lightning arrow">
+        <h2>Какие кнопки нажимать</h2>
+        <div class="topic-pair">
+          <div>
+            <h3>На зачистке</h3>
+            <p>Стреляй <strong>Стрелой молнии</strong> сквозь пачку. Под живучего редкого монстра сначала положи 2–3 Громоотвода.</p>
+            <p>Для атак используй комплект оружия I. Только Громовую метку привяжи к комплекту II, если повторяешь дерево Fubgun.</p>
+          </div>
+          <div>
+            <h3>На боссе карты</h3>
+            <ol>
+              <li>Если босс ещё не активен, заранее поставь под него 8 Громоотводов.</li>
+              <li>Попади Стрелой-проводником и сразу наложи Громовую метку.</li>
+              <li>Поставь Вихрь стрел рядом со стержнями. Стреляй через него Стрелой молнии.</li>
+              <li>Когда босс замрёт, нажми Очередь и сразу Стрелу молнии. Обновляй стержни.</li>
+            </ol>
+          </div>
+        </div>
+      </article>
+      <article class="topic" id="gems" data-terms="связки камни поддержки умения гнёзда прокачка lightning rod tornado shot barrage voltaic mark">
+        <h2>Камни и поддержки</h2>
+        <p>Вариант Early для первых карт. Если гнёзд мало, ставь поддержки по порядку слева направо. Гнёзда в первую очередь добавляй Громоотводу, Стреле молнии и Вестнику грома. Для качества порядок другой — Громоотвод, Вестник, Стрела.</p>
+        <dl class="skills">
+          <div><dt>Стрела молнии<small>Lightning Arrow</small></dt><dd>Стихийное оружие II · Быстрые атаки II · Возбуждение · Заряженные выстрелы II</dd></div>
+          <div><dt>Громоотвод<small>Lightning Rod</small></dt><dd>Средоточие · Стихийное оружие II · Власть молний · Концентрация стихий · <a href="https://poe2db.tw/ru/Elemental_Penetration">Пронизывающие стихии</a></dd></div>
+          <div><dt>Вихрь стрел<small>Tornado Shot</small></dt><dd>Быстрые атаки II · Переизбыток II · Прочность</dd></div>
+          <div><dt>Вестник грома<small>Herald of Thunder</small></dt><dd>Концентрация стихий · Дальний выстрел II · Власть молний · Стихийное оружие II</dd></div>
+          <div><dt>Танцующий с ветром<small>Wind Dancer</small></dt><dd>Отбрасывание</dd></div>
+          <div><dt>Стрела-проводник<small>Electrocuting Arrow</small></dt><dd>Быстрые атаки II</dd></div>
+          <div><dt>Громовая метка<small>Voltaic Mark</small></dt><dd>Продление II · Вечная метка · Заряженная метка</dd></div>
+          <div><dt>Очередь<small>Barrage</small></dt><dd>Быстрое сотворение II · Ускорение перезарядки II</dd></div>
+          <div><dt>Призрачный лучник<small>Mirage Archer</small></dt><dd>Стрела молнии · Стихийное оружие II · Целеустремлённость · Быстрые атаки II</dd></div>
+          <div><dt>Призрачный снайпер<small>Mirage Deadeye</small></dt><dd>Стрела молнии · Стихийное оружие II · Целеустремлённость · Быстрые атаки II</dd></div>
+        </dl>
+        <p class="fine">В этой сборке оставь «Стихийное оружие» второй ступени. В 1.0 отдельное пробивание сопротивления молнии заменили на «Пронизывающие стихии».</p>
+      </article>
+      <article id="ascendancy" class="topic" data-terms="восхождение призрачный снайпер лучник mirage deadeye mirage archer дух 120 порывы ветра">
+        <h2>Восхождение и дух</h2>
+        <p>Порядок для Снайпера — <strong>Стрельба в упор → Нескончаемые боеприпасы → Порывы ветра → Призрачный снайпер.</strong></p>
+        <div class="topic-pair">
+          <div>
+            <h3>Призрачный лучник</h3>
+            <p>Вырежи из неогранённого камня духа уровня 8 или выше. Срабатывает при кувырке. Удерживает 60 духа. Вместе с Вестником грома и Танцующим с ветром нужно 120 духа при базовой стоимости.</p>
+            <a href="https://poe2db.tw/ru/Projected_Mirage">Mirage Archer ↗</a>
+          </div>
+          <div>
+            <h3>Призрачный снайпер</h3>
+            <p>Открой дерево на P, перейди к восхождению Снайпера. От центра иди вверх-влево через «Урон снарядами». Умение выдаёт пассивка. Срабатывает при атаке снарядом и не требует духа.</p>
+            <a href="https://poe2db.tw/ru/Mirage_Deadeye">Mirage Deadeye ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="topic" id="equipment" data-terms="экипировка шмот одежда апгрейд оружие улучшения здоровье ловкость сопротивления">
+        <h2>Что оставить себе</h2>
+        <p>Для ранних карт проверь 75% сопротивления огню, холоду и молнии по отдельности. Ориентир Fubgun по хаосу — 30–50%. Для поддержек из вкладки Early нужно 35 силы, 85 ловкости и 25 интеллекта.</p>
+        <dl class="skills">
+          <div><dt><a href="#item-bow">Лук</a> и <a href="#item-quiver">колчан</a></dt><dd>Сравни общий и физический DPS лука, бонусы к снарядам и расход маны. На колчане ищи +1 к уровню умений снарядов, скорость атаки, добавленный урон и скорость снарядов.</dd></div>
+          <div><dt><a href="#item-ring">Кольца</a> и <a href="#item-gloves">перчатки</a></dt><dd>Добавленный физический урон и холод к атакам, также подойдёт молния. На перчатках нужна скорость атаки. На кольце удобно добрать интеллект.</dd></div>
+          <div><dt><a href="#item-amulet">Амулет</a> и <a href="#item-belt">пояс</a></dt><dd>Амулет с духом, здоровьем и +2–3 к уровню умений снарядов. На поясе ищи здоровье, силу и недостающие сопротивления.</dd></div>
+          <div><dt><a href="#item-helmet">Шлем</a>, <a href="#item-body">нагрудник</a> и <a href="#item-boots">сапоги</a></dt><dd>На нагруднике в приоритете итоговое уклонение, на шлеме — здоровье. На сапогах стремись к 30–35% скорости бега с жизнью и сопротивлениями.</dd></div>
+          <div><dt><a href="#item-jewel">Самоцвет</a> и флаконы</dt><dd>2% маны за убийство помогают на зачистке. Для боя с боссом проверь скорость восстановления маны от флакона. Для здоровья полезно мгновенное восстановление.</dd></div>
+        </dl>
+      </article>
+      <details id="rewards" data-terms="награды за задания акт 3 4 5 татуировки дух череп кампания бонусы">
+        <summary>Какие награды проверить в кампании</summary>
+        <ul>
+          <li><strong>Акт 3.</strong> За задание «Ползучие мертвецы» у Серви выбери «Вытяжку из яда камня» для повышения порога оглушения на 25%.</li>
+          <li><strong>Акт 4.</strong> За «Племенное лекарство» на острове Вакапану бери «Урок Каома» для увеличения брони, уклонения и энергетического щита на 30%. В Заброшенной тюрьме проверь бонус 30% к восстановлению здоровья от флаконов.</li>
+          <li><strong>Татуировки акта 4.</strong> Если не хватает сопротивлений, у Тахоа возьми +5% к сопротивлению молнии, у Тасалио — холоду, у Нгамаху — огню. Вместо них можно взять по 5 ловкости, интеллекта и силы соответственно.</li>
+          <li><strong>Акт 5.</strong> Из Освящённого погоста зайди в Заражённую крипту. По заданию «Заражённые» уничтожь Сердце Скверны, победи босса и используй Череп с кристальной коркой. Он даёт ещё 40 духа.</li>
+          <li><strong>Проверка духа.</strong> Акты 1 и 3 дают по 30 духа, акт 5 — ещё 40. Всего 100. Если все три получены, до 120 останется добрать 20 с экипировки.</li>
+        </ul>
+      </details>
+      <details id="snapshot" data-terms="план улучшений старые вещи уровень 64 чеклист характеристики">
+        <summary>План улучшений по снимку 64-го уровня</summary>
+        <p>Снимок от 13 декабря 2026 года. На Т10 экипировка могла измениться. Сверь значения в игре. Отметки сохраняются только в этом браузере.</p>
       <div class="checklist">
-        <label><input type="checkbox" value="gloves"><span><strong>Сначала примерь перчатки</strong>У текущих всего 7% скорости атаки и 1–14 молнии. Ищи хотя бы 11% скорости вместе с холодом, физическим уроном или молнией к атакам. Сопротивление холоду особенно полезно.</span></label>
-        <label><input type="checkbox" value="cold"><span><strong>Добери сопротивление холоду</strong>Цель по каждой стихии — 75%. Замена «Круга уязвимости» уберёт штраф −10% ко всем стихиям. Холод вырастет с −8% до 2%, останется добрать 73 пункта. На новом поясе сохрани нынешние 27% холода и 22% молнии, добавь жизнь и силу.</span></label>
+        <label><input type="checkbox" value="gloves"><span><strong>Сначала примерь перчатки</strong>На старых перчатках было 7% скорости атаки и 1–14 молнии. Ищи хотя бы 11% скорости вместе с холодом, физическим уроном или молнией к атакам. Сопротивление холоду особенно полезно.</span></label>
+        <label><input type="checkbox" value="cold"><span><strong>Добери сопротивление холоду</strong>Цель по каждой стихии — 75%. Замена «Круга уязвимости» уберёт штраф −10% ко всем стихиям. Холод вырастет с −8% до 2%, останется добрать 73 пункта. На новом поясе сохрани 27% холода и 22% молнии, добавь жизнь и силу.</span></label>
         <label><input type="checkbox" value="spirit"><span><strong>Проверь дух перед покупкой амулета</strong>При 1 свободном духе до Mirage Archer не хватает 59. Проверь награду в Заражённой крипте акта 5. Если +40 духа ещё не получены, забери их, тогда хватит амулета на +30. Если бонус уже учтён, после такого амулета останется добрать 29.</span></label>
         <label><input type="checkbox" value="stats"><span><strong>Сохрани характеристики для камней</strong>До 35 силы и 25 интеллекта не хватает 3 и 5 соответственно. Сила удобна на поясе, интеллект на кольце или амулете. При замене кольца учти потерю его +8 интеллекта.</span></label>
-        <label><input type="checkbox" value="bow"><span><strong>Потом сравни лук и колчан</strong>У основного лука около 190 физического урона в секунду и +3 к снарядам. В карточке лука есть калькулятор. Проверь также итоговый урон умения и расход маны в игре. На колчане сохрани +1 к снарядам, ищи скорость атаки выше 8% и добавленный урон.</span></label>
+        <label><input type="checkbox" value="bow"><span><strong>Потом сравни лук и колчан</strong>У лука на снимке около 190 физического урона в секунду и +3 к уровню умений снарядов. В карточке лука есть калькулятор. Проверь также итоговый урон умения и расход маны в игре. На колчане сохрани +1 к уровню умений снарядов, ищи скорость атаки выше 8% и добавленный урон.</span></label>
         <label><input type="checkbox" value="jewel"><span><strong>Отложи сапфир с 2% маны за убийство</strong>Поможет на зачистке. На боссе без мелких врагов этот источник маны не работает. Проверь, хватает ли восстановления от фляги.</span></label>
       </div>
-      <p class="links"><a href="https://mobalytics.gg/poe-2/builds/lightning-arrow-farmer-fubgun?weaponSet=set1">Гайд Fubgun</a><a href="https://mobalytics.gg/poe-2/guides/act-5-campaign-rewards-and-buffs">Награды акта 5</a><a href="https://poe2db.tw/ru/Gemcrust_Skull">Череп с кристальной коркой</a></p>
+      </details>
+      <p class="links"><a href="https://mobalytics.gg/poe-2/builds/lightning-arrow-farmer-fubgun?weaponSet=set1">Гайд Fubgun</a><a href="https://poe2db.tw/ru/Support_Gems">Камни поддержки</a><a href="https://allthings.how/path-of-exile-2-permanent-quest-bonuses/">Награды кампании</a><a href="https://mobalytics.gg/poe-2/guides/act-5-campaign-rewards-and-buffs">Награды акта 5</a><a href="https://poe2db.tw/ru/Gemcrust_Skull">Череп с кристальной коркой</a></p>
     </section>
   </main>
   <footer class="wrap">
     <span>Неофициальная памятка по Path of Exile 2. Проект не связан с Grinding Gear Games и не одобрен студией.</span>
-    <a href="#items">Наверх <svg aria-hidden="true"><use href="#up"/></svg></a>
+    <a id="to-top" href="#atlas">Наверх <svg aria-hidden="true"><use href="#up"/></svg></a>
   </footer>
 
+  <dialog id="finder" aria-label="Поиск по базе знаний">
+    <div class="finder-row">
+      <svg aria-hidden="true"><use href="#search"/></svg>
+      <input id="keyword" type="search" maxlength="90" autocomplete="off" placeholder="Поиск по всей базе…" aria-label="Запрос" autofocus>
+      <button type="button" aria-label="Закрыть поиск"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <p class="eyebrow" id="matches" role="status"></p>
+    <div id="results"></div>
+  </dialog>
   <dialog id="detail" aria-labelledby="detail-title">
     <div class="panel">
       <button class="close" aria-label="Закрыть" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>

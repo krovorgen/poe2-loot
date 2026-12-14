@@ -97,14 +97,6 @@ favorites.onclick = () => {
   group = 'Все'
   render()
 }
-document.addEventListener('keydown', event => {
-  if (event.key !== '/' || dialog.open || event.ctrlKey || event.metaKey || event.altKey || document.activeElement === query) return
-  event.preventDefault()
-  query.focus()
-  query.select()
-  query.scrollIntoView({block:'center'})
-})
-
 grid.onclick = event => {
   const node = event.target.closest('[data-id]')
   if (!node) return
@@ -160,16 +152,10 @@ function setupCalculator(id) {
 
 $('.close').onclick = () => dialog.close()
 dialog.addEventListener('click', event => {
-  if (event.target === dialog) dialog.close()
-  const localLink = event.target.closest('a[href^="#"]')
-  if (localLink) {
-    event.preventDefault()
-    dialog.close()
-    const destination = $(localLink.hash)
-    if (destination.tagName === 'DETAILS') destination.open = true
-    location.hash = localLink.hash
-    destination.scrollIntoView()
-  }
+  if (event.target === dialog || event.target.closest('a[href^="#"]')) dialog.close()
+})
+dialog.addEventListener('close', () => {
+  if (location.hash.startsWith('#item-') && !dialog.open) history.replaceState(null, '', '#items')
 })
 
 document.querySelectorAll('.checklist input').forEach(box => {
@@ -181,23 +167,4 @@ document.querySelectorAll('.checklist input').forEach(box => {
   }
 })
 
-for (const link of document.querySelectorAll('.chapter a')) {
-  link.target = '_blank'
-  link.rel = 'noopener'
-}
-const sections = [...document.querySelectorAll('main > section')]
-const links = [...document.querySelectorAll('nav a')]
-function trackSection() {
-  const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
-  let current = 0
-  sections.forEach((section, i) => {
-    if (atBottom || section.getBoundingClientRect().top <= 145) current = i
-  })
-  links.forEach((link, i) => {
-    if (i === current) link.setAttribute('aria-current', 'location')
-    else link.removeAttribute('aria-current')
-  })
-}
 render()
-trackSection()
-window.addEventListener('scroll', trackSection, { passive: true })
