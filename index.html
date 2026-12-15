@@ -9,22 +9,23 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/ranger.webp" as="image">
   <link rel="stylesheet" href="style.css?v=2">
-  <link rel="stylesheet" href="guide.css?v=4">
-  <link rel="stylesheet" href="mechanics.css">
+  <link rel="stylesheet" href="guide.css?v=5">
+  <link rel="stylesheet" href="mechanics.css?v=1">
   <link rel="stylesheet" href="farm.css?v=4">
   <link rel="stylesheet" href="handbook.css?v=6">
   <link rel="stylesheet" href="masters.css?v=1">
   <link rel="stylesheet" href="castle.css?v=2">
   <script src="items.js?v=6" defer></script>
   <script src="app.js?v=4" defer></script>
-  <script src="atlas.js?v=4" defer></script>
+  <script src="tree.js?v=1" defer></script>
+  <script src="atlas.js?v=5" defer></script>
   <script src="routes.js?v=2" defer></script>
-  <script src="mechanics.js?v=4" defer></script>
+  <script src="mechanics.js?v=5" defer></script>
   <script src="farm.js?v=7" defer></script>
   <script src="castle.js?v=2" defer></script>
   <script src="handbook.js?v=9" defer></script>
   <script src="masters.js?v=1" defer></script>
-  <script src="guide.js?v=13" defer></script>
+  <script src="guide.js?v=14" defer></script>
 </head>
 <body data-page="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -113,7 +114,7 @@
       <div class="wrap">
         <div class="eyebrow">Path of Exile 2 <b><a href="#freshness">1.0.0b</a></b><i></i> Conquerors of Wraeclast</div>
         <h1 id="title">Прокачка Атласа</h1>
-        <p id="intro">Начни со второй ветки слева. После третьего очка вернись к старту и иди по крайней правой ветке.</p>
+        <p id="intro">От старта иди влево по 1 → 2 → 3. Вернись к старту и возьми 4 → 5 → 6 справа.</p>
         <div class="hero-links">
           <a href="#points">Где брать очки <svg aria-hidden="true"><use href="#down"/></svg></a>
           <a href="#masters">Мастера Атласа <svg aria-hidden="true"><use href="#down"/></svg></a>
@@ -242,27 +243,9 @@
         <a href="#atlas-temple"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 2 20h20ZM12 10l-4 7h8Z"/></svg>Храм ваал</a>
       </div>
       <div id="league-panel" hidden></div>
+      <div id="atlas-main" class="route-plan"></div>
+      <p id="bonus">Бонус к количеству путевых камней с боссов по этому маршруту растёт с <strong>+20%</strong> после 6 очков до <strong>+40%</strong> после 10 (области 70+), <strong>+55%</strong> после 15 и <strong>+65%</strong> после 18 (области 75+).</p>
       <p class="tree-note">У каждой вкладки свои очки. Для <a href="#t15">фарма Бездны на Т15</a> пройди до <a href="#atlas-abyss-8">«Гниющих костей»</a>. Отдельно выбери <a href="#masters">мастера Атласа</a> и настрой <a href="#atlas-genesis">Дерево зарождения</a>.</p>
-      <div class="atlas-top">
-        <h2>Первые 30 очков</h2>
-        <div id="stages" role="group" aria-label="Этап прокачки"></div>
-        <span id="progress" role="status"></span>
-      </div>
-      <div class="atlas-grid">
-        <div class="chart">
-          <svg id="tree" role="img" aria-label="Схема веток Атласа"></svg>
-          <p id="bonus"></p>
-        </div>
-        <div class="node-panel">
-          <h3 id="direction" aria-live="polite"></h3>
-          <ol id="path" aria-label="Пассивные умения по порядку"></ol>
-          <p class="fine" id="condition"></p>
-        </div>
-      </div>
-      <div class="atlas-foot">
-        <p class="fine">Нажимай на узлы или ставь галочки. Прогресс сохранится в этом браузере.</p>
-        <a id="atlas-external" href="https://poe2db.tw/ru/atlas-skill-tree/">Узлы на PoE2DB <svg aria-hidden="true"><use href="#out"/></svg></a>
-      </div>
       <article id="points" class="topic" data-terms="очки пассивки пассивные умения атласа крепость башня значок маяк">
         <h2>Где взять очки Атласа</h2>
         <ol class="steps">
@@ -356,7 +339,7 @@
             <p>Отложи два простых Т15 для Залов и ещё три для фарма. Для прохода между целями трать Т13–Т14. Если запас убывает, ставь Т14 на карты с могучим боссом и добивай последнего редкого монстра. Три лишних Т14 одинаковой редкости можно перековать в Т15.</p>
             <p><strong>Мастера Атласа.</strong> На первых Т15 возьми «Сшивание плоти». Для поиска цитаделей выбери у <a href="#doryani">Дориани</a> «Голову змеи». Для Бездны возьми <a href="#hilda">Хильду</a>, для лишнего уникального предмета с могучего босса — <a href="#jado">Джадо</a>.</p>
             <p><strong>Основное дерево.</strong> Закрой первые 15 по схеме. Если редкие монстры умирают быстро, бери 16–18 ради размера групп и ключей. На 19–24 иди к алтарям и улучшению плиток. На 25–30 усиливай города. Дальше до 75 очков проходи отмеченные карты крепостей. Если ты владелец области, за каждую победу над Арбитром получишь <a href="#points">ещё 3 очка</a>.</p>
-            <p class="links"><a href="#atlas">Первые 15</a><a href="#node-16">Очки 16–30</a><a href="#gates">Закрытые узлы</a></p>
+            <p class="links"><a href="#atlas">Весь маршрут</a><a href="#node-16">Перейти к узлу 16</a><a href="#gates">Закрытые узлы</a></p>
           </div>
           <div class="checklist">
             <label><input type="checkbox" value="t15-ash"><span><strong>Горящий монолит</strong>Если Арбитр пепла ещё жив, продолжай «Наследие Предтеч». Пройди оба зала загадок через Восточные и Западные ворота. В первом задании один фрагмент уже в воротах Монолита.</span></label>
@@ -386,7 +369,7 @@
           <li><strong>Явление немезиды.</strong> Выбери 15% к редкости предметов с редких монстров.</li>
           <li><strong>Хорошо снаряженные оппоненты.</strong> Выбери ловкость для снаряжения бродячих изгнанников.</li>
         </ul>
-        <p>После 15-го очка <a href="#node-16">открой шаги 16–18</a>. Если редкие монстры слишком опасны, начни с <a href="#node-19">алтарей на шаге 19</a>. Если ключей не хватает, в приоритете <a href="#atlas-plan">карты с могучими боссами</a>.</p>
+        <p>После 15-го очка вернись к узлу 8 и <a href="#node-16">иди вправо к узлу 16</a>. Если редкие монстры слишком опасны, начни с <a href="#node-19">алтарей на шаге 19</a>. Если ключей не хватает, в приоритете <a href="#atlas-plan">карты с могучими боссами</a>.</p>
       </details>
       <details id="stones" data-terms="откровенный дар утробы собрать Камень Разлома осколки Дерево зарождения">
         <summary>Что делать с осколками и другими дарами</summary>

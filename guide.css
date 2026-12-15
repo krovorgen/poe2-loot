@@ -27,66 +27,6 @@ main>.chapter{margin-top:0;border:0;padding-top:30px}
 .searchbox{width:100%;margin-top:26px;height:48px}
 .filters{padding-block:17px 22px}
 
-/* Атлас */
-.atlas-top{gap:24px;margin-bottom:20px;flex-wrap:wrap}
-#progress{margin-left:auto;color:var(--teal);font-size:14px}
-#stages{display:flex;gap:6px;flex-wrap:wrap}
-#stages button{
-  background:#181d1f;border:1px solid #3b4143;border-radius:6px;
-  font-size:15px;min-width:63px;padding:8px 10px;color:#cdcfcf;font-weight:500
-}
-#stages button:hover{border-color:#94774d;color:var(--ivory)}
-#stages button[aria-pressed=true]{
-  color:#211909;background:linear-gradient(135deg,#f5d799,#deb16e);border-color:#ecc17e
-}
-.atlas-grid{
-  display:grid;grid-template-columns:1.03fr 1fr;
-  border:1px solid #43433c;background:var(--panel);border-radius:12px;overflow:hidden
-}
-.chart{
-  position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;
-  padding:22px 24px;overflow:hidden;border-right:1px solid #383d3e;
-  background:radial-gradient(ellipse at 49% 38%,#21383773,transparent 70%),#0c1418
-}
-.chart:before{
-  content:"";position:absolute;inset:0;z-index:-1;opacity:.55;
-  background:repeating-radial-gradient(circle at 50% 44%,transparent 0 84px,#92bbae1c 85px,transparent 86px),
-    repeating-conic-gradient(from 0deg at 50% 44%,#97a19618 0deg,transparent .45deg 30deg);
-  mask-image:radial-gradient(ellipse at 50% 44%,#0009 30%,black 50%,transparent 76%)
-}
-#tree{display:block;width:min(100%,500px);height:auto;pointer-events:auto;stroke:none;user-select:none}
-#tree line{stroke:#48605e;stroke-width:1.6}
-#tree .route{stroke:#eab76f;stroke-width:2.8}
-#tree circle{fill:#18292b;stroke:#59716c;stroke-width:1.8}
-#tree .rim{fill:#0d1516;stroke-width:1}
-#tree text{fill:var(--ivory);font:600 16px Golos,sans-serif;stroke:none}
-#tree .pick{cursor:pointer}
-#tree .pick circle{stroke:#eec280;fill:#322719}
-#tree .pick .rim{stroke:#96733f;fill:#110f0a}
-#tree .pick text{fill:#ffda94}
-#tree .anchor circle{stroke:var(--teal);fill:#142b2e}
-#tree .anchor text{font-size:15px}
-#tree .taken circle,#tree .taken .rim{fill:#89c4b7;stroke:#3e6e6a}
-#tree .taken text{fill:#0f2525}
-#tree .lit{filter:drop-shadow(0 0 8px #efb96794)}
-#tree .lit circle{fill:#f6cf8d}
-#tree .lit text{fill:#141511}
-#bonus{text-align:center;font-size:15px;color:#dbddda;margin-top:18px;line-height:1.4}
-#bonus strong{color:var(--gold);font-size:19px}
-#bonus small{display:block;color:var(--dim);font-size:13px;margin-top:4px}
-.node-panel{padding:23px 28px 20px;display:flex;flex-direction:column;justify-content:center}
-#direction{font:550 18px/1.4 Golos,sans-serif;color:var(--ivory)}
-#path{padding:0;list-style:none;margin:13px 0;border-block:1px solid var(--line)}
-#path li+li{border-top:1px solid #2c3234}
-#path label{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;cursor:pointer;padding:9px 8px;margin:0 -8px;line-height:1.4;color:#f4ebdc;font-weight:500}
-#path label.lit{background:#292723;border-radius:5px}
-.number{display:grid;place-items:center;width:28px;height:28px;border:1px solid #87693f;background:#2a241b;color:#f2c27c;border-radius:50%;font-size:14px}
-#path small{display:block;color:#b3b9b9;margin-top:2px;font-size:13.5px;font-weight:400}
-#path input{margin:0;width:18px;height:18px;cursor:pointer;accent-color:var(--teal)}
-#path label:has(input:checked){color:var(--teal)}
-#path label:has(input:checked) .number{border-color:#5a8b81;background:#1a3432;color:var(--teal)}
-.atlas-foot{margin:15px 0 38px;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;font-size:14px}
-
 /* Главы и подсказки */
 .topic-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
 .topic-pair>*{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:24px 26px}
@@ -111,9 +51,6 @@ main>.chapter{margin-top:0;border:0;padding-top:30px}
   #find kbd{display:none}
   nav{font-size:14px;gap:16px}
   .bar{gap:10px}
-  .node-panel{padding:20px}
-  .chart{padding:18px}
-  .atlas-grid{grid-template-columns:1fr 1.13fr}
 }
 @media(max-width:970px){
   #find span{display:none}
@@ -121,17 +58,10 @@ main>.chapter{margin-top:0;border:0;padding-top:30px}
   .utilities{gap:8px}
   .hero p{max-width:56%}
   .topic-pair>*{padding:20px}
-  #path label{gap:10px}
 }
 @media(max-width:820px){
   .bar{gap:0}
   #find{height:36px;width:36px}
-  .atlas-grid{grid-template-columns:1fr}
-  .chart{border:0;border-bottom:1px solid var(--line)}
-  .node-panel{padding:20px 26px}
-  .atlas-top{gap:14px}
-  #stages{order:3;width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
-  #stages button{min-width:0;font-size:14px}
   .topic-pair{grid-template-columns:1fr;gap:12px}
   body[data-page=atlas] .hero:before{background-position:73% 43%}
   .hero .wrap{padding-block:25px}
@@ -144,37 +74,20 @@ main>.chapter{margin-top:0;border:0;padding-top:30px}
   .hero-links a{gap:3px}
   .hero-links svg{width:14px}
   main>.chapter{padding-top:21px}
-  .atlas-top{gap:13px;margin-bottom:14px}
-  .atlas-top h2{font-size:24px}
-  #progress{font-size:12px}
   .atlas-foot{margin-bottom:28px}
-  .chart{padding:13px 11px 16px}
-  #bonus{margin-top:12px}
-  #bonus,#bonus small,.chapter .fine{font-size:13px}
-  #bonus strong{font-size:16px}
-  .node-panel{padding:18px 16px}
-  #direction{font-size:16px}
-  #path small{font-size:13px}
+  .chapter .fine{font-size:13px}
   .topic-pair{margin-top:16px}
   .topic-pair>*{padding:16px}
   .searchbox{margin-top:17px}
 }
 @media(max-width:500px){
-  #stages{grid-template-columns:repeat(3,minmax(0,1fr))}
   body[data-page=atlas] .hero:before{background-position:80% 44%;background-size:720px auto}
   .hero:after{background:linear-gradient(90deg,#090e0fec 0%,#090e0fba 44%,#090e0f14 94%),linear-gradient(0deg,#0d1012de,transparent 68%)}
   .hero p{max-width:85%}
   .bar nav{font-size:clamp(11px,3.18vw,14px);letter-spacing:-.02em}
-  .atlas-top h2{font-size:22px}
-  #progress{font-size:11px}
   .hero-links{column-gap:13px}
   #results a{font-size:15px}
 }
 @media(max-width:374px){
   .hero-links{font-size:12px;column-gap:9px}
-  .atlas-top{gap:10px 6px}
-  .atlas-top h2{font-size:19px}
-  #progress{font-size:10.5px}
-  .node-panel{padding-inline:12px}
-  #path label{gap:8px}
 }

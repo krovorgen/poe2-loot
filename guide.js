@@ -4,7 +4,7 @@
   const pages = {
     home: ['Стрела молнии', 'База знаний по Path of Exile 2'],
     t15: ['Бездна на Т15', 'Собирай сундуки и древние кости. На один запуск нужны две плитки на награды и одна на дополнительную Бездну.', ['farm-plan', 'Комплект'], ['tablets', 'Свойства плиток'], ['farm-abyss', 'На карте'], ['abyss-loot', 'Добыча']],
-    atlas: ['Прокачка Атласа', $('#intro').textContent, ['points', 'Где брать очки'], ['masters', 'Мастера Атласа'], ['atlas-genesis', 'Дерево зарождения']],
+    atlas: ['Прокачка Атласа', $('#intro').textContent, ['points', 'Где взять очки'], ['masters', 'Мастера'], ['atlas-genesis', 'Зарождение']],
     castle: ['Речная крепость', 'Развитие замка Эзомитов. Начни с бесплатных казарм и лекарей для рыцарей, затем усиливай дальний ряд.', ['castle-build', 'Постройки'], ['castle-army', 'Войска'], ['castle-quests', 'Походы Варрика'], ['castle-command', 'Командиры']],
     items: ['Оценка предметов', 'Сравни строки на своей вещи с примерами. Переключи подписи, чтобы разобраться, что даёт каждое свойство.', ['item-bow', 'Калькулятор лука'], ['item-unique', 'Уникальные предметы'], ['sekhemas', 'Тайники Сехем']]
   }
@@ -22,14 +22,26 @@
     link.rel = 'noopener'
   }
 
+  // На низком экране оставляем в кадре и старт внизу, и верхние узлы.
+  function showTree(plan) {
+    window.scrollTo(0,0)
+    const bottom = plan.querySelector('.route-map').getBoundingClientRect().bottom
+    if (bottom <= innerHeight) return
+    const tabs = $('.tree-tabs')
+    const room = innerHeight - $('header').offsetHeight
+    const anchor = bottom - tabs.getBoundingClientRect().top < room ? tabs : plan
+    anchor.scrollIntoView({block:'start'})
+  }
+
   function navigate() {
     const id = location.hash.slice(1) || 'home'
     const item = items.find(i => 'item-' + i.id === id)
     const node = atlas.entries.find(e => e.id === id)
-    const target = item ? $('#items') : node ? $('#atlas > .atlas-top') : document.getElementById(id)
+    const target = item ? $('#items') : node ? $('#atlas-main') : document.getElementById(id)
     const inMasters = target?.closest('#masters')
     const section = target?.closest('main > section') || (id.startsWith('atlas-') ? $('#atlas') : $('#home'))
     const page = section.id
+    document.querySelector('.tree-dialog[open]')?.close()
     if (contents.open) contents.close()
     if (finder.open) finder.close()
     if (dialog.open) dialog.close()
@@ -63,7 +75,9 @@
     } else if (sideTree && id.endsWith('-points')) {
       $('#league-panel .topic-pair').scrollIntoView({block:'start'})
     } else if (sideTree && /-\d+$/.test(id)) {
-      $('#league-panel').scrollIntoView({block:'start'})
+      $('#league-panel .route-plan').scrollIntoView({block:'start'})
+    } else if (sideTree || id === 'atlas') {
+      showTree(sideTree ? $('#league-panel .route-plan') : $('#atlas-main'))
     } else if (target && target !== section && section.contains(target)) {
       target.setAttribute('data-jump','')
       target.scrollIntoView({block:'start'})
@@ -186,7 +200,7 @@
   $('#finder button').onclick = () => finder.close()
   finder.onclick = e => { if (e.target === finder) finder.close() }
   document.addEventListener('keydown', e => {
-    if (dialog.open || finder.open || contents.open || e.altKey || e.target.matches('input, textarea, select')) return
+    if (document.querySelector('dialog[open]') || e.altKey || e.target.matches('input, textarea, select')) return
     if ((e.key === '/' && !e.ctrlKey && !e.metaKey) || ((e.ctrlKey || e.metaKey) && e.code === 'KeyK')) {
       e.preventDefault()
       $('#find').click()

@@ -89,7 +89,7 @@ const mechanics = (() => {
     })
   }
 
-  // Кодировка ссылки PoE2DB версии 6. В ссылку входят узлы до конца выбранного этапа.
+  // Кодировка ссылки PoE2DB версии 6. В ссылку входит весь маршрут.
   function treeLink(ids, genesis) {
     const data = [0,0,0,6,0,0,ids.length]
     for (const id of ids) data.push(id >> 8, id & 255)
@@ -98,88 +98,17 @@ const mechanics = (() => {
     return 'https://poe2db.tw/ru/' + path + '/' + code
   }
 
-  function diagram(route, first, last, currency) {
-    if (currency) route = route.map(([id,x,y,...data]) => [id,x*.65,y*.65,...data])
-    const xs = route.map(row => row[1]), ys = route.map(row => row[2])
-    if (currency) ys.push(-1445*.65)
-    const left = Math.min(...xs)-108, top = Math.min(...ys)-108
-    const width = Math.max(...xs)-left+108, height = Math.max(...ys)-top+108
-    const current = i => i >= first && i <= last
-    const anchors = new Set()
-    const lines = []
-    for (const [i,[,x,y,from]] of route.entries()) {
-      for (const [j,source] of from.entries()) {
-        const [,sx,sy] = route[source]
-        const active = current(i) && j === 0
-        if (active && !current(source)) anchors.add(source)
-        lines.push(`<line class="${active ? 'gold-path' : i < first ? 'past' : ''}" x1="${sx}" y1="${sy}" x2="${x}" y2="${y}"/>`)
-      }
-    }
-    const circles = route.map(([,x,y,,name],i) => {
-      const major = current(i) || anchors.has(i) || !i
-      const role = !i ? 'origin' : current(i) ? 'active' : anchors.has(i) ? 'anchor' : i < first ? 'past' : ''
-      const r = !i ? 82 : major ? 68 : 29
-      return `<g class="${role}" transform="translate(${x} ${y})" data-point="${i}">
-        <title>${i ? i+'. ' : ''}${name}</title>
-        <circle r="${r}"/>${major ? '<text dy=".34em" text-anchor="middle">'+(i || 'Старт')+'</text>' : ''}
-        </g>`
-    })
-    const avoid = currency ? `<line x1="${route[14][1]}" y1="${route[14][2]}" x2="-43" y2="-939" stroke-dasharray="20 22"/>
-      <g transform="translate(-43 -939)"><title>Разросшаяся жадность превращает все награды в золото</title>
-      <circle r="55" style="fill:#391c20;stroke:#ee928a"/><path d="M-20 -20L20 20M20 -20L-20 20" stroke="#ffa097" stroke-width="14"/></g>` : ''
-    return `<svg id="branch-map" viewBox="${left} ${top} ${width} ${height}" role="img" aria-label="Узлы с ${first} по ${last}. Порядок указан в списке">
-      ${lines.join('')}${avoid}${circles.join('')}</svg>`
-  }
-
   function display(key, number) {
     const data = info[key]
     const genesis = Object.hasOwn(wombs, key)
     const id = prefix(key)
-    const route = routes[key]
-    const total = route.length-1
-    const stored = read(id)
-    const ranges = []
-    for (let lo=1; lo<=total; lo+=6) {
-      const hi = total-lo === 6 ? total : Math.min(lo+5,total)
-      ranges.push([lo,hi])
-      if (hi === total) break
-    }
-    const step = number || [...read(id+'-stage')][0] || 1
-    const [first,last] = ranges.find(([a,b]) => step>=a && step<=b) || ranges[0]
-    if (number >= first && number <= last) save(id+"-stage", [first])
-    const buttons = ranges.map(([a,b]) => `<button type="button" data-from="${a}" aria-pressed="${a===first}">${a}–${b}</button>`)
-    const labels = []
-    for (let i=first;i<=last;i++) {
-      const [,,,from,name,hint] = route[i]
-      const source = from[0]
-      const branch = source === 0 ? 'От старта' : 'От узла '+source
-      const via = i===first || source!==i-1 ? `<span class="via">${branch}</span>` : ''
-      labels.push(`<li><label data-point="${i}"><span class="number">${i}</span>
-        <span>${via}${name}<small>${hint}</small></span>
-        <input type="checkbox" aria-label="${i}. ${name}" value="${i}" ${stored.has(String(i)) ? 'checked' : ''}></label></li>`)
-    }
     const extra = key === 'expedition' || genesis ? '' : ' За каждую победу над верховным боссом этой механики владелец области получает ещё 3 очка.'
     const external = data.link.startsWith('https:') ? 'target="_blank" rel="noopener"' : ''
     const wombNav = genesis ? `<div class="wombs" role="navigation" aria-label="Утробы Дерева зарождения">
       ${Object.entries(wombs).map(([k,name]) => `<a href="#${prefix(k)}" ${k===key ? 'aria-current="page"' : ''}>${name}</a>`).join('')}
       <a href="#stones">Камни Разлома</a>
     </div>` : ''
-    panel.innerHTML = wombNav + `<div class="atlas-top">
-        <h2>${data.heading || 'Порядок прокачки'}</h2>
-        <div class="ranges" role="group" aria-label="Этапы дерева ${data.title}">${buttons.join('')}</div>
-        <span id="branch-progress" role="status"></span>
-      </div>
-      <div class="atlas-grid">
-        <div class="chart">
-          ${diagram(route,first,last,key === 'genesis')}
-          <p class="branch-legend">${first===1 ? 'Начни с бирюзового круга «Старт».' : 'Бирюзовые номера показывают, откуда идти.'} ${key === 'genesis' ? 'Пропусти узел с красным крестиком. «Разросшаяся жадность» превратит все предметы в золото.' : 'Нажимай на золотые узлы, чтобы отметить их.'}</p>
-        </div>
-        <div class="node-panel"><ol class="branch-list" start="${first}">${labels.join('')}</ol></div>
-      </div>
-      <div class="atlas-foot">
-        <p class="fine">У каждой механики свои очки. Отметки хранятся в этом браузере.</p>
-        <a href="${treeLink(route.slice(1,last+1).map(row => row[0]),genesis)}" target="_blank" rel="noopener">Узлы 1–${last} на PoE2DB ${icon('out')}</a>
-      </div>
+    panel.innerHTML = wombNav + `<div class="route-plan"></div>
       <div class="topic-pair">
         <article class="topic"><h3>Где взять очки</h3><p>${data.where}${extra}</p></article>
         <article class="topic"><h3>${key === 'genesis' ? 'Как тратить кровь улья' : 'На что обратить внимание'}</h3><p>${data.tip}</p></article>
@@ -191,40 +120,9 @@ const mechanics = (() => {
         <a href="https://poe2db.tw/us/Version_1.0.0" target="_blank" rel="noopener">Изменения в 1.0</a>
       </p>`
 
-    function mark() {
-      $('#branch-progress').textContent = 'Отмечено '+stored.size+' из '+total
-      for (const point of panel.querySelectorAll('#branch-map g')) {
-        point.classList.toggle('taken', stored.has(point.dataset.point))
-      }
-    }
-    function highlight(i) {
-      for (const row of panel.querySelectorAll('[data-point]')) {
-        row.classList.toggle('lit', row.dataset.point === i)
-      }
-    }
-    panel.onchange = e => {
-      const box = e.target
-      if (box.checked) stored.add(box.value)
-      else stored.delete(box.value)
-      save(id, stored)
-      mark()
-    }
-    panel.onclick = e => {
-      const start = e.target.closest('button[data-from]')?.dataset.from
-      const point = e.target.closest('#branch-map g')?.dataset.point
-      if (start) {
-        save(id+'-stage', [Number(start)])
-        history.replaceState(null,'','#'+id)
-        display(key, Number(start))
-        panel.querySelector('[aria-pressed=true]').focus({preventScroll:true})
-      } else if (point) {
-        panel.querySelector('input[value="'+point+'"]')?.click()
-      }
-    }
-    panel.onpointerover = e => highlight(e.target.closest('[data-point]')?.dataset.point)
-    panel.onpointerleave = () => highlight()
-    mark()
-    if (number) highlight(String(number))
+    drawTree(panel.querySelector('.route-plan'), {
+      id, title:data.title, heading:data.heading, rows:routes[key], genesis, focus:number
+    })
   }
 
   function show(id) {
