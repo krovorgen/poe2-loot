@@ -4,7 +4,7 @@
   const pages = {
     home: ['Стрела молнии', 'База знаний по Path of Exile 2'],
     t15: ['План фарма Т15', 'Снайпер со Стрелой молнии. На открытых картах собирай кости Бездны, на прямых — осколки Симулякра. По дороге загляни в цитадели.', ['farm-plan', 'Где фармить'], ['flasks', 'Флаконы'], ['earn', 'Доход в час'], ['farm', 'Все механики'], ['launch', 'Подготовка']],
-    atlas: ['Прокачка Атласа', $('#intro').textContent, ['points', 'Где брать очки'], ['maps', 'От Т10 до Т15']],
+    atlas: ['Прокачка Атласа', $('#intro').textContent, ['points', 'Где брать очки'], ['masters', 'Мастера Атласа'], ['maps', 'От Т10 до Т15']],
     maps: ['Карты и фарм', 'На Т15 попробуй могучих боссов. Для входа в цитадели достаточно Т15, а запасные камни можно осквернить ради Т16.', ['map-bosses', 'Боссы на Т15'], ['t16', 'Как сделать Т16'], ['sustain', 'Запас камней'], ['farm', 'Сравнение механик']],
     castle: ['Речная крепость', 'Развитие замка Эзомитов. Начни с бесплатных казарм и лекарей для рыцарей, затем усиливай дальний ряд.', ['castle-build', 'Постройки'], ['castle-army', 'Войска'], ['castle-quests', 'Походы Варрика'], ['castle-command', 'Командиры']],
     build: ['Снайпер', 'Стрела молнии для зачистки, Громоотвод для боссов. Выбери этап боя, чтобы увидеть, куда целиться.', ['defence', 'Проверить защиту'], ['snapshot', 'План улучшений'], ['gems', 'Связки камней'], ['ascendancy', 'Восхождение']],
@@ -64,6 +64,7 @@
     const item = items.find(i => 'item-' + i.id === id)
     const node = atlas.entries.find(e => e.id === id)
     const target = item ? $('#items') : node ? $('#atlas > .atlas-top') : document.getElementById(id)
+    const inMasters = target?.closest('#masters')
     const section = target?.closest('main > section') || (id.startsWith('atlas-') ? $('#atlas') : $('#home'))
     const page = section.id
     if (contents.open) contents.close()
@@ -95,7 +96,10 @@
     if (id === 'rotation') $('#rotation .fight-modes button').click()
     if (id.startsWith('gem-')) handbook.showSupports('5')
     if (target?.closest('details')) target.closest('details').open = true
-    if (sideTree && id.endsWith('-points')) {
+    if (inMasters) {
+      inMasters.scrollIntoView({block:'start'})
+      masters.show(target)
+    } else if (sideTree && id.endsWith('-points')) {
       $('#league-panel .topic-pair').scrollIntoView({block:'start'})
     } else if (sideTree && /-\d+$/.test(id)) {
       $('#league-panel').scrollIntoView({block:'start'})
@@ -119,6 +123,7 @@
   // Индекс строится из текста глав и карточек, чтобы он менялся вместе с памяткой.
   const catalogue = []
   const simplify = s => normalize(s)
+    .replace(/(хильд|шпионаж|дориани|охот)[а-я]*/g, '$1')
     .replace(/кольц[оаеуы]/g, 'кольц')
     .replace(/кам(н[а-я]+|ень)/g, 'камн')
     .replace(/(ключ|очк|атлас|босс|алтар|карт|лук|узл)[а-я]*/g, '$1')
@@ -141,12 +146,13 @@
     add({id:part.id, name, category, text:[intro, more].join(' ')})
     for (const t of part.querySelectorAll('article[id],details[id],.tables > div')) {
       add({id:t.id, name:t.dataset.title || t.querySelector('h2,h3,summary').textContent,
-        category, text:[t.dataset.terms, t.textContent].join(' ')})
+        category, text:[t.dataset.terms, t.id === 'masters' ? '' : t.textContent].join(' ')})
     }
   }
   atlas.entries.forEach(entry => add({...entry, text: 'узел ' + entry.text}))
   castle.entries.forEach(add)
   mechanics.entries.forEach(add)
+  masters.entries.forEach(add)
   for (const gem of document.querySelectorAll('#gems dt')) {
     add({ id:gem.parentNode.id, name:gem.firstChild.textContent, category:'Умения',
       alias:gem.querySelector('small').textContent, text:gem.nextElementSibling.textContent })
@@ -166,7 +172,7 @@
     }
     const found = term ? catalogue.filter(e => words.every(w => e.body.includes(w)))
       .sort((a,b) => rank(b) - rank(a))
-      : ['t15','farm-plan','flasks','farm','atlas-genesis','earn','snapshot','points','gems','item-ring','item-bow'].map(id => catalogue.find(e => e.id === id))
+      : ['t15','farm-plan','masters','flasks','farm','atlas-genesis','earn','snapshot','points','gems','item-ring','item-bow'].map(id => catalogue.find(e => e.id === id))
     status.textContent = term ? 'Найдено · ' + found.length : 'Быстрые ссылки'
     list.replaceChildren()
     for (const e of found) {

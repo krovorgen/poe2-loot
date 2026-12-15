@@ -208,13 +208,6 @@ body[data-page=build] .hero:after,body[data-page=t15] .hero:after{background:lin
 .farm-choices .picture{width:53px;float:left;margin:0 12px 0 0}
 .strategy .method .picture{float:left;width:42px;margin:0 12px 0 0}
 .strategy .method:before{top:50%;transform:translateY(-50%)}
-.mentor-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:17px}
-.mentor-row>div{background:var(--panel);border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;padding:15px 10px;font-weight:500;font-size:16px}
-.mentor-row>div:nth-child(2){border-color:#b18c54;background:#30261a;color:var(--gold)}
-.mentor-row b{font-size:13px;color:var(--gold);font-weight:500;line-height:37px}
-.mentor-row svg{width:27px;height:27px;color:var(--gold);margin:5px 0}
-.mentor-row small{color:#c0c6c6;font-weight:400}
-.mentor-row>div:nth-child(2) svg{fill:#ecc17e}
 :is(#sockets,#cache-keys){display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:20px 0;font-size:15px}
 #sockets span{margin-right:12px}
 :is(#sockets,#cache-keys) button{min-width:42px;height:39px;padding:0 11px;background:var(--panel);border-radius:6px;border:1px solid #40484b}
@@ -296,9 +289,6 @@ body[data-page=build] .hero:after,body[data-page=t15] .hero:after{background:lin
   .farm-choices a{padding:13px;font-size:14px}
   .farm-choices .picture{float:none;margin:0 0 10px}
   .farm-choices strong{font-size:18px}
-  .mentor-row{gap:5px}
-  .mentor-row>div{padding:10px 4px;font-size:14px;overflow-wrap:anywhere;hyphens:auto;line-height:1.4}
-  .mentor-row small{font-size:12px}
 }
 @media(max-width:560px){
   #t15 .checklist label,#snapshot .checklist label{display:block;overflow:auto}
@@ -323,8 +313,6 @@ body[data-page=build] .hero:after,body[data-page=t15] .hero:after{background:lin
   .farm-choices strong{font-size:16px}
   .farm-choices a{font-size:13px;padding:10px}
   .farm-choices strong:after{display:none}
-  .mentor-row>div{font-size:12px}
-  .mentor-row small{font-size:12px}
 }
 
 
