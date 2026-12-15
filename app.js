@@ -15,6 +15,13 @@ const index = items.map(item => ({
   text: normalize([item.name, item.sample, item.group, ...item.stats, ...item.notes,
     item.tags, item.pick, item.example, item.filters].join(' ').replace(/<[^>]+>|[*%]/g, ''))
 }))
+
+// В игре вместо # стоит число. Сохраняем запросы по одному числу и обозначения Т15, Т16.
+function propertyTerms(value) {
+  const raw = value.replaceAll('%', '')
+  const words = raw.replace(/(^|\s)[+\-−]?(?:\d+(?:[.,]\d+)?|#)(?=\s|$)/g, ' ').trim()
+  return (/[а-яa-z]/.test(words) ? words : raw).split(/\s+/)
+}
 let group = 'Все'
 let savedOnly = false
 
@@ -79,10 +86,7 @@ function card(item) {
 }
 
 function render() {
-  // При вставке свойства с другим значением ищем по его тексту.
-  const raw = normalize(query.value).replaceAll('%', '')
-  const words = raw.replace(/[+\-]?\d+(?:[.,]\d+)?/g, ' ').trim()
-  const terms = (/[а-яa-z]/.test(words) ? words : raw).split(/\s+/)
+  const terms = propertyTerms(normalize(query.value))
   const visible = index.filter(({ item, text }) => (group === 'Все' || group === item.group) &&
     (!savedOnly || saved.has(item.id)) && terms.every(term => text.includes(term)))
   grid.innerHTML = visible.map(row => card(row.item)).join('')

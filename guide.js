@@ -98,12 +98,13 @@
   // Индекс строится из текста глав и карточек, чтобы он менялся вместе с памяткой.
   const catalogue = []
   const simplify = s => normalize(s)
+    .replaceAll('получнения', 'получения')
     .replace(/(хильд|шпионаж|дориани|охот|плитк|бездн)[а-я]*/g, '$1')
     .replace(/кольц[оаеуы]/g, 'кольц')
     .replace(/кам(н[а-я]+|ень)/g, 'камн')
     .replace(/(ключ|очк|атлас|босс|алтар|карт|лук|узл)[а-я]*/g, '$1')
     .replace(/узел/g, 'узл')
-    .replace(/[тt][ -]?(?=\d)/g, 'т')
+    .replace(/(?<![а-яa-z])[тt][ -]?(?=\d)/g, 'т')
     .replace(/(фляг|фляжк|фласк|флакон)[а-я]*/g, 'флакон')
     .replace(/(валют|деньг|денег)[а-я]*/g, 'валюта')
     .replace(/цен(ы|а|у|ой|е|ам|ах)?(?![а-я])/g, 'цен')
@@ -134,13 +135,18 @@
   function search(input, list, status) {
     const term = simplify(input.value)
     const words = term.split(/\s+/)
+    const statWords = /[#%+]|(?:^|\s)\d+\s+(?:к|до)\s|:\s*\d/.test(input.value) ? propertyTerms(term) : words
     const rank = e => {
       if (e.key === term || e.alias === term || (e.id.startsWith('node-') && 'узл ' + e.id.slice(5) === term)) return 4
       if (e.key.startsWith(term)) return 3
       if (e.key.includes(term)) return 2
+      if (e.id.startsWith('item-') && statWords !== words && e.body.includes(statWords.join(' '))) return 2
       return words.some(w => e.key.includes(w)) ? 1 : 0
     }
-    const found = term ? catalogue.filter(e => words.every(w => e.body.includes(w)))
+    const found = term ? catalogue.filter(e => {
+      const terms = e.id.startsWith('item-') || e.id === 'tablets' ? statWords : words
+      return terms.every(w => e.body.includes(w))
+    })
       .sort((a,b) => rank(b) - rank(a))
       : ['t15','tablets','masters','tablet-craft','abyss-loot','atlas-abyss','castle','points','atlas-plan','item-boots','item-ring','item-bow']
         .map(id => catalogue.find(e => e.id === id)).filter(Boolean)
