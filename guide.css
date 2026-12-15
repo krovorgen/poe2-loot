@@ -28,12 +28,12 @@ main>.chapter{margin-top:0;border:0;padding-top:30px}
 .filters{padding-block:17px 22px}
 
 /* Атлас */
-.atlas-top{gap:24px;margin-bottom:20px}
+.atlas-top{gap:24px;margin-bottom:20px;flex-wrap:wrap}
 #progress{margin-left:auto;color:var(--teal);font-size:14px}
-#stages{display:flex;gap:6px}
+#stages{display:flex;gap:6px;flex-wrap:wrap}
 #stages button{
   background:#181d1f;border:1px solid #3b4143;border-radius:6px;
-  font-size:15px;min-width:76px;padding:8px 14px;color:#cdcfcf;font-weight:500
+  font-size:15px;min-width:63px;padding:8px 10px;color:#cdcfcf;font-weight:500
 }
 #stages button:hover{border-color:#94774d;color:var(--ivory)}
 #stages button[aria-pressed=true]{
@@ -129,8 +129,9 @@ main>.chapter{margin-top:0;border:0;padding-top:30px}
   .atlas-grid{grid-template-columns:1fr}
   .chart{border:0;border-bottom:1px solid var(--line)}
   .node-panel{padding:20px 26px}
-  .atlas-top{gap:14px;flex-wrap:wrap}
-  #stages button{padding:8px 10px;min-width:61px;font-size:14px}
+  .atlas-top{gap:14px}
+  #stages{order:3;width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+  #stages button{min-width:0;font-size:14px}
   .topic-pair{grid-template-columns:1fr;gap:12px}
   body[data-page=atlas] .hero:before{background-position:73% 43%}
   .hero .wrap{padding-block:25px}
@@ -144,8 +145,6 @@ main>.chapter{margin-top:0;border:0;padding-top:30px}
   .hero-links svg{width:14px}
   main>.chapter{padding-top:21px}
   .atlas-top{gap:13px;margin-bottom:14px}
-  #stages{order:3;width:100%}
-  #stages button{flex:1}
   .atlas-top h2{font-size:24px}
   #progress{font-size:12px}
   .atlas-foot{margin-bottom:28px}
@@ -161,6 +160,7 @@ main>.chapter{margin-top:0;border:0;padding-top:30px}
   .searchbox{margin-top:17px}
 }
 @media(max-width:500px){
+  #stages{grid-template-columns:repeat(3,minmax(0,1fr))}
   body[data-page=atlas] .hero:before{background-position:80% 44%;background-size:720px auto}
   .hero:after{background:linear-gradient(90deg,#090e0fec 0%,#090e0fba 44%,#090e0f14 94%),linear-gradient(0deg,#0d1012de,transparent 68%)}
   .hero p{max-width:85%}

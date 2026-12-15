@@ -1,21 +1,18 @@
 'use strict'
 
-// Иллюстрации условные. На первом листе 4 × 4, на втором 3 × 3.
 function picture(n) {
-  const size = n < 16 ? 4 : 3
-  const cell = n < 16 ? n : n - 16
-  const unit = 100 / (size - 1)
-  return `<span class="picture${size === 3 ? ' farm-art' : ''}" aria-hidden="true" style="background-position:${cell % size * unit}% ${Math.floor(cell / size) * unit}%"></span>`
+  const unit = 100 / 3
+  return `<span class="picture" aria-hidden="true" style="background-position:${n % 4 * unit}% ${Math.floor(n / 4) * unit}%"></span>`
 }
 
 const handbook = (() => {
   const contents = $('#contents')
   const groups = [
-    ['home', 'Главная', 'book', [['launch','Первые три карты'], ['freshness','Что изменилось']]],
-    ['t15', 'Фарм Т15', 'map', [['farm-plan','Где фармить'], ['flasks','Флаконы'], ['farm','Все механики'], ['tablets','Как улучшить плитку'], ['earn','Доход в час'], ['atlas-plan','Ключи и боссы'], ['sekhemas','Тайники Сехем']]],
-    ['atlas', 'Атлас', 'compass', [['points','Где брать очки'], ['hilda','Охота Хильды'], ['jado','Шпионаж Джадо'], ['doryani','Наука Дориани'], ['atlas-genesis','Дерево зарождения']]],
+    ['home', 'Главная', 'book', [['freshness','Что изменилось']]],
+    ['t15', 'Бездна на Т15', 'map', [['farm-plan','Комплект'], ['stone-help','Третье гнездо'], ['tablets','Свойства плиток'], ['tablet-craft','Улучшение'], ['farm-abyss','На карте'], ['abyss-loot','Добыча']]],
+    ['atlas', 'Атлас', 'compass', [['points','Где брать очки'], ['atlas-plan','Ключи и боссы'], ['hilda','Охота Хильды'], ['jado','Шпионаж Джадо'], ['doryani','Наука Дориани'], ['atlas-genesis','Дерево зарождения']]],
     ['castle', 'Замок Эзомитов', 'tower', [['castle-build','Постройки'], ['castle-army','Войска'], ['castle-quests','Походы Варрика'], ['castle-loot','Награда за осаду'], ['castle-command','Командиры']]],
-    ['items', 'Предметы', 'grid', [['item-ring','Кольца'], ['item-bow','Калькулятор лука'], ['item-unique','Уникальные предметы'], ['item-currency','Валюта и Бездна']]]
+    ['items', 'Предметы', 'grid', [['item-ring','Кольца'], ['item-bow','Калькулятор лука'], ['item-unique','Уникальные предметы'], ['item-currency','Валюта и Бездна'], ['sekhemas','Тайники Сехем']]]
   ]
   $('.contents-list').innerHTML = groups.map(([id, title, glyph, links]) =>
     `<div><a href="#${id}">${icon(glyph)}${title}</a>
@@ -27,22 +24,15 @@ const handbook = (() => {
   $('.contents-head button').onclick = () => contents.close()
   contents.onclick = e => { if (e.target === contents) contents.close() }
 
-  for (const a of document.querySelectorAll('.tools-list a,#farm-plan [data-art]')) {
+  for (const a of document.querySelectorAll('.tools-list [data-art],.tools-list [data-item]')) {
     const {art: cell, item} = a.dataset
-    a.insertAdjacentHTML('afterbegin', item ? art(Number(item)) : picture(Number(cell)))
+    a.insertAdjacentHTML('afterbegin', item ? art(item) : picture(Number(cell)))
   }
-  strategies.forEach((strategy,i) => {
-    const cell = 12 + i
-    const method = $('#farm-' + strategy.id + ' .method')
-    method.insertAdjacentHTML('afterbegin',picture(cell))
-  })
 
-  const launchArt = [10,12,11]
-  const steps = [...document.querySelectorAll('#launch .checklist label')].map((label,i) => {
+  const steps = [...document.querySelectorAll('#launch label')].map(label => {
     const input = label.querySelector('input')
     label.id = 'step-' + input.value
-    const title = label.querySelector('strong').textContent.replace(/^\d+\. /, '')
-    label.insertAdjacentHTML('afterbegin', picture(launchArt[i]))
+    const title = label.querySelector('small').textContent + ' · ' + label.querySelector('strong').textContent
     return {input, title, id:label.id}
   })
 
@@ -59,7 +49,7 @@ const handbook = (() => {
     const nodes = read('atlas')
     const next = atlas.entries.find(e => !nodes.has(e.id.slice(5)))
     $('#resume').innerHTML = [
-      track('launch','Первые карты Т15','map',steps.length,steps.length - pending.length,pending[0]),
+      track('farm-plan','Бездна на Т15','map',steps.length,steps.length - pending.length,pending[0]),
       track('atlas','Основное дерево','compass',atlas.entries.length,nodes.size,
         next && {id:next.id, title:next.name}),
       track('castle','Замок Эзомитов','tower',castle.total,castle.count,castle.next)
@@ -67,7 +57,7 @@ const handbook = (() => {
     const favorites = items.filter(item => saved.has(item.id))
     $('#bookmarks').hidden = !favorites.length
     $('#bookmarks .tools-list').innerHTML = favorites.map(item =>
-      `<a href="#item-${item.id}">${art(item.art)}${item.name}</a>`).join('')
+      `<a href="#item-${item.id}">${art(item.id)}${item.name}</a>`).join('')
   }
 
   const cacheKeys = $('#cache-keys')

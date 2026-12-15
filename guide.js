@@ -3,10 +3,10 @@
 ;(() => {
   const pages = {
     home: ['Стрела молнии', 'База знаний по Path of Exile 2'],
-    t15: ['План фарма Т15', 'На открытых картах собирай кости Бездны, на прямых — осколки Симулякра. По дороге загляни в цитадели.', ['farm-plan', 'Где фармить'], ['flasks', 'Флаконы'], ['earn', 'Доход в час'], ['farm', 'Все механики'], ['launch', 'Подготовка']],
+    t15: ['Бездна на Т15', 'Собирай сундуки и древние кости. На один запуск нужны две плитки на награды и одна на дополнительную Бездну.', ['farm-plan', 'Комплект'], ['tablets', 'Свойства плиток'], ['farm-abyss', 'На карте'], ['abyss-loot', 'Добыча']],
     atlas: ['Прокачка Атласа', $('#intro').textContent, ['points', 'Где брать очки'], ['masters', 'Мастера Атласа'], ['atlas-genesis', 'Дерево зарождения']],
     castle: ['Речная крепость', 'Развитие замка Эзомитов. Начни с бесплатных казарм и лекарей для рыцарей, затем усиливай дальний ряд.', ['castle-build', 'Постройки'], ['castle-army', 'Войска'], ['castle-quests', 'Походы Варрика'], ['castle-command', 'Командиры']],
-    items: ['Оценка предметов', 'Открой карточку, чтобы увидеть пример вещи, нужные свойства и фильтры для поиска на трейде.', ['item-bow', 'Калькулятор лука'], ['item-unique', 'Уникальные предметы']]
+    items: ['Оценка предметов', 'Сравни строки на своей вещи с примерами. Переключи подписи, чтобы разобраться, что даёт каждое свойство.', ['item-bow', 'Калькулятор лука'], ['item-unique', 'Уникальные предметы'], ['sekhemas', 'Тайники Сехем']]
   }
   const sections = [...document.querySelectorAll('main > section')]
   const nav = [...document.querySelectorAll('header nav a')]
@@ -84,7 +84,7 @@
   // Индекс строится из текста глав и карточек, чтобы он менялся вместе с памяткой.
   const catalogue = []
   const simplify = s => normalize(s)
-    .replace(/(хильд|шпионаж|дориани|охот)[а-я]*/g, '$1')
+    .replace(/(хильд|шпионаж|дориани|охот|плитк|бездн)[а-я]*/g, '$1')
     .replace(/кольц[оаеуы]/g, 'кольц')
     .replace(/кам(н[а-я]+|ень)/g, 'камн')
     .replace(/(ключ|очк|атлас|босс|алтар|карт|лук|узл)[а-я]*/g, '$1')
@@ -128,7 +128,7 @@
     }
     const found = term ? catalogue.filter(e => words.every(w => e.body.includes(w)))
       .sort((a,b) => rank(b) - rank(a))
-      : ['t15','farm-plan','masters','flasks','farm','atlas-genesis','earn','castle','points','sekhemas','item-ring','item-bow']
+      : ['t15','tablets','masters','tablet-craft','abyss-loot','atlas-abyss','castle','points','atlas-plan','item-boots','item-ring','item-bow']
         .map(id => catalogue.find(e => e.id === id)).filter(Boolean)
     status.textContent = term ? 'Найдено · ' + found.length : 'Быстрые ссылки'
     list.replaceChildren()

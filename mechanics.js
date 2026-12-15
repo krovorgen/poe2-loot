@@ -71,7 +71,7 @@ const mechanics = (() => {
       goal: 'Из нижнего центра иди по диагонали вверх-вправо за медальонами. Потом вернись в центр и иди горизонтально влево за наградами особых комнат.',
       where: 'Проходи отмеченные карты вблизи Руин ваал. В треугольнике 36 узлов. Очки Разлома и других механик сюда перенести нельзя.',
       tip: 'Для первых храмов бери 1–6. На шаге 6 после победы над Архитектором сможешь поставить ещё одну особую комнату. Дальше иди от старта вверх-влево по 7–12, когда готов повысить уровень храма. Если пока проходишь только карты, специально фармить Храм необязательно.',
-      ref: 'Atziris_Temple', more: 'Фарм Храма', link: '#farm-temple'
+      ref: 'Atziris_Temple', more: 'Храм ваал', link: 'https://poe2db.tw/ru/Temple_Tablet'
     }
   }
 
@@ -244,7 +244,7 @@ const mechanics = (() => {
     const next = key === 'breach' ? '<a href="#atlas-genesis">Дерево зарождения '+icon('arrow')+'</a>'
       : Object.hasOwn(wombs, key) ? '<a href="#atlas-breach-8">Атлас Разлома '+icon('arrow')+'</a>' : ''
     $('.hero-links').innerHTML = `<a href="#${prefix(key)}-points">Где взять очки ${icon('down')}</a>
-      ${next}<a href="#t15">План на Т15 ${icon('arrow')}</a>`
+      ${next}<a href="#t15">Бездна на Т15 ${icon('arrow')}</a>`
     display(key,number)
     return true
   }

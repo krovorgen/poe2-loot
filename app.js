@@ -12,7 +12,8 @@ const normalize = s => s.toLowerCase().replaceAll('ё', 'е').trim()
   .replace(/(скорост|атак|снаряд|холод|молни|умени|приспешник|сапог|перчат|самоцвет)[а-я]*/g, '$1')
 const index = items.map(item => ({
   item,
-  text: normalize([item.name, item.group, ...item.stats, item.tags, item.pick, item.example, item.filters].join(' ')).replaceAll('*', '')
+  text: normalize([item.name, item.sample, item.group, ...item.stats, ...item.notes,
+    item.tags, item.pick, item.example, item.filters].join(' ').replace(/<[^>]+>|[*%]/g, ''))
 }))
 let group = 'Все'
 let savedOnly = false
@@ -34,30 +35,54 @@ const saved = read('saved')
 const done = read('done')
 const icon = id => `<svg aria-hidden="true"><use href="#${id}"/></svg>`
 
-function art(n) {
-  const extra = n >= 16
-  const x = extra ? (n - 16) * 100 : n % 4 * 100 / 3
-  const y = extra ? 50 : Math.floor(n / 4) * 100 / 3
-  return `<span aria-hidden="true" class="art${extra ? ' extra' : ''}" style="background-position:${x}% ${y}%"></span>`
+function art(id) {
+  return `<img class="art" src="assets/gear/${id}.webp" alt="">`
+}
+
+function statLine(line) {
+  return line.replace(/\*([^*]+)\*/g, '<b>$1</b>')
+}
+
+const itemModes = document.querySelectorAll('.item-mode button')
+const gameNote = $('#mode-note').textContent
+let explain = false
+for (const button of itemModes) {
+  button.onclick = () => {
+    explain = button.value === 'notes'
+    itemModes.forEach(b => b.setAttribute('aria-pressed', b === button))
+    $('#mode-note').textContent = explain
+      ? 'Пояснения идут в том же порядке, что и свойства. Открой предмет, чтобы увидеть их рядом.'
+      : gameNote
+    grid.classList.toggle('explained', explain)
+    render()
+  }
 }
 
 function card(item) {
   const priority = item.first ? 'В первую очередь' : item.link ? 'Проверить цену' : 'Выборочно'
-  const stats = item.stats.map(s => '<li>' + s.replace(/\*([^*]+)\*/g, '<b>$1</b>') + '</li>').join('')
+  const lines = explain ? item.notes : item.stats
+  const stats = lines.map(line => `<li>${statLine(line)}</li>`).join('')
   const marked = saved.has(item.id)
   return `<article class="card${item.first ? ' first' : ''}${item.link ? ' special' : ''}" data-id="${item.id}">
-    <div class="card-top">${art(item.art)}
+    <div class="card-top">${art(item.id)}
       <div><p class="priority">${priority}</p>
         <h2><button class="open" aria-haspopup="dialog">${item.name}</button></h2>
       </div>
       <button class="favorite" aria-label="В избранное · ${item.name}" aria-pressed="${marked}">${icon('mark')}</button>
     </div>
-    <ul>${stats}</ul><span class="next">${icon('arrow')}</span>
+    <div class="item-face">
+      <p>${item.sample || 'Кости Бездны'}</p>
+      <ul>${stats}</ul>
+    </div>
+    <span class="next">Пояснения ${icon('east')}</span>
   </article>`
 }
 
 function render() {
-  const terms = normalize(query.value).replaceAll('%', '').split(/\s+/)
+  // При вставке свойства с другим значением ищем по его тексту.
+  const raw = normalize(query.value).replaceAll('%', '')
+  const words = raw.replace(/[+\-]?\d+(?:[.,]\d+)?/g, ' ').trim()
+  const terms = (/[а-яa-z]/.test(words) ? words : raw).split(/\s+/)
   const visible = index.filter(({ item, text }) => (group === 'Все' || group === item.group) &&
     (!savedOnly || saved.has(item.id)) && terms.every(term => text.includes(term)))
   grid.innerHTML = visible.map(row => card(row.item)).join('')
@@ -115,19 +140,27 @@ grid.onclick = event => {
 
 function showItem(item) {
   const url = 'https://poe2db.tw/ru/' + item.db + (item.link ? '' : '#ModifiersCalc')
-  const target = $('#trade').outerHTML.replace('id="trade"', '')
+  const currency = item.id === 'currency'
+  const target = currency
+    ? '<a href="#abyss-loot" class="gold-button">Где искать кости</a>'
+    : $('#trade').outerHTML.replace('id="trade"', '')
+  const rows = item.stats.map((stat, i) =>
+    `<div><dt>${statLine(stat)}</dt><dd>${item.notes[i]}</dd></div>`).join('')
   $('#content').innerHTML = `
-    <div class="card-top">${art(item.art)}<div><p class="eyebrow">${item.group}</p><h2 id="detail-title">${item.name}</h2></div></div>
-    <h3>На что смотреть</h3><p>${item.pick}</p>
-    <h3>Пример</h3><p>${item.example}</p>
-    <div class="compare"><h3>${item.id === 'currency' ? 'Как обменять' : 'Что задать в поиске'}</h3><p>${item.filters}</p></div>
+    <div class="card-top">${art(item.id)}<div><p class="eyebrow">${item.name}</p>
+      <h2 id="detail-title">${item.sample || 'Кости Бездны'}</h2></div></div>
+    <div class="stat-head"><span>${currency ? 'Название в игре' : 'Пример свойств в игре'}</span><span>Что это значит</span></div>
+    <dl class="stat-guide">${rows}</dl>
+    <h3>Как оценить</h3><p>${item.pick}</p>
+    <p class="stat-example">${item.example}</p>
+    <div class="compare"><h3>${currency ? 'Как обменять' : 'Что задать в поиске'}</h3><p>${item.filters}</p></div>
     <div class="actions">${target}<a href="${url}" target="_blank" rel="noopener">PoE2DB ${icon('out')}</a></div>`
-  if (item.calc) setupCalculator(item.id)
+  if (item.damage) setupCalculator(item.damage)
   dialog.showModal()
   dialog.scrollTop = 0
 }
 
-function setupCalculator(id) {
+function setupCalculator(damage) {
   const calc = $('#calculator').content.cloneNode(true)
   const fields = [...calc.querySelectorAll('input')]
   const output = calc.querySelector('output')
@@ -136,14 +169,13 @@ function setupCalculator(id) {
     const [low, high, rate] = values.map(Number)
     const ok = values.every(v => /^\d+(\.\d+)?$/.test(v)) && low <= high && high > 0 && rate > 0
     const dps = (low + high) / 2 * rate
-    output.textContent = ok ? 'Физический DPS ≈ ' + dps.toLocaleString('ru-RU', { maximumFractionDigits: 2 }) : 'Проверь диапазон урона и скорость.'
+    output.textContent = ok ? 'Физический DPS ≈ ' + dps.toLocaleString('ru-RU', { maximumFractionDigits: 1 }) : 'Проверь диапазон урона и скорость.'
   }
-  fields.forEach(field => {
-    if (id !== 'bow') field.value = ''
+  fields.forEach((field, i) => {
+    field.value = damage[i]
     field.addEventListener('input', update)
   })
-  if (id === 'bow') update()
-  else output.textContent = 'Средний урон × атаки в секунду'
+  update()
   $('.actions').before(calc)
 }
 

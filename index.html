@@ -4,28 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101315">
-  <meta name="description" content="База знаний по Path of Exile 2. Фарм Т15, схемы прокачки Атласа и его мастеров, развитие замка Эзомитов и оценка предметов.">
+  <meta name="description" content="База знаний по Path of Exile 2. Фарм Бездны на Т15, схемы прокачки Атласа и его мастеров, развитие замка Эзомитов и оценка предметов.">
   <title>Стрела молнии · База знаний PoE 2</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/ranger.webp" as="image">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="guide.css?v=3">
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="guide.css?v=4">
   <link rel="stylesheet" href="mechanics.css">
-  <link rel="stylesheet" href="farm.css?v=3">
-  <link rel="stylesheet" href="handbook.css?v=5">
+  <link rel="stylesheet" href="farm.css?v=4">
+  <link rel="stylesheet" href="handbook.css?v=6">
   <link rel="stylesheet" href="masters.css?v=1">
   <link rel="stylesheet" href="castle.css?v=2">
-  <script src="items.js?v=5" defer></script>
-  <script src="app.js?v=3" defer></script>
+  <script src="items.js?v=6" defer></script>
+  <script src="app.js?v=4" defer></script>
   <script src="atlas.js?v=4" defer></script>
   <script src="routes.js?v=2" defer></script>
-  <script src="mechanics.js?v=3" defer></script>
-  <script src="strategies.js?v=6" defer></script>
-  <script src="farm.js?v=6" defer></script>
+  <script src="mechanics.js?v=4" defer></script>
+  <script src="farm.js?v=7" defer></script>
   <script src="castle.js?v=2" defer></script>
-  <script src="handbook.js?v=8" defer></script>
+  <script src="handbook.js?v=9" defer></script>
   <script src="masters.js?v=1" defer></script>
-  <script src="guide.js?v=12" defer></script>
+  <script src="guide.js?v=13" defer></script>
 </head>
 <body data-page="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -90,7 +89,7 @@
           <button id="all-sections" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#grid"/></svg>Все разделы</button>
         </div>
         <div class="shortcuts">
-          <a href="#t15"><img src="assets/portal.webp" alt=""><span>Фарм на Т15<small>Куда идти за добычей</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
+          <a href="#t15"><img src="assets/portal.webp" alt=""><span>Бездна на Т15<small>Три плитки и добыча</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
           <a href="#atlas"><img src="assets/compass.webp" alt=""><span>Атлас<small>Маршрут на 30 очков</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
           <a href="#castle"><img src="assets/atlas.webp" alt=""><span>Замок Эзомитов<small>Постройки и войска</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
           <a href="#items"><img src="assets/chest.webp" alt=""><span>Предметы<small>Какие свойства искать</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
@@ -105,8 +104,8 @@
         <div class="tools-list">
           <a href="#masters" data-art="11">Мастера Атласа</a>
           <a href="#atlas-genesis" data-art="13">Дерево зарождения</a>
-          <a href="#earn" data-art="12">Доход в час</a>
-          <a href="#item-bow" data-item="5">Калькулятор лука</a>
+          <a href="#tablets"><img src="assets/abyss/tablet.webp" width="40" height="40" alt="">Плитки Бездны</a>
+          <a href="#item-bow" data-item="bow">Калькулятор лука</a>
         </div>
       </div>
     </section>
@@ -123,211 +122,113 @@
     </div>
     <noscript>Для интерактивной схемы и поиска включи JavaScript. Ниже доступны текстовые главы справочника.</noscript>
 
-    <section id="t15" class="wrap chapter" aria-label="План фарма Т15">
-      <article class="topic" id="farm-plan" data-terms="где лучше фармить что фармить деньги валюта прибыль маршрут Т15 т15 быстро">
-        <h2>Куда идти, если Т15 уже лёгкие</h2>
-        <p>Начни с <strong>пяти открытых Т15 с Бездной</strong>. В этой сборке каждое убийство даёт 70 здоровья и 22 маны. На плотных пачках это помогает стрелять без пауз. В бою с одиночным боссом оба бонуса простаивают.</p>
-        <div class="topic-pair">
-          <div class="setup">
-            <h3 data-art="14">Бездна <small>Первая серия</small></h3>
-            <p>Саванна или Степь · Т15 с 3–5 безопасными свойствами. Одна <strong>Плитка Бездны</strong> с +20–30% к шансу получить очерняющую валюту. У <a href="#hilda">Хильды</a> возьми «Сезон размножения». В Атласе пройди <a href="#atlas-abyss-8">8 очков до «Гниющих костей»</a>.</p>
-            <p>Следуй за трещиной, открывай клады. В конце проверь вход в Глубины. По пути вскрывай <a href="#farm-essences">Сущности</a>, если быстро убиваешь редких монстров.</p>
-            <dl class="take-home">
-              <div><dt>Древняя челюсть</dt><dd>2,41 бож.</dd></div>
-              <div><dt>Древнее ребро</dt><dd>1,22 бож.</dd></div>
-              <div><dt>Древняя ключица</dt><dd>0,88 бож.</dd></div>
-            </dl>
-            <p class="links"><a href="#farm-abyss">Как настроить Бездну</a><a href="#item-currency">Кости Бездны</a></p>
-          </div>
-          <div>
-            <h3 data-art="15">Делириум <small>Вторая серия</small></h3>
-            <p>После Симулякра возьми <a href="#atlas-delirium-12">узел 12</a>. В областях 75+ осколки смогут выпадать с монстров Делириума. Пока узел закрыт, сравни Бездну с <a href="#farm-breach">Разломом</a>.</p>
-            <p>Возьми пять прямых Т15. На <strong>Плитке Делириума</strong> ищи замедление рассеивания тумана на 20–30%. Если успеваешь до босса, попробуй +15–30% к размеру стопок осколков.</p>
-            <dl class="take-home">
-              <div><dt>10 осколков Симулякра</dt><dd>0,28 бож.</dd></div>
-              <div><dt>300 осколков</dt><dd>8,37 бож.</dd></div>
-              <div><dt>Готовый Симулякр</dt><dd>8,71 бож.</dd></div>
-            </dl>
-            <p class="links"><a href="#farm-delirium">Как бежать в тумане</a><a href="#flasks">Зачем продавать вход</a></p>
-          </div>
+    <section id="t15" class="wrap chapter" aria-label="Фарм Бездны на Т15">
+      <article class="topic" id="farm-plan" data-terms="план т15 сборка комплект сколько ставить вставлять плитки машина картоходца">
+        <div class="kit-head">
+          <h2>Что вставить в машину картоходца</h2>
+          <span id="kit-count" role="status"></span>
         </div>
-        <p><strong>Видишь цитадель рядом?</strong> Зайди на Т15, если уверенно убиваешь босса. Оставь нужные фрагменты для задания, лишние продай. Один стоит около <strong>2,15–2,33 бож.</strong> Запиши <a href="#farm-citadels">цитадель</a> отдельно, иначе она завысит результат обычных карт.</p>
-        <p class="fine">Цены в божественных сферах по данным poe.ninja на 15 декабря, 19:22 Алматы. Добыча случайна. Выбирай по чистому доходу за час без самой дорогой находки. В затраты включи камни, заряды плиток и подготовку.</p>
-        <p class="links"><a href="#earn" data-pair="delirium">Сравнить Бездну с Делириумом</a><a href="#earn" data-pair="breach">Сравнить с Разломом</a><a href="#sekhemas">Если хочется в Сехемы</a><a href="#farm">Все способы фарма</a></p>
-      </article>
-      <details id="flasks" data-terms="фласки фляги фармить фласку на продажу Лавианга Олрот Севира Колыбель крови печатки мана жизнь Симулякр Lavianga Olroth Melting Maelstrom">
-        <summary>Флаконы · стоит ли покупать вход к боссу</summary>
-        <p><strong>Если цель — только флакон, продай лишние ключи.</strong> Полоса показывает, какую часть цены платного входа вернёт один флакон, если он выпадет и продастся по указанной цене. Шанс выпадения здесь не учтён.</p>
-        <div class="topic-pair">
-          <div>
-            <h3>Решительность Олрота</h3>
-            <p>Журнал и Сага · <strong>0,348 бож.</strong><br>Флакон жизни · <strong>0,073 бож.</strong></p>
-            <div class="payback"><meter min="0" max="0.3483" value="0.07296" aria-label="Флакон покрывает 21% входа"></meter>21% входа</div>
-            <p>Для задания возьми <a href="https://poe2db.tw/ru/The_Grand_Expedition">Журнал Олрота у Дэннига</a>. Для повтора активируй <a href="https://poe2db.tw/ru/Olroths_Saga">Сагу Олрота</a> (0,131), затем обычный журнал (0,217). Ещё понадобится пройти острова.</p>
-          </div>
-          <div>
-            <h3>Тающая круговерть</h3>
-            <p>Готовый Симулякр · <strong>8,71 бож.</strong><br>Флакон маны · <strong>2 бож.</strong></p>
-            <div class="payback"><meter min="0" max="8.71" value="2" aria-label="Флакон покрывает 23% входа"></meter>23% входа</div>
-            <p>Флакон может выпасть в <a href="https://conquestcapped.com/guides/path-of-exile-2/tangmazu/">конце семи волн</a>. Для первого прохождения без покупки доведи туман на Атласе до 100% бредовости и найди появившийся Симулякр.</p>
-          </div>
-          <div>
-            <h3>Колыбель крови</h3>
-            <p>Три печатки Севиры · <strong>9,30 бож.</strong><br>Флакон · <strong>8,53 бож.</strong></p>
-            <div class="payback"><meter min="0" max="9.30" value="8.53" aria-label="Флакон покрывает 92% входа"></meter>92% входа</div>
-            <p>Забери печатки в <a href="#castle-quests">трёх сюжетных замках</a>. Для повтора комплект стоит 3,12 + 2,64 + 3,54 бож. По данным <a href="https://www.poeoverlay.com/market-history/poe2/conquerors-of-wraeclast/flasks/cradle-of-blood">PoE Overlay</a> на 19:28 в четверти из 243 объявлений за <a href="https://poe2db.tw/ru/Cradle_of_Blood">флакон с Севиры</a> просили до 8,53 бож.</p>
-          </div>
+        <p>Выбери новую обычную карту, например Саванну. Вставь камень и <strong>все три Плитки Бездны сразу</strong>. Отмечай, что уже собрал.</p>
+        <div class="checklist" id="launch" aria-label="Комплект для одного запуска">
+          <label>
+            <input type="checkbox" value="abyss-stone">
+            <img src="assets/abyss/t15.webp" alt="">
+            <span><small>Путевой камень</small><strong>Т15</strong>6 явных свойств</span>
+          </label>
+          <label>
+            <input type="checkbox" value="abyss-chest-1">
+            <img src="assets/abyss/tablet.webp" alt="">
+            <span><small>Плитка Бездны · 1</small><strong>«Сокровищ»</strong>Шанс награды</span>
+          </label>
+          <label>
+            <input type="checkbox" value="abyss-chest-2">
+            <img src="assets/abyss/tablet.webp" alt="">
+            <span><small>Плитка Бездны · 2</small><strong>«Сокровищ»</strong>Шанс награды</span>
+          </label>
+          <label>
+            <input type="checkbox" value="abyss-extra">
+            <img src="assets/abyss/tablet.webp" alt="">
+            <span><small>Плитка Бездны · 3</small><strong>«Углублений»</strong>+1 Бездна</span>
+          </label>
         </div>
-        <p><strong>Дух Лавианги уже надет.</strong> У твоего флакона минимальный штраф к восстановлению, 70% из возможных 70–80%. Он постоянно даёт 63 маны каждые 2 секунды. Оставь его. Ориентир 2,12 бож. относится к неосквернённым экземплярам. Твой осквернён. Ещё один может выпасть на обычных картах.</p>
-        <p class="fine">15.12.2026, 19:22 Алматы · Conquerors of Wraeclast. Цены Лавианги, Круговерти и Решительности взяты из объявлений без осквернения, расходники по бирже. В расчёт не входят прочие награды, цена пути и время. Для полной оценки запиши весь поход в <a href="#earn">калькулятор</a>.</p>
-        <p class="links"><a href="https://poe.ninja/ru/poe2/economy/conquerorsofwraeclast/unique-flasks">Цены флаконов</a><a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/fragments">Фрагменты</a><a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/expedition">Журналы</a><a href="https://mobalytics.gg/poe-2/profile/lolcohol/guides/grand-expeditions-and-logbooks">Встречи на островах</a><a href="https://poe2db.tw/ru/Laviangas_Spirits">Лавианга</a><a href="https://poe2db.tw/ru/Olroths_Resolve">Олрот</a><a href="https://poe2db.tw/ru/Melting_Maelstrom">Круговерть</a></p>
-      </details>
-      <article class="topic" id="launch" data-terms="Т15 T15 подготовка ключа свойства плитки возрождения дориани">
-        <div class="farm-heading">
-          <h2>Первые три карты</h2>
-          <div class="farm-status"><progress id="farm-progress" aria-label="Прогресс плана"></progress><span id="farm-finished"></span></div>
-        </div>
-        <div class="topic-pair">
-          <div class="checklist">
-            <label><input type="checkbox" value="t15-check"><span><strong>1. Проверь защиту на&nbsp;обычной Т15</strong>В&nbsp;убежище сверь огонь, холод и&nbsp;молнию. Цель — по&nbsp;75%. Возьми простой камень для&nbsp;Саванны или Степи. Это область 79-го уровня. Дорогие плитки оставь на&nbsp;потом.</span></label>
-            <label><input type="checkbox" value="t15-expedition"><span><strong>2. Попробуй Экспедицию</strong>Если босс и редкие монстры дались легко, возьми Т15 с 1–2 свойствами и одну Плитку Экспедиции. До взрыва прочти реликты. Обойди иммунитет к молнии и захвати метки с руническими монстрами.</span></label>
-            <label><input type="checkbox" value="t15-third"><span><strong>3. Добавь четыре безопасных свойства</strong>Три карты без смертей и нехватки маны — переходи к сериям. Две смерти подряд — убери усиления и проверь защиту на Т14.</span></label>
+        <div class="kit-warning"><b>6 свойств → 3 гнезда → 0 базовых возрождений.</b> Для страховки выбери у Дориани <a href="#doryani-1">«Сшивание плоти»</a>. Отключи «Голову змеи».</div>
+        <details id="stone-help" data-terms="тир третье гнездо слот не могу поставить шесть модов сферы">
+          <summary>Третье гнездо закрыто. Как его открыть?</summary>
+          <p>Проверь число свойств на опознанном путевом камне. С 1–2 свойствами доступна одна плитка, с 3–5 — две, с 6 и более — три. Одно свойство может занимать несколько строк. Ориентируйся на открытые гнёзда.</p>
+          <div class="craft-path">
+            <div><img src="assets/abyss/alchemy.webp" alt=""><span><b>Сфера алхимии</b>На белый Т15 без осквернения. Получишь редкий камень с четырьмя свойствами.</span></div>
+            <div><img src="assets/abyss/exalt.webp" alt=""><span><b>Сфера возвышения × 2</b>Добавляй по одному свойству до шести. Если уже есть пять, нужна одна сфера.</span></div>
           </div>
-          <div class="setup">
-            <h3>Сколько свойств на камне?</h3>
-            <div id="roll-choice" role="group" aria-label="Количество явных свойств на путевом камне">
-              <button type="button" value="light">1–2<small>1 плитка</small></button>
-              <button type="button" value="normal">3–5<small>2 плитки</small></button>
-              <button type="button" value="hard">6+<small>3 плитки</small></button>
-            </div>
-            <p id="roll-tip" aria-live="polite"></p>
-            <p><strong>Пропусти опасные сочетания</strong></p>
-            <ul class="warnings">
-              <li>Снижение максимума сопротивлений + урон стихиями</li>
-              <li>Критические удары + дополнительные снаряды</li>
-            </ul>
-            <p>На первом заходе избегай снижения скорости восстановления здоровья и энергетического щита.</p>
-            <p class="links"><a href="#masters">Выбор мастера</a><a href="#tablets">Как улучшить плитку</a></p>
-          </div>
-        </div>
-        <p class="fine">Отметки сохраняются в этом браузере. Три карты — ориентир для перехода к сериям. Итоговые возрождения и гнёзда проверь в машине картоходца.</p>
-      </article>
-      <details id="tablets" data-terms="плитки как улучшить плитку статы моды свойства редкую крафт предтеч синяя жёлтая машина картоходца">
-        <summary>Как улучшить плитку для карты</summary>
-        <p>Свойства <a href="#launch">путевого камня</a> открывают гнёзда в машине картоходца. Саму плитку улучшай в инвентаре до запуска карты. Для начала возьми белую или синюю плитку без осквернения.</p>
-        <ol class="steps">
-          <li><h3>Белая → синяя</h3><p>Примени Сферу превращения. Если у синей плитки одна строка свойств, добавь вторую Сферой усиления. Без специальных узлов на этом остановись.</p></li>
-          <li><h3>Синяя → редкая</h3><p>Нужен <a href="#node-15">узел 15</a> или <a href="#node-24">узел 24</a>. Оба работают в областях уровня 75 и выше. Если нравятся обе строки, Сфера царей сохранит их и добавит третью.</p></li>
-          <li><h3>Четвёртое свойство</h3><p>С обоими узлами добавь четвёртую строку Сферой возвышения. Когда взяты оба узла, можно сразу применить Сферу алхимии к белой или неудачной синей плитке. Она заменит старые свойства.</p></li>
-          <li><h3>Что оставить на Т15</h3><p>Для <a href="#farm-expedition">Экспедиции</a> ищи 15–25% к количеству журналов или меток с руническими монстрами. Для <a href="#farm-breach">Разлома</a> — 30–60% к крови улья или дарам утробы. Хорошую синюю плитку уже можно использовать.</p></li>
-        </ol>
-        <p class="links"><a href="https://poe2db.tw/ru/Tablet">Свойства плиток</a><a href="https://poe2db.tw/ru/Atlas_passive_skill">Узлы Атласа</a><a href="https://brandon-van-zyl.github.io/poe2-crafting-guide/endgame/tablets/">Порядок сфер</a></p>
-      </details>
-      <article id="farm" class="topic" data-terms="Т15 фарм что фармить сравнить механики плитки журнал разлом бездна">
-        <h2>Что фармить на Т15</h2>
-        <p><strong>Т15 уже даётся легко?</strong> Попробуй <a href="#atlas-plan">могучих боссов</a> и <a href="#farm-citadels">цитадели</a>. Для них хватит Т15.</p>
-        <p>Для быстрой зачистки открой <a href="#farm-plan">план двух серий по пять Т15</a>. Если хочется идти в своём темпе, возьми <a href="#farm-expedition">Плитку Экспедиции</a> и продавай обычные журналы. Сюжетные оставь для заданий.</p>
-        <p class="links"><a href="#other-farms">По пути и отдельные походы</a><a href="#sekhemas">Тайники Сехем</a><a href="https://poe2db.tw/ru/Tablet">Свойства плиток</a></p>
-        <p class="fine">Нажми на строку для настройки фарма. Один журнал стоит примерно как 8 осколков Симулякра, а Разбойничий катализатор чуть дешевле журнала. Цены за штуку в сферах возвышения по снимку poe.ninja от 15.12.2026, 19:22, лига Conquerors of Wraeclast. Добыча за карту не гарантирована.</p>
-        <div id="map-strategies"></div>
-        <h3 id="other-farms">По пути и отдельные походы</h3>
-        <p>На Т15 собирай Сущности по дороге. После Горящего монолита выбирай при прочих равных карты с пометкой «Очищено». С <a href="#node-14">«Исцелением земли»</a> там восемь дополнительных групп монстров. Если видишь близкую Цитадель и уверенно убиваешь боссов, отклонись ради фрагмента. Для островов, Храма и осад учитывай весь путь от подготовки до награды.</p>
-        <div id="extra-strategies"></div>
-        <details id="stones" data-terms="откровенный дар утробы собрать Камень Разлома осколки Дерево зарождения">
-          <summary>Что делать с осколками и другими дарами</summary>
-          <p>Из 300 осколков получается «Откровенный дар утробы». Помести его в нижнюю центральную утробу Дерева зарождения. У неё нет пассивных умений. Потрать кровь, чтобы вырастить Камень Разлома. Сначала сравни его цену с ценой осколков и реши, сколько крови готов оставить на катализаторы.</p>
-          <p>Сначала качай валютную утробу. У остальных свои очки, общий расход — кровь улья. При избытке крови попробуй кольца, затем амулеты или пояса. При дефиците оставь другие дары на потом.</p>
-          <p class="links"><a href="#atlas-genesis">Валюта</a><a href="#atlas-rings">Кольца</a><a href="#atlas-amulets">Амулеты</a><a href="#atlas-belts">Пояса</a><a href="https://poe2db.tw/ru/Wombgifts">Все дары</a></p>
+          <p>Проверь опасные сочетания после каждого шага. Если видишь снижение максимума сопротивлений вместе с дополнительным уроном стихиями, отложи камень. На уже начатую или уникальную карту этот комплект не ставь.</p>
         </details>
       </article>
-      <article id="earn" class="topic" data-terms="калькулятор прибыль выручка в час возвышения доход окупаемость продажа">
-        <h2>Что выгоднее за час</h2>
-        <p>Выбери любые две стратегии. Введи итоги каждой серии в сферах возвышения. В «Выручку» запиши выпавшую валюту и фактические продажи. В «Затраты» внеси цену камней, подготовки и потраченных зарядов. Пять зарядов из десяти стоят половину цены плитки.</p>
-        <div id="compare-runs">
-          <fieldset>
-            <legend><label><span class="sr">Первая стратегия</span><select></select></label></legend>
-            <label>Минут за серию<input type="text" name="time" inputmode="decimal" maxlength="10" autocomplete="off" placeholder="—"></label>
-            <label>Выручка<input type="text" name="sales" inputmode="decimal" maxlength="10" autocomplete="off" placeholder="—"></label>
-            <label>Затраты<input type="text" name="cost" inputmode="decimal" maxlength="10" autocomplete="off" placeholder="—"></label>
-            <label>Лучшая находка<input type="text" name="best" inputmode="decimal" maxlength="10" autocomplete="off" placeholder="—"></label>
-            <output></output>
-          </fieldset>
-          <fieldset>
-            <legend><label><span class="sr">Вторая стратегия</span><select></select></label></legend>
-            <label>Минут за серию<input type="text" name="time" inputmode="decimal" maxlength="10" autocomplete="off" placeholder="—"></label>
-            <label>Выручка<input type="text" name="sales" inputmode="decimal" maxlength="10" autocomplete="off" placeholder="—"></label>
-            <label>Затраты<input type="text" name="cost" inputmode="decimal" maxlength="10" autocomplete="off" placeholder="—"></label>
-            <label>Лучшая находка<input type="text" name="best" inputmode="decimal" maxlength="10" autocomplete="off" placeholder="—"></label>
-            <output></output>
-          </fieldset>
+
+      <article class="topic" id="tablets" data-terms="плитки бездны статы свойства моды аффиксы суффикс окостенение углубления сокровища какие брать">
+        <div class="kit-head">
+          <h2>Какие строки искать на плитках</h2>
+          <div class="switcher" role="group" aria-label="Редкость плиток">
+            <button value="rare" aria-pressed="true">Редкие</button>
+            <button value="magic" aria-pressed="false">Волшебные</button>
+          </div>
         </div>
-        <div id="earnings" hidden></div>
-        <p id="farm-winner" role="status"></p>
-        <p class="fine">Включи в минуты подготовку, зачистку, разбор добычи и продажу. Лучшая находка уже входит в выручку. Укажи её с обеих сторон, чтобы сравнить серии без неё. Браузер хранит последние числа отдельно для каждой стратегии.</p>
+        <p id="tablet-note" aria-live="polite">У жёлтых плиток названия случайные. Сверяй обе строки свойств с образцом. Для второй строки «окостенения» ориентируйся на <strong>25–30%</strong> к шансу получить очерняющую валюту.</p>
+        <div class="tablet-set">
+          <div class="tablet-pair">
+            <h3><span>1 + 2</span> Две плитки на награды</h3>
+            <div class="mod-preview">
+              <div><img src="assets/abyss/tablet.webp" alt="">Плитка Бездны</div>
+              <p>В два раза выше шанс получения наград в провалах Бездны на карте</p>
+              <p class="bone-mod"><b>28%</b> увеличение шанса получения очерняющей валюты из Бездн на карте</p>
+            </div>
+            <p>«Сокровищ» даёт больше шансов на сундук после закрытия провала. Две такие плитки — рекомендация игроков. Сундук в каждом провале не гарантирован.</p>
+          </div>
+          <div class="tablet-pair">
+            <h3><span>3</span> Ещё одна Бездна</h3>
+            <div class="mod-preview">
+              <div><img src="assets/abyss/tablet.webp" alt="">Плитка Бездны</div>
+              <p>На карте можно встретить дополнительных Бездн: <b>1</b></p>
+              <p class="bone-mod"><b>26%</b> увеличение шанса получения очерняющей валюты из Бездн на карте</p>
+            </div>
+            <p>«Углублений» добавляет ещё одну Бездну на карту. Больше провалов — больше попыток получить награду. Строка «Добавляет Бездны на карту» есть на любой такой плитке.</p>
+          </div>
+        </div>
+        <p class="fine">Выше показаны только нужные строки. Полный диапазон «окостенения» — 20–30%. Из префиксов полезны 8–12% к редкости находимых предметов или 5–7% к размеру групп монстров. Проверь оставшиеся заряды перед покупкой.</p>
+        <details id="tablet-craft" data-terms="крафт как улучшить плитку белая синяя желтая сфера царей">
+          <summary>Как улучшить плитку и сохранить полезную строку?</summary>
+          <p>Начни с неосквернённой плитки. Для редкой нужен хотя бы один узел основного Атласа — <a href="#node-15">«Окружение исключительного»</a> или <a href="#node-24">«Божественная сила»</a>. С одним доступно три свойства, с обоими — четыре.</p>
+          <div class="craft-path">
+            <div><img src="assets/abyss/transmute.webp" alt=""><span><b>1. Сфера превращения</b>Превращает белую плитку в синюю.</span></div>
+            <div><img src="assets/abyss/aug.webp" alt=""><span><b>2. Сфера усиления</b>Добавляет второе свойство, если у синей плитки только одно.</span></div>
+            <div><img src="assets/abyss/regal.webp" alt=""><span><b>3. Сфера царей</b>Сохраняет полезный суффикс и добавляет случайное свойство. Плитка становится редкой.</span></div>
+            <div><img src="assets/abyss/exalt.webp" alt=""><span><b>4. Сфера возвышения</b>При двух узлах добавь четвёртое свойство. Нужный суффикс может не выпасть.</span></div>
+          </div>
+          <p>Если на синей плитке уже есть «сокровищ» или «углублений», её можно сразу использовать. Сфера алхимии заменит старые свойства.</p>
+        </details>
       </article>
-      <article id="atlas-plan" class="topic" data-terms="пассивки Т15 дориани очки мастера атлас боссы цитадель арбитр залы патриарх матриарх">
-        <h2>Атлас, ключи и боссы</h2>
-        <div class="topic-pair">
-          <div>
-            <h3>Сначала удержи запас Т15</h3>
-            <p>Отложи два простых Т15 для Залов и ещё три для фарма. Для прохода между целями трать Т13–Т14. Если запас убывает, ставь Т14 на карты с могучим боссом и добивай последнего редкого монстра. Три лишних Т14 одинаковой редкости можно перековать в Т15.</p>
-            <p><strong>Мастера Атласа.</strong> На первых Т15 возьми «Сшивание плоти». Для поиска цитаделей выбери у <a href="#doryani">Дориани</a> «Голову змеи». Для Бездны возьми <a href="#hilda">Хильду</a>, для лишнего уникального предмета с могучего босса — <a href="#jado">Джадо</a>.</p>
-            <p><strong>Основное дерево.</strong> Закрой первые 15 по схеме. Если редкие монстры умирают быстро, бери 16–18 ради размера групп и ключей. На 19–24 иди к алтарям и улучшению плиток. На 25–30 усиливай города. Дальше до 75 очков проходи отмеченные карты крепостей. Если ты владелец области, за каждую победу над Арбитром получишь <a href="#points">ещё 3 очка</a>.</p>
-            <p class="links"><a href="#atlas">Первые 15</a><a href="#node-16">Очки 16–30</a><a href="#gates">Закрытые узлы</a></p>
-          </div>
-          <div class="checklist">
-            <label><input type="checkbox" value="t15-ash"><span><strong>Горящий монолит</strong>Если Арбитр пепла ещё жив, продолжай «Наследие Предтеч». Пройди оба зала загадок через Восточные и Западные ворота. В первом задании один фрагмент уже в воротах Монолита.</span></label>
-            <label><input type="checkbox" value="t15-father"><span><strong>Залы патриарха</strong>Возьми простой Т15. Победи Фикса, активируй древнюю диковинку и подбери Искру Истока.</span></label>
-            <label><input type="checkbox" value="t15-mother"><span><strong>Залы матриарха</strong>Возьми второй простой Т15. Победи Файю, активируй диковинку и забери Колыбель Истока. Залы можно пройти и в обратном порядке.</span></label>
-            <label><input type="checkbox" value="t15-origin"><span><strong>Башня Истока</strong>Помести обе части в реактор Предтеч и продолжай задание до Божественного Арбитра. На первую попытку отключи «Голову змеи», если она выбрана у Дориани.</span></label>
-          </div>
-        </div>
-      </article>
-      <article id="priorities" class="topic" data-terms="что купить т15 пояс нагрудник лук урон выживаемость обмен">
-        <h2>Куда вложить заработанное</h2>
-        <div class="topic-pair">
-          <div>
-            <h3>Что оставить и продать</h3>
-            <p>После каждой карты отложи валюту, осколки Симулякра, обычные журналы, кости и катализаторы. Раз в пять карт продай накопленное. Кольца, амулеты, самоцветы, перчатки и быстрые сапоги опознавай вместе. Уникальные и закреплённые вещи сравни отдельно.</p>
-            <p>У кольца «+10% ко всем сопротивлениям стихиям» вместе с «+30% к сопротивлению холоду» дают 60% суммарно. Проверь здоровье или урон к атакам. Сравни 5–10 лотов в лиге Conquerors of Wraeclast.</p>
-            <p class="links"><a href="#item-ring">Пример кольца</a><a href="#items">Все предметы</a></p>
-          </div>
-          <div>
-            <h3>Когда менять экипировку</h3>
-            <p>Оставь валюту на пять карт. Перед покупкой проверь сопротивления огню и молнии в убежище. Если оба сопротивления уже по 75%, переходи к поддержкам.</p>
-            <p>Если зачистка лёгкая, а босс затягивается, проверь Громоотвод и Громовую метку. Когда маны хватает на весь бой, сравни лук и колчан. Меняй по одному предмету, каждый раз проверяй характеристики и урон умения.</p>
-            <p class="links"><a href="#item-bow">Сравнить луки</a><a href="#item-quiver">Выбрать колчан</a></p>
-          </div>
-        </div>
-      </article>
-      <details id="sekhemas" data-terms="испытание сехем секем сундук сундуки сундуков какие открывать тайники тайников награды сокровищница ключи золотые серебряные бронзовые зарок sekhemas royal cache time lost arcanist">
-        <summary>Испытание Сехем · какие тайники открывать</summary>
-        <p>Обойди весь зал до траты золотых ключей. Сначала ищи редкие самоцветы. Среди тайников одного вида и цвета выбирай по порядку <strong>превосходный → добротный → обычный</strong>.</p>
-        <div id="cache-keys" role="group" aria-label="Какие ключи остались" hidden>
-          <button type="button" value="all" aria-pressed="true">Все ключи</button>
-          <button type="button" value="gold" aria-pressed="false">Золото</button>
-          <button type="button" value="silver" aria-pressed="false">Серебро</button>
-          <button type="button" value="bronze" aria-pressed="false">Бронза</button>
-        </div>
-        <ol id="cache-list" aria-label="Тайники по приоритету для продажи">
-          <li data-keys="gold"><div><strong>Большой переливчатый тайник</strong>Один случайный уникальный самоцвет «Великий образ». Может появиться после Зарока на четвёртом этаже.</div><small>Золото</small></li>
-          <li data-keys="gold"><div><strong>Золотой тайник с утерянными драгоценностями</strong>Утерянные самоцветы. Проверь свойства каждого перед продажей.</div><small>Золото</small></li>
-          <li data-keys="gold silver"><div><strong>Царский тайник</strong>Рубины, сапфиры и изумруды для дерева пассивных умений. Хороший выбор, если готов оценивать самоцветы.</div><small>Золото · Серебро</small></li>
-          <li data-keys="gold silver"><div><strong>Тайник колдуна</strong>Валюта. Если хочешь сразу получить сферы и не тратить время на оценку, выбирай его перед царским.</div><small>Золото · Серебро</small></li>
-          <li data-keys="gold silver bronze"><div><strong>Тайник с реликвиями</strong>Для следующих забегов ищи сопротивление урону по чести и свойства на дополнительные ключи.</div><small>Все три цвета</small></li>
-          <li data-keys="gold silver bronze"><div><strong>Загадочный тайник</strong>Случайная добыча. Могут попасться ещё ключи, поэтому при избытке бронзовых начни с него.</div><small>Все три цвета</small></li>
+
+      <article class="topic" id="farm-abyss" data-terms="бездна трещина провалы сундуки уламан атлас что делать на карте">
+        <h2>Как пройти Бездну</h2>
+        <ol class="abyss-route" id="farm">
+          <li><a href="#atlas-abyss-8">Настрой Атлас</a><p>В дереве Бездны пройди до «Гниющих костей» на шаге 8. Шанс найти древнюю очернённую валюту вырастет на 25%. Для сундуков с валютой возьми «Странные антипатии» на шаге 6 и выбери <a href="#atlas-abyss-12">Уламана на шаге 12</a>.</p></li>
+          <li><strong>Иди за трещиной</strong><p>Подойди к Бездне и следуй за движущейся трещиной. У каждого провала убивай появляющихся монстров до его закрытия. Открой сундук, если он появился, и двигайся к следующему провалу.</p></li>
+          <li><strong>Проверь последний провал</strong><p>Если открылся вход в Глубины Бездны, спускайся. Дойди до большого сундука в конце и забери очерняющую валюту. Её ранг случаен.</p></li>
         </ol>
-        <p><strong>Колдун даёт валюту, волшебник — экипировку для магов.</strong> Тайник картографа оставь на случай нехватки путевых камней. Стяжатель даёт золото. Доспехи и другие вещи открывай на оставшиеся ключи.</p>
-        <p><strong>Сколько стоит «Великий образ».</strong> За сапфир просили около 9 бож., за рубин — 2,92, за изумруд — 1,17. Это <a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/unique-jewels">цены неосквернённых самоцветов</a> 15 декабря в 19:29 по Алматы. Сапфир встречался всего в 16 объявлениях. Если сравниваешь с картами, запиши в <a href="#earn">«Испытание Сехем»</a> время всех этажей, затраты на вход и неудачные попытки.</p>
-        <p class="links"><a href="#item-jewel">Оценить самоцветы</a><a href="https://poe2db.tw/ru/Strongbox">Названия в игре</a><a href="https://poe2db.tw/ru/Grand_Spectrum">Великий образ</a><a href="https://conquestcapped.com/guides/path-of-exile-2/sekhemas-rewards-farming/">Содержимое тайников</a></p>
-      </details>
-      <details id="freshness" data-terms="актуальность обновлено обновления патчи версия хотфикс новости 1.0.0b hotfix 2">
-        <summary>Что изменилось к 15 декабря 2026 года</summary>
-        <p><strong>1.0.0b и Hotfix 2.</strong> За повторные победы над <a href="#points">Арбитрами</a> снова дают очки. Для <a href="#castle-quests">осад</a> исправили пропажу ключа при уничтожении трупа.</p>
-        <p><strong>Фарм.</strong> <a href="#farm">Примеры добычи</a> зафиксированы 15 декабря в 19:22 по Алматы. Перед сделкой проверь текущие заявки.</p>
-        <p class="links"><a href="https://pathofexile2.com/community/post/8442">Патч 1.0.0b</a><a href="https://pathofexile2.com/community/post/8957">Hotfix 1</a><a href="https://pathofexile2.com/community/post/9380">Hotfix 2</a><a href="https://poe2db.tw/us/Version_1.0.0B">Сводка PoE2DB</a></p>
-      </details>
-      <p class="links"><a href="https://poe2db.tw/ru/Tablet">Свойства плиток</a><a href="https://raiddex.com/en/path-of-exile-2/guides/waystones-tablets">Гнёзда и возрождения</a><a href="https://poe2db.tw/ru/Legacy_of_the_Precursors">Наследие Предтеч</a><a href="https://poe2db.tw/ru/Atlas_passive_skill">Требования узлов</a><a href="https://poe2db.tw/us/Version_1.0.0">Патч 1.0</a></p>
+      </article>
+      <article class="topic" id="abyss-loot" data-terms="лут награды кости очерняющая валюта челюсть ребро ключица">
+        <h2>Что подбирать</h2>
+        <p>В первую очередь ищи в названии слово <strong>«Древняя»</strong> или <strong>«Древнее»</strong>. Кости разных рангов выглядят похоже.</p>
+        <div class="bone-list">
+          <a href="https://poe2db.tw/ru/Ancient_Jawbone"><img src="assets/abyss/jaw.webp" alt="">Древняя челюсть</a>
+          <a href="https://poe2db.tw/ru/Ancient_Rib"><img src="assets/abyss/rib.webp" alt="">Древнее ребро</a>
+          <a href="https://poe2db.tw/ru/Ancient_Collarbone"><img src="assets/abyss/collar.webp" alt="">Древняя ключица</a>
+        </div>
+        <p class="links"><a href="#item-currency">Как различать кости</a><a href="#atlas-abyss">Дерево Бездны</a></p>
+        <details id="abyss-sources">
+          <summary>Источники и версия игры</summary>
+          <p>Для PoE 2 версии 1.0.0b. Названия и изображения предметов из PoE2DB. Вариант с двумя плитками на награды основан на тестах игроков до выхода 1.0.</p>
+          <p class="links"><a href="https://poe2db.tw/ru/Abyss_Tablet">Свойства плитки</a><a href="https://poe2db.tw/ru/Waystones">Путевые камни</a><a href="https://poe2db.tw/us/Version_0.3.1">Гнёзда</a><a href="https://poe2db.tw/us/Version_0.5.0">Одинаковые плитки</a><a href="https://poe2db.tw/us/Version_0.5.3">Награда Глубин</a><a href="https://poe2db.tw/ru/Atlas_passive_skill">Пассивные умения</a><a href="https://guides-factory.com/guides/poe2-abyss-farming-guide">Тесты фарма</a></p>
+        </details>
+      </article>
     </section>
 
     <section id="atlas" class="wrap chapter" aria-label="Атлас">
@@ -341,7 +242,7 @@
         <a href="#atlas-temple"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 2 20h20ZM12 10l-4 7h8Z"/></svg>Храм ваал</a>
       </div>
       <div id="league-panel" hidden></div>
-      <p class="tree-note">У каждой вкладки свои очки. На Т15 начни с <a href="#atlas-expedition-4">четырёх очков Экспедиции</a> или <a href="#farm">выбери свой способ фарма</a>. Отдельно выбери <a href="#masters">мастера Атласа</a> и настрой <a href="#atlas-genesis">Дерево зарождения</a>.</p>
+      <p class="tree-note">У каждой вкладки свои очки. Для <a href="#t15">фарма Бездны на Т15</a> пройди до <a href="#atlas-abyss-8">«Гниющих костей»</a>. Отдельно выбери <a href="#masters">мастера Атласа</a> и настрой <a href="#atlas-genesis">Дерево зарождения</a>.</p>
       <div class="atlas-top">
         <h2>Первые 30 очков</h2>
         <div id="stages" role="group" aria-label="Этап прокачки"></div>
@@ -421,7 +322,7 @@
             <button data-effect="Шанс найти династический камень поддержки увеличен на 35%. У верховных боссов шанс выпадения увеличен на 50%, но они получают на 35% меньше урона."><img src="assets/JadoKeystone11.webp" alt="Нерасказанные истории"></button>
           </div>
           <p class="master-unlock"><strong>Где взять 4 очка.</strong> Начни со Скрытого убежища. На связанной карте активируй Сосуд Эстазунти. Затем пройди в любом порядке Нефритовые острова, Священный водоём и Заброшенное поместье. Для аномалий ориентируйся на Т6 и выше. После каждой новой аномалии поговори с Джадо.</p>
-          <p class="links"><a href="#farm-anomalies">Как снять преграды</a><a href="#atlas-plan">Ключи и боссы</a><a href="https://poe2db.tw/ru/Jados_Spycraft">Задания и бонусы Джадо</a></p>
+          <p class="links"><a href="#atlas-plan">Ключи и боссы</a><a href="https://poe2db.tw/ru/Jados_Spycraft">Задания и бонусы Джадо</a></p>
         </article>
         <article id="doryani" hidden data-title="Наука Дориани" data-terms="наука дориани дориан дорияни науку возрождения крестик doryani science stitch the flesh evolutionary pressure">
           <div class="master-plans" role="group" aria-label="Цель исследований Дориани">
@@ -443,9 +344,27 @@
             <button data-effect="С шансом 20% босс карты охраняет терраформер Предтеч. С его помощью можно изменить биом ближайших карт."><img src="assets/DoryaniKeystone11.webp" alt="Остатки величия"></button>
           </div>
           <p class="master-unlock"><strong>Где взять 4 очка.</strong> Очисти три Средоточия Порчи. После босса уничтожай источник Порчи и возвращайся к Дориани. На отмеченной очищенной карте найди кристалл Замурованной ярости, победи её и поговори с Дориани.</p>
-          <p class="links"><a href="#farm-citadels">Цитадели</a><a href="#launch">Подготовка Т15</a><a href="https://poe2db.tw/ru/Doryanis_Science">Задания и бонусы Дориани</a></p>
+          <p class="links"><a href="#atlas-plan">Ключи и боссы</a><a href="#stone-help">Гнёзда и возрождения</a><a href="https://poe2db.tw/ru/Doryanis_Science">Задания и бонусы Дориани</a></p>
         </article>
         <p class="fine">Выбранная цель сохраняется отдельно для каждого мастера в этом браузере. <a href="https://poe2db.tw/ru/Atlas_Masters">Значки и свойства на PoE2DB</a> · <a href="https://mobalytics.gg/poe-2/guides/atlas-tree-ascendancy">Расположение ячеек</a> · <a href="https://conquestcapped.com/guides/path-of-exile-2/atlas-masters/">Задания мастеров</a>.</p>
+      </article>
+      <article id="atlas-plan" class="topic" data-terms="пассивки Т15 дориани очки мастера атлас боссы цитадель арбитр залы патриарх матриарх">
+        <h2>Атлас, ключи и боссы</h2>
+        <div class="topic-pair">
+          <div>
+            <h3>Сначала удержи запас Т15</h3>
+            <p>Отложи два простых Т15 для Залов и ещё три для фарма. Для прохода между целями трать Т13–Т14. Если запас убывает, ставь Т14 на карты с могучим боссом и добивай последнего редкого монстра. Три лишних Т14 одинаковой редкости можно перековать в Т15.</p>
+            <p><strong>Мастера Атласа.</strong> На первых Т15 возьми «Сшивание плоти». Для поиска цитаделей выбери у <a href="#doryani">Дориани</a> «Голову змеи». Для Бездны возьми <a href="#hilda">Хильду</a>, для лишнего уникального предмета с могучего босса — <a href="#jado">Джадо</a>.</p>
+            <p><strong>Основное дерево.</strong> Закрой первые 15 по схеме. Если редкие монстры умирают быстро, бери 16–18 ради размера групп и ключей. На 19–24 иди к алтарям и улучшению плиток. На 25–30 усиливай города. Дальше до 75 очков проходи отмеченные карты крепостей. Если ты владелец области, за каждую победу над Арбитром получишь <a href="#points">ещё 3 очка</a>.</p>
+            <p class="links"><a href="#atlas">Первые 15</a><a href="#node-16">Очки 16–30</a><a href="#gates">Закрытые узлы</a></p>
+          </div>
+          <div class="checklist">
+            <label><input type="checkbox" value="t15-ash"><span><strong>Горящий монолит</strong>Если Арбитр пепла ещё жив, продолжай «Наследие Предтеч». Пройди оба зала загадок через Восточные и Западные ворота. В первом задании один фрагмент уже в воротах Монолита.</span></label>
+            <label><input type="checkbox" value="t15-father"><span><strong>Залы патриарха</strong>Возьми простой Т15. Победи Фикса, активируй древнюю диковинку и подбери Искру Истока.</span></label>
+            <label><input type="checkbox" value="t15-mother"><span><strong>Залы матриарха</strong>Возьми второй простой Т15. Победи Файю, активируй диковинку и забери Колыбель Истока. Залы можно пройти и в обратном порядке.</span></label>
+            <label><input type="checkbox" value="t15-origin"><span><strong>Башня Истока</strong>Помести обе части в реактор Предтеч и продолжай задание до Божественного Арбитра. На первую попытку отключи «Голову змеи», если она выбрана у Дориани.</span></label>
+          </div>
+        </div>
       </article>
       <details id="gates" data-terms="открыть ворота блокировка уровень области горящий монолит">
         <summary>Почему узел закрыт или не работает</summary>
@@ -469,7 +388,18 @@
         </ul>
         <p>После 15-го очка <a href="#node-16">открой шаги 16–18</a>. Если редкие монстры слишком опасны, начни с <a href="#node-19">алтарей на шаге 19</a>. Если ключей не хватает, в приоритете <a href="#atlas-plan">карты с могучими боссами</a>.</p>
       </details>
-      <p class="links"><a href="https://poe2db.tw/ru/Atlas_passive_skill">Свойства узлов</a><a href="https://poe2db.tw/us/Version_1.0.0">Что изменилось в 1.0</a><a href="#farm-plan">Выбрать способ фарма</a></p>
+      <details id="stones" data-terms="откровенный дар утробы собрать Камень Разлома осколки Дерево зарождения">
+        <summary>Что делать с осколками и другими дарами</summary>
+        <p>Из 300 осколков получается «Откровенный дар утробы». Помести его в нижнюю центральную утробу Дерева зарождения. У неё нет пассивных умений. Потрать кровь, чтобы вырастить Камень Разлома. Сначала сравни его цену с ценой осколков и реши, сколько крови готов оставить на катализаторы.</p>
+        <p>Сначала качай валютную утробу. У остальных свои очки, общий расход — кровь улья. При избытке крови попробуй кольца, затем амулеты или пояса. При дефиците оставь другие дары на потом.</p>
+        <p class="links"><a href="#atlas-genesis">Валюта</a><a href="#atlas-rings">Кольца</a><a href="#atlas-amulets">Амулеты</a><a href="#atlas-belts">Пояса</a><a href="https://poe2db.tw/ru/Wombgifts">Все дары</a></p>
+      </details>
+      <details id="freshness" data-terms="актуальность обновлено обновления патчи версия хотфикс новости 1.0.0b hotfix 2">
+        <summary>Что изменилось к 15 декабря 2026 года</summary>
+        <p><strong>1.0.0b и Hotfix 2.</strong> За повторные победы над <a href="#points">Арбитрами</a> снова дают очки. Для <a href="#castle-quests">осад</a> исправили пропажу ключа при уничтожении трупа.</p>
+        <p class="links"><a href="https://pathofexile2.com/community/post/8442">Патч 1.0.0b</a><a href="https://pathofexile2.com/community/post/8957">Hotfix 1</a><a href="https://pathofexile2.com/community/post/9380">Hotfix 2</a><a href="https://poe2db.tw/us/Version_1.0.0B">Сводка PoE2DB</a></p>
+      </details>
+      <p class="links"><a href="https://poe2db.tw/ru/Atlas_passive_skill">Свойства узлов</a><a href="https://poe2db.tw/us/Version_1.0.0">Что изменилось в 1.0</a><a href="#farm-plan">Подготовить Бездну</a></p>
     </section>
 
     <section id="castle" class="wrap chapter" aria-label="Речная крепость Эзомитов">
@@ -506,7 +436,6 @@
         <h2>Походы Варрика</h2>
         <p>Начинай, как только хватает силы армии и припасов. Строить дальше можно между боями. Три сюжетных замка проходи в любом порядке. Уже после первого замка проверь <a href="#castle-command">список командиров</a>. <a href="#castle-loot">Нет награды или портала?</a></p>
         <div id="castle-missions"></div>
-        <p class="links"><a href="#flasks">Севира · цены печаток и «Колыбели крови»</a></p>
       </article>
       <article class="topic" id="castle-loot" data-terms="осада награды нет лута портала обратно не выпал ключ пусто сундук выход сокровищница">
         <h2>После осады нет ключа или портала</h2>
@@ -525,7 +454,7 @@
           <div><h3>Поход по Атласу</h3><p>Выбери свободного командира и ближайшую карту. Дай запасные войска и простой путевой камень. Посмотри на потери после первой карты и забери добычу по значку на пройденном узле.</p></div>
           <div><h3>Оборона замка</h3><p>Открой свой замок на карте фракций. Выбери свободного командира и проверь расход припасов. Если игра просит путевой камень, вернись из меню похода в карточку замка.</p></div>
         </div>
-        <p class="links"><a href="#farm-conquest">Фарм на осадах</a><a href="https://poe2db.tw/ru/Conquerors_of_Wraeclast_league">Войска и портреты</a><a href="https://raiddex.com/en/path-of-exile-2/league">Условия построек</a><a href="https://poe2db.tw/ru/The_Sovereign_of_Silas">Журнал задания</a><a href="https://www.poe-vault.com/poe2/guides/conquerors-of-wraeclast">Походы</a><a href="https://etalongame.com/path-of-exile-2-castle-commanders/">Оборона</a></p>
+        <p class="links"><a href="https://poe2db.tw/ru/Conquerors_of_Wraeclast_league">Войска и портреты</a><a href="https://raiddex.com/en/path-of-exile-2/league">Условия построек</a><a href="https://poe2db.tw/ru/The_Sovereign_of_Silas">Журнал задания</a><a href="https://www.poe-vault.com/poe2/guides/conquerors-of-wraeclast">Походы</a><a href="https://etalongame.com/path-of-exile-2-castle-commanders/">Оборона</a></p>
       </article>
     </section>
 
@@ -533,7 +462,7 @@
       <div class="wrap">
           <div class="searchbox">
             <svg aria-hidden="true"><use href="#search"/></svg>
-            <input type="search" id="query" placeholder="Фильтр по предметам и статам…" aria-label="Поиск по предметам и свойствам" autocomplete="off" maxlength="100" spellcheck="false">
+            <input type="search" id="query" placeholder="Например, сапоги или скорость передвижения…" aria-label="Поиск по предметам и свойствам" autocomplete="off" maxlength="100" spellcheck="false">
             <button type="button" id="clear" aria-label="Очистить поиск" hidden><svg aria-hidden="true"><use href="#close"/></svg></button>
           </div>
         <div class="filters" role="group" aria-label="Фильтры предметов">
@@ -545,12 +474,39 @@
           <button id="favorites" aria-pressed="false"><svg aria-hidden="true"><use href="#mark"/></svg>Избранное<span id="count"></span></button>
         </div>
         <p class="sr" id="status" role="status"></p>
+        <div class="item-mode">
+          <p id="mode-note" aria-live="polite">Числа даны для примера. Открой карточку, чтобы увидеть пояснение к каждой строке.</p>
+          <div class="switcher" role="group" aria-label="Подписи свойств">
+            <button value="game" aria-pressed="true">Как в игре</button>
+            <button value="notes" aria-pressed="false">Простыми словами</button>
+          </div>
+        </div>
         <div class="cards" id="cards"></div>
         <div id="empty" hidden>
           <h2></h2><p></p>
           <button id="reset" class="gold-button">Показать все вещи</button>
         </div>
-        <p class="hint">Числа помогают отобрать дроп для оценки. Один сильный редкий мод или хорошая база тоже заслуживают проверки.</p>
+        <p class="hint">Названия, значки и формулировки свойств взяты из русской базы PoE2DB. В примерах показана часть возможных свойств. Ссылка на источник есть в каждой карточке.</p>
+        <details id="sekhemas" data-terms="испытание сехем секем сундук сундуки сундуков какие открывать тайники тайников награды сокровищница ключи золотые серебряные бронзовые зарок sekhemas royal cache time lost arcanist">
+          <summary>Испытание Сехем · какие тайники открывать</summary>
+          <p>Обойди весь зал до траты золотых ключей. Сначала ищи редкие самоцветы. Среди тайников одного вида и цвета выбирай по порядку <strong>превосходный → добротный → обычный</strong>.</p>
+          <div id="cache-keys" role="group" aria-label="Какие ключи остались" hidden>
+            <button type="button" value="all" aria-pressed="true">Все ключи</button>
+            <button type="button" value="gold" aria-pressed="false">Золото</button>
+            <button type="button" value="silver" aria-pressed="false">Серебро</button>
+            <button type="button" value="bronze" aria-pressed="false">Бронза</button>
+          </div>
+          <ol id="cache-list" aria-label="Тайники по приоритету для продажи">
+            <li data-keys="gold"><div><strong>Большой переливчатый тайник</strong>Один случайный уникальный самоцвет «Великий образ». Может появиться после Зарока на четвёртом этаже.</div><small>Золото</small></li>
+            <li data-keys="gold"><div><strong>Золотой тайник с утерянными драгоценностями</strong>Утерянные самоцветы. Проверь свойства каждого перед продажей.</div><small>Золото</small></li>
+            <li data-keys="gold silver"><div><strong>Царский тайник</strong>Рубины, сапфиры и изумруды для дерева пассивных умений. Хороший выбор, если готов оценивать самоцветы.</div><small>Золото · Серебро</small></li>
+            <li data-keys="gold silver"><div><strong>Тайник колдуна</strong>Валюта. Если хочешь сразу получить сферы и не тратить время на оценку, выбирай его перед царским.</div><small>Золото · Серебро</small></li>
+            <li data-keys="gold silver bronze"><div><strong>Тайник с реликвиями</strong>Для следующих забегов ищи сопротивление урону по чести и свойства на дополнительные ключи.</div><small>Все три цвета</small></li>
+            <li data-keys="gold silver bronze"><div><strong>Загадочный тайник</strong>Случайная добыча. Могут попасться ещё ключи, поэтому при избытке бронзовых начни с него.</div><small>Все три цвета</small></li>
+          </ol>
+          <p><strong>Колдун даёт валюту, волшебник — экипировку для магов.</strong> Тайник картографа оставь на случай нехватки путевых камней. Стяжатель даёт золото. Доспехи и другие вещи открывай на оставшиеся ключи.</p>
+          <p class="links"><a href="#item-jewel">Оценить самоцветы</a><a href="https://poe2db.tw/ru/Strongbox">Названия в игре</a><a href="https://poe2db.tw/ru/Grand_Spectrum">Великий образ</a><a href="https://conquestcapped.com/guides/path-of-exile-2/sekhemas-rewards-farming/">Содержимое тайников</a></p>
+        </details>
       </div>
     </section>
   </main>
@@ -584,10 +540,10 @@
   <template id="calculator">
     <fieldset>
       <legend>Физический урон в секунду</legend>
-      <p>Введи урон и атаки в секунду с самого оружия.</p>
+      <p>Замени числа примера на «Физический урон» и «Атак в секунду» из верхней части описания.</p>
       <div class="numbers">
-        <label>От<input inputmode="numeric" value="142" maxlength="6"></label>
-        <label>До<input inputmode="numeric" value="255" maxlength="6"></label>
+        <label>От<input inputmode="decimal" maxlength="6"></label>
+        <label>До<input inputmode="decimal" maxlength="6"></label>
         <label>Атак/с<input inputmode="decimal" value="1,15" maxlength="6"></label>
       </div>
       <output aria-live="polite"></output>
