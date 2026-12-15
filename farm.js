@@ -3,7 +3,7 @@
 ;(() => {
   const recommendations = {
     light: 'Для первого босса возьми камень с одним-двумя простыми свойствами. Можно поставить одну плитку. Для квестовых Залов оставь белый камень без усилений.',
-    normal: 'Начни с четырёх безопасных свойств и одной плитки. Если проходишь без смертей, попробуй вторую плитку той же механики. Пятое свойство пока не даёт нового гнезда.',
+    normal: 'Начни с четырёх безопасных свойств на камне и одной плитки. Если проходишь без смертей, попробуй вторую плитку той же механики. Пятое свойство камня не открывает ещё одно гнездо.',
     hard: 'Третье гнездо стоит последнего базового возрождения. Сначала пройди пять карт без смертей. Потом проверь один такой камень на знакомой карте, без дорогих плиток.'
   }
   const buttons = [...document.querySelectorAll('#roll-choice button')]
@@ -54,6 +54,7 @@
   const format = n => n.toLocaleString('ru-RU',{maximumFractionDigits:1})
   const rows = [...compare.querySelectorAll('fieldset')]
   const names = new Map(strategies.map(s => [s.id, s.name]))
+  names.set('map-bosses', 'Боссы Т15')
   const [stored] = read('farm-series')
   const [legacy] = read('farm-runs')
   const hasLegacy = Array.isArray(legacy) && legacy.length === 8 && legacy.some(Boolean)
@@ -126,10 +127,22 @@
   }
   function compareRuns() {
     const [first, second] = rows.map(compute)
+    const chart = $('#earnings')
+    chart.hidden = !first || !second
     let result = 'Для начала сравни по пять похожих Т15. Для Храма, островов и осад засчитывай полный поход.'
     if (first && second) {
       const adjusted = first.stable !== null && second.stable !== null
-      const diff = adjusted ? first.stable - second.stable : first.hourly - second.hourly
+      const amounts = [first, second].map(run => adjusted ? run.stable : run.hourly)
+      const diff = amounts[0] - amounts[1]
+      const max = Math.max(...amounts.map(Math.abs)) || 1
+      const scale = amounts.some(n => n < 0) ? 50 : 100
+      chart.innerHTML = `<h3>Возвышений в час${adjusted ? ' без лучшей находки' : ''}</h3>` +
+        amounts.map((amount,i) => {
+          const width = Math.abs(amount) / max * scale
+          const start = 100 - scale - (amount < 0 ? width : 0)
+          return `<div><span>${names.get(active[i])}</span><b>${format(amount)}</b>
+            <span class="gauge" aria-hidden="true"><i class="${amount < 0 ? 'loss' : ''}" style="width:${width}%;margin-left:${start}%"></i></span></div>`
+        }).join('')
       const base = adjusted ? 'Без лучшей находки каждой серии' : 'По общей выручке за вычетом расходов'
       result = base + (Math.abs(diff) < .05 ? ' доход одинаковый.' :
         ' впереди ' + names.get(active[diff > 0 ? 0 : 1]) + ' на ' + format(Math.abs(diff)) + ' возвыш. в час.')

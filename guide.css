@@ -96,7 +96,7 @@ main>.chapter{margin-top:0;border:0;padding-top:30px}
 .topic ol:not(.steps) li+li{margin-top:7px}
 .topic ol:not(.steps) li::marker{color:var(--gold)}
 .topic-pair p+a{display:inline-block;margin-top:14px}
-#build .topic+.topic{margin-top:34px;padding-top:30px;border-top:1px solid var(--line)}
+#build .topic+.topic,#maps>article+article{margin-top:34px;padding-top:30px;border-top:1px solid var(--line)}
 .skills{margin:20px 0}
 .skills div{display:grid;grid-template-columns:minmax(240px,26%) 1fr;gap:20px;align-items:baseline;padding:14px 4px;border-block-start:1px solid #303639}
 .skills dt{color:var(--ivory);font-weight:500}
