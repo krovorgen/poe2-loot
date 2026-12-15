@@ -15,17 +15,6 @@
 .castle-unit.PictShamanUpgrade{background-image:url(assets/ezomyte-pictshamanupgrade.webp)}
 .castle-unit.PictBow{background-image:url(assets/ezomyte-pictbow.webp)}
 
-@media(min-width:1021px){
-  #resume{grid-template-columns:repeat(4,minmax(0,1fr))}
-  #resume a{padding:16px}
-  #resume span{gap:6px;font-size:15px}
-  #resume small{margin-top:auto}
-}
-@media(min-width:1021px) and (max-width:1230px){
-  .bar nav{font-size:14px;gap:14px}
-  #resume span svg{display:none}
-}
-@media(min-width:761px) and (max-width:1020px){#resume{grid-template-columns:1fr 1fr}}
 body[data-page=castle] .hero:before{
   background:linear-gradient(90deg,#090e0f 6%,#090e0fb0 46%,transparent 80%),url(assets/atlas.webp) center 25%/cover
 }

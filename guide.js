@@ -3,14 +3,10 @@
 ;(() => {
   const pages = {
     home: ['Стрела молнии', 'База знаний по Path of Exile 2'],
-    t15: ['План фарма Т15', 'Снайпер со Стрелой молнии. На открытых картах собирай кости Бездны, на прямых — осколки Симулякра. По дороге загляни в цитадели.', ['farm-plan', 'Где фармить'], ['flasks', 'Флаконы'], ['earn', 'Доход в час'], ['farm', 'Все механики'], ['launch', 'Подготовка']],
-    atlas: ['Прокачка Атласа', $('#intro').textContent, ['points', 'Где брать очки'], ['masters', 'Мастера Атласа'], ['maps', 'От Т10 до Т15']],
-    maps: ['Карты и фарм', 'На Т15 попробуй могучих боссов. Для входа в цитадели достаточно Т15, а запасные камни можно осквернить ради Т16.', ['map-bosses', 'Боссы на Т15'], ['t16', 'Как сделать Т16'], ['sustain', 'Запас камней'], ['farm', 'Сравнение механик']],
+    t15: ['План фарма Т15', 'На открытых картах собирай кости Бездны, на прямых — осколки Симулякра. По дороге загляни в цитадели.', ['farm-plan', 'Где фармить'], ['flasks', 'Флаконы'], ['earn', 'Доход в час'], ['farm', 'Все механики'], ['launch', 'Подготовка']],
+    atlas: ['Прокачка Атласа', $('#intro').textContent, ['points', 'Где брать очки'], ['masters', 'Мастера Атласа'], ['atlas-genesis', 'Дерево зарождения']],
     castle: ['Речная крепость', 'Развитие замка Эзомитов. Начни с бесплатных казарм и лекарей для рыцарей, затем усиливай дальний ряд.', ['castle-build', 'Постройки'], ['castle-army', 'Войска'], ['castle-quests', 'Походы Варрика'], ['castle-command', 'Командиры']],
-    build: ['Снайпер', 'Стрела молнии для зачистки, Громоотвод для боссов. Выбери этап боя, чтобы увидеть, куда целиться.', ['defence', 'Проверить защиту'], ['snapshot', 'План улучшений'], ['gems', 'Связки камней'], ['ascendancy', 'Восхождение']],
-    items: ['Оценка предметов', 'Открой карточку, чтобы увидеть пример вещи, нужные свойства и фильтры для поиска на трейде.', ['mods', 'Как читать статы'], ['sell', 'Как продать']],
-    sell: ['Продажа добычи', 'Сравнивай вещи с похожими сочетаниями свойств. Сначала проверь два самых ценных, потом добавляй остальные.', ['bases', 'Базы для крафта'], ['market', 'Цены']],
-    market: ['Цены в лиге', 'Сверь стоимость расходников и украшений перед продажей. Снимок от 15 декабря 2026 года, 19:22 по Алматы.', ['bones', 'Валюта и кости'], ['catalysts', 'Катализаторы'], ['uniques', 'Украшения'], ['flasks', 'Флаконы']]
+    items: ['Оценка предметов', 'Открой карточку, чтобы увидеть пример вещи, нужные свойства и фильтры для поиска на трейде.', ['item-bow', 'Калькулятор лука'], ['item-unique', 'Уникальные предметы']]
   }
   const sections = [...document.querySelectorAll('main > section')]
   const nav = [...document.querySelectorAll('header nav a')]
@@ -20,39 +16,6 @@
   const inline = $('#home-query')
   const suggestions = $('.suggestions')
   const contents = $('#contents')
-
-  function showTier(tier) {
-    const plans = [
-      ['Начни с Т11', 'На Т9–Т10 разведай путь. Первую Т11 пройди с простыми свойствами. Если босс умирает уверенно, следующую Т11 ставь на карту с могучим боссом ради Т12.'],
-      ['Собери запас Т11 и попробуй Т12', 'Теперь базовый уровень области 75. Можно фармить древние кости в Бездне. Для продвижения трать Т11 на могучих боссов, Т9–Т10 оставь для прохода.'],
-      ['Проверь урон на Т13', 'Потрать Т12 на могучего босса ради Т13. Если зачистка быстрая, а босс затягивается, проверь связку Громоотвода и порядок атак.'],
-      ['Переходи на Т14', 'Оставь несколько Т13 для фарма. Первые Т14 пройди без усиления скорости и урона монстров. Если теряешь опыт, проверь сопротивления и восстановление здоровья.'],
-      ['Первая Т15', 'Возьми знакомую открытую карту и простой камень. Если Т15 мало, ставь Т14 на могучих боссов. Две простые Т15 отложи для Залов, когда они откроются.'],
-      ['Проверь урон по боссу', 'Пройди пять Т15 с <a href="#map-bosses">могучими боссами</a> и пять с Разломом. <a href="#earn">Сравни доход за час</a>. Для первой <a href="#t16">Т16</a> возьми запасной Т15.']
-    ]
-    const [title, tip] = plans[tier-10]
-    const bonus = tier === 10 ? 40 : 55
-    const base = Math.min(tier,14)
-    const stone = n => `<span>${picture(11)}Т${n}</span>`
-    $('#reforge').innerHTML = [stone(base),stone(base),stone(base)].join(' + ') + icon('east') + stone(base+1)
-    $('.tier-plan').innerHTML = `<h3>${title}</h3><p>${tip}</p>
-      <p class="fine">На обычной Т${tier} при <a href="#gates">15 очках по схеме</a> и выполненных заданиях действует +${bonus}% к количеству путевых камней с боссов.</p>`
-    for (const b of document.querySelectorAll('.tier-buttons button')) {
-      b.setAttribute('aria-pressed', Number(b.value) === tier)
-    }
-  }
-  for (let tier=10; tier<=15; tier++) {
-    const btn = document.createElement('button')
-    btn.value = tier
-    btn.innerHTML = `Т${tier} <small>(${tier+64})</small>`
-    btn.onclick = () => {
-      showTier(tier)
-      save('tier', [tier])
-    }
-    $('.tier-buttons').append(btn)
-  }
-  const tier = [...read('tier')][0]
-  showTier(Number.isInteger(tier) && tier >= 10 && tier <= 15 ? tier : 15)
 
   for (const link of document.querySelectorAll('main a[href^="https:"]')) {
     link.target = '_blank'
@@ -93,8 +56,6 @@
       `<a href="#${to}">${text} ${icon(section.contains(document.getElementById(to)) ? 'down' : 'arrow')}</a>`).join('')
     const sideTree = page === 'atlas' && mechanics.show(id)
     if (page === 'atlas' && !sideTree) atlas.showNode(node && Number(id.slice(5)))
-    if (id === 'rotation') $('#rotation .fight-modes button').click()
-    if (id.startsWith('gem-')) handbook.showSupports('5')
     if (target?.closest('details')) target.closest('details').open = true
     if (inMasters) {
       inMasters.scrollIntoView({block:'start'})
@@ -142,9 +103,8 @@
     if (part.id === 'home') continue
     const category = nav.find(a => a.hash === '#' + part.id).textContent
     const [name, intro] = pages[part.id]
-    const more = part.id === 'sell' ? $('#sell .steps').textContent : part.querySelector('.lead')?.textContent
-    add({id:part.id, name, category, text:[intro, more].join(' ')})
-    for (const t of part.querySelectorAll('article[id],details[id],.tables > div')) {
+    add({id:part.id, name, category, text:intro})
+    for (const t of part.querySelectorAll('article[id],details[id]')) {
       add({id:t.id, name:t.dataset.title || t.querySelector('h2,h3,summary').textContent,
         category, text:[t.dataset.terms, t.id === 'masters' ? '' : t.textContent].join(' ')})
     }
@@ -153,10 +113,6 @@
   castle.entries.forEach(add)
   mechanics.entries.forEach(add)
   masters.entries.forEach(add)
-  for (const gem of document.querySelectorAll('#gems dt')) {
-    add({ id:gem.parentNode.id, name:gem.firstChild.textContent, category:'Умения',
-      alias:gem.querySelector('small').textContent, text:gem.nextElementSibling.textContent })
-  }
   for (const {item,text} of index) {
     add({id:'item-' + item.id, name:item.name, category:'Предметы', text})
   }
@@ -166,13 +122,14 @@
     const words = term.split(/\s+/)
     const rank = e => {
       if (e.key === term || e.alias === term || (e.id.startsWith('node-') && 'узл ' + e.id.slice(5) === term)) return 4
-      if (e.key.startsWith(term) || (e.id === 'rotation' && term === 'босс')) return 3
+      if (e.key.startsWith(term)) return 3
       if (e.key.includes(term)) return 2
       return words.some(w => e.key.includes(w)) ? 1 : 0
     }
     const found = term ? catalogue.filter(e => words.every(w => e.body.includes(w)))
       .sort((a,b) => rank(b) - rank(a))
-      : ['t15','farm-plan','masters','flasks','farm','atlas-genesis','earn','snapshot','points','gems','item-ring','item-bow'].map(id => catalogue.find(e => e.id === id))
+      : ['t15','farm-plan','masters','flasks','farm','atlas-genesis','earn','castle','points','sekhemas','item-ring','item-bow']
+        .map(id => catalogue.find(e => e.id === id)).filter(Boolean)
     status.textContent = term ? 'Найдено · ' + found.length : 'Быстрые ссылки'
     list.replaceChildren()
     for (const e of found) {
@@ -185,7 +142,7 @@
       link.append(title, section)
       list.append(link)
     }
-    if (!found.length) list.textContent = 'Попробуй «ключи», «дух» или «кольцо».'
+    if (!found.length) list.textContent = 'Попробуй «Хильда», «замок» или «кольцо».'
     list.scrollTop = 0
   }
   $('#find').onclick = () => {

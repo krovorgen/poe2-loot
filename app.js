@@ -115,16 +115,13 @@ grid.onclick = event => {
 
 function showItem(item) {
   const url = 'https://poe2db.tw/ru/' + item.db + (item.link ? '' : '#ModifiersCalc')
-  const target = item.link
-    ? '<a class="gold-button" href="#market">Снимок цен</a>'
-    : $('#trade').outerHTML.replace('id="trade"', '')
+  const target = $('#trade').outerHTML.replace('id="trade"', '')
   $('#content').innerHTML = `
     <div class="card-top">${art(item.art)}<div><p class="eyebrow">${item.group}</p><h2 id="detail-title">${item.name}</h2></div></div>
     <h3>На что смотреть</h3><p>${item.pick}</p>
     <h3>Пример</h3><p>${item.example}</p>
     <div class="compare"><h3>${item.id === 'currency' ? 'Как обменять' : 'Что задать в поиске'}</h3><p>${item.filters}</p></div>
-    <div class="actions">${target}<a href="${url}" target="_blank" rel="noopener">PoE2DB ${icon('out')}</a>
-      <a href="#bases">Базы для крафта</a></div>`
+    <div class="actions">${target}<a href="${url}" target="_blank" rel="noopener">PoE2DB ${icon('out')}</a></div>`
   if (item.calc) setupCalculator(item.id)
   dialog.showModal()
   dialog.scrollTop = 0

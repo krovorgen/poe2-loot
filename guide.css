@@ -6,7 +6,7 @@ nav{gap:clamp(15px,2.1vw,32px)}
 #find{border:1px solid #393f41;border-radius:6px;gap:10px;padding:0 10px 0 13px;color:#c2c5c3;font-size:14px;height:40px}
 #find kbd{margin-left:16px}
 #find:hover,.finder-row button:hover{color:var(--gold);border-color:#816845}
-body:is([data-page=atlas],[data-page=maps],[data-page=build]) .hero:before{
+body[data-page=atlas] .hero:before{
   background-image:url(assets/atlas.webp);
   background-size:max(900px,min(100%,1380px)) auto;
   background-position:50% 22%;
@@ -22,7 +22,7 @@ main>section{scroll-margin-top:450px}
 main>.chapter{margin-top:0;border:0;padding-top:30px}
 .chapter>h2,.atlas-top h2,.topic h2{font-size:clamp(26px,2.4vw,34px);margin:0;letter-spacing:-.035em}
 .chapter .fine{color:var(--dim);font-size:14px;line-height:1.5}
-:is(.topic,details,.tables>div,.atlas-top){scroll-margin-top:22px}
+:is(.topic,details,.atlas-top){scroll-margin-top:22px}
 .links a[href^="#"]:after{content:' →'}
 .searchbox{width:100%;margin-top:26px;height:48px}
 .filters{padding-block:17px 22px}
@@ -30,13 +30,13 @@ main>.chapter{margin-top:0;border:0;padding-top:30px}
 /* Атлас */
 .atlas-top{gap:24px;margin-bottom:20px}
 #progress{margin-left:auto;color:var(--teal);font-size:14px}
-#stages,.tier-buttons{display:flex;gap:6px}
-#stages button,.tier-buttons button{
+#stages{display:flex;gap:6px}
+#stages button{
   background:#181d1f;border:1px solid #3b4143;border-radius:6px;
   font-size:15px;min-width:76px;padding:8px 14px;color:#cdcfcf;font-weight:500
 }
-#stages button:hover,.tier-buttons button:hover{border-color:#94774d;color:var(--ivory)}
-#stages button[aria-pressed=true],.tier-buttons button[aria-pressed=true]{
+#stages button:hover{border-color:#94774d;color:var(--ivory)}
+#stages button[aria-pressed=true]{
   color:#211909;background:linear-gradient(135deg,#f5d799,#deb16e);border-color:#ecc17e
 }
 .atlas-grid{
@@ -96,18 +96,6 @@ main>.chapter{margin-top:0;border:0;padding-top:30px}
 .topic ol:not(.steps) li+li{margin-top:7px}
 .topic ol:not(.steps) li::marker{color:var(--gold)}
 .topic-pair p+a{display:inline-block;margin-top:14px}
-#build .topic+.topic,#maps>article+article{margin-top:34px;padding-top:30px;border-top:1px solid var(--line)}
-.skills{margin:20px 0}
-.skills div{display:grid;grid-template-columns:minmax(240px,26%) 1fr;gap:20px;align-items:baseline;padding:14px 4px;border-block-start:1px solid #303639}
-.skills dt{color:var(--ivory);font-weight:500}
-.skills small{display:block;color:var(--dim);font-size:13px;font-weight:400}
-.skills dd{margin:0}
-.tier-buttons{gap:10px;margin:20px 0 14px}
-.tier-buttons button{flex:1;padding:12px 4px;font-size:17px}
-.tier-buttons small{opacity:.8;font-size:14px}
-.tier-plan{background:linear-gradient(120deg,#1c2a29,#131d20);border:1px solid #384f4e;border-radius:9px;padding:24px 26px}
-.tier-plan h3{color:var(--teal)}
-.tier-plan p{max-width:920px}
 
 /* Поиск по базе */
 #finder{margin:10dvh auto 0;max-height:80dvh;width:min(620px,94vw);overflow:hidden}
@@ -144,8 +132,7 @@ main>.chapter{margin-top:0;border:0;padding-top:30px}
   .atlas-top{gap:14px;flex-wrap:wrap}
   #stages button{padding:8px 10px;min-width:61px;font-size:14px}
   .topic-pair{grid-template-columns:1fr;gap:12px}
-  .skills div{grid-template-columns:200px 1fr}
-  body:is([data-page=atlas],[data-page=maps],[data-page=build]) .hero:before{background-position:73% 43%}
+  body[data-page=atlas] .hero:before{background-position:73% 43%}
   .hero .wrap{padding-block:25px}
 }
 @media(max-width:710px){
@@ -170,16 +157,11 @@ main>.chapter{margin-top:0;border:0;padding-top:30px}
   #direction{font-size:16px}
   #path small{font-size:13px}
   .topic-pair{margin-top:16px}
-  .tier-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-  .tier-buttons button{font-size:15px;padding-block:10px}
-  .tier-buttons small{font-size:12px}
-  .tier-plan,.topic-pair>*{padding:16px}
-  .skills div{grid-template-columns:1fr;gap:6px;font-size:15px;padding:12px 0}
-  .skills small{display:inline-block;margin-left:10px}
+  .topic-pair>*{padding:16px}
   .searchbox{margin-top:17px}
 }
 @media(max-width:500px){
-  body:is([data-page=atlas],[data-page=maps],[data-page=build]) .hero:before{background-position:80% 44%;background-size:720px auto}
+  body[data-page=atlas] .hero:before{background-position:80% 44%;background-size:720px auto}
   .hero:after{background:linear-gradient(90deg,#090e0fec 0%,#090e0fba 44%,#090e0f14 94%),linear-gradient(0deg,#0d1012de,transparent 68%)}
   .hero p{max-width:85%}
   .bar nav{font-size:clamp(11px,3.18vw,14px);letter-spacing:-.02em}
