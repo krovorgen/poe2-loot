@@ -12,7 +12,7 @@ const handbook = (() => {
   const contents = $('#contents')
   const groups = [
     ['home', 'Главная', 'book', [['launch','Первые три карты'], ['snapshot','План улучшений'], ['defence','Сопротивления'], ['freshness','Что изменилось']]],
-    ['t15', 'Фарм Т15', 'map', [['farm','Способы фарма'], ['tablets','Как улучшить плитку'], ['earn','Доход в час'], ['atlas-plan','Ключи и боссы'], ['sekhemas','Тайники Сехем']]],
+    ['t15', 'Фарм Т15', 'map', [['farm-plan','Где фармить'], ['flasks','Флаконы'], ['farm','Все механики'], ['tablets','Как улучшить плитку'], ['earn','Доход в час'], ['atlas-plan','Ключи и боссы'], ['sekhemas','Тайники Сехем']]],
     ['atlas', 'Атлас', 'compass', [['points','Где брать очки'], ['doryani','Наука Дориани'], ['atlas-genesis','Дерево зарождения']]],
     ['maps', 'Карты', 'map', [['tiers','От Т10 до Т15'], ['map-bosses','Боссы на Т15'], ['t16','Как сделать Т16'], ['sustain','Запас камней'], ['rolls','Свойства камня']]],
     ['castle', 'Замок Эзомитов', 'tower', [['castle-build','Постройки'], ['castle-army','Войска'], ['castle-quests','Походы Варрика'], ['castle-loot','Награда за осаду'], ['castle-command','Командиры']]],
@@ -31,7 +31,7 @@ const handbook = (() => {
   $('.contents-head button').onclick = () => contents.close()
   contents.onclick = e => { if (e.target === contents) contents.close() }
 
-  for (const a of document.querySelectorAll('.tools-list a,.farm-choices a')) {
+  for (const a of document.querySelectorAll('.tools-list a,.farm-choices a,#farm-plan [data-art]')) {
     const {art: cell, item} = a.dataset
     a.insertAdjacentHTML('afterbegin', item ? art(Number(item)) : picture(Number(cell)))
   }
@@ -46,7 +46,7 @@ const handbook = (() => {
 
   const plans = [
     ['launch', 'Первые карты Т15', 'map', [10,12,11]],
-    ['snapshot', 'Улучшения Снайпера', 'shield', [0,7,8,1,6,5,4,9]]
+    ['snapshot', 'Улучшения Снайпера', 'shield', [0,7,2,8,1,6,5,4,9]]
   ].map(([id, title, glyph, images]) => {
     const steps = [...document.querySelectorAll('#' + id + ' .checklist label')].map((label,i) => {
       const input = label.querySelector('input')
@@ -128,7 +128,7 @@ const handbook = (() => {
   const [stored] = read('resists')
   function showDefence() {
     const snapshot = resists.every(field => field.value === field.defaultValue)
-    $('#resist-source').textContent = snapshot ? 'Значения из профиля.' : 'Показаны твои значения.'
+    $('#resist-source').textContent = snapshot ? 'Расчёт по профилю без оберегов.' : 'Показаны твои значения.'
     const gaps = resists.map((field,i) => {
       const target = i === 3 ? 30 : 75
       const value = field.valueAsNumber
@@ -151,7 +151,7 @@ const handbook = (() => {
     tip.innerHTML = missing.length
       ? 'До 75% по стихиям — ' + missing.join(', ') + '. Проверь <a href="#rewards">награды кампании</a> и <a href="#item-ring">кольца</a>.'
       : 'Стихии закрыты. Проверь <a href="#snapshot">следующее улучшение</a> и сравни здоровье на <a href="#item-body">нагрудниках</a>.'
-    if (snapshot) tip.append(' В профиле запас сверх 75% по холоду — 31 пункт, по хаосу — 8.')
+    if (snapshot) tip.append(' В профиле у молнии 96% с оберегом (+25), у хаоса 101% с оберегом (+18). Без них остаётся 71% и 83% до ограничения. Запас холода — 6 пунктов.')
     if (gaps[3]) tip.append(' Для хаоса нижняя граница ориентира — 30%.')
   }
   resists.forEach((field,i) => {

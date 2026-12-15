@@ -139,7 +139,7 @@ body[data-page=build] .hero:after,body[data-page=t15] .hero:after{background:lin
   body[data-page=t15] .hero:after,body[data-page=build] .hero:after{background:linear-gradient(90deg,#0a0e10e8,#0a0e1080 65%,transparent),linear-gradient(0deg,#0c1012,transparent 75%)}
 }
 @media(max-width:560px){
-  .bar .utilities{gap:4px;margin-right:-6px}
+  .bar .utilities{gap:4px}
   .bar .brand{font-size:18px;gap:6px}
   .bar .brand img{width:28px}
   .bar #find,.bar #browse{width:36px}

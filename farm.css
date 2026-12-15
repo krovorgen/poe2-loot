@@ -98,3 +98,21 @@ body[data-page=t15] .hero:before{background-image:url(assets/atlas.webp);backgro
   .instructions{margin:0 8px}
   #compare-runs select{font-size:16px}
 }
+
+#farm-plan h3{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+#farm-plan h3 small{font:500 13px/1.35 Golos,sans-serif;color:var(--teal)}
+#farm-plan .picture{width:46px}
+.take-home{margin:16px 0 0;font-size:15px}
+.take-home div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #ffffff19}
+.take-home dd{margin:0;white-space:nowrap;font-weight:600;color:var(--gold)}
+#flasks .topic-pair{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:1000px){#flasks .topic-pair{grid-template-columns:1fr}}
+.payback{display:flex;align-items:center;gap:12px;margin:14px 0;font-size:14px;color:var(--teal);font-weight:600}
+.payback meter{flex:1;min-width:0;height:14px;background:none;border:0}
+.payback meter::-webkit-meter-bar{background:#333b3f;border:0}
+.payback meter::-webkit-meter-optimum-value{background:var(--teal)}
+.payback meter::-moz-meter-bar{background:var(--teal)}
+@media(max-width:480px){
+  #farm-plan h3 small{width:100%}
+  .take-home{font-size:14px}
+}

@@ -55,6 +55,10 @@
   const rows = [...compare.querySelectorAll('fieldset')]
   const names = new Map(strategies.map(s => [s.id, s.name]))
   names.set('map-bosses', 'Боссы Т15')
+  names.set('sekhemas', 'Испытание Сехем')
+  names.set('simulacrum', 'Симулякр')
+  names.set('olroth', 'Олрот')
+  names.set('sevira', 'Севира')
   const [stored] = read('farm-series')
   const [legacy] = read('farm-runs')
   const hasLegacy = Array.isArray(legacy) && legacy.length === 8 && legacy.some(Boolean)
@@ -77,11 +81,16 @@
     })
     compareRuns()
   }
-  function selectRun(i, id) {
-    if (active[1-i] === id) active[1-i] = active[i]
-    active[i] = id
+  function selectRuns(first, second) {
+    active[0] = first
+    active[1] = second
     loadRows()
     save('farm-series', [{active, series}])
+  }
+  function selectRun(i, id) {
+    if (active[1-i] === id) selectRuns(active[1], active[0])
+    else if (i === 0) selectRuns(id, active[1])
+    else selectRuns(active[0], id)
   }
   rows.forEach((row,i) => {
     const select = row.querySelector('select')
@@ -94,6 +103,9 @@
       compareRuns()
     }
   })
+  for (const link of document.querySelectorAll('[data-pair]')) {
+    link.onclick = () => selectRuns('abyss', link.dataset.pair)
+  }
   for (const link of document.querySelectorAll('[data-compare]')) {
     link.onclick = () => selectRun(0, link.dataset.compare)
   }
