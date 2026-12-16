@@ -2,14 +2,14 @@
 
 // В каждом дереве индекс строки совпадает с номером шага. Ноль — старт.
 // Первая связь ведёт по маршруту, остальные нужны только для ориентира.
-function treeDiagram(id, title, rows, sideNodes, extra) {
+function treeDiagram(id, title, rows) {
   const main = id === 'atlas'
   const avoid = id === 'atlas-genesis'
-  const points = rows.map(([,x,y]) => [x,y]).concat(sideNodes)
+  const points = rows.map(([,x,y]) => [x,y])
   if (avoid) points.push([-66,-1445])
-  const width = main ? 346 : id === 'atlas-rings' ? 280 : 436
-  const height = main ? 540 : 420
-  const radius = i => !i ? 22 : i < rows.length ? 15 : 4
+  const width = main ? 446 : id === 'atlas-rings' ? 280 : 436
+  const height = main ? 558 : 420
+  const radius = i => i ? 15 : 22
   const coords = points.map(() => [])
   for (const [axis,span] of [width,height].entries()) {
     const values = points.map(p => p[axis])
@@ -18,6 +18,12 @@ function treeDiagram(id, title, rows, sideNodes, extra) {
     values.forEach((v,i) => coords[i][axis] = (v-min)*scale)
   }
 
+  // Оставляем просветы между лучами старта и под связями залов загадок.
+  if (main) {
+    for (const i of [4,46]) coords[i][1] += 12
+    for (const i of [1,70]) coords[i][1] -= 7
+    for (const i of [60,67,59,66]) coords[i][1] += 11
+  }
   // В Ритуале узел 15 вплотную примыкает к соседней ветке 10 → 11.
   if (id === 'atlas-ritual') {
     coords[15][0] -= 8
@@ -54,17 +60,12 @@ function treeDiagram(id, title, rows, sideNodes, extra) {
     const arrow = end-radius(a) >= 8 ? `M${end-5} -3.5l5 3.5 -5 3.5` : ''
     edges.push(`<path class="route-edge" data-to="${b}" d="M0 0H${end}${arrow}" transform="translate(${x} ${y}) rotate(${angle})"/>`)
   }
-  for (const path of extra) {
-    for (let i=1; i<path.length; i++) connect(path[i-1],path[i],false)
-  }
   for (const [i,[x,y]] of coords.entries()) {
     const at = `transform="translate(${x} ${y})"`
-    if (i >= rows.length) {
-      if (avoid) {
-        connect(14,i,false)
-        dots.push(`<g class="avoid" ${at}><title>Пропусти «Разросшуюся жадность»</title>
+    if (avoid && i === rows.length) {
+      connect(14,i,false)
+      dots.push(`<g class="avoid" ${at}><title>Пропусти «Разросшуюся жадность»</title>
           <circle r="13"/><path d="M-5 -5L5 5M5 -5L-5 5"/></g>`)
-      } else dots.push(`<circle class="side" ${at} r="4"/>`)
       continue
     }
     const [,,,from,name,effect] = rows[i]
@@ -85,7 +86,7 @@ function treeDiagram(id, title, rows, sideNodes, extra) {
     ${guides.join('')}${edges.join('')}${dots.join('')}</svg>`
 }
 
-function drawTree(root, {id,title,heading,rows,focus,extra=[],sideNodes=[],genesis=false}) {
+function drawTree(root, {id,title,heading,rows,focus,genesis=false}) {
   const main = id === 'atlas'
   const total = rows.length-1
   const skills = rows.slice(1).map(r => r[0])
@@ -106,7 +107,7 @@ function drawTree(root, {id,title,heading,rows,focus,extra=[],sideNodes=[],genes
     </div>
     <div class="atlas-grid">
       <div class="chart">
-        ${treeDiagram(id,title,rows,sideNodes,extra)}
+        ${treeDiagram(id,title,rows)}
         <div class="tree-tip"></div>
       </div>
       <div class="node-panel">

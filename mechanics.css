@@ -84,7 +84,6 @@ body[data-page=atlas] .hero-links{margin-top:7px}
 .route-map .guide-edge{stroke:#405652;stroke-width:1.6}
 .route-map .route-edge{stroke:#dab173;stroke-width:2.5}
 .route-map .route-edge.taken{stroke:#78bdb4}
-.route-map .side{fill:#243937;stroke:#52706c}
 .route-map text{fill:var(--ivory);font:600 17px Golos,sans-serif;pointer-events:none}
 .origin circle{fill:#163735;stroke:var(--teal);stroke-width:2}
 .origin text{fill:#bce9e0;font-size:12px}
@@ -186,4 +185,11 @@ body[data-page=atlas] .hero-links{margin-top:7px}
 }
 @media(max-width:370px){
   .expand-tree{font-size:0;gap:0;padding:9px}
+}
+
+.atlas-jumps{height:auto;flex-wrap:wrap;gap:4px 18px;margin:0 0 14px;font-size:14px}
+.atlas-jumps a{min-height:24px;color:var(--gold)}
+.atlas-jumps a:hover{text-decoration:underline}
+@media(max-width:710px){
+  .atlas-jumps{display:grid;grid-template-columns:auto auto;gap:3px 8px;font-size:clamp(11px,3.35vw,14px)}
 }
