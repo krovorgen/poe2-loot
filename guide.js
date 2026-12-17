@@ -26,7 +26,8 @@
   function showTree(plan) {
     window.scrollTo(0,0)
     const bottom = plan.querySelector('.route-map').getBoundingClientRect().bottom
-    if (bottom <= innerHeight) return
+    // В Дереве зарождения сначала нужны название дара и расположение утробы.
+    if (bottom <= innerHeight || $('.tree-tabs').hidden) return
     const tabs = $('.tree-tabs')
     const room = innerHeight - $('header').offsetHeight
     const anchor = bottom - tabs.getBoundingClientRect().top < room ? tabs : plan
@@ -34,7 +35,8 @@
   }
 
   function navigate() {
-    const id = location.hash.slice(1) || 'home'
+    const hash = location.hash.slice(1) || 'home'
+    const id = hash.replace(/^genesis(?:-\d+|-quantity)?(?=-points$|$)/, 'atlas-genesis')
     const item = items.find(i => 'item-' + i.id === id)
     const node = atlas.entries.find(e => e.id === id)
     const target = item ? $('#items') : node ? $('#atlas-main') : document.getElementById(id)

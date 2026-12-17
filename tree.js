@@ -4,7 +4,7 @@
 // Первая связь ведёт по маршруту, остальные нужны только для ориентира.
 function treeDiagram(id, title, rows) {
   const main = id === 'atlas'
-  const avoid = id === 'atlas-genesis'
+  const avoid = id === 'atlas-genesis' && rows.length > 14
   const points = rows.map(([,x,y]) => [x,y])
   if (avoid) points.push([-66,-1445])
   const width = main ? 446 : id === 'atlas-rings' ? 280 : 436
@@ -86,7 +86,7 @@ function treeDiagram(id, title, rows) {
     ${guides.join('')}${edges.join('')}${dots.join('')}</svg>`
 }
 
-function drawTree(root, {id,title,heading,rows,focus,genesis=false}) {
+function drawTree(root, {id,title,heading,rows,focus,genesis=false,progressKeys={}}) {
   const main = id === 'atlas'
   const total = rows.length-1
   const skills = rows.slice(1).map(r => r[0])
@@ -119,7 +119,7 @@ function drawTree(root, {id,title,heading,rows,focus,genesis=false}) {
       <p class="fine">Нажимай на номера или ставь галочки. Отметки сохранятся в этом браузере.</p>
       <a ${main ? 'id="atlas-external"' : ''} href="${mechanics.treeLink(skills,genesis)}" target="_blank" rel="noopener">Узлы 1–${total} на PoE2DB ${icon('out')}</a>
     </div>
-    ${id === 'atlas-genesis' ? '<p class="tree-note">Пропусти узел с красным крестиком. «Разросшаяся жадность» превратит все предметы в золото.</p>' : ''}`
+    ${id === 'atlas-genesis' && total >= 14 ? '<p class="tree-note">Пропусти узел с красным крестиком. «Разросшаяся жадность» превратит все предметы в золото.</p>' : ''}`
 
   const chart = root.querySelector('.chart')
   const map = chart.querySelector('svg')
@@ -131,7 +131,7 @@ function drawTree(root, {id,title,heading,rows,focus,genesis=false}) {
     const box = label.querySelector('input')
     const dot = map.querySelector(`[data-step="${box.value}"]`)
     const edge = map.querySelector(`[data-to="${box.value}"]`)
-    box.checked = stored.has(box.value)
+    box.checked = stored.has(progressKeys[box.value] || box.value)
     return {label,box,dot,edge}
   })
   let next, highlighted
@@ -185,8 +185,9 @@ function drawTree(root, {id,title,heading,rows,focus,genesis=false}) {
   }
   path.onchange = e => {
     const box = e.target
-    if (box.checked) stored.add(box.value)
-    else stored.delete(box.value)
+    const key = progressKeys[box.value] || box.value
+    if (box.checked) stored.add(key)
+    else stored.delete(key)
     save(id,stored)
     linked = 0
     refresh(Number(box.value) === next)

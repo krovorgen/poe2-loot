@@ -11,10 +11,10 @@ const mechanics = (() => {
       ref: 'Keepers_of_the_Flame', more: 'Дары утробы', link: 'https://poe2db.tw/ru/Wombgifts'
     },
     genesis: {
-      title: 'Дерево зарождения', heading:'Катализаторы на продажу', terms: 'генезис обильный дар утробы кровь улья катализаторы genesis tree hiveblood',
-      goal: 'Для продажи начни с верхней левой «Утробы для валюты». От первого узла иди дважды вниз-влево, дважды вверх-влево и вверх до «Завершённой обработки».',
-      where: 'У каждой утробы свои очки. Проходи задания Эйлит. В Атласе Разлома возьми «Разнообразный контроль» (+2 каждой утробе) и «Растущее богатство» (+5 валютной). Предел для валюты — 15. Сброс бесплатный.',
-      tip: 'Кровь улья расходуется на выращивание. Вставь «Обильный дар утробы» и сверь расход с запасом. Если нужные узлы тёмные, трать сначала дешёвые дары этого типа. Уровень дара не влияет на открытие узлов. С шестого шага обычные сферы больше не получишь.',
+      title: 'Дерево зарождения', heading:'Катализаторы', terms: 'дерево разлома за кровь улья генезис катализаторы разбойничий свистящий панцирный genesis tree hiveblood lavish wombgift',
+      goal: 'Вставь «Обильный дар утробы» в ячейку для валюты слева вверху. Кровь улья уходит на выращивание. С узлом «Завершённая обработка» на 6-м шаге получишь только катализаторы.',
+      where: 'Задание Эйлит «Хранители Пламени» даёт каждой утробе 8 очков. За вход на карту с ульем получишь 2, за первый улей и крепость — ещё по 1, за Тул и Иш — 2, за Ксешта — 2. Ещё 7 для валюты дают два узла Атласа — «Разнообразный контроль» (+2 всем) и «Растущее богатство» (+5 валюте). Сброс бесплатный.',
+      tip: 'В Монастыре Хранителей открывай тёмные узлы обильными дарами с наименьшим расходом крови. Уровень дара для открытия не важен. Основную партию оставь до шага 6. Кровь общая, очки у каждой утробы свои. Если после валюты осталась кровь, попробуй кольца.',
       ref: 'Lavish_Wombgift', more: 'Как открыть ветки', link: 'https://www.poe2wiki.net/wiki/The_Genesis_Tree'
     },
     rings: {
@@ -76,18 +76,20 @@ const mechanics = (() => {
   }
 
   const panel = $('#league-panel')
+  const saleNode = [43407,-1057,-542,[11],'Отказ от плоти','От узла 11 вверх-влево. Выбери запрет панцирных катализаторов. Исключается один вид.']
   const keys = Object.keys(info)
   const entries = []
   const prefix = key => 'atlas-' + key
   for (const key of keys) {
     const {title,terms,goal,where,tip} = info[key]
     const id = prefix(key)
-    entries.push({id, name:title, category:'Атлас', text:[terms,goal,where,tip].join(' ')})
+    entries.push({id, name:title, category:Object.hasOwn(wombs,key) ? 'Разлом' : 'Атлас', text:[terms,goal,where,tip].join(' ')})
     routes[key].forEach(([, , , , name, hint, requirement],i) => {
       if (!i || entries.some(e => e.category === title && e.name === name)) return
       entries.push({id:id + '-' + i, name, category:title, text:[hint,requirement].filter(Boolean).join(' ')})
     })
   }
+  entries.push({id:'atlas-genesis-15', name:saleNode[4], category:info.genesis.title, text:saleNode[5]})
 
   // Кодировка ссылки PoE2DB версии 6. В ссылку входит весь маршрут.
   function treeLink(ids, genesis) {
@@ -96,6 +98,53 @@ const mechanics = (() => {
     const code = btoa(String.fromCharCode(...data,0,0,0,0)).replaceAll('+','-').replaceAll('/','_')
     const path = genesis ? 'the-genesis-tree' : 'atlas-skill-tree'
     return 'https://poe2db.tw/ru/' + path + '/' + code
+  }
+
+  function currencyPlan(root, options) {
+    const stages = {
+      6: 'От старта вверх, дважды вниз-влево, дважды вверх-влево и вверх. На шаге 5 шанс катализатора — 60%. Шаг 6 исключает обычные сферы.',
+      8: 'Возьми оба узла над «Завершённой обработкой». Каждый даёт ещё 30% шанса получить копию катализатора.',
+      10: 'Вернись к узлу 4. Возьми 9 и 10 подряд, чтобы получить 60% шанса на дополнительный катализатор другого вида.',
+      13: 'От узла 2 возьми три короткие ветки по 30% на копию. На каждой остановись после первого узла.',
+      15: 'На шаге 14 вернись к узлу 1 за шансом на дополнительный предмет. Затем от узла 11 возьми «Отказ от плоти» и исключи панцирные катализаторы.',
+      quantity: 'От узла 1 возьми оба шанса дополнительного предмета по 20%. Вместе с первым узлом получится 60%. Все виды обычных катализаторов остаются доступны.'
+    }
+    const labels = {15:'15 · Продажа', quantity:'15 · Количество'}
+    const marked = read(options.id)
+    const saleKey = String(saleNode[0])
+    const quantity = marked.has('15') && !marked.has(saleKey) && options.focus !== 15
+    const requested = location.hash.match(/^#genesis-(\w+)/)?.[1]
+    root.innerHTML = `<div class="blood-plan">
+        <div role="group" aria-label="Сколько очков вложить в валюту">
+          <strong>Очки</strong>
+          ${Object.keys(stages).map(key => `<button type="button" value="${key}">${labels[key] || key}</button>`).join('')}
+        </div>
+        <p role="status"></p>
+      </div><div class="currency-tree"></div>`
+    const buttons = [...root.querySelectorAll('button')]
+    function select(stage, focus) {
+      const limit = stage === 'quantity' ? 15 : Number(stage)
+      const rows = options.rows.slice(0, limit + 1)
+      const progressKeys = {}
+      // Первые 14 отметок общие. У исходного маршрута на количество остаётся ключ «15».
+      if (stage === '15') {
+        rows[15] = saleNode
+        progressKeys[15] = saleKey
+      }
+      buttons.forEach(b => b.setAttribute('aria-pressed', b.value === stage))
+      $('#to-top').href = '#genesis-' + stage
+      $('.hero-links a').href = '#genesis-' + stage + '-points'
+      root.querySelector('.blood-plan p').textContent = stages[stage]
+      drawTree(root.querySelector('.currency-tree'), {...options, rows, focus, progressKeys})
+    }
+    for (const button of buttons) {
+      button.onclick = () => {
+        history.replaceState(null, '', '#genesis-' + button.value)
+        select(button.value)
+      }
+    }
+    const initial = quantity ? 'quantity' : '15'
+    select(Object.hasOwn(stages,requested) ? requested : initial, options.focus)
   }
 
   function display(key, number) {
@@ -108,11 +157,18 @@ const mechanics = (() => {
       ${Object.entries(wombs).map(([k,name]) => `<a href="#${prefix(k)}" ${k===key ? 'aria-current="page"' : ''}>${name}</a>`).join('')}
       <a href="#stones">Камни Разлома</a>
     </div>` : ''
+    const currency = key === 'genesis'
     panel.innerHTML = wombNav + `<div class="route-plan"></div>
       <div class="topic-pair">
         <article class="topic"><h3>Где взять очки</h3><p>${data.where}${extra}</p></article>
-        <article class="topic"><h3>${key === 'genesis' ? 'Как тратить кровь улья' : 'На что обратить внимание'}</h3><p>${data.tip}</p></article>
+        <article class="topic"><h3>${currency ? 'Как тратить кровь улья' : 'На что обратить внимание'}</h3><p>${data.tip}</p></article>
       </div>
+      ${currency ? `<article class="topic">
+        <h3>Как выбрать последнее очко</h3>
+        <p>18 декабря 2026 года в лиге «Завоеватели Рэкласта» разбойничий катализатор стоил около 52 сфер возвышения, свистящий — 33, панцирный — 2,4. Для продажи я бы исключил панцирный. Остальные виды по-прежнему выпадают случайно.</p>
+        <p>Если цены сблизились, выбери «15 · Количество». Сними «Отказ от плоти» и от узла 1 иди вверх-вправо за ещё одним шансом на предмет.</p>
+        <p class="links"><a href="https://poe2economy.com/economy/conquerors-of-wraeclast/catalysts/" target="_blank" rel="noopener">Цены катализаторов</a><a href="https://poe2db.tw/ru/Forgo_the_Flesh" target="_blank" rel="noopener">Варианты «Отказа от плоти»</a></p>
+      </article>` : ''}
       <p class="links">
         <a href="https://poe2db.tw/ru/${genesis ? 'The_Genesis_Tree' : 'Atlas_passive_skill'}" target="_blank" rel="noopener">Свойства и очки</a>
         <a href="https://poe2db.tw/ru/${data.ref}" target="_blank" rel="noopener">${genesis ? 'Дар утробы' : data.title} на PoE2DB</a>
@@ -120,29 +176,32 @@ const mechanics = (() => {
         <a href="https://poe2db.tw/us/Version_1.0.0" target="_blank" rel="noopener">Изменения в 1.0</a>
       </p>`
 
-    drawTree(panel.querySelector('.route-plan'), {
+    const renderPlan = currency ? currencyPlan : drawTree
+    renderPlan(panel.querySelector('.route-plan'), {
       id, title:data.title, heading:data.heading, rows:routes[key], genesis, focus:number
     })
   }
 
   function show(id) {
     const key = keys.find(k => id === prefix(k) || id.startsWith(prefix(k)+'-'))
-    const activeTab = Object.hasOwn(wombs, key) ? 'breach' : key
+    const genesis = Object.hasOwn(wombs, key)
+    $('.tree-tabs').hidden = genesis
     for (const tab of document.querySelectorAll('.tree-tabs a')) {
-      if (tab.hash === (activeTab ? '#'+prefix(activeTab) : '#atlas')) tab.setAttribute('aria-current','page')
+      if (tab.hash === (key ? '#'+prefix(key) : '#atlas')) tab.setAttribute('aria-current','page')
       else tab.removeAttribute('aria-current')
     }
     panel.hidden = !key
     if (!key) return false
     const {title,goal} = info[key]
     const number = Number(id.slice(prefix(key).length+1)) || 0
-    document.title = title + ' · Атлас · База знаний PoE 2'
+    document.title = title + (genesis ? ' · Разлом' : ' · Атлас') + ' · База знаний PoE 2'
+    if (genesis) $('#to-top').href = '#' + prefix(key)
     $('#title').textContent = title
     $('#intro').textContent = goal
-    const next = key === 'breach' ? '<a href="#atlas-genesis">Дерево зарождения '+icon('arrow')+'</a>'
-      : Object.hasOwn(wombs, key) ? '<a href="#atlas-breach-8">Атлас Разлома '+icon('arrow')+'</a>' : ''
+    const next = key === 'breach' ? '<a href="#genesis">Дерево зарождения '+icon('arrow')+'</a>'
+      : genesis ? '<a href="#atlas-breach">Атлас Разлома '+icon('arrow')+'</a>' : ''
     $('.hero-links').innerHTML = `<a href="#${prefix(key)}-points">Где взять очки ${icon('down')}</a>
-      ${next}<a href="#t15">Бездна на Т15 ${icon('arrow')}</a>`
+      ${next}${genesis ? '' : '<a href="#t15">Бездна на Т15 '+icon('arrow')+'</a>'}`
     display(key,number)
     return true
   }
