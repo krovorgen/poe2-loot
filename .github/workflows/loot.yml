@@ -2,10 +2,10 @@ name: Ежедневный фильтр Т15
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 8 * * *'
+    - cron: '0 11 * * *'
       timezone: 'Asia/Almaty'
     # Recover a delayed or failed morning run. No second price fetch on success.
-    - cron: '25 8 * * *'
+    - cron: '25 11 * * *'
       timezone: 'Asia/Almaty'
 
 concurrency:

@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from datetime import datetime, timezone
+from hashlib import sha256
 from pathlib import Path
 from unittest.mock import patch
 
@@ -60,6 +61,25 @@ class FilterTest(unittest.TestCase):
         second, next_info = build.generate(first.decode(), quote, now)
         self.assertEqual((first, info), (second, next_info))
         self.assertEqual(info["bytes"], len(first))
+
+    def test_daily_retry_requires_verified_build_since_11_almaty(self):
+        now = datetime(2026, 12, 19, 11, 25, tzinfo=build.LOCAL)
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            (folder / build.FILE).write_bytes(b"working")
+            self.assertFalse(build.daily_build_ready(folder, now))
+            for stamp, expected in [
+                ("2026-12-18T08:00:00Z", False),
+                ("2026-12-19T03:00:00Z", False),
+                ("2026-12-19T05:59:59Z", False),
+                ("2026-12-19T06:00:00Z", True),
+                ("2026-12-19T06:14:00Z", True),
+            ]:
+                info = {"updated_at": stamp, "sha256": sha256(b"working").hexdigest()}
+                (folder / build.MANIFEST).write_text(json.dumps(info))
+                self.assertEqual(build.daily_build_ready(folder, now), expected, stamp)
+            (folder / build.FILE).write_bytes(b"damaged")
+            self.assertFalse(build.daily_build_ready(folder, now))
 
     def test_failure_before_writing_preserves_pair(self):
         with tempfile.TemporaryDirectory() as temp:

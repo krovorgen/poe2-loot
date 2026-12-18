@@ -20,6 +20,7 @@ MANIFEST = "latest.json"
 BEGIN = "# BEGIN DAILY PRICES\n"
 END = "# END DAILY PRICES\n"
 LOCAL = ZoneInfo("Asia/Almaty")
+DAILY_HOUR = 11
 VISIBLE = Decimal("0.01")
 ALERT = Decimal("0.10")
 UNIQUE_ALERT = Decimal("0.05")
@@ -194,20 +195,25 @@ def update(folder, snapshot, now):
     print(metadata)
 
 
+def daily_build_ready(folder, now):
+    manifest = folder / MANIFEST
+    if not manifest.exists():
+        return False
+    info = json.loads(manifest.read_bytes())
+    updated = datetime.fromisoformat(info["updated_at"].replace("Z", "+00:00")).astimezone(LOCAL)
+    return (updated.date() == now.astimezone(LOCAL).date() and updated.hour >= DAILY_HOUR
+            and sha256((folder / FILE).read_bytes()).hexdigest() == info["sha256"])
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--snapshot", type=Path, help="Use a previously downloaded local snapshot")
     parser.add_argument("--cache", type=Path, help="Directory for conditional HTTP requests")
     parser.add_argument("--daily", action="store_true", help="Skip if today's data is already live")
     args = parser.parse_args()
-    manifest = FOLDER / MANIFEST
-    if args.daily and manifest.exists():
-        info = json.loads(manifest.read_bytes())
-        updated = datetime.fromisoformat(info["updated_at"]).astimezone(LOCAL)
-        if (updated.date() == datetime.now(LOCAL).date() and updated.hour >= 8
-                and sha256((FOLDER / FILE).read_bytes()).hexdigest() == info["sha256"]):
-            print("The morning update is already in the repository.")
-            return
+    if args.daily and daily_build_ready(FOLDER, datetime.now(LOCAL)):
+        print("The daily update is already in the repository.")
+        return
     with tempfile.TemporaryDirectory() as temp:
         snapshot = args.snapshot or args.cache or Path(temp) / "feed"
         if not args.snapshot:
