@@ -1,15 +1,11 @@
-# T15 Expedition r3 - standalone PoE 2 filter for Conquerors of Wraeclast
+# T15 Expedition - daily PoE 2 filter for Conquerors of Wraeclast
 # Based on NeverSink 6 Uber Plus Strict, default style, 1.0.1a (2026-12-17).
 # Source https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases/tag/1.0.1a
-# Economy reference https://poe.ninja/poe2/economy/conquerorsofwraeclast (2026-12-18).
-# Price check: 2026-12-18, Conquerors of Wraeclast. No live price lookup.
+# Prices https://poe.ninja/poe2/economy/conquerorsofwraeclast
 # All unique bases stay visible. Shared bases can match inexpensive variants.
 # Equipment safeguards use base, tier, sockets and quality. Individual rolls can vary in value.
-# Static snapshot for T15 maps, Grand Expeditions, Abyss, Breach and pinnacle bosses.
-# Custom rules marked 'T15 -'. Includes safeguards for uniques, exceptional gear, gems and stacks.
-# Red star: premium drops. Cyan hexagon: rare farming tablets, regardless of rolls.
-# Hidden: Breach Splinters below 4, Verisium below 30, standard lower waystones.
-# This file does not auto-update.
+# T15 rules cover Grand Expeditions, Abyss, Breach, high-end equipment and bosses.
+# The automated build only replaces the daily section. Preserve the two delimiters.
 #
 # MIT License
 #
@@ -159,6 +155,465 @@
 #===============================================================================================================
 # !! Waypoint c0.start : "Start - Override ALL rules" : "Gold"
 
+# BEGIN DAILY PRICES
+# poe.ninja 2026-12-18T09:54:12Z / 1465 prices
+
+Show # Daily - premium
+	BaseType == "Amanamu's Gaze" "Auric Gold" "Concentrated Liquid Suffering" "Emergent Protection" "Emergent Vigour" "Essence of Hysteria" "Eternal Gold" "Fracturing Orb" "Greater Rune of Alacrity" "Greater Rune of Leadership" "Head of the King" "Idol of Ralakesh" "Idol of Sirrius" "Jiquani's Soul Core of Quaking" "Jiquani's Soul Core of Radiance" "Khatal's Rejuvenation" "Lundara's Gale" "Medved's Felling" "Mórrigan's Insight" "Omen of Abyssal Echoes" "Orb of Extraction" "Perfect Body Rune" "Perfect Charging Rune" "Perfect Desert Rune"
+	SetFontSize 45
+	SetTextColor 255 0 0 255
+	SetBorderColor 255 0 0 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect Red
+	MinimapIcon 0 Red Star
+
+Show # Daily - premium
+	BaseType == "Perfect Glacial Rune" "Perfect Inspiration Rune" "Perfect Resolve Rune" "Perfect Robust Rune" "Perfect Storm Rune" "Perfect Ward Rune" "Potent Liquid Ferocity" "Rabbit Idol" "Sevira's Devotion" "Silas' Hunger" "Soul Core of Azcapa" "Sovereign Iron" "Tzamoto's Soul Core of Ferocity" "Ulaman's Gaze" "Undying Hide" "Zerphi's Infamy"
+	SetFontSize 45
+	SetTextColor 255 0 0 255
+	SetBorderColor 255 0 0 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect Red
+	MinimapIcon 0 Red Star
+
+Show # Daily - premium
+	Rarity Unique
+	BaseType == "Amber Amulet" "Anemic Flask" "Bloodstone Amulet" "Chain Tiara" "Commander Sword" "Diamond" "Gargantuan Mana Flask" "Giant Maul" "Grand Manchettes" "Grand Regalia" "Heartwood Shortbow" "Heavy Belt" "Intricate Crest Shield" "Irradiated Tablet" "Jade Amulet" "Leather Vest" "Maji Platemail" "Morning Star" "Ornate Ringmail" "Prismatic Ring" "Silk Robe" "Silver Charm" "Tribal Mask" "Utility Belt"
+	SetFontSize 45
+	SetTextColor 255 0 0 255
+	SetBorderColor 255 0 0 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect Red
+	MinimapIcon 0 Red Star
+
+Show # Daily - premium
+	Rarity Unique
+	BaseType == "Wide Belt"
+	SetFontSize 45
+	SetTextColor 255 0 0 255
+	SetBorderColor 255 0 0 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect Red
+	MinimapIcon 0 Red Star
+
+Show # Daily - alert
+	GemLevel 14
+	BaseType == "Uncut Spirit Gem"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	GemLevel 16
+	BaseType == "Uncut Spirit Gem"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	GemLevel 8
+	BaseType == "Uncut Spirit Gem"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	GemLevel 9
+	BaseType == "Uncut Spirit Gem"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	Rarity Unique
+	BaseType == "Amethyst Ring" "Composite Bow" "Fur Plate" "Heavy Crown" "Knight Armour" "Mail Belt" "Plate Belt" "Pyrophyte Staff" "Shaman Mantle" "Sombre Gloves" "Transcendent Mana Flask"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	StackSize >= 3
+	BaseType == "Ancient Liquid Despair" "Lesser Essence of Abrasion" "Liquid Paranoia"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	StackSize >= 4
+	BaseType == "Gnawed Jawbone" "Gnawed Rib" "Thaumaturgic Flux (Level 15)"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	StackSize >= 5
+	BaseType == "Liquid Envy"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	StackSize >= 6
+	BaseType == "Ancient Liquid Disgust" "Lesser Essence of Haste" "Lesser Essence of Opulence" "Runic Alloy"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	StackSize >= 7
+	BaseType == "Ancient Liquid Paranoia" "Diluted Liquid Greed" "Expansive Alloy"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	StackSize >= 8
+	BaseType == "Lesser Essence of Grounding"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	StackSize >= 9
+	BaseType == "Glassblower's Bauble" "Lesser Essence of Thawing" "Lesser Essence of the Infinite" "Vaal Orb"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	StackSize >= 11
+	BaseType == "Armourer's Scrap" "Lesser Essence of Command" "Thaumaturgic Flux (Level 18)"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	StackSize >= 12
+	BaseType == "Ancient Diluted Liquid Greed"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	StackSize >= 13
+	BaseType == "Lesser Essence of Ruin"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	StackSize >= 14
+	BaseType == "Ancient Liquid Envy" "Blacksmith's Whetstone" "Diluted Liquid Guilt" "Lesser Essence of Seeking"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	StackSize >= 18
+	BaseType == "Lesser Essence of the Body" "Orb of Alchemy"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	StackSize >= 21
+	BaseType == "Ancient Diluted Liquid Guilt"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	StackSize >= 22
+	BaseType == "Greater Orb of Transmutation" "Lesser Essence of Sorcery" "Omen of the Liege"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	StackSize >= 23
+	BaseType == "Chance Shard"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	StackSize >= 25
+	BaseType == "Artificer's Orb" "Lesser Essence of Enhancement"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	StackSize >= 26
+	BaseType == "Arcanist's Etcher" "Exalted Orb" "Lesser Essence of Alacrity" "Lesser Essence of Battle" "Lesser Essence of Ice" "Lesser Essence of the Mind" "Thaumaturgic Flux (Level 16)" "Transmutation Shard"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	StackSize >= 27
+	BaseType == "Lesser Essence of Insulation"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	StackSize >= 28
+	BaseType == "Regal Orb"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	StackSize >= 32
+	BaseType == "Lesser Essence of Electricity"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	StackSize >= 35
+	BaseType == "Artificer's Shard" "Diluted Liquid Ire" "Greater Orb of Augmentation"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	StackSize >= 37
+	BaseType == "Lesser Essence of Flames" "Vorana's Crest of the Scythe"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - visible
+	BaseType == "Adept Rune" "Ancient Liquid Despair" "Ancient Liquid Disgust" "Ancient Liquid Paranoia" "Ancient Rune of Retaliation" "Ancient Rune of Shattering" "Diluted Liquid Greed" "Expansive Alloy" "Glassblower's Bauble" "Gnawed Jawbone" "Gnawed Rib" "Greater Adept Rune" "Greater Body Rune" "Greater Iron Rune" "Greater Robust Rune" "Inspiration Rune" "Iron Rune" "Lesser Adept Rune" "Lesser Body Rune" "Lesser Essence of Abrasion" "Lesser Essence of Grounding" "Lesser Essence of Haste" "Lesser Essence of Opulence" "Lesser Essence of Thawing"
+	SetFontSize 37
+	SetTextColor 249 192 133 255
+	SetBorderColor 249 192 133 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+
+Show # Daily - visible
+	BaseType == "Lesser Essence of the Infinite" "Lesser Glacial Rune" "Lesser Iron Rune" "Lesser Resolve Rune" "Lesser Robust Rune" "Lesser Storm Rune" "Lesser Ward Rune" "Liquid Envy" "Liquid Paranoia" "Rebirth Rune" "Resolve Rune" "Robust Rune" "Rune of Consistency" "Rune of Reach" "Rune of the Hunt" "Runic Alloy" "Storm Rune" "Thaumaturgic Flux (Level 15)" "Ward Rune" "Warding Rune of Disintegration" "Warding Rune of Salvaging"
+	SetFontSize 37
+	SetTextColor 249 192 133 255
+	SetBorderColor 249 192 133 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+
+Show # Daily - visible
+	GemLevel 5
+	BaseType == "Uncut Skill Gem"
+	SetFontSize 37
+	SetTextColor 249 192 133 255
+	SetBorderColor 249 192 133 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+
+Show # Daily - visible
+	GemLevel 7
+	BaseType == "Uncut Skill Gem"
+	SetFontSize 37
+	SetTextColor 249 192 133 255
+	SetBorderColor 249 192 133 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+
+Show # Daily - visible
+	GemLevel 8
+	BaseType == "Uncut Skill Gem"
+	SetFontSize 37
+	SetTextColor 249 192 133 255
+	SetBorderColor 249 192 133 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+
+Show # Daily - visible
+	StackSize >= 2
+	BaseType == "Ancient Diluted Liquid Greed" "Ancient Liquid Envy" "Armourer's Scrap" "Blacksmith's Whetstone" "Diluted Liquid Guilt" "Lesser Essence of Command" "Lesser Essence of Ruin" "Lesser Essence of Seeking" "Lesser Essence of the Body" "Thaumaturgic Flux (Level 18)"
+	SetFontSize 37
+	SetTextColor 249 192 133 255
+	SetBorderColor 249 192 133 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+
+Show # Daily - visible
+	StackSize >= 3
+	BaseType == "Ancient Diluted Liquid Guilt" "Arcanist's Etcher" "Artificer's Orb" "Chance Shard" "Greater Orb of Transmutation" "Lesser Essence of Alacrity" "Lesser Essence of Battle" "Lesser Essence of Enhancement" "Lesser Essence of Ice" "Lesser Essence of Insulation" "Lesser Essence of Sorcery" "Lesser Essence of the Mind" "Omen of the Liege" "Thaumaturgic Flux (Level 16)" "Transmutation Shard"
+	SetFontSize 37
+	SetTextColor 249 192 133 255
+	SetBorderColor 249 192 133 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+
+Show # Daily - visible
+	StackSize >= 4
+	BaseType == "Artificer's Shard" "Diluted Liquid Ire" "Greater Orb of Augmentation" "Lesser Essence of Electricity" "Lesser Essence of Flames" "Vorana's Crest of the Scythe"
+	SetFontSize 37
+	SetTextColor 249 192 133 255
+	SetBorderColor 249 192 133 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+
+Show # Daily - visible
+	StackSize >= 10
+	BaseType == "Orb of Transmutation"
+	SetFontSize 37
+	SetTextColor 249 192 133 255
+	SetBorderColor 249 192 133 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+
+Show # Daily - visible
+	StackSize >= 11
+	BaseType == "Medved's Crest of the Circle" "Orb of Augmentation"
+	SetFontSize 37
+	SetTextColor 249 192 133 255
+	SetBorderColor 249 192 133 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+
+Show # Daily - visible
+	StackSize >= 13
+	BaseType == "Regal Shard"
+	SetFontSize 37
+	SetTextColor 249 192 133 255
+	SetBorderColor 249 192 133 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+
+Show # Daily - visible
+	StackSize >= 27
+	BaseType == "Lesser Jeweller's Orb"
+	SetFontSize 37
+	SetTextColor 249 192 133 255
+	SetBorderColor 249 192 133 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+
+Show # Daily - visible
+	StackSize >= 215
+	BaseType == "Scroll of Wisdom"
+	SetFontSize 37
+	SetTextColor 249 192 133 255
+	SetBorderColor 249 192 133 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+
+# END DAILY PRICES
+
 Show # T15 - Pinnacle fragments and reliquary keys
 	Class == "Pinnacle Keys" "Vault Keys"
 	SetFontSize 45
@@ -169,8 +624,8 @@ Show # T15 - Pinnacle fragments and reliquary keys
 	PlayEffect Red
 	MinimapIcon 0 Red Star
 
-Show # T15 - Invitations, entry items and premium drops
-	BaseType == "Amanamu's Gaze" "An Audience with the King" "Breachlord Sac" "Concentrated Liquid Suffering" "Emergent Protection" "Emergent Vigour" "Essence of Hysteria" "Fracturing Orb" "Greater Rune of Alacrity" "Greater Rune of Leadership" "Jiquani's Soul Core of Quaking" "Jiquani's Soul Core of Radiance" "Khatal's Rejuvenation" "Kulemak's Invitation" "Lundara's Gale" "Mark of Silas" "Medved's Felling" "Mórrigan's Insight" "Omen of Abyssal Echoes" "Orb of Extraction" "Origin Cradle" "Origin Spark" "Perfect Body Rune" "Perfect Charging Rune" "Perfect Desert Rune" "Perfect Glacial Rune" "Perfect Inspiration Rune" "Perfect Resolve Rune" "Perfect Robust Rune" "Perfect Storm Rune" "Perfect Ward Rune" "Potent Liquid Ferocity" "Raven's Reflection" "Sevira's Devotion" "Silas' Hunger" "Simulacrum" "Soul Core of Azcapa" "Tzamoto's Soul Core of Ferocity" "Ulaman's Gaze" "Zerphi's Infamy"
+Show # T15 - Invitations and entry items
+	BaseType == "An Audience with the King" "Breachlord Sac" "Kulemak's Invitation" "Origin Cradle" "Origin Spark" "Raven's Reflection" "Simulacrum"
 	SetFontSize 45
 	SetTextColor 255 0 0 255
 	SetBorderColor 255 0 0 255
@@ -188,15 +643,6 @@ Show # T15 - Breach rewards and high value runes
 	PlayAlertSound 1 265
 	PlayEffect Red
 	MinimapIcon 0 Red Circle
-
-Show # T15 - Market exceptions, bones and crafting supplies
-	BaseType == "Adept Rune" "Ancient Liquid Despair" "Expansive Alloy" "Gnawed Jawbone" "Gnawed Rib" "Greater Iron Rune" "Iron Rune" "Lesser Body Rune" "Lesser Essence of Abrasion" "Lesser Iron Rune" "Lesser Ward Rune" "Liquid Envy" "Liquid Paranoia" "Rune of Reach" "Runic Alloy" "Thaumaturgic Flux (Level 15)" "Ward Rune" "Warding Rune of Courage" "Warding Rune of Disintegration"
-	SetFontSize 39
-	SetTextColor 246 193 125 255
-	SetBorderColor 246 193 125 195
-	SetBackgroundColor 12 18 25 230
-	DisableDropSound True
-	MinimapIcon 2 Yellow Circle
 
 Show # T15 - Currency in bulk
 	BaseType == "Exalted Orb" "Orb of Alchemy" "Regal Orb" "Vaal Orb"
@@ -216,167 +662,6 @@ Show # T15 - Single currency drops
 	SetTextColor 251 193 132 255
 	SetBorderColor 251 193 132 195
 	SetBackgroundColor 12 18 25 230
-	DisableDropSound True
-
-Show # T15 - Large crafting stacks 5+
-	BaseType == "Ancient Liquid Disgust" "Lesser Essence of Opulence"
-	StackSize >= 5
-	SetFontSize 45
-	SetTextColor 255 255 255 255
-	SetBorderColor 255 255 255 255
-	SetBackgroundColor 178 49 63 255
-	PlayAlertSound 1 265
-	PlayEffect Red
-	MinimapIcon 0 Red Circle
-
-Show # T15 - Large crafting stacks 6+
-	BaseType == "Ancient Liquid Paranoia" "Diluted Liquid Greed" "Lesser Essence of Haste"
-	StackSize >= 6
-	SetFontSize 45
-	SetTextColor 255 255 255 255
-	SetBorderColor 255 255 255 255
-	SetBackgroundColor 178 49 63 255
-	PlayAlertSound 1 265
-	PlayEffect Red
-	MinimapIcon 0 Red Circle
-
-Show # T15 - Large crafting stacks 7+
-	BaseType == "Lesser Essence of Grounding"
-	StackSize >= 7
-	SetFontSize 45
-	SetTextColor 255 255 255 255
-	SetBorderColor 255 255 255 255
-	SetBackgroundColor 178 49 63 255
-	PlayAlertSound 1 265
-	PlayEffect Red
-	MinimapIcon 0 Red Circle
-
-Show # T15 - Large crafting stacks 8+
-	BaseType == "Glassblower's Bauble" "Lesser Essence of the Infinite"
-	StackSize >= 8
-	SetFontSize 45
-	SetTextColor 255 255 255 255
-	SetBorderColor 255 255 255 255
-	SetBackgroundColor 178 49 63 255
-	PlayAlertSound 1 265
-	PlayEffect Red
-	MinimapIcon 0 Red Circle
-
-Show # T15 - Large crafting stacks 9+
-	BaseType == "Lesser Essence of Thawing"
-	StackSize >= 9
-	SetFontSize 45
-	SetTextColor 255 255 255 255
-	SetBorderColor 255 255 255 255
-	SetBackgroundColor 178 49 63 255
-	PlayAlertSound 1 265
-	PlayEffect Red
-	MinimapIcon 0 Red Circle
-
-Show # T15 - Large crafting stacks 10+
-	BaseType == "Armourer's Scrap"
-	StackSize >= 10
-	SetFontSize 45
-	SetTextColor 255 255 255 255
-	SetBorderColor 255 255 255 255
-	SetBackgroundColor 178 49 63 255
-	PlayAlertSound 1 265
-	PlayEffect Red
-	MinimapIcon 0 Red Circle
-
-Show # T15 - Large crafting stacks 11+
-	BaseType == "Thaumaturgic Flux (Level 18)"
-	StackSize >= 11
-	SetFontSize 45
-	SetTextColor 255 255 255 255
-	SetBorderColor 255 255 255 255
-	SetBackgroundColor 178 49 63 255
-	PlayAlertSound 1 265
-	PlayEffect Red
-	MinimapIcon 0 Red Circle
-
-Show # T15 - Large crafting stacks 14+
-	BaseType == "Blacksmith's Whetstone"
-	StackSize >= 14
-	SetFontSize 45
-	SetTextColor 255 255 255 255
-	SetBorderColor 255 255 255 255
-	SetBackgroundColor 178 49 63 255
-	PlayAlertSound 1 265
-	PlayEffect Red
-	MinimapIcon 0 Red Circle
-
-Show # T15 - Large crafting stacks 22+
-	BaseType == "Greater Orb of Transmutation"
-	StackSize >= 22
-	SetFontSize 45
-	SetTextColor 255 255 255 255
-	SetBorderColor 255 255 255 255
-	SetBackgroundColor 178 49 63 255
-	PlayAlertSound 1 265
-	PlayEffect Red
-	MinimapIcon 0 Red Circle
-
-Show # T15 - Additional currency and augments 1+
-	BaseType == "Ancient Liquid Disgust" "Ancient Liquid Paranoia" "Ancient Rune of Retaliation" "Ancient Rune of Shattering" "Diluted Liquid Greed" "Glassblower's Bauble" "Greater Adept Rune" "Greater Body Rune" "Greater Robust Rune" "Inspiration Rune" "Lesser Adept Rune" "Lesser Essence of Grounding" "Lesser Essence of Haste" "Lesser Essence of Opulence" "Lesser Essence of Thawing" "Lesser Essence of the Infinite" "Lesser Glacial Rune" "Lesser Resolve Rune" "Lesser Robust Rune" "Lesser Storm Rune" "Rebirth Rune" "Resolve Rune" "Robust Rune" "Rune of Consistency" "Rune of the Hunt" "Storm Rune" "Warding Rune of Salvaging"
-	SetFontSize 37
-	SetTextColor 249 192 133 255
-	SetBorderColor 249 192 133 186
-	SetBackgroundColor 14 18 23 228
-	DisableDropSound True
-
-Show # T15 - Additional currency and augments 2+
-	BaseType == "Ancient Diluted Liquid Greed" "Ancient Diluted Liquid Guilt" "Ancient Liquid Envy" "Arcanist's Etcher" "Armourer's Scrap" "Artificer's Orb" "Blacksmith's Whetstone" "Chance Shard" "Diluted Liquid Guilt" "Greater Orb of Transmutation" "Lesser Essence of Alacrity" "Lesser Essence of Battle" "Lesser Essence of Command" "Lesser Essence of Enhancement" "Lesser Essence of Flames" "Lesser Essence of Ice" "Lesser Essence of Insulation" "Lesser Essence of Ruin" "Lesser Essence of Seeking" "Lesser Essence of Sorcery" "Lesser Essence of the Body" "Omen of the Liege" "Thaumaturgic Flux (Level 16)" "Thaumaturgic Flux (Level 18)" "Transmutation Shard"
-	StackSize >= 2
-	SetFontSize 37
-	SetTextColor 249 192 133 255
-	SetBorderColor 249 192 133 186
-	SetBackgroundColor 14 18 23 228
-	DisableDropSound True
-
-Show # T15 - Additional currency and augments 3+
-	BaseType == "Artificer's Shard" "Diluted Liquid Ire" "Greater Orb of Augmentation" "Lesser Essence of Electricity" "Vorana's Crest of the Scythe"
-	StackSize >= 3
-	SetFontSize 37
-	SetTextColor 249 192 133 255
-	SetBorderColor 249 192 133 186
-	SetBackgroundColor 14 18 23 228
-	DisableDropSound True
-
-Show # T15 - Additional currency and augments 4+
-	BaseType == "Lesser Essence of the Mind"
-	StackSize >= 4
-	SetFontSize 37
-	SetTextColor 249 192 133 255
-	SetBorderColor 249 192 133 186
-	SetBackgroundColor 14 18 23 228
-	DisableDropSound True
-
-Show # T15 - Additional currency and augments 8+
-	BaseType == "Medved's Crest of the Circle"
-	StackSize >= 8
-	SetFontSize 37
-	SetTextColor 249 192 133 255
-	SetBorderColor 249 192 133 186
-	SetBackgroundColor 14 18 23 228
-	DisableDropSound True
-
-Show # T15 - Additional currency and augments 9+
-	BaseType == "Orb of Transmutation"
-	StackSize >= 9
-	SetFontSize 37
-	SetTextColor 249 192 133 255
-	SetBorderColor 249 192 133 186
-	SetBackgroundColor 14 18 23 228
-	DisableDropSound True
-
-Show # T15 - Additional currency and augments 10+
-	BaseType == "Lesser Jeweller's Orb" "Orb of Augmentation" "Regal Shard" "Scroll of Wisdom"
-	StackSize >= 10
-	SetFontSize 37
-	SetTextColor 249 192 133 255
-	SetBorderColor 249 192 133 186
-	SetBackgroundColor 14 18 23 228
 	DisableDropSound True
 
 Show # %D7 $type->gold $tier->stack3 !gold_pilehuge
@@ -3262,30 +3547,6 @@ Show # %H6 $type->gems->uncut $tier->skill19 !typebased_gems1
 
 # Spirit Gem Progression
 
-Show # T15 - Selected spirit gem levels
-	BaseType "Uncut Spirit Gem"
-	GemLevel >= 8
-	GemLevel <= 9
-	SetFontSize 45
-	SetTextColor 255 255 255 255
-	SetBorderColor 255 255 255 255
-	SetBackgroundColor 178 49 63 255
-	PlayAlertSound 1 265
-	PlayEffect Red
-	MinimapIcon 0 Red Circle
-
-Show # T15 - Valued spirit gems
-	BaseType "Uncut Spirit Gem"
-	GemLevel >= 14
-	GemLevel <= 16
-	SetFontSize 45
-	SetTextColor 255 255 255 255
-	SetBorderColor 255 255 255 255
-	SetBackgroundColor 178 49 63 255
-	PlayAlertSound 1 265
-	PlayEffect Red
-	MinimapIcon 0 Red Circle
-
 Show # T15 - Remaining uncut spirit gems
 	BaseType "Uncut Spirit Gem"
 	SetFontSize 40
@@ -3298,15 +3559,6 @@ Show # T15 - Upper support gem levels
 	BaseType "Uncut Support Gem"
 	GemLevel >= 3
 	SetFontSize 38
-	SetTextColor 145 221 233 255
-	SetBorderColor 145 221 233 186
-	SetBackgroundColor 14 18 23 228
-	DisableDropSound True
-
-Show # T15 - Valued lower skill gem levels
-	BaseType "Uncut Skill Gem"
-	GemLevel <= 11
-	SetFontSize 37
 	SetTextColor 145 221 233 255
 	SetBorderColor 145 221 233 186
 	SetBackgroundColor 14 18 23 228
@@ -4655,28 +4907,6 @@ Show # T15 - Other unique tablets after high tier uniques
 	PlayAlertSound 1 265
 	PlayEffect Red
 	MinimapIcon 0 Red Circle
-
-Show # T15 - Premium shared unique bases
-	Rarity Unique
-	BaseType == "Leather Vest"
-	SetFontSize 45
-	SetTextColor 255 0 0 255
-	SetBorderColor 255 0 0 255
-	SetBackgroundColor 255 255 255 255
-	PlayAlertSound 6 300
-	PlayEffect Red
-	MinimapIcon 0 Red Star
-
-Show # T15 - Valuable shared unique bases
-	Rarity Unique
-	BaseType == "Amethyst Ring" "Composite Bow" "Fur Plate" "Heavy Crown" "Knight Armour" "Mail Belt" "Plate Belt" "Pyrophyte Staff" "Shaman Mantle" "Sombre Gloves" "Transcendent Mana Flask"
-	SetFontSize 44
-	SetTextColor 255 208 136 255
-	SetBorderColor 255 170 61 255
-	SetBackgroundColor 70 25 12 255
-	PlayAlertSound 3 270
-	PlayEffect Orange
-	MinimapIcon 1 Orange Star
 
 Show # T15 - Keep lower tier uniques visible without an alert
 	Rarity Unique

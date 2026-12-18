@@ -1,0 +1,73 @@
+import json
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+from unittest.mock import patch
+
+import build
+from probe import BASE, SOUND, parse, probe
+
+
+class FilterTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.source = (build.FOLDER / build.FILE).read_text(encoding="utf-8")
+        start, end = build.split_base(cls.source)
+        cls.fixed = parse(start + end)
+
+    def reprice(self, *items):
+        quotes = [("sample", obj["BaseType"], price, obj) for price, obj in items]
+        return parse(build.price_rules(quotes, self.fixed)) + self.fixed
+
+    def test_shared_unique_base_can_rise_and_fall(self):
+        vest = dict(BASE, Class="Body Armours", BaseType="Leather Vest", Rarity="Unique")
+        cheap = self.reprice((0.001, vest))
+        expensive = self.reprice((1.2, vest), (0.001, vest))
+        action, fx, _ = probe(vest, cheap)
+        self.assertEqual(action, "Show")
+        self.assertFalse(SOUND.intersection(fx))
+        self.assertEqual(probe(vest, expensive)[1]["MinimapIcon"], "0 Red Star")
+        self.assertNotEqual(probe(dict(vest, Rarity="Rare"), expensive)[1].get("MinimapIcon"), "0 Red Star")
+
+    def test_stack_boundaries_and_price_changes(self):
+        flask = dict(BASE, Class="Stackable Currency", BaseType="Glassblower's Bauble")
+        rules = self.reprice((0.005, flask))
+        self.assertEqual(probe(flask, rules)[0], "Hide")
+        self.assertEqual(probe(dict(flask, StackSize=2), rules)[0], "Show")
+        self.assertTrue(SOUND.intersection(probe(dict(flask, StackSize=20), rules)[1]))
+        self.assertEqual(probe(flask, self.reprice((0.02, flask)))[0], "Show")
+
+    def test_preserve_big_stack_alert(self):
+        item = dict(BASE, Class="Stackable Currency", BaseType="Verisium")
+        rules = self.reprice((0.001, item))
+        self.assertEqual(probe(dict(item, StackSize=10), rules)[0], "Show")
+        self.assertTrue(SOUND.intersection(probe(dict(item, StackSize=150), rules)[1]))
+
+    def test_gem_levels_and_no_untrusted_filter_syntax(self):
+        gem = dict(BASE, BaseType="Uncut Spirit Gem", Class="Uncut Gems", GemLevel=14)
+        rules = self.reprice((0.65, gem))
+        self.assertTrue(SOUND.intersection(probe(gem, rules)[1]))
+        self.assertFalse(SOUND.intersection(probe(dict(gem, GemLevel=13), rules)[1]))
+        bad = dict(gem, BaseType='unknown"\nHide\n')
+        self.assertEqual(self.reprice((10, bad)), self.fixed)
+
+    def test_regeneration_is_idempotent(self):
+        one = dict(BASE, Class="Rings", BaseType="Amethyst Ring", Rarity="Unique")
+        quote = [("UniqueAccessories", "Original Sin", 2.0, one)]
+        now = datetime(2026, 12, 18, 3, tzinfo=timezone.utc)
+        first, info = build.generate(self.source, quote, now)
+        second, next_info = build.generate(first.decode(), quote, now)
+        self.assertEqual((first, info), (second, next_info))
+        self.assertEqual(info["bytes"], len(first))
+
+    def test_failure_before_writing_preserves_pair(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            (folder / build.FILE).write_bytes(b"working")
+            (folder / build.MANIFEST).write_text(json.dumps({"state": "previous"}))
+            with patch("build.market.read_snapshot", return_value={}):
+                with self.assertRaises(ValueError):
+                    build.update(folder, folder, datetime.now(timezone.utc))
+            self.assertEqual((folder / build.FILE).read_bytes(), b"working")
+            self.assertEqual(json.loads((folder / build.MANIFEST).read_bytes()), {"state": "previous"})
