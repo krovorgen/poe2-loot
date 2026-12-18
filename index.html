@@ -4,34 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101315">
-  <meta name="description" content="База знаний по Path of Exile 2. Большие экспедиции и Бездна на Т15, боссы, расчёт дохода, схемы прокачки Атласа и Дориани, развитие замка Эзомитов и оценка предметов.">
+  <meta name="description" content="Фарм на Т15 в Path of Exile 2 для Снайпера со Стрелой молнии. Схемы Атласа и Дориани, Большие экспедиции, Бездна, боссы, редкие плитки на трейде и расчёт дохода.">
   <title>Стрела молнии · База знаний PoE 2</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/ranger.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=2">
-  <link rel="stylesheet" href="guide.css?v=5">
-  <link rel="stylesheet" href="mechanics.css?v=6">
-  <link rel="stylesheet" href="farm.css?v=8">
-  <link rel="stylesheet" href="handbook.css?v=7">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="guide.css?v=6">
+  <link rel="stylesheet" href="mechanics.css?v=7">
+  <link rel="stylesheet" href="farm.css?v=9">
+  <link rel="stylesheet" href="handbook.css?v=8">
   <link rel="stylesheet" href="masters.css?v=3">
-  <link rel="stylesheet" href="castle.css?v=2">
-  <script src="items.js?v=7" defer></script>
-  <script src="app.js?v=5" defer></script>
-  <script src="tree.js?v=6" defer></script>
-  <script src="atlas.js?v=10" defer></script>
-  <script src="routes.js?v=5" defer></script>
-  <script src="mechanics.js?v=9" defer></script>
-  <script src="farm.js?v=9" defer></script>
-  <script src="castle.js?v=3" defer></script>
-  <script src="handbook.js?v=12" defer></script>
+  <script src="app.js?v=6" defer></script>
+  <script src="tree.js?v=7" defer></script>
+  <script src="atlas.js?v=11" defer></script>
+  <script src="routes.js?v=6" defer></script>
+  <script src="mechanics.js?v=10" defer></script>
+  <script src="farm.js?v=10" defer></script>
+  <script src="handbook.js?v=13" defer></script>
   <script src="masters.js?v=3" defer></script>
-  <script src="guide.js?v=19" defer></script>
+  <script src="guide.js?v=20" defer></script>
 </head>
 <body data-page="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
     <symbol id="search" viewBox="0 0 24 24"><circle cx="10.6" cy="10.6" r="7.4"/><path d="m16 16 5 5"/></symbol>
-    <symbol id="mark" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1Z"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
     <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
@@ -42,10 +38,9 @@
     <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m17 7-3.4 6.6L7 17l3.4-6.6L17 7ZM12 1v3m0 16v3M1 12h3m16 0h3"/></symbol>
     <symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8 10-13h-7Z"/></symbol>
     <symbol id="map" viewBox="0 0 24 24"><path d="m2 5 7-2 6 3 7-2v15l-7 2-6-3-7 2Zm7-2v15m6-12v15"/></symbol>
-    <symbol id="shield" viewBox="0 0 24 24"><path d="M3.5 5 12 2l8.5 3v6q0 7-8.5 11-8.5-4-8.5-11Z M12 7v10m-4-6h8"/></symbol>
     <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1Zm0 0v14"/></symbol>
-    <symbol id="tower" viewBox="0 0 24 24"><path d="M4 3h3v3h3V3h4v3h3V3h3v7l-2 2v6l2 3h-6v-4a2 2 0 0 0-4 0v4H4l2-3v-6l-2-2zM4 10h16"/></symbol>
   </svg>
+
   <header>
     <div class="wrap bar">
       <a class="brand" href="#home"><img src="assets/mark.svg" alt="" width="36" height="40">База знаний</a>
@@ -53,8 +48,6 @@
         <a href="#home" aria-current="page">Главная</a>
         <a href="#t15">Фарм Т15</a>
         <a href="#atlas">Атлас</a>
-        <a href="#castle">Замок</a>
-        <a href="#items">Предметы</a>
       </nav>
       <div class="utilities">
         <button id="find" aria-haspopup="dialog" aria-label="Поиск по всей базе" title="Поиск по всей базе (/)"><svg aria-hidden="true"><use href="#search"/></svg></button>
@@ -65,6 +58,8 @@
   </header>
 
   <main>
+    <p class="wrap" id="storage-error" role="alert" hidden>Хранилище недоступно. Отметки сохранятся только до обновления страницы.</p>
+
     <section id="home" aria-label="Главная">
       <div class="cover">
         <div class="wrap">
@@ -74,7 +69,7 @@
           <div class="library-search" role="search">
             <div class="searchbox">
               <svg aria-hidden="true"><use href="#search"/></svg>
-              <input type="search" id="home-query" aria-label="Поиск по всей базе" aria-controls="home-results" placeholder="Найти мастера, предмет или механику…" autocomplete="off" maxlength="90" spellcheck="false">
+              <input type="search" id="home-query" aria-label="Поиск по всей базе" aria-controls="home-results" placeholder="Найти узел, плитку или босса…" autocomplete="off" maxlength="90" spellcheck="false">
               <kbd>/</kbd>
             </div>
             <div class="suggestions" hidden>
@@ -90,42 +85,35 @@
           <button id="all-sections" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#grid"/></svg>Все разделы</button>
         </div>
         <div class="shortcuts">
-          <a href="#t15"><img src="assets/portal.webp" alt=""><span>Фарм на Т15<small>Экспедиция, Бездна и боссы</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
+          <a href="#t15"><img src="assets/portal.webp" alt=""><span>Фарм на Т15<small>Большие экспедиции</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
           <a href="#atlas"><img src="assets/compass.webp" alt=""><span>Атлас<small>Маршрут на 75 очков</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
-          <a href="#castle"><img src="assets/atlas.webp" alt=""><span>Замок Эзомитов<small>Постройки и войска</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
-          <a href="#items"><img src="assets/chest.webp" alt=""><span>Предметы<small>Какие свойства искать</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
+          <a href="#farm-plan"><img src="assets/chest.webp" alt=""><span>Бездна<small>Плитки и Глубины</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
+          <a href="#farm-bosses"><img src="assets/boss.webp" alt=""><span>Боссы<small>Арбитры и Кулемак</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
         </div>
         <div class="shelf-title"><h2>Мой прогресс</h2></div>
         <div id="resume"></div>
-        <div id="bookmarks" hidden>
-          <div class="shelf-title"><h2>Избранные предметы</h2></div>
-          <div class="tools-list"></div>
-        </div>
         <div class="shelf-title"><h2>Под рукой</h2></div>
         <div class="tools-list">
-          <a href="#masters" data-art="11">Дориани</a>
-          <a href="#genesis" data-art="13">Дерево зарождения</a>
-          <a href="#tablets"><img src="assets/abyss/tablet.webp" width="40" height="40" alt="">Плитки Бездны</a>
-          <a href="#item-bow" data-item="bow">Калькулятор лука</a>
+          <a href="#exp-tablets"><img src="assets/TabletGeneric.webp" alt="">Плитки для островов</a>
+          <a href="#tablets"><img src="assets/abyss/tablet.webp" alt="">Плитки Бездны</a>
+          <a href="#masters"><img src="assets/DoryaniKeystone12.webp" alt="">Дориани</a>
+          <a href="#loot-filter"><svg aria-hidden="true"><use href="#down"/></svg>Лут-фильтр Т15</a>
         </div>
       </div>
     </section>
     <div class="hero">
       <div class="wrap">
         <div class="eyebrow">Path of Exile 2 <b><a href="#freshness">1.0.0c</a></b><i></i> Conquerors of Wraeclast</div>
-        <h1 id="title">Прокачка Атласа</h1>
-        <p id="intro">Для фарма на Т15 начни с 25 очков. Усиль монстров, плитки и пустыню, затем добери остальные 50.</p>
-        <div class="hero-links">
-          <a href="#points">Где брать очки <svg aria-hidden="true"><use href="#down"/></svg></a>
-          <a href="#masters">Дориани <svg aria-hidden="true"><use href="#down"/></svg></a>
-        </div>
+        <h1 id="title">Атлас · 75 очков</h1>
+        <p id="intro">Эффективность монстров, усиление трёх плиток и бонусы пустыни для Больших экспедиций.</p>
+        <div class="hero-links"></div>
       </div>
     </div>
     <noscript>Для интерактивной схемы и поиска включи JavaScript. Ниже доступны текстовые главы справочника.</noscript>
 
     <section id="t15" class="wrap chapter" aria-label="Фарм валюты на Т15">
       <nav class="farm-tabs" aria-label="Фарм на Т15">
-        <a href="#t15">Что качать</a>
+        <a href="#t15">План фарма</a>
         <a href="#farm-expedition">Экспедиция</a>
         <a href="#farm-plan">Бездна</a>
         <a href="#farm-bosses">Боссы</a>
@@ -133,78 +121,53 @@
       </nav>
 
       <div data-farm="t15">
-        <article class="topic" id="farm-route" data-terms="план максимальный фарм денег валюты диваны дивины что качать порядок прокачки старт с чего начать">
+        <article class="topic" id="farm-route" data-terms="план максимальный фарм денег валюты диваны дивины что качать порядок прокачки снайпер стрела молнии">
           <div class="farm-overview">
             <div>
-              <h2>Порядок прокачки</h2>
+              <h2>Деревья для Т15</h2>
               <ol class="farm-priorities">
-                <li><a href="#atlas"><img src="assets/compass.webp" alt=""><span><strong>Основной Атлас</strong>Убей обоих Арбитров. Сначала возьми 25 узлов для усиления монстров, плиток и пустыни.</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
-                <li><a href="#castle-quests"><img src="assets/atlas.webp" alt=""><span><strong>Три замка и Севира</strong>Заверши задание и забери награду. Каждый замок твоей фракции даст +1% к редкости предметов на картах.</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
-                <li><a href="#masters"><img src="assets/DoryaniKeystone3.webp" alt=""><span><strong>Дориани · 4 очка</strong>Очисти три Средоточия Порчи и победи Замурованную ярость. Четвёртым возьми «Голову змеи».</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
-                <li><a href="#atlas-expedition"><span class="farm-art islands"></span><span><strong>Экспедиция · 24 очка</strong>Убей четырёх боссов по журналам. Усиль реликты и выбери «Пустыню» для островов.</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
-                <li><a href="#atlas-abyss"><img src="assets/abyss/jaw.webp" alt=""><span><strong>Бездна · 35 очков</strong>На 13-м шаге открой боссов в Глубинах. Сравни заработок с Экспедицией.</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
-                <li><a href="#atlas-breach"><span class="farm-art breach-art"></span><span><strong>Разлом · 32 очка</strong>Возьми обильные дары на шаге 2. Шаги 4 и 6 дадут ещё 7 очков на катализаторы в Дереве зарождения.</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
+                <li><a href="#atlas"><img src="assets/compass.webp" alt=""><span><strong>Основной Атлас · 75 очков</strong>Шаг 8 даёт +25% к эффективности редких монстров, шаг 10 — ещё +25% ко всем монстрам. Шаги 24–25 усиливают пустыню.</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
+                <li><a href="#masters"><img src="assets/DoryaniKeystone12.webp" alt=""><span><strong>Дориани · 4 очка</strong>«Голова змеи» даёт 25% шанса на дополнительный уникальный предмет с верховного босса. Бой без возрождений.</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
+                <li><a href="#atlas-expedition"><span class="farm-art islands"></span><span><strong>Экспедиция · 24 очка</strong>Шаг 6 даёт +1% к количеству предметов за каждое руническое свойство. На шаге 12 выбери «Пустыню».</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
+                <li><a href="#atlas-abyss"><img src="assets/abyss/jaw.webp" alt=""><span><strong>Бездна · 35 очков</strong>Уламан для валюты, «Гнев Бездны» для боссов и «Повелитель Ямы» для усиления монстров за каждый провал.</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
+                <li><a href="#atlas-breach"><span class="farm-art breach-art"></span><span><strong>Разлом · 32 очка</strong>Трать кровь улья на обильные дары. На шаге 15 Дерева зарождения исключи панцирные катализаторы.</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
               </ol>
             </div>
             <aside class="island-start">
               <div class="eyebrow">Основной фарм</div>
               <h3>Большие экспедиции</h3>
-              <p>Открой океан журналом. Выбирай области с тремя и более слухами, чтобы найти больше островов с экспедициями.</p>
+              <p>Ищи области с тремя и более слухами. На островах собирай длинные цепочки реликтов.</p>
               <div class="island-kit">
                 <img src="assets/abyss/t15.webp" alt="">
-                <span><strong>Т15 с 8 свойствами</strong>Три заражённые плитки. На каждой бери +1 свойство карты, эффективность монстров и больше редких монстров.</span>
+                <span><strong>Т15 с 8 свойствами</strong>Три редкие заражённые плитки. На каждой +1 свойство карты, эффективность монстров и количество редких монстров.</span>
               </div>
-              <a href="#farm-expedition" class="gold-button">Как пройти остров <svg aria-hidden="true"><use href="#east"/></svg></a>
-              <p class="links"><a href="#exp-tablets">Купить плитки</a><a href="#loot-filter">Лут-фильтр</a></p>
-              <p class="fine">Учитывай цену камня и зарядов плиток, когда считаешь <a href="#earn">чистый доход в час</a>.</p>
+              <a href="#exp-tablets" class="gold-button">Купить плитки для островов <svg aria-hidden="true"><use href="#east"/></svg></a>
+              <p class="links"><a href="#exp-runes">Порядок взрывов</a><a href="#loot-filter">Лут-фильтр</a><a href="#earn">Доход в час</a></p>
             </aside>
           </div>
-          <p>Начни с первых 10 шагов основного Атласа. На <a href="#node-16">шаге 8</a> выбери +25% к эффективности редких монстров, на <a href="#node-18">шаге 10</a> — +25% к эффективности всех монстров. На шагах 11–21 усиль плитки и возьми <a href="#node-20">+20% к эффективности в травяных областях на шаге 16</a>. Затем добери <a href="#node-26">шаги 22–25</a> для пустыни.</p>
-          <p class="fine">У каждого дерева свои очки. Пропускай уже взятые узлы. Отметки на схемах сохраняются в этом браузере.</p>
-          <p class="links"><a href="#atlas-plan">Ключи и Арбитры</a><a href="#choices">Развилки Атласа</a><a href="#genesis">Катализаторы</a><a href="https://poexile.com/factions/guide/take-a-castle/">Бонус фракции</a></p>
-        </article>
-        <article class="topic" id="farm-build" data-terms="снайпер стрела молнии Вихрь стрел редкость предметов золотое кольцо экипировка 94 уровень">
-          <h2>Что улучшить у Снайпера</h2>
-          <p>Оставь 35% скорости бега на сапогах, «Разветвление» в Стреле молнии и ману за убийство на колчане. В Вихре стрел замени «Прочность I» на <a href="https://poe2db.tw/ru/Durability_II">«Прочность II»</a>. Вихрь выдержит ещё одно попадание.</p>
-          <p>Ищи <a href="#item-ring">золотое кольцо</a> с редкостью предметов и добавленным уроном молнией и холодом к атакам. При замене сапфирового кольца с +4 ко всем характеристикам сохрани этот бонус, если он нужен камням. Проверь сопротивления без оберегов и время зачистки.</p>
         </article>
       </div>
 
       <div data-farm="farm-expedition">
-        <article class="topic" id="farm-expedition" data-title="Большие экспедиции · 24 очка" data-terms="журнал Макору острова великие медведь ворана утред олрот отродье прокачка">
+        <article class="topic" id="farm-expedition" data-title="Большие экспедиции · 24 очка" data-terms="журнал острова большие экспедиции реликты пустыня т15 8 свойств камень дориани прокачка">
           <div class="kit-head">
-            <h2>Четыре босса и 24 очка</h2>
+            <h2>Атлас Экспедиции · 24 очка</h2>
             <a href="#atlas-expedition" class="gold-button">Схема Экспедиции <svg aria-hidden="true"><use href="#east"/></svg></a>
           </div>
           <p class="links"><a href="#exp-tablets">Купить плитки</a><a href="#loot-filter">Скачать лут-фильтр</a><a href="#exp-runes">Порядок взрывов</a></p>
-          <p>Возьми журнал Макору по заданию «Великая экспедиция». После победы подбирай следующий журнал. За каждого из четырёх боссов получишь по 6 очков. После Олрота задание продолжается до Отродья.</p>
+          <p>При трёх активных плитках <a href="#node-23">«Сила Матриарха»</a> усиливает их свойства на 15%, а <a href="#node-25">«Сила Патриарха»</a> усиливает свойства путевого камня на 9%.</p>
           <div class="exp-stages">
-            <a href="#atlas-expedition-7"><small>Медведь · 1–6</small><strong>Награды реликтов</strong>На шаге 2 возьми 10% шанса на ещё один реликт. На 6 — +1% к количеству предметов за каждое руническое свойство.</a>
-            <a href="#atlas-expedition-13"><small>Ворана · 7–12</small><strong>Пустыня на островах</strong>На шаге 10 возьми 25% шанса на дополнительное руническое свойство. На 12 выбери «Пустыню» для бонусов основного Атласа.</a>
-            <a href="#atlas-expedition-1"><small>Утред · 13–18</small><strong>Жидкий веризий</strong>На шаге 14 добавь реликт, на 16 открой обмен у Фарроя. На 18 включи продолжение взрывов после убийства 50% монстров.</a>
-            <a href="#atlas-expedition-3"><small>Олрот · 19–24</small><strong>Журналы и стражи</strong>Добери «Посеянные семена» для журналов, Могилу павшего рыцаря и веризиевых стражей.</a>
+            <a href="#atlas-expedition-7"><small>Шаги 1–6</small><strong>Награды реликтов</strong>+10% к шансу на дополнительный реликт. За каждое руническое свойство получишь на 1% больше предметов с монстров.</a>
+            <a href="#atlas-expedition-13"><small>Шаги 7–12</small><strong>Пустыня на островах</strong>+1 к уровню области и 25% шанса на ещё одно руническое свойство. Биом «Пустыня» переносит на острова бонусы Атласа.</a>
+            <a href="#atlas-expedition-1"><small>Шаги 13–18</small><strong>Жидкий веризий</strong>Добавь реликт и меняй веризий у Фарроя. Продолжай взрывы после убийства 50% монстров.</a>
+            <a href="#atlas-expedition-3"><small>Шаги 19–24</small><strong>Журналы и стражи</strong>«Посеянные семена» повышают шанс найти журнал на 50% за каждое руническое свойство.</a>
           </div>
-          <p>В основном Атласе нужны шаги <a href="#node-16">8</a> и <a href="#node-18">10</a> на эффективность монстров и <a href="#node-44">24</a>–<a href="#node-45">25</a> на пустыню.</p>
-          <p class="links"><a href="https://poe2db.tw/ru/The_Grand_Expedition">Задание по шагам</a><a href="https://poe2source.com/learn/poe2/endgame/expedition-four-leaders">Очки за боссов</a></p>
+          <p class="links"><a href="#node-44">24 · Знание пустыни</a><a href="#node-45">25 · Адепт пустынь</a><a href="#masters">Дориани</a></p>
         </article>
-        <article class="topic" id="exp-kit" data-terms="большая экспедиция заражённые плитки путевой камень 6 8 свойства т15 подготовка">
-          <h2>Камень и три заражённые плитки</h2>
-          <ol class="abyss-route">
-            <li><strong>Путевой камень</strong><p>Возьми Т15 с 8 свойствами. В первую очередь ищи эффективность монстров, затем их редкость.</p></li>
-            <li><strong>Три заражённые плитки</strong><p>В <a href="#exp-tablets">поиске плиток</a> нажми «+1 и оба бонуса». Бери три редкие плитки с дополнительным свойством карты, эффективностью монстров и количеством редких монстров.</p></li>
-            <li><strong>Мастер Атласа</strong><p>У <a href="#masters">Дориани</a> возьми «Эволюционное давление», «Улучшенную калибровку», «Неустойчивое соединение» и «Голову змеи».</p></li>
-          </ol>
-          <p class="kit-warning">Плитки Экспедиции нужны на обычных картах для добычи журналов. На остров ставь три заражённые.</p>
-        </article>
-        <article class="topic" id="exp-tablets" data-title="Плитки для Экспедиции · трейд" data-terms="плитки экспедиция купить трейд торговля три заражённые заряды префиксы свойства">
-          <div class="kit-head">
-            <h2>Купить плитки для Экспедиции</h2>
-            <div class="switcher" role="group" aria-label="Оставшиеся заряды плиток">
-              <button value="full" aria-pressed="true">10 зарядов</button>
-              <button value="any" aria-pressed="false">Любой остаток</button>
-            </div>
-          </div>
-          <p class="fine"><span id="charge-note" role="status">Все четыре поиска показывают плитки с 10 зарядами.</span> Трейд «Завоевателей Рэкласта» откроется с мгновенным выкупом и личным обменом.</p>
+
+        <article class="topic" id="exp-tablets" data-title="Плитки для Экспедиции · трейд" data-terms="плитки экспедиция купить трейд торговля три заражённые заряды префиксы свойства увеличение эффективности монстров количество редких монстров">
+          <h2>Купить плитки для Экспедиции</h2>
+          <p>На остров ставь <strong>три редкие заражённые плитки</strong> с полным набором свойств. Оба поиска показывают только плитки с 10 зарядами.</p>
           <div class="tablet-set exp-set">
             <div class="mod-preview">
               <div><img src="assets/TabletGeneric.webp" alt="">Заражённая плитка</div>
@@ -214,168 +177,103 @@
             </div>
             <div class="tablet-pair">
               <h3><span>× 3</span> На остров с Т15</h3>
-              <p>Купи три редкие заражённые плитки. На каждой должны быть все три свойства.</p>
-              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQTWrDMBCFr1K0NsFWqsbJVUoQSq2EAVk2-gkNxlB6gdJVr-FVKS0lVxjfKOOYUpekmoU0T_ONRq9hPqgQPVs1rKoDVJatmNorMGpjNGsTFg61Jg3fsOufsMP3_hW_Kbr-5QaP-IUf_TN-YseScyvqdN_8QMoWJG_BBO3GCyhI1o-1gQcIswGQIs9Fxm_zBZXulYl6mKUEGiRr2-QqwtM7IdKUZ8tLJv0Pmi-W84ywnF9AXPxCtdexqGbjJm0sN9rJaiuj1146XSqwYHdX312368lvRxfkJJ8cnXIQDn9cJ4kMH9YJRs4n1ZUBAAA" data-trade="H4sIAAAAAAAC_3WQQQrCMBBFryJZF2lSo61XEZGoEQLRljYVpQTEC4grr5GViCJeYXIjp4pQqU42Mz95n5-pSGGEKQsyrEiaGZWuyJCItVBaTLUkNiBmm0nU4ATO78DB2R_hjsf5QwcecIOL38MVHAleVug0qj6QWM1RXihtZP6-UHOU5SbTaqZMtwYmPI45Zb14gE_XQpeyzrJUGIRaG_xEWNjnPAwZTdpM-A-KBklEEYtZC2Lc2rEdN6K-vzBpzI02F7ky26-VoYTbqusJkR_-RlIBAAA">+1 и оба бонуса<svg aria-hidden="true"><use href="#out"/></svg></a></div>
-              <details>
-                <summary>Сравнить цены по отдельным свойствам</summary>
-                <p>Первый поиск учитывает эффективность, количество редких монстров и редкость монстров. Второй требует +1 свойство карты и один из двух бонусов на образце.</p>
-                <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WR3WrDIBiGb2V4HEo0Tdf2VkYR29ghGA3-lJUQGL2BsqPdRo7G2Bi7hS93tC8NKx3J9EB95Xl4xZr4IEL0ZF0TWwVlDVkTcRBKi62WpElIOFYSM3iFtnuGFt66F_jC2XbnO_iGT3jvTvABLUkuKjQ91L-QMAXGe6WDdMOFKjCuvIyFnQ0LN7HcSsftnkcvPXeyFMoo84jkQego-2qlwl40bZpNk1ztOxtNmPLLp0qrnQqzvhBn6SLP05TR1aQxmYSy-1VGEVuyEcTy_6A5nbNFni2zMUQR2oxMl-xaf3gYvznfbJ1wKhz_fBNG-EP9-AGSjvTvxgEAAA" data-trade="H4sIAAAAAAAC_3WQ0QqCMBiFXyV2LeE2NetVImTZgsFKsSmJCNELRFe9hlcRRfQKv2_Ur1IU1naznbPvcPYXZGOESTdkUpAoNipakwkRmVBazLUkpUVMHkvU4ARVvYMKzvUR7rir-jCAB9zgUu_hChWx2ihMmhYvKIzStUFjqbSRSWepBRpyG2sVKjNskIDZnuvaNqNjfJsJncqmzkphF2qXpfUT4qMxp4j5rAcx9x_kUId5Lvd5H6IIzXpJrfau330s-Lh_HBORKJN_DRIlnGGzngPBQPZoAQAA">Найти две строки из трёх<svg aria-hidden="true"><use href="#out"/></svg></a> <a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_4WR30rDMBSHX0VyXUabGdftVWSEbM3kQJt0-TMcJTD2AuKVr9ErEUV8hfSNPLUTKiuYXCQ5Od-PL6Qh1gnnLVk1RNcOtCIrIg4CSrEpJQkJccdaYi2-xLY7xTa-ds_xE2fbPd3Er_gR37pzfI8tSX6iMOm--YWEKrC8g9JJM1xAgWX5WJewBTfrAc7ynGX0Nl9g60GUXvYuFaBIFkJyQWorfaFnw8KVrzbScL3j3krLjawEKFAP1wlpCOs-5CK01V65_5VoesdYmtJsOZmYTELzxXKeIZbTK4gy1Jh43XpkMjjy0Xm0NcKAO_75JKWVV7DHwNCPb1tf_ajJAQAA" data-trade="H4sIAAAAAAAC_4WQQQrCMBBFryJZF2mj0epVRCRqhIGY1pqKUgLiBcSV1-hKRBGvML2RU0WpWDDZZH7yH49kbGmlTZesn7EothAZ1mdyJUHLsVbMecxuYkUZHjEvtpjjqTjgjXZe7Bt4xyueix1eMGfeE0WkQfYuSTOleAbaquR1AVOK1TrWMAHbLAsjEYYi4O2wS09XUqeqdJkDiQTODZ33oU2i1Nj_PO53hPB9HvR-gb4reTWlVrfXCqgW8p8SF6RRp1YxeTmOKnPlmMgE7Obrh01kUgMLArpyPQDBwalShgEAAA">+1 и один бонус<svg aria-hidden="true"><use href="#out"/></svg></a></div>
-              </details>
+              <p>Приоритет — эффективность монстров до 15%, затем количество редких монстров до 35%.</p>
+              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQTWrDMBCFr1K0NsFWqsbJVUoQSq2EAVk2-gkNxlB6gdJVr-FVKS0lVxjfKOOYUpekmoU0T_ONRq9hPqgQPVs1rKoDVJatmNorMGpjNGsTFg61Jg3fsOufsMP3_hW_Kbr-5QaP-IUf_TN-YseScyvqdN_8QMoWJG_BBO3GCyhI1o-1gQcIswGQIs9Fxm_zBZXulYl6mKUEGiRr2-QqwtM7IdKUZ8tLJv0Pmi-W84ywnF9AXPxCtdexqGbjJm0sN9rJaiuj1146XSqwYHdX312368lvRxfkJJ8cnXIQDn9cJ4kMH9YJRs4n1ZUBAAA">Найти на трейде<svg aria-hidden="true"><use href="#out"/></svg></a></div>
             </div>
           </div>
           <div class="journal-search">
             <img src="assets/TabletExpedition.webp" alt="">
             <div><h3>Плитка Экспедиции · для обычных карт</h3>
-              <p>Если нужны журналы, ищи от <strong>20%</strong> к количеству журналов Экспедиции с рунических монстров. На островах оставь три заражённые плитки.</p>
+              <p>Для добычи журналов на картах Атласа бери от <strong>20%</strong> к количеству журналов с рунических монстров.</p>
             </div>
-            <a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2WQTYrCQBCFrzL0OoiaheJVBmnaSSkFne7YPzISeqELr-EJBBcKQRdzhfJGVowDGaY31fWq3sejauGDCtGLWS1sFdAaMRNqo1CrhQaRMhG2FbBGR7pT89jTjc4fdKLbY0c_dKULiwdqqBHZC8Wkz_rXpEzB8hJ1ANcNsGAZviuNXxgGrUGOhtM8n07y8YR3N0pHaMOUyEnGw5Syt6nyEAs76Io0sVyAk3YpowcvHZQKDZrVP8SIEfM076Xo0sle3_s65TBs_1zDWBMNrpmZ2vcExSUDlzIBAAA" data-trade="H4sIAAAAAAAC_1WPQQqCUBCGrxKzljBdKF4lRF75goHX0_QpibxFLbpGJwhaFIgtusJ4o8YksFnN_DP_xz8tlEaYqoSohSw3mGmIQNQCldgoCdYB0-SSNbrSi7rhTD3dF3SjfjjRm570YPFCHXXgfFFMWrc_k9ApyztURhbTAlOW5TFXuEWzHA3Jyg19Pwx8L-DbWqhKjmH2yEk819rYxjPEhE5m86wtRIGm-XtFZ7rSeGCmHesDqstmpu8AAAA">Журналы от 20%<svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2WQTQrCMBCFryJZF1G7ULyKSIh2lIE0LfkpSulCF17DEwguFIouvMJ4I6dWoeJsMvmS93i8UjivfHBiWoos95gZMRWqUKjVQoOoIuG3OTCjI92pfu7pRucenej23NGDrnRheKCaahG9rdhpVn5FyiSMV6g92PYBE8awyTUu0fcbgRwOJnE8GcejMf8tlA7QhEmRk4wGVRV9RLmDkGT99pAmpAuwMlvJ4MBJC6lCg2b9ZzFki3k176Ro08nOvbNaZdFvf9pgxEU08wL4THJbLQEAAA">Журналы от 20%<svg aria-hidden="true"><use href="#out"/></svg></a>
           </div>
           <p class="links"><a href="https://poe2db.tw/ru/Irradiated_Tablet">Заражённая плитка</a><a href="https://poe2db.tw/ru/Expedition_Tablet">Плитка Экспедиции</a><a href="#loot-filter">Скачать лут-фильтр</a></p>
         </article>
+
         <article class="topic" id="exp-runes" data-terms="экспедиция руны веризий фиолетовые рунический реликт роскошь изобилие">
           <h2>В каком порядке взрывать реликты</h2>
           <p>Сначала ищи <strong>Opulent</strong>, затем Power, Death и Bond. Собирай разные эффекты, одинаковые не складываются. Слабые ранние варианты с пятью рунами или меньше меняй жидким веризием. Сохраняй награды от одной божественной сферы.</p>
           <p>К концу цепочки оставляй комбинации из <strong>7 и более рун</strong>. Каждое руническое свойство добавляет 1% к количеству предметов с монстров благодаря «Расчётливым вложениям» на шаге 6.</p>
           <p class="links"><a href="#earn">Сравнить доход</a><a href="https://mobalytics.gg/poe-2/atlas-trees/fubgun-atlas-tree-strats">Стратегия Fubgun</a><a href="https://www.youtube.com/watch?v=dhq32DLp5wM&amp;t=589s">Пример цепочки на видео</a></p>
         </article>
+
         <article class="topic" id="loot-filter" data-title="Лут-фильтр для Т15 · T15 Expedition" data-terms="фильтр лута предметов лутфильтр неверсинк neversink 4 5 loot filter скачать установить">
           <div class="kit-head">
             <h2>Лут-фильтр для Т15</h2>
             <a class="gold-button" href="filters/T15-Expedition.filter" download="T15-Expedition.filter">Скачать T15-Expedition.filter <svg aria-hidden="true"><use href="#down"/></svg></a>
           </div>
-          <p>Для быстрой зачистки Т15 поставь <strong>T15 Expedition</strong> на основе NeverSink 5 Uber Strict. Он скрывает больше баз и часть недорогих уникальных вещей.</p>
-          <div class="loot-samples">
-            <div><span>Заражённая плитка</span><p>Бирюзовый луч и шестиугольник на мини-карте отмечают тип плитки. Бонусы проверь отдельно.</p></div>
-            <div><span>Веризий</span><p>Стопки меньше 30 видны без звука. Жидкий веризий и стопки от 30 выпадают со звуковым сигналом.</p></div>
-            <div><span>Путевой камень Т13</span><p>Для переходов по Атласу видны и обычные Т13. Для Т14–Т16 действует подсветка NeverSink.</p></div>
-          </div>
-          <p>С 79-го уровня предмета фильтр показывает редкие <a href="https://poe2db.tw/ru/Obliterator_Bow" title="Obliterator Bow">луки изничтожителя</a> и <a href="https://poe2db.tw/ru/Primed_Quiver" title="Primed Quiver">колчаны боевых стрел</a>. Журналы, древние кости, фрагменты боссов и редкие золотые кольца остаются видимыми.</p>
-          <h3>Как поставить на игровом ПК</h3>
-          <ol>
-            <li>В PoE 2 открой «Настройки» → «Игра» и нажми кнопку папки рядом с фильтром предметов.</li>
-            <li>Сохрани файл прямо в эту папку. Убедись, что имя заканчивается на <strong>.filter</strong> без .txt.</li>
-            <li>Обнови список, выбери <strong>T15-Expedition</strong> и сохрани настройки. Для возврата выбери прежний NeverSink-4.</li>
-          </ol>
-          <p class="fine">Версия от 18 декабря 2026 года на базе <a href="https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases/tag/1.0.1a">NeverSink 1.0.1a</a>. Файл автономный, без автообновлений. Если после патча игра сообщает об ошибке, переключись на <a href="https://www.pathofexile.com/account/view-profile/NeverSink-3349/item-filters">актуальный фильтр NeverSink для PoE 2</a>.</p>
+          <p><strong>NeverSink 5 Uber Strict</strong> с подсветкой заражённых плиток, веризия, луков и колчанов для Снайпера. Журналы, древние кости и фрагменты боссов остаются видимыми.</p>
+          <p class="fine">Сохрани файл в папку фильтров PoE 2 и выбери T15-Expedition в настройках игры. Сборка от 18 декабря 2026 года на базе <a href="https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases/tag/1.0.1a">NeverSink 1.0.1a</a> без автообновления.</p>
         </article>
       </div>
 
       <div data-farm="farm-plan">
-      <article class="topic" id="farm-plan" data-title="Бездна на Т15 · комплект для запуска" data-terms="план т15 сборка комплект сколько ставить вставлять плитки машина картоходца">
-        <div class="kit-head">
-          <h2>Что вставить в машину картоходца</h2>
-          <span id="kit-count" role="status"></span>
-        </div>
-        <p>Выбери новую обычную карту, например Саванну. Вставь камень и <strong>три редкие Плитки Бездны сразу</strong>. Отмечай, что уже собрал.</p>
-        <div class="checklist" id="launch" aria-label="Комплект для одного запуска">
-          <label>
-            <input type="checkbox" value="abyss-stone">
-            <img src="assets/abyss/t15.webp" alt="">
-            <span><small>Путевой камень</small><strong>Т15</strong>6 явных свойств</span>
-          </label>
-          <label>
-            <input type="checkbox" value="abyss-chest-1">
-            <img src="assets/abyss/tablet.webp" alt="">
-            <span><small>Плитка Бездны · 1</small><strong>«Сокровищ»</strong>Шанс награды</span>
-          </label>
-          <label>
-            <input type="checkbox" value="abyss-chest-2">
-            <img src="assets/abyss/tablet.webp" alt="">
-            <span><small>Плитка Бездны · 2</small><strong>«Сокровищ»</strong>Шанс награды</span>
-          </label>
-          <label>
-            <input type="checkbox" value="abyss-extra">
-            <img src="assets/abyss/tablet.webp" alt="">
-            <span><small>Плитка Бездны · 3</small><strong>«Углублений»</strong>+1 Бездна</span>
-          </label>
-        </div>
-        <div class="kit-warning"><b>6 свойств → 3 гнезда → 0 базовых возрождений.</b> Оставь четыре умения <a href="#masters">Дориани</a> с «Головой змеи».</div>
-        <details id="stone-help" data-terms="тир третье гнездо слот не могу поставить шесть модов сферы">
-          <summary>Третье гнездо закрыто. Как его открыть?</summary>
-          <p>Проверь число свойств на опознанном путевом камне. По умолчанию с 1–2 свойствами доступна одна плитка, с 3–5 — две, с 6 и более — три. Одно свойство может занимать несколько строк. Ориентируйся на открытые гнёзда.</p>
-          <div class="craft-path">
-            <div><img src="assets/abyss/alchemy.webp" alt=""><span><b>Сфера алхимии</b>На белый Т15 без осквернения. Получишь редкий камень с четырьмя свойствами.</span></div>
-            <div><img src="assets/abyss/exalt.webp" alt=""><span><b>Сфера возвышения × 2</b>Добавляй по одному свойству до шести. Если уже есть пять, нужна одна сфера.</span></div>
+        <article class="topic" id="farm-plan" data-title="Бездна на Т15 · комплект для запуска" data-terms="план т15 сборка комплект сколько ставить вставлять плитки машина картоходца">
+          <div class="kit-head">
+            <h2>Камень и три редкие плитки</h2>
+            <span id="kit-count" role="status"></span>
           </div>
-          <p>Проверь опасные сочетания после каждого шага. Если видишь снижение максимума сопротивлений вместе с дополнительным уроном стихиями, отложи камень. На уже начатую или уникальную карту этот комплект не ставь.</p>
-        </details>
-      </article>
+          <p>На каждой плитке <strong>от 25% к шансу получить очерняющую валюту</strong>. На двух ищи удвоенный шанс награды в провалах, на третьей — дополнительную Бездну.</p>
+          <div class="checklist" id="launch" aria-label="Комплект для одного запуска">
+            <label id="step-abyss-stone">
+              <input type="checkbox" value="abyss-stone">
+              <img src="assets/abyss/t15.webp" alt="">
+              <span><small>Путевой камень</small><strong>Т15</strong>8 явных свойств</span>
+            </label>
+            <label id="step-abyss-chest-1">
+              <input type="checkbox" value="abyss-chest-1">
+              <img src="assets/abyss/tablet.webp" alt="">
+              <span><small>Плитка Бездны · 1</small><strong>×2 к шансу</strong>награды в провале</span>
+            </label>
+            <label id="step-abyss-chest-2">
+              <input type="checkbox" value="abyss-chest-2">
+              <img src="assets/abyss/tablet.webp" alt="">
+              <span><small>Плитка Бездны · 2</small><strong>×2 к шансу</strong>награды в провале</span>
+            </label>
+            <label id="step-abyss-extra">
+              <input type="checkbox" value="abyss-extra">
+              <img src="assets/abyss/tablet.webp" alt="">
+              <span><small>Плитка Бездны · 3</small><strong>+1 Бездна</strong>на карте</span>
+            </label>
+          </div>
+          <p class="links"><a href="#atlas-abyss">Схема Бездны · 35 очков</a><a href="#farm-kulemak">Боссы Глубин и Кулемак</a><a href="#masters">Дориани</a></p>
+        </article>
 
-      <article class="topic" id="tablets" data-terms="плитки бездны статы свойства моды аффиксы суффикс окостенение углубления сокровища какие брать трейд купить дополнительная бездна">
-        <div class="kit-head">
-          <h2>Какие строки искать на плитках</h2>
-          <div class="switcher" role="group" aria-label="Редкость плиток">
-            <button value="rare" aria-pressed="true">Редкие</button>
-            <button value="magic" aria-pressed="false">Волшебные</button>
-          </div>
-        </div>
-        <p id="tablet-note" aria-live="polite">У жёлтых плиток названия случайные. Ищи оба свойства в любом порядке. В поиске ниже уже задано <strong>от 25%</strong> к шансу получить очерняющую валюту.</p>
-        <div class="tablet-set">
-          <div class="tablet-pair">
-            <h3><span>1 + 2</span> Две плитки на награды</h3>
-            <div class="mod-preview">
-              <div><img src="assets/abyss/tablet.webp" alt=""><span>Плитка Бездны<span class="magic-only"> сокровищ</span></span></div>
-              <p>В два раза выше шанс получнения наград в провалах Бездны на карте</p>
-              <p class="bone-mod"><b>28%</b> увеличение шанса получения очерняющей валюты из Бездн на карте</p>
+        <article class="topic" id="tablets" data-title="Плитки Бездны · трейд" data-terms="редкие плитки бездны статы свойства моды аффиксы суффикс окостенение наград в провалах шанс получения очерняющей валюты трейд купить дополнительная бездна">
+          <h2>Купить плитки Бездны</h2>
+          <p>Только редкие плитки с 10 зарядами. При равной цене выбирай плитку с большей эффективностью монстров.</p>
+          <div class="tablet-set">
+            <div class="tablet-pair">
+              <h3><span>× 2</span> На награды в провалах</h3>
+              <div class="mod-preview">
+                <div><img src="assets/abyss/tablet.webp" alt="">Плитка Бездны</div>
+                <p>Вдвое выше шанс получить награду в провалах Бездны на карте</p>
+                <p><b>+25–30%</b> к шансу получить очерняющую валюту из Бездн на карте</p>
+              </div>
+              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QTU7DQAyFr4JmXVWTtKFVr4Kqkds4yNJkEs1PRRVlw7YrTsAVWIBAIO7g3giHCBREZ-PxG_v5G3cqRIgpqE2nmjZS49RGwQHIws6i6mcqHlsUjR_5g9_O9_zOT1f8wC_8ys_8eT6p2beFONx0P8XgSpErshH9-EClyHjXWtpTnA8NZpkX18UiW-u1jLlYka0ynWu9WizF7QA24YBZkzDmhaCVFAZKaazABvx1aQOmspmPwbhU79CbpjIpYDAeayBH7vafZ6b7fttvJ-Djh8wkn1w9eIrHP4sTSXY2nC843OzsWAEAAA">На награды<svg aria-hidden="true"><use href="#out"/></svg></a></div>
             </div>
-            <p>В фильтре свойств введи <strong>«наград в провалах»</strong> и выбери строку, которая заканчивается на «на карте». В слове «получнения» на трейде опечатка.</p>
-            <div class="tablet-search">
-              <a class="gold-button magic-only" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE6tWKi5JLCktVrKqVsovKMnMz1OyUkrMq1Sq1VEqqSxIVbJSujD_wu4LOy42Xdh1YYPChYkXtl7YfmHLhb0Xu5V0wJqLlayiq2GKE_NSlHSU0jJzSlKLIBKZKUpWSqkVBTmZyZkleiAN8SZGpmamxoYWBhZKtbG1sUjqIebEI_GRmEWJRZkllSguzU1Mz0xWqgUBAMxx9fTKAAAA">Волшебные на награды<svg aria-hidden="true"><use href="#out"/></svg></a>
-              <a class="gold-button rare-only" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE22PQQrCMBBFryJ_HaStVkuuIiLRRgjEtiSpWEo2bl15Aq_gQlEU7zC9kdQiVHBWf_jvM39qWCdcacFr5IVTeQYOkVXwDK4qJDjoRE-6N3t60HlAR7rSjS70ag5gn7AFn9VfWGQpGNZKO2k6Q6XgkLtCq5VywzawGEfxJB6FSZDAs79EOA2DKAimozEYtkKXsi24URl4FHuGVFmx1DIFXwttpZ_7ee9q12bR23vSCKNc9fOvEUbCt_MGyCdHIw8BAAA">Редкие на награды<svg aria-hidden="true"><use href="#out"/></svg></a>
-            </div>
-          </div>
-          <div class="tablet-pair">
-            <h3><span>3</span> Ещё одна Бездна</h3>
-            <div class="mod-preview">
-              <div><img src="assets/abyss/tablet.webp" alt=""><span>Плитка Бездны<span class="magic-only"> углублений</span></span></div>
-              <p>На карте можно встретить дополнительную Бездну</p>
-              <p class="bone-mod"><b>26%</b> увеличение шанса получения очерняющей валюты из Бездн на карте</p>
-            </div>
-            <p>Введи <strong>«дополнительную Бездну»</strong> в единственном числе. Оставь «мин» и «макс» пустыми. Вариант с «дополнительных Бездн» и числом ведёт к уникальной плитке <a href="https://poe2db.tw/ru/Unforeseen_Consequences">«Непредвиденные последствия»</a>.</p>
-            <div class="tablet-search">
-              <a class="gold-button magic-only" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE1VOOwrCQBS8ikwdJNsY2atICEsS5UHcLMkTDMs2tlaewCtYKIriHV5uJDEIcaoZ5sN4tGx410J71I6pttAwtkOIwJ0roSFnecmjP8hTLjM5yU3ucpV3f0T0LbfQK_8LG1sgwpoqLpvRoAIa5d5VlBPPh0Km4iReqkWiFEIa0kl-3MkmekIb0xB3f0-3ZkM5woAPCGVvgcoAAAA">Волшебные на +1 Бездну<svg aria-hidden="true"><use href="#out"/></svg></a>
-              <a class="gold-button rare-only" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE22PTQrCMBCFryJvHSTxr5KriEi0EQKxliSKpWTj1pUn8AouFEXxDtMbSS1CBWf1hvc95k0JH1TYeMgS6zyYdQYJlRWIDKHINSToRE-6V3t60LlDR7rSjS70qg5gn7CHnJRfWGUpGJbGBu0aw6SQ0LvcmoUJ3TowEzzhYzFKhEBk_4lE8B7nSX8Ahq2yG10XXJkMsjeMDKnxam51CrlU1us4jdPW1abNrLW3pFPOhOLnX6ecRqznDduI_xsPAQAA">Редкие на +1 Бездну<svg aria-hidden="true"><use href="#out"/></svg></a>
+            <div class="tablet-pair">
+              <h3><span>× 1</span> На дополнительную Бездну</h3>
+              <div class="mod-preview">
+                <div><img src="assets/abyss/tablet.webp" alt="">Плитка Бездны</div>
+                <p>На карте можно встретить дополнительную Бездну</p>
+                <p><b>+25–30%</b> к шансу получить очерняющую валюту из Бездн на карте</p>
+              </div>
+              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QS07DQAyGr4JmXVUz5ZGqV0HVyCUOsjSZRPOoqKJs2LLiBFyBBQgE6h3cG9VpBAqis_H4H_v3N-5UTJByVKtONW2ixquVgi2Qg41D1c9U2rUoGr_wN38eHvmLXy_4md_5g994f3hSs5OFONx2P8XgS5ErcgnD-EClyPjQOrqjNB8arNGFXpqbwhgZc76iMHqhdXF5JW5bcBkHzJqEcXEtaCXFgVIaK3ARf13aiLls5mOwPtcbDLapbI4YbcAayJO__-dpdN-v-_UEfPyQneSTa4BAafdncSLJzoZzBIfp899YAQAA">На +1 Бездну<svg aria-hidden="true"><use href="#out"/></svg></a></div>
             </div>
           </div>
-        </div>
-        <p class="fine">Ссылки открывают трейд лиги «Завоеватели Рэкласта» со всеми продавцами, включая тех, кто вне сети. Сравни оставшиеся заряды. Две плитки «сокровищ» повышают шанс награды, но сундук может появиться не в каждом провале.</p>
-        <p class="fine">У «окостенения» бывает от 20 до 30%. Если выбираешь между похожими плитками, ищи в фильтре свойств «увеличение редкости находимых на карте предметов» (8–12%) или «увеличение размера групп монстров на карте» (5–7%).</p>
-        <details id="tablet-craft" data-terms="крафт как улучшить плитку белая синяя желтая сфера царей">
-          <summary>Как улучшить плитку и сохранить полезную строку?</summary>
-          <p>Начни с неосквернённой плитки. Для редкой нужен хотя бы один узел основного Атласа — <a href="#node-15">«Окружение исключительного»</a> или <a href="#node-24">«Божественная сила»</a>. С одним доступно три свойства, с обоими — четыре.</p>
-          <div class="craft-path">
-            <div><img src="assets/abyss/transmute.webp" alt=""><span><b>1. Сфера превращения</b>Превращает белую плитку в синюю.</span></div>
-            <div><img src="assets/abyss/aug.webp" alt=""><span><b>2. Сфера усиления</b>Добавляет второе свойство, если у синей плитки только одно.</span></div>
-            <div><img src="assets/abyss/regal.webp" alt=""><span><b>3. Сфера царей</b>Сохраняет полезный суффикс и добавляет случайное свойство. Плитка становится редкой.</span></div>
-            <div><img src="assets/abyss/exalt.webp" alt=""><span><b>4. Сфера возвышения</b>При двух узлах добавь четвёртое свойство. Нужный суффикс может не выпасть.</span></div>
-          </div>
-          <p>Синюю плитку с «сокровищами» или «углублениями» улучшай Сферой царей. Сфера алхимии заменит старые свойства.</p>
-        </details>
-      </article>
+          <p class="links"><a href="https://poe2db.tw/ru/Abyss_Tablet">Свойства плитки</a><a href="#farm-prices">Цены древних костей</a></p>
+        </article>
 
-      <article class="topic" id="farm-abyss" data-terms="бездна трещина провалы сундуки уламан атлас что делать на карте">
-        <h2>Как пройти Бездну</h2>
-        <ol class="abyss-route" id="farm">
-          <li><strong>Настрой Атлас</strong><p>Для сундуков с валютой возьми <a href="#atlas-abyss-6">6 · Странные антипатии</a>. Узел <a href="#atlas-abyss-8">8 · Гниющие кости</a> увеличит шанс найти древнюю очернённую валюту на 25%. В узле <a href="#atlas-abyss-12">12 · Баланс сил</a> выбери «Уламан» для Бездн без расселин.</p></li>
-          <li><strong>Иди за трещиной</strong><p>Подойди к Бездне и следуй за движущейся трещиной. У каждого провала убивай появляющихся монстров до его закрытия. Открой сундук, если он появился, и двигайся к следующему провалу.</p></li>
-          <li><strong>Проверь последний провал</strong><p>Если открылся вход в Глубины Бездны, спускайся. С <a href="#atlas-abyss-25">«Гневом Бездны» на шаге 13</a> в Глубинах уровня 78+ есть 25% шанса на босса. Забери очерняющую валюту из большого сундука в конце.</p></li>
-        </ol>
-      </article>
-      <article class="topic" id="abyss-loot" data-terms="лут награды кости очерняющая валюта челюсть ребро ключица">
-        <h2>Что подбирать</h2>
-        <p>В первую очередь ищи в названии слово <strong>«Древняя»</strong> или <strong>«Древнее»</strong>. Кости разных рангов выглядят похоже.</p>
-        <div class="bone-list">
-          <a href="https://poe2db.tw/ru/Ancient_Jawbone"><img src="assets/abyss/jaw.webp" alt="">Древняя челюсть</a>
-          <a href="https://poe2db.tw/ru/Ancient_Rib"><img src="assets/abyss/rib.webp" alt="">Древнее ребро</a>
-          <a href="https://poe2db.tw/ru/Ancient_Collarbone"><img src="assets/abyss/collar.webp" alt="">Древняя ключица</a>
-        </div>
-        <p class="links"><a href="#item-currency">Как различать кости</a><a href="#atlas-abyss">Дерево Бездны</a></p>
-        <details id="abyss-sources">
-          <summary>Источники и версия игры</summary>
-          <p>Для PoE 2 версии 1.0. Названия и изображения предметов из PoE2DB. Вариант с двумя плитками на награды основан на тестах игроков до выхода 1.0.</p>
-          <p class="links"><a href="https://poe2db.tw/ru/Abyss_Tablet">Свойства плитки</a><a href="https://poe2db.tw/ru/Waystones">Путевые камни</a><a href="https://poe2db.tw/us/Version_0.3.1">Гнёзда</a><a href="https://poe2db.tw/us/Version_0.5.0">Одинаковые плитки</a><a href="https://poe2db.tw/us/Version_0.5.3">Награда Глубин</a><a href="https://poe2db.tw/ru/Atlas_passive_skill">Пассивные умения</a><a href="https://guides-factory.com/guides/poe2-abyss-farming-guide">Тесты фарма</a></p>
-        </details>
-      </article>
+        <article class="topic" id="farm-abyss" data-terms="бездна провалы сундуки уламан атлас гниющие кости">
+          <h2>Валюта и боссы Бездны</h2>
+          <ol class="abyss-route">
+            <li><strong>Сундуки Уламана</strong><p>Соедини <a href="#atlas-abyss-6">«Странные антипатии»</a> и <a href="#atlas-abyss-12">«Баланс сил»</a>. Выбери Уламана для сундуков с валютой в Безднах без расселин.</p></li>
+            <li><strong>Древние кости</strong><p><a href="#atlas-abyss-8">«Гниющие кости»</a> дают +25% к шансу найти древнюю очернённую валюту. В <a href="#atlas-abyss-10">«Нечистых сокровищах»</a> бери предзнаменования.</p></li>
+            <li><strong>Глубины</strong><p><a href="#atlas-abyss-25">«Гнев Бездны»</a> даёт 25% шанса на босса в Глубинах. Узел <a href="#atlas-abyss-27">«Вблизи поверхности»</a> переносит туда свойства камня.</p></li>
+          </ol>
+        </article>
       </div>
 
       <div data-farm="farm-bosses">
@@ -384,22 +282,22 @@
           <ol class="abyss-route">
             <li><strong>Раскрывай цитадели</strong><p>Убивай могучих боссов карт. С <a href="#doryani-10">«Головой змеи» Дориани</a> каждая победа даёт 5% шанса раскрыть ближайшую цитадель.</p></li>
             <li><strong>Отложи лучшие камни</strong><p>Для цитаделей и Залов ищи высокий шанс выпадения путевых камней на самом камне. В <a href="https://poe2db.tw/us/Version_1.0.0">версии 1.0</a> одноимённое свойство плиток перестало влиять на фрагменты.</p></li>
-            <li><strong>Забери фрагменты</strong><p>Сначала оставь комплект для <a href="#atlas-plan">задания с Арбитрами</a>. Лишние фрагменты кризиса можно продать. Если идёшь на босса сам, занеси стоимость комплекта в расходы.</p></li>
+            <li><strong>Арбитры</strong><p>Три разных фрагмента кризиса трать на Арбитра пепла. Искру и Колыбель Истока из Залов объединяй в Ядро для Божественного Арбитра. Учитывай <a href="#farm-prices">цену входа</a> даже для своих фрагментов.</p></li>
           </ol>
-          <p class="kit-warning"><b>Оставь «Голову змеи» на верховном боссе.</b> Получишь 25% шанса на дополнительный уникальный предмет. Возродиться во время боя нельзя.</p>
         </article>
+
         <article class="topic" id="farm-kulemak" data-terms="бездна гнев босс глубины сосуд кулемака приглашение лич палец">
           <h2>Глубины Бездны и Сосуд Кулемака</h2>
           <div class="topic-pair">
             <div>
               <h3>Боссы Глубин</h3>
-              <p>После 12-го шага вернись к шагу 11 и возьми <a href="#atlas-abyss-25">13 · Гнев Бездны</a>. В Глубинах области 78+ появится 25% шанса встретить босса. На шаге 15 свойства камня начнут действовать в Глубинах.</p>
+              <p>С <a href="#atlas-abyss-25">«Гневом Бездны»</a> в провале Уламана рядом с боссом карты есть отдельный шанс 25% встретить Царевну инкубатора.</p>
               <p>В <a href="#atlas-abyss-16">«Повелителе Ямы» на шаге 19</a> выбери +10% к эффективности монстров Бездны за каждый закрытый провал, максимум +100%.</p>
-              <a href="#farm-plan">Собрать комплект Бездны →</a>
+              <a href="#tablets">Плитки Бездны →</a>
             </div>
             <div>
               <h3>Кулемак на полной силе</h3>
-              <p>Для отдельного боя нужно приглашение. Трижды забери силу лича, затем верни палец и победи босса.</p>
+              <p>Трижды забери силу лича, затем верни палец и победи босса.</p>
               <p>В <a href="https://farmofexile.com/poe2/article/vessel-of-kulemak-empowered">100 забегах игроков</a> выпало 36 древних челюстей, 35 рёбер и 29 ключиц. По ценам на 18 декабря это в среднем 2,23 божественной за кость, на 0,35 больше стоимости входа. В 64 боях из 100 одной кости не хватило бы на новое приглашение.</p>
               <a href="#farm-prices">Сверить цены →</a>
             </div>
@@ -410,7 +308,7 @@
       <div data-farm="earn">
         <article class="topic" id="earn" data-title="Доход в час · калькулятор" data-terms="прибыль за час сколько диванов дивины валюта расходы сравнить заработок">
           <h2>Сравни две серии по 10 карт</h2>
-          <p>Введи суммы за серию в божественных сферах. Включи в расходы журналы, входы, камни, потраченные заряды плиток и веризий. Во время серии учти подготовку, дорогу, неудачные карты и торговлю.</p>
+          <p>Считай в божественных сферах. В расходы включи журналы, входы, камни, веризий и потраченные заряды. Один заряд стоит десятую часть цены полной плитки. Засекай время от закупки до продажи добычи.</p>
           <form id="farm-compare">
             <div class="topic-pair">
               <fieldset><legend>Большие экспедиции</legend></fieldset>
@@ -421,8 +319,9 @@
               <button type="reset" class="gold-button">Очистить расчёт</button>
             </div>
           </form>
-          <p class="fine">Чистый доход в час = (выручка − расходы) × 60 / минуты. Во втором расчёте из выручки вычитается и лучшая находка. Если лидер меняется, сравни ещё одну серию до закупки дорогих плиток.</p>
+          <p class="fine">Чистый доход в час = (выручка − расходы) × 60 / минуты. Во втором расчёте из выручки вычитается и лучшая находка.</p>
         </article>
+
         <article class="topic" id="farm-prices" data-terms="цены курс ядро истока искра колыбель входы Кулемака">
           <h2>Стоимость входов и добычи</h2>
           <p>«Завоеватели Рэкласта» · 18 декабря 2026 года, 11:17 по Алматы. Цены меняются, перед покупкой проверь обмен в игре.</p>
@@ -462,27 +361,12 @@
         <a href="#node-46">46–75 · События</a>
       </nav>
       <div id="atlas-main" class="route-plan"></div>
-      <p id="bonus">При открытых узлах на Т15 бонус к количеству путевых камней с боссов достигает <strong>+40%</strong> за первые 10 очков, <strong>+55%</strong> за 15 и <strong>+65%</strong> за 28.</p>
-      <p class="tree-note">Для <a href="#t15">максимального фарма</a> проверь <a href="#choices">выбор на развилках</a>. На <a href="#atlas-expedition-18">шаге 12 Экспедиции</a> выбери «Пустыню», чтобы перенести бонусы шагов 24–25 на острова.</p>
-      <article id="points" class="topic" data-terms="очки пассивки пассивные умения атласа крепость башня значок маяк">
-        <h2>Где взять очки Атласа</h2>
-        <ol class="steps">
-          <li><h3>Найди башню Предтеч</h3><p>Проложи путь к ближайшей башне. Убей босса и активируй маяк наверху, чтобы открыть соседние карты и увидеть путь к крепости Предтеч.</p></li>
-          <li><h3>Выбирай карты со значками</h3><p>Внутри крепости наведи курсор на карту и проверь, даёт ли она очки пассивных умений Атласа. Если значка награды нет, используй карту для прохода дальше.</p></li>
-          <li><h3>Добери очки до 75</h3><p>Выполняй задания после кампании. Если ты владелец области, получишь <strong>+1</strong> за завершение области с древним свойством и <strong>+3</strong> за каждую победу над Арбитром пепла или Божественным Арбитром. Повторные победы исправили в <a href="https://poe2db.tw/us/Version_1.0.0B">1.0.0b Hotfix 2</a>.</p></li>
-          <li><h3>Следи за условиями узлов</h3><p>Открытая ветка может не действовать на низком уровне области. Пройди нужное задание и проверь уровень области на путевом камне. Условия указаны рядом с каждым закрытым узлом.</p></li>
-        </ol>
-        <h3>Сколько очков у других деревьев</h3>
-        <p>У механик отдельные очки. <a href="#atlas-breach">Разлом — 32</a>, <a href="#atlas-expedition">Экспедиция — 24</a>, <a href="#atlas-delirium">Делириум — 31</a>, <a href="#atlas-ritual">Ритуал — 36</a>, <a href="#atlas-abyss">Бездна — 35</a>, <a href="#atlas-temple">Храм ваал — 36</a>.</p>
-        <p>На <a href="#atlas-genesis">Дереве зарождения</a> у валюты и амулетов по 15 очков, у колец и поясов по 10. У <a href="#masters">Дориани</a> 4 очка.</p>
-      </article>
       <article id="masters" class="topic" data-terms="мастер мастера атласа наука дориани doryani science фарм Т15 цитадель верховный босс">
         <h2>Мастер Атласа · Дориани</h2>
-        <p>Оставь эти четыре умения на Т15, в Больших экспедициях и на верховных боссах.</p>
         <div id="doryani" class="master-board">
           <div class="master-grid" role="group" aria-label="Наука Дориани. Порядок прокачки"></div>
           <div class="master-order">
-            <h3>Куда вложить 4 очка</h3>
+            <h3>Четыре умения для карт и боссов</h3>
             <ol>
               <li id="doryani-1">
                 <strong>Эволюционное давление</strong><small>Ряд 1 · слева</small>
@@ -504,42 +388,12 @@
           </div>
         </div>
       </article>
-      <article id="atlas-plan" class="topic" data-terms="пассивки Т15 дориани очки мастера атлас боссы цитадель арбитр залы патриарх матриарх">
-        <h2>Атлас, ключи и боссы</h2>
-        <div class="topic-pair">
-          <div>
-            <h3>От крепости до островов</h3>
-            <p>Для Залов оставь два Т15 с высоким шансом выпадения путевых камней.</p>
-            <p>Пройди задания крепости и отметь боссов в списке. На шагах <a href="#node-16">8</a> и <a href="#node-18">10</a> выбери эффективность монстров, на 15 и 20 открой четыре свойства редких плиток. С тремя плитками шаг 19 усилит их добавленные свойства на 15%, шаг 21 усилит добавленные свойства камня на 9%.</p>
-            <p>На шагах 24 и 25 возьми бонусы пустыни и запускай <a href="#farm-expedition">Большие экспедиции</a>. Для обычных карт добери алтари на шагах 29 и 30. На шаге <a href="#node-29">32</a> увеличь радиус раскрытия башен на 33%.</p>
-            <p>На островах, в <a href="#farm-plan">Бездне</a> и в <a href="#farm-bosses">цитаделях</a> оставь одну схему <a href="#masters">Дориани</a>.</p>
-            <p class="links"><a href="#atlas">Весь маршрут</a><a href="#points">Где взять очки</a><a href="#gates">Закрытые узлы</a></p>
-          </div>
-          <div class="checklist">
-            <label><input type="checkbox" value="t15-ash"><span><strong>Горящий монолит</strong>Пройди оба зала загадок через Восточные и Западные ворота. В первом задании один фрагмент уже в воротах Монолита. После победы над Арбитром пепла осмотри Четвёртый эдикт, поднимись на подъёмнике и поговори с Дориани.</span></label>
-            <label><input type="checkbox" value="t15-father"><span><strong>Залы патриарха</strong>Возьми Т15 с высоким шансом выпадения путевых камней. Победи Фикса, активируй древнюю диковинку и подбери Искру Истока.</span></label>
-            <label><input type="checkbox" value="t15-mother"><span><strong>Залы матриарха</strong>Возьми второй такой Т15. Победи Файю, активируй диковинку и забери Колыбель Истока.</span></label>
-            <label><input type="checkbox" value="t15-origin"><span><strong>Башня Истока</strong>Помести обе части в реактор Предтеч, активируй его и подбери Ядро Истока. Оставь «Голову змеи» ради дополнительной добычи. Поднимись на башню, установи Ядро и победи Божественного Арбитра.</span></label>
-          </div>
-        </div>
-      </article>
-      <details id="gates" data-terms="открыть ворота блокировка уровень области горящий монолит">
-        <summary>Почему узел закрыт или не работает</summary>
-        <ul>
-          <li><strong>Ворота, область 70+.</strong> Пройди Восточные или Западные ворота для шагов 5, 8–12, 30, 49, 52–53, 59–60, 66–67 и 73.</li>
-          <li><strong>Залы загадок, область 70+.</strong> Для 13 нужен Восточный зал, для 55 — Западный, для 29 подойдёт любой из них.</li>
-          <li><strong>Горящий монолит, область 75+.</strong> Нужен для 14–18, 22–24, 31–34, 37–42, 44, 50, 54, 61–62, 68–69 и 74–75.</li>
-          <li><strong>Крепость Предтеч, область 75+.</strong> Для 19 пройди Залы матриарха, для 20 победи верховного босса крепости, для 21 пройди Залы патриарха.</li>
-        </ul>
-        <p>Чтобы пройти шаги 19–21 по порядку, заверши <a href="#atlas-plan">Залы и Башню Истока</a>.</p>
-      </details>
-      <details id="choices" data-terms="путь впереди немезида бонус развилки старые отметки фарм">
-        <summary>Что выбрать в развилках</summary>
-        <p>Номер рядом с умением показывает порядок прокачки. На шагах 8 и 10 бери эффективность монстров, на 24 и 25 — бонусы пустыни.</p>
+      <details id="choices" data-terms="путь впереди немезида бонус развилки фарм">
+        <summary>Ключевые узлы для Т15</summary>
         <ul>
           <li><a href="#node-16">8 · Явление немезиды.</a> Возьми +25% к эффективности редких монстров.</li>
           <li><a href="#node-18">10 · Путь впереди.</a> Возьми +25% к эффективности всех монстров.</li>
-          <li><a href="#node-11">11 · Эволюционирующие толпы.</a> Увеличь размер волшебной группы на 30%.</li>
+          <li><a href="#node-11">11 · Эволюционирующие толпы.</a> Увеличь размер группы волшебных монстров на 30%.</li>
           <li><a href="#node-13">13 · Влияние Повелителя.</a> Добавь один алтарь на карты с могучим боссом.</li>
           <li><a href="#node-20">16 · Знание трав.</a> Возьми +20% к эффективности монстров в областях с травой.</li>
           <li><a href="#node-44">24 · Знание пустыни.</a> Выбери +10% к эффективности монстров и от шага 7 возьми <a href="#node-45">25 · Адепт пустынь</a>. Для островов включи «Пустыню» на <a href="#atlas-expedition-18">шаге 12 Экспедиции</a>.</li>
@@ -549,129 +403,14 @@
         </ul>
         <p class="links"><a href="#farm-route">План фарма</a><a href="https://poe2db.tw/ru/Atlas_passive_skill">Свойства узлов</a><a href="https://www.youtube.com/watch?v=dhq32DLp5wM&amp;t=321s">Выбор Fubgun</a></p>
       </details>
-      <details id="stones" data-terms="откровенный дар утробы собрать Камень Разлома осколки Дерево зарождения">
-        <summary>Что делать с осколками и другими дарами</summary>
-        <p>Из 300 осколков получается «Откровенный дар утробы». Помести его в нижнюю центральную утробу Дерева зарождения. У неё нет пассивных умений. Потрать кровь, чтобы вырастить Камень Разлома. Сначала сравни его цену с ценой осколков и реши, сколько крови готов оставить на катализаторы.</p>
-        <p>Сначала качай валютную утробу. У остальных свои очки, общий расход — кровь улья. Оставшуюся кровь трать по порядку — кольца, амулеты, пояса.</p>
-        <p class="links"><a href="#atlas-genesis">Валюта</a><a href="#atlas-rings">Кольца</a><a href="#atlas-amulets">Амулеты</a><a href="#atlas-belts">Пояса</a><a href="https://poe2db.tw/ru/Wombgifts">Все дары</a></p>
-      </details>
-      <details id="freshness" data-terms="актуальность обновлено обновления патчи версия хотфикс новости 1.0.0c 1.0.0b hotfix 2">
-        <summary>Что изменилось к 18 декабря 2026 года</summary>
+      <details id="freshness" data-terms="актуальность обновлено обновления патчи версия новости 1.0.0c">
+        <summary>Патч 1.0.0c · 18 декабря 2026</summary>
         <p><strong><a href="https://poe2db.tw/us/Version_1.0.0C">1.0.0c</a>.</strong> «Адепт пустынь» теперь повышает шанс дополнительного редкого монстра и шанс свойств у редких монстров. Прежние бонусы к стойкости и удвоенной эффективности убрали. Учтено в <a href="#node-45">основном дереве</a> и <a href="#farm-expedition">плане Экспедиции</a>.</p>
-        <p><strong>1.0.0b и Hotfix 2.</strong> За повторные победы над <a href="#points">Арбитрами</a> снова дают очки. Для <a href="#castle-quests">осад</a> исправили пропажу ключа при уничтожении трупа.</p>
-        <p class="links"><a href="https://pathofexile2.com/community/post/8442">Патч 1.0.0b</a><a href="https://pathofexile2.com/community/post/8957">Hotfix 1</a><a href="https://pathofexile2.com/community/post/9380">Hotfix 2</a><a href="https://poe2db.tw/us/Version_1.0.0B">Сводка PoE2DB</a></p>
       </details>
-      <p class="links"><a href="https://poe2db.tw/ru/Atlas_passive_skill">Свойства узлов</a><a href="https://poe2db.tw/us/Version_1.0.0">Что изменилось в 1.0</a><a href="#farm-plan">Подготовить Бездну</a></p>
-    </section>
-
-    <section id="castle" class="wrap chapter" aria-label="Речная крепость Эзомитов">
-      <div class="castle-start">
-        <article class="topic" id="castle-next" data-title="Прокачка замка Эзомитов" data-terms="замок замка твердыня крепость Речная крепость осада Варрик прокачка зданий строительство">
-          <div class="eyebrow">Постройки Эзомитов <span id="castle-count"></span></div>
-          <progress id="castle-progress" aria-label="Построено в крепости"></progress>
-          <h2>Следующий шаг</h2>
-          <a id="castle-link" href="#castle-build">Порядок построек</a>
-          <p id="castle-tip"></p>
-          <p class="fine" id="castle-storage">Отмечай готовые постройки и походы. Отметки сохраняются в этом браузере.</p>
-        </article>
-        <article class="topic" id="castle-army" data-terms="расстановка армия войска отряды рыцари лекари стрелки колдуньи пехота">
-          <h2>Кого взять на осаду</h2>
-          <div class="castle-ranks">
-            <div>↑ К противнику ↑</div>
-            <span><i class="castle-unit GuardSword"></i>Солдаты</span>
-            <span><i class="castle-unit KnightUpgrade"></i>Рыцари</span>
-            <span><i class="castle-unit GuardSword"></i>Солдаты</span>
-            <span><i class="castle-unit GuardArcher"></i>Стрелки</span>
-            <span><i class="castle-unit TwigMonster"></i>Спригганы</span>
-            <span><i class="castle-unit FireMage"></i>Колдуньи</span>
-          </div>
-          <p>Подстрой ряды под свободные клетки. Спригганы лечат соседей. Держи их рядом с рыцарями и береги от огня.</p>
-        </article>
-      </div>
-      <article class="topic" id="castle-build" data-terms="улучшения замка замок приоритет порядок постройки припасы эзомиты железный вал">
-        <h2>Порядок построек</h2>
-        <p>План для армии с рыцарями и лекарями. Сначала отложи припасы на ближайшую осаду, золото оставь на наём. Если припасов мало, ищи отмеченные запасы на картах Атласа.</p>
-        <div id="castle-stages"></div>
-        <p class="fine">Для Железного зала II и Рощи Дриохт II описания расходятся. В русском указано ускоренное пополнение, в английском — обучение королевских рыцарей и спригганов друидов соответственно. Проверь доступные отряды в меню обучения. На первую осаду хватит и вольных рыцарей.</p>
-      </article>
-      <article class="topic" id="castle-quests" data-terms="суверен сайласа осады осада Варрик сюжет задания походы крепости замки печатки">
-        <h2>Походы Варрика</h2>
-        <p>Начинай, как только хватает силы армии и припасов. Строить дальше можно между боями. Три сюжетных замка проходи в любом порядке. Уже после первого замка проверь <a href="#castle-command">список командиров</a>. <a href="#castle-loot">Нет награды или портала?</a></p>
-        <div id="castle-missions"></div>
-      </article>
-      <article class="topic" id="castle-loot" data-terms="осада награды нет лута портала обратно не выпал ключ пусто сундук выход сокровищница">
-        <h2>После осады нет ключа или портала</h2>
-        <ol class="steps">
-          <li><h3>Проверь цель похода</h3><p>В сюжетной осаде открой «Суверен Сайласа». Если ещё нужно убить командира или босса, закончи этот этап. Отметка «Карта завершена» сама по себе не подтверждает завершение похода.</p></li>
-          <li><h3>Подбери ключ</h3><p>Если задание просит ключ, проверь место гибели последнего противника. В 1.0.0b исправили случай, когда при уничтожении тела редкого монстра ключ не выпадал.</p></li>
-          <li><h3>Забери добычу</h3><p>Открой сокровищницу и собери награду внутри. В трёх сюжетных замках проверь пленника и печатку. Затем сверь следующий шаг с <a href="#castle-quests">планом походов</a>.</p></li>
-          <li><h3>Если персонаж погиб</h3><p>В бою Завоевателей на карте после возрождения можно повторить попытку. Патч также исправил повторный вход через портал. Появление автоматического выхода после победы в списке исправлений не указано.</p></li>
-        </ol>
-        <p class="links"><a href="https://poe2db.tw/ru/The_Sovereign_of_Silas">Этапы задания</a><a href="https://poe2db.tw/us/Version_1.0.0B">Исправления осад</a><a href="https://pathofexile2.com/community/post/8957">Повторная попытка</a></p>
-      </article>
-      <article class="topic" id="castle-command" data-terms="Альтея Вандрос Кастриан командир разведка защита оборона осада">
-        <h2>Командиры</h2>
-        <p>В трёх замках освободи Альтею, Вандроса и Кастриана. После победы в каждом замке поговори с пленником.</p>
-        <div class="topic-pair">
-          <div><h3>Поход по Атласу</h3><p>Выбери свободного командира и ближайшую карту. Дай запасные войска и простой путевой камень. Посмотри на потери после первой карты и забери добычу по значку на пройденном узле.</p></div>
-          <div><h3>Оборона замка</h3><p>Открой свой замок на карте фракций. Выбери свободного командира и проверь расход припасов. Если игра просит путевой камень, вернись из меню похода в карточку замка.</p></div>
-        </div>
-        <p class="links"><a href="https://poe2db.tw/ru/Conquerors_of_Wraeclast_league">Войска и портреты</a><a href="https://raiddex.com/en/path-of-exile-2/league">Условия построек</a><a href="https://poe2db.tw/ru/The_Sovereign_of_Silas">Журнал задания</a><a href="https://www.poe-vault.com/poe2/guides/conquerors-of-wraeclast">Походы</a><a href="https://etalongame.com/path-of-exile-2-castle-commanders/">Оборона</a></p>
-      </article>
-    </section>
-
-    <section id="items" aria-label="Предметы">
-      <div class="wrap">
-          <div class="searchbox">
-            <svg aria-hidden="true"><use href="#search"/></svg>
-            <input type="search" id="query" placeholder="Например, сапоги или скорость передвижения…" aria-label="Поиск по предметам и свойствам" autocomplete="off" maxlength="100" spellcheck="false">
-            <button type="button" id="clear" aria-label="Очистить поиск" hidden><svg aria-hidden="true"><use href="#close"/></svg></button>
-          </div>
-        <div class="filters" role="group" aria-label="Фильтры предметов">
-          <button data-group="Все" aria-pressed="true"><svg aria-hidden="true"><use href="#grid"/></svg>Все<span id="total"></span></button>
-          <button data-group="Бижутерия" aria-pressed="false">Бижутерия</button>
-          <button data-group="Броня" aria-pressed="false">Броня</button>
-          <button data-group="Оружие" aria-pressed="false">Оружие</button>
-          <button data-group="Прочее" aria-pressed="false">Прочее</button>
-          <button id="favorites" aria-pressed="false"><svg aria-hidden="true"><use href="#mark"/></svg>Избранное<span id="count"></span></button>
-        </div>
-        <p class="sr" id="status" role="status"></p>
-        <div class="item-mode">
-          <p id="mode-note" aria-live="polite">Числа даны для примера. Открой карточку, чтобы увидеть пояснение к каждой строке.</p>
-          <div class="switcher" role="group" aria-label="Подписи свойств">
-            <button value="game" aria-pressed="true">Как в игре</button>
-            <button value="notes" aria-pressed="false">Простыми словами</button>
-          </div>
-        </div>
-        <div class="cards" id="cards"></div>
-        <div id="empty" hidden>
-          <h2></h2><p></p>
-          <button id="reset" class="gold-button">Показать все вещи</button>
-        </div>
-        <p class="hint">Названия, значки и формулировки свойств взяты из русской базы PoE2DB. В примерах показана часть возможных свойств. Ссылка на источник есть в каждой карточке.</p>
-        <details id="sekhemas" data-terms="испытание сехем секем сундук сундуки сундуков какие открывать тайники тайников награды сокровищница ключи золотые серебряные бронзовые зарок sekhemas royal cache time lost arcanist">
-          <summary>Испытание Сехем · какие тайники открывать</summary>
-          <p>Обойди весь зал до траты золотых ключей. Сначала ищи тайники с «Великим образом» и утерянными самоцветами. Среди тайников одного вида и цвета выбирай по порядку <strong>превосходный → добротный → обычный</strong>.</p>
-          <div id="cache-keys" role="group" aria-label="Какие ключи остались" hidden>
-            <button type="button" value="all" aria-pressed="true">Все ключи</button>
-            <button type="button" value="gold" aria-pressed="false">Золото</button>
-            <button type="button" value="silver" aria-pressed="false">Серебро</button>
-            <button type="button" value="bronze" aria-pressed="false">Бронза</button>
-          </div>
-          <ol id="cache-list" aria-label="Тайники по приоритету для продажи">
-            <li data-keys="gold"><div><strong>Большой переливчатый тайник</strong>Один случайный уникальный самоцвет «Великий образ». Может появиться после Зарока на четвёртом этаже.</div><small>Золото</small></li>
-            <li data-keys="gold"><div><strong>Золотой тайник с утерянными драгоценностями</strong>Утерянные самоцветы. Проверь свойства каждого перед продажей.</div><small>Золото</small></li>
-            <li data-keys="gold silver"><div><strong>Царский тайник</strong>Рубины, сапфиры и изумруды для дерева пассивных умений. Хороший выбор, если готов оценивать самоцветы.</div><small>Золото · Серебро</small></li>
-            <li data-keys="gold silver"><div><strong>Тайник колдуна</strong>Валюта. Если хочешь сразу получить сферы и не тратить время на оценку, выбирай его перед царским.</div><small>Золото · Серебро</small></li>
-            <li data-keys="gold silver bronze"><div><strong>Тайник с реликвиями</strong>Для следующих забегов ищи сопротивление урону по чести и свойства на дополнительные ключи.</div><small>Все три цвета</small></li>
-            <li data-keys="gold silver bronze"><div><strong>Загадочный тайник</strong>Случайная добыча. Могут попасться ещё ключи, поэтому при избытке бронзовых начни с него.</div><small>Все три цвета</small></li>
-          </ol>
-          <p><strong>Колдун даёт валюту, волшебник — экипировку для магов.</strong> Тайник картографа оставь на случай нехватки путевых камней. Стяжатель даёт золото. Доспехи и другие вещи открывай на оставшиеся ключи.</p>
-          <p class="links"><a href="#item-jewel">Оценить самоцветы</a><a href="https://poe2db.tw/ru/Strongbox">Названия в игре</a><a href="https://poe2db.tw/ru/Grand_Spectrum">Великий образ</a><a href="https://conquestcapped.com/guides/path-of-exile-2/sekhemas-rewards-farming/">Содержимое тайников</a></p>
-        </details>
-      </div>
+      <p class="links"><a href="https://poe2db.tw/ru/Atlas_passive_skill">Свойства узлов</a><a href="#exp-tablets">Плитки для островов</a><a href="#tablets">Плитки Бездны</a></p>
     </section>
   </main>
+
   <footer class="wrap">
     <span>Неофициальная памятка по Path of Exile 2. Проект не связан с Grinding Gear Games и не одобрен студией.</span>
     <a id="to-top" href="#atlas">Наверх <svg aria-hidden="true"><use href="#up"/></svg></a>
@@ -684,6 +423,7 @@
     </div>
     <div class="contents-list"></div>
   </dialog>
+
   <dialog id="finder" aria-label="Поиск по базе знаний">
     <div class="finder-row">
       <svg aria-hidden="true"><use href="#search"/></svg>
@@ -693,23 +433,5 @@
     <p class="eyebrow" id="matches" role="status"></p>
     <div id="results"></div>
   </dialog>
-  <dialog id="detail" aria-labelledby="detail-title">
-    <div class="panel">
-      <button class="close" aria-label="Закрыть" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
-      <div id="content"></div>
-    </div>
-  </dialog>
-  <template id="calculator">
-    <fieldset>
-      <legend>Физический урон в секунду</legend>
-      <p>Замени числа примера на «Физический урон» и «Атак в секунду» из верхней части описания.</p>
-      <div class="numbers">
-        <label>От<input inputmode="decimal" maxlength="6"></label>
-        <label>До<input inputmode="decimal" maxlength="6"></label>
-        <label>Атак/с<input inputmode="decimal" value="1,15" maxlength="6"></label>
-      </div>
-      <output aria-live="polite"></output>
-    </fieldset>
-  </template>
 </body>
 </html>

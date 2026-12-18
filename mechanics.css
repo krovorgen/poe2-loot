@@ -47,9 +47,6 @@ body[data-page=atlas] .hero-links{margin-top:7px}
   body[data-page=atlas] .hero p{order:1;width:100%;max-width:815px}
   body[data-page=atlas] .hero:after{background:linear-gradient(90deg,#090e0ff0, #090e0fab 55%,transparent 81%)}
 }
-.tree-note,#bonus{margin:0 0 14px;color:#c1c7c6;font-size:15px}
-#bonus strong{color:var(--gold)}
-#atlas-main~.tree-note{margin-bottom:32px}
 #league-panel:not([hidden])~*{display:none}
 .route-plan,.currency-tree{scroll-margin-top:14px}
 .wombs{display:flex;flex-wrap:wrap;gap:5px 18px;margin:0 0 16px;border-bottom:1px solid var(--line);font-size:15px}
@@ -58,11 +55,6 @@ body[data-page=atlas] .hero-links{margin-top:7px}
 .route-plan+.currency-tree{border-top:1px solid var(--line);margin-top:28px;padding-top:26px}
 .currency-tree>h2{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.035em}
 .currency-tree>p{margin:8px 0 15px;color:#c5c9c9;font-size:15px}
-.blood-plan{display:flex;align-items:center;gap:6px;margin-bottom:16px;font-size:14px}
-.blood-plan strong{color:var(--ivory);font-weight:500;margin-right:6px}
-.blood-plan button{min-height:38px;min-width:38px;padding:5px 10px;border-radius:6px;background:var(--panel);border:1px solid #424847}
-.blood-plan button[aria-pressed=true]{background:#302718;border-color:#c59553;color:#ffdb9f}
-.blood-plan button:hover{border-color:var(--gold)}
 .atlas-top{gap:14px;margin-bottom:14px;flex-wrap:wrap}
 .atlas-top h2{font-size:clamp(22px,2vw,29px)}
 .tree-progress{color:var(--teal);font-size:14px;font-weight:500;white-space:nowrap}
@@ -138,7 +130,6 @@ body[data-page=atlas] .hero-links{margin-top:7px}
 .branch-list label.upcoming .number{background:#ffcf78;color:#231405}
 .branch-list label.lit,.branch-list label:focus-within{background:#373125}
 .branch-list small{display:block;margin-top:3px;color:#bfc4c4;font-size:13.5px;font-weight:400}
-.branch-list .condition{color:#d8bb90}
 .branch-list .via{display:block;color:var(--gold);font-size:12px;margin-bottom:2px}
 .branch-list input{cursor:pointer;width:18px;height:18px;margin:0;accent-color:var(--teal)}
 .branch-list label.taken{color:var(--teal)}
@@ -181,7 +172,7 @@ body[data-page=atlas] .hero-links{margin-top:7px}
   .tree-tip strong{font-size:15px}
   .branch-list{padding:0 12px}
   .branch-list label{font-size:15px}
-  .branch-list small,.tree-legend,.tree-note,#bonus{font-size:13px}
+  .branch-list small,.tree-legend{font-size:13px}
   .wombs{font-size:13px;gap:0 13px;margin-top:0}
 }
 @media(max-width:420px){

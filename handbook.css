@@ -65,7 +65,6 @@ body[data-page=t15] .hero:after{background:linear-gradient(0deg,#0d1013c9,transp
   box-shadow:0 4px 20px #0002;border:1px solid #404446;color:var(--ivory)}
 .shortcuts a:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#14181c 32%,transparent 62%)}
 .shortcuts img{display:block;width:100%;height:auto;aspect-ratio:1.88;object-fit:cover;z-index:-2;mask-image:linear-gradient(#000 65%,transparent)}
-.shortcuts a[href="#castle"] img{object-position:100% 30%}
 .shortcuts span{margin-top:-11px;padding:0 18px 18px;font:600 clamp(21px,1.72vw,26px)/1.23 Lora,Georgia,serif;letter-spacing:-.035em}
 .shortcuts small{display:block;letter-spacing:0;margin-top:7px;color:#b4bbbf;font:400 14px/1.4 Golos,sans-serif}
 .shortcuts svg{position:absolute;right:17px;top:calc(100% - 69px);color:var(--gold);width:21px;height:21px}
@@ -82,7 +81,6 @@ body[data-page=t15] .hero:after{background:linear-gradient(0deg,#0d1013c9,transp
 #resume small svg{margin-left:auto;width:18px;color:#b9a27f}
 .tools-list{gap:10px 18px}
 .tools-list a{display:flex;align-items:center;gap:13px;padding:11px 14px;font-size:15px}
-.tools-list :is(.picture,.art){width:40px}
 @media(hover:hover) and (pointer:fine){:is(.shortcuts,#resume,.tools-list) a:hover{border-color:#a88856;color:var(--gold);background-color:#1c2226}}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .shortcuts img{transition:transform .35s}
@@ -166,7 +164,6 @@ body[data-page=t15] .hero:after{background:linear-gradient(0deg,#0d1013c9,transp
   .shortcuts svg{display:none}
   .shortcuts a:after{background:linear-gradient(0deg,#151a1e 34%,transparent 67%)}
   .tools-list a{font-size:13px;gap:8px;padding:9px 7px;line-height:1.35}
-  .tools-list :is(.picture,.art){width:32px}
 }
 @media(max-width:374px){
   .bar .brand{font-size:16px;gap:4px}
@@ -182,12 +179,12 @@ body[data-page=t15] .hero:after{background:linear-gradient(0deg,#0d1013c9,transp
   .tools-list a{font-size:12px;gap:5px}
 }
 
-/* Маршруты, предметы и наглядные подсказки */
-.picture{display:block;flex:none;width:55px;aspect-ratio:1;border-radius:7px;background:url(assets/skills.webp) no-repeat;background-size:400% 400%;box-shadow:inset 0 0 0 1px #ecbf754d}
-.tools-list img{flex:none;width:40px;height:40px}
+/* Быстрые ссылки */
+.tools-list svg{color:var(--gold);padding:6px}
+.tools-list img,.tools-list svg{flex:none;width:40px;height:40px}
 .hero-links a,.atlas-foot a,.links a{min-height:26px;display:inline-flex;align-items:center;gap:4px}
 @media(max-width:560px){
-  .tools-list img{width:32px;height:32px}
+  .tools-list img,.tools-list svg{width:32px;height:32px}
   .bar #browse,.bar #find,.contents-head button,.bar .brand,#all-sections,.contents-list a,.bar .gold-button,
   .hero-links a,.atlas-foot a,.links a{min-height:44px}
   .bar #browse,.bar #find,.contents-head button{min-width:44px}
@@ -201,20 +198,4 @@ body[data-page=t15] .hero:after{background:linear-gradient(0deg,#0d1013c9,transp
   .bar .brand{font-size:15px}
   .bar .gold-button svg{display:none}
   .bar .brand img{width:20px}
-}
-
-#cache-keys{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:20px 0;font-size:15px}
-#cache-keys button{min-width:42px;height:39px;padding:0 11px;background:var(--panel);border-radius:6px;border:1px solid #40484b}
-#cache-keys [aria-pressed=true]{border-color:var(--gold);color:#18130d;background:var(--gold);font-weight:500}
-@media(hover:hover) and (pointer:fine){#cache-keys button:hover{border-color:var(--gold)}}
-#cache-list{list-style:none;counter-reset:priority;padding:0;max-width:950px}
-#cache-list li{display:grid;grid-template-columns:32px 1fr auto;gap:14px;align-items:center;padding:13px 16px;background:var(--panel);border:1px solid var(--line);border-radius:8px;color:#c5c9c9;font-size:15px}
-#cache-list li::before{counter-increment:priority;content:counter(priority,decimal-leading-zero);font-size:19px;color:var(--gold);font-variant-numeric:tabular-nums}
-#cache-list strong{display:block;color:var(--ivory);font-size:16px;margin-bottom:3px}
-#cache-list small{font-size:13px;color:var(--dim)}
-#cache-list [data-keys=gold] small{color:var(--gold)}
-@media(max-width:680px){
-  #cache-keys{display:grid;grid-template-columns:1fr 1fr}
-  #cache-list li{grid-template-columns:25px 1fr;gap:4px 8px;align-items:start;padding:12px}
-  #cache-list small{grid-column:2}
 }

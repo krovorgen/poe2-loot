@@ -25,16 +25,12 @@ main>.chapter{margin-top:0;border:0;padding-top:30px}
 :is(.topic,details,.atlas-top){scroll-margin-top:22px}
 .links a[href^="#"]:after{content:' →'}
 .searchbox{width:100%;margin-top:26px;height:48px}
-.filters{padding-block:17px 22px}
 
-/* Главы и подсказки */
+/* Главы */
 .topic-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
 .topic-pair>*{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:24px 26px}
 .topic{color:#c5c9c9}
-.topic p,.topic ol:not(.steps){margin-top:12px}
-.topic ol:not(.steps){padding-left:22px}
-.topic ol:not(.steps) li+li{margin-top:7px}
-.topic ol:not(.steps) li::marker{color:var(--gold)}
+.topic p,.topic ol{margin-top:12px}
 .topic-pair p+a{display:inline-block;margin-top:14px}
 
 /* Поиск по базе */

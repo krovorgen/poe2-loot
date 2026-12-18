@@ -3,10 +3,12 @@
 ;(() => {
   const pages = {
     home: ['Стрела молнии', 'База знаний по Path of Exile 2'],
-    t15: ['Максимальный фарм на Т15', 'Для Снайпера, который уверенно убивает боссов. Фарми Большие экспедиции, по пути забирай цитадели и Залы.'],
-    atlas: ['Прокачка Атласа', $('#intro').textContent, ['points', 'Где взять очки'], ['masters', 'Дориани'], ['t15', 'План фарма']],
-    castle: ['Речная крепость', 'Развитие замка Эзомитов. Начни с бесплатных казарм и лекарей для рыцарей, затем усиливай дальний ряд.', ['castle-build', 'Постройки'], ['castle-army', 'Войска'], ['castle-quests', 'Походы Варрика'], ['castle-command', 'Командиры']],
-    items: ['Оценка предметов', 'Сравни строки на своей вещи с примерами. Переключи подписи, чтобы разобраться, что даёт каждое свойство.', ['item-bow', 'Калькулятор лука'], ['item-unique', 'Уникальные предметы'], ['sekhemas', 'Тайники Сехем']]
+    t15: ['Максимальный фарм на Т15', 'Основной маршрут — Большие экспедиции. По пути закрывай цитадели и Залы, фрагменты трать на Арбитров.'],
+    'farm-expedition': ['Большие экспедиции', 'Т15 с восемью свойствами, три заражённые плитки и биом «Пустыня» на островах.'],
+    'farm-plan': ['Бездна на Т15', 'Фарм очерняющей валюты в провалах Уламана и боссов в Глубинах.'],
+    'farm-bosses': ['Арбитры и Кулемак', '«Голова змеи» даёт 25% шанса на дополнительный уникальный предмет с верховного босса. Бой без возрождений.'],
+    earn: ['Доход в час', 'Сравнение чистой прибыли за десять карт с учётом затрат и времени на торговлю.'],
+    atlas: [$('#title').textContent, $('#intro').textContent, ['masters', 'Дориани'], ['choices', 'Ключевые узлы'], ['t15', 'План фарма']]
   }
   const sections = [...document.querySelectorAll('main > section')]
   const nav = [...document.querySelectorAll('header nav a')]
@@ -34,22 +36,27 @@
     anchor.scrollIntoView({block:'start'})
   }
 
+  const redirects = new Map([
+    ['points','atlas'], ['gates','atlas'], ['atlas-plan','farm-bosses'],
+    ['stones','atlas-breach-genesis'], ['exp-kit','exp-tablets'], ['farm-build','t15'],
+    ['stone-help','farm-plan'], ['tablet-craft','tablets'], ['abyss-sources','tablets'],
+    ['abyss-loot','farm-prices'], ['farm','farm-abyss']
+  ])
+
   function navigate() {
     const hash = location.hash.slice(1) || 'home'
     // Ссылки на прежние настройки и карточки ведут к актуальной схеме.
-    const sectionId = hash.replace(/^(atlas-\w+|genesis(?:-\w+)?)-points$/, '$1')
+    const sectionId = redirects.get(hash) || hash.replace(/^(atlas-\w+|genesis(?:-\w+)?)-points$/, '$1')
     const oldMaster = /^(hilda|jado|doryani)(-|$)/.test(hash) && !document.getElementById(hash)
-    const id = oldMaster ? 'masters' : sectionId.replace(/^genesis(?:-\d+|-quantity)?$/, 'atlas-genesis')
-    const item = items.find(i => 'item-' + i.id === id)
+    const id = oldMaster ? 'masters' : sectionId.replace(/^genesis(-\d+)?(?:-quantity)?$/, 'atlas-genesis$1')
     const node = atlas.entries.find(e => e.id === id)
-    const target = item ? $('#items') : node ? $('#atlas-main') : document.getElementById(id)
+    const target = node ? $('#atlas-main') : document.getElementById(id)
     const inMasters = target?.closest('#masters')
     const section = target?.closest('main > section') || (id.startsWith('atlas-') ? $('#atlas') : $('#home'))
     const page = section.id
     document.querySelector('.tree-dialog[open]')?.close()
     if (contents.open) contents.close()
     if (finder.open) finder.close()
-    if (dialog.open) dialog.close()
     suggestions.hidden = true
     inline.value = ''
     document.querySelector('[data-jump]')?.removeAttribute('data-jump')
@@ -59,8 +66,8 @@
       if (link.hash === '#' + page) link.setAttribute('aria-current', 'page')
       else link.removeAttribute('aria-current')
     }
-    const [heading, description, ...links] = pages[page]
     const farmTab = page === 't15' && farm.show(target)
+    const [heading, description, ...links] = pages[farmTab || page]
     document.title = heading + ' · База знаний PoE 2'
     $('#to-top').href = '#' + (farmTab || page)
     if (page === 'home') {
@@ -90,7 +97,6 @@
       target.setAttribute('data-jump','')
       target.scrollIntoView({block:'start'})
     } else window.scrollTo(0,0)
-    if (item) showItem(item)
   }
 
   document.addEventListener('click', e => {
@@ -105,7 +111,7 @@
   navigate()
   // Индекс строится из текста глав и карточек, чтобы он менялся вместе с памяткой.
   const catalogue = []
-  const simplify = s => normalize(s)
+  const simplify = s => s.toLowerCase().replaceAll('ё', 'е').trim()
     .replaceAll('получнения', 'получения')
     .replace(/(дориани|плитк|бездн)[а-я]*/g, '$1')
     .replace(/кольц[оаеуы]/g, 'кольц')
@@ -113,7 +119,7 @@
     .replace(/(ключ|очк|атлас|босс|алтар|карт|лук|узл)[а-я]*/g, '$1')
     .replace(/узел/g, 'узл')
     .replace(/(?<![а-яa-z])[тt][ -]?(?=\d)/g, 'т')
-    .replace(/(фляг|фляжк|фласк|флакон)[а-я]*/g, 'флакон')
+    .replace(/(эффективност|свойств|заряд|журнал|экспедици|монстр|осколк)[а-я]*/g, '$1')
     .replace(/(валют|деньг|денег)[а-я]*/g, 'валюта')
     .replace(/цен(ы|а|у|ой|е|ам|ах)?(?![а-я])/g, 'цен')
     .replace(/\s+/g, ' ')
@@ -133,11 +139,13 @@
     }
   }
   atlas.entries.forEach(entry => add({...entry, text: 'узел ' + entry.text}))
-  castle.entries.forEach(add)
   mechanics.entries.forEach(add)
   masters.entries.forEach(add)
-  for (const {item,text} of index) {
-    add({id:'item-' + item.id, name:item.name, category:'Предметы', text})
+
+  // Числа на конкретной плитке могут отличаться от диапазона в описании.
+  function propertyTerms(value) {
+    const words = value.replace(/(^|\s)[+\-−]?(?:\d+(?:[.,]\d+)?|#)(?=\s|$)/g, ' ').trim()
+    return (/[а-яa-z]/.test(words) ? words : value).split(/\s+/)
   }
 
   function search(input, list, status) {
@@ -148,15 +156,14 @@
       if (e.key === term || e.alias === term) return 4
       if (e.key.startsWith(term)) return 3
       if (e.key.includes(term)) return 2
-      if (e.id.startsWith('item-') && statWords !== words && e.body.includes(statWords.join(' '))) return 2
       return words.some(w => e.key.includes(w)) ? 1 : 0
     }
     const found = term ? catalogue.filter(e => {
-      const terms = e.id.startsWith('item-') || e.id === 'tablets' ? statWords : words
+      const terms = e.id.endsWith('tablets') ? statWords : words
       return terms.every(w => e.body.includes(w))
     })
       .sort((a,b) => rank(b) - rank(a))
-      : ['t15','exp-tablets','loot-filter','farm-expedition','farm-plan','farm-bosses','earn','tablets','masters','atlas-expedition','atlas-abyss','castle','points','item-bow']
+      : ['t15','exp-tablets','loot-filter','farm-expedition','farm-plan','farm-bosses','earn','tablets','masters','atlas-expedition','atlas-abyss','atlas-breach','atlas','choices']
         .map(id => catalogue.find(e => e.id === id)).filter(Boolean)
     status.textContent = term ? 'Найдено · ' + found.length : 'Быстрые ссылки'
     list.replaceChildren()
@@ -170,7 +177,7 @@
       link.append(title, section)
       list.append(link)
     }
-    if (!found.length) list.textContent = 'Попробуй «Хильда», «замок» или «кольцо».'
+    if (!found.length) list.textContent = 'Совпадений нет.'
     list.scrollTop = 0
   }
   $('#find').onclick = () => {

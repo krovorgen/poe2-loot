@@ -1,9 +1,4 @@
 /* Один камень и три плитки */
-#atlas-plan{padding-top:28px;margin-top:28px;border-top:1px solid var(--line)}
-#atlas-plan .checklist{grid-template-columns:1fr;margin:0;gap:0;padding-block:6px}
-#atlas-plan .checklist label{border:0;padding:15px 0;gap:12px;background:none}
-#atlas-plan .checklist label+label{border-top:1px solid var(--line)}
-#atlas-plan .checklist strong{margin-bottom:4px}
 #t15 a{text-underline-offset:3px}
 #t15 p{line-height:1.55}
 .kit-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
@@ -25,24 +20,16 @@
 #launch strong{color:var(--ivory);font:600 clamp(17px,1.5vw,22px)/1.25 Lora,Georgia,serif;letter-spacing:-.03em;margin:6px 0 4px}
 #launch label:hover,#launch label[data-jump]{border-color:var(--gold)}
 #launch label:has(:checked){border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal)}
-.kit-warning{background:linear-gradient(90deg,#33251e,#1b1a1a);padding:13px 17px;border-radius:5px;border-left:3px solid #d99f6f;font-size:15px}
-.kit-warning b{color:#ffce9f;font-weight:550}
-#t15 details{border-bottom:0;padding:16px 0 0}
-#t15 summary{font-size:16px;color:var(--gold)}
-.craft-path,.tablet-set{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.craft-path>div{display:flex;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 18px;gap:15px;font-size:15px}
-.craft-path b{display:block;color:var(--ivory);font-weight:550}
-.craft-path img{width:46px}
+.tablet-set{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
 
 /* Примеры свойств */
 .tablet-set{--rarity:#ffdc8d;--rim:#76603a;--tint:#30251a}
-.tablet-set.magic{--rarity:#b8b9ff;--rim:#525789;--tint:#1f233d}
 .tablet-pair{display:flex;flex-direction:column;padding:20px 22px 18px;background:#14191c;border:1px solid #333d40;border-radius:10px}
 .tablet-pair h3{font:550 17px/1.35 Golos,sans-serif;display:flex;align-items:center;gap:12px}
 .tablet-pair h3 span{background:#1b3635;border:1px solid #3d6460;padding:3px 8px;min-width:52px;text-align:center;color:var(--teal);border-radius:6px;white-space:nowrap;font-size:15px}
 .tablet-pair>p{font-size:15px}
-.tablet-set.magic .rare-only,.tablet-set:not(.magic) .magic-only{display:none}
 .tablet-search{margin-top:auto;padding-top:16px}
+.tablet-search a{width:100%}
 .tablet-search a{background:var(--tint);color:var(--rarity);border-color:var(--rim);min-height:44px}
 .tablet-search a:hover{border-color:var(--rarity);color:var(--ivory)}
 .mod-preview{
@@ -58,15 +45,11 @@
 #t15 .mod-preview p{margin:0 6%;padding:12px 0;font-size:16px;line-height:1.45}
 .mod-preview b{color:#f1f0ff;font-weight:550}
 .mod-preview p+p{border-top:1px solid #414257}
-#tablets .fine{margin-top:14px;color:#b5bec0}
-#t15 .abyss-route,.bone-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px;padding:0;list-style:none}
+#t15 .abyss-route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px;padding:0;list-style:none}
 #t15 .abyss-route{counter-reset:pit}
 #t15 .abyss-route li{margin:0;counter-increment:pit;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
 .abyss-route li:before{content:'0' counter(pit);font-size:14px;color:var(--teal);margin-right:7px}
 #t15 .abyss-route p{font-size:15px;margin-top:8px}
-.bone-list a{display:flex;align-items:center;gap:12px;padding:7px 14px;background:radial-gradient(ellipse at left,#243328,#141b1e);border:1px solid #414a39;border-radius:8px;font-weight:500}
-.bone-list a:hover{border-color:var(--gold)}
-.bone-list img{width:64px}
 @media(max-width:1180px){
   #launch label{grid-template-columns:1fr;text-align:center;gap:6px;padding:14px 6px 16px}
   #launch img{width:64px}
@@ -75,12 +58,10 @@
 @media(max-width:900px){
   #t15 .abyss-route{grid-template-columns:1fr;gap:10px}
   .tablet-pair{padding:14px}
-  .bone-list a{flex-direction:column;text-align:center;gap:3px;padding:10px 4px;font-size:14px}
-  .bone-list img{width:50px}
 }
 @media(max-width:740px){
   .kit-head{gap:8px}
-  #t15 p,.kit-warning{font-size:15px}
+  #t15 p{font-size:15px}
   #launch{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-block:13px}
   #launch label:first-child{margin:0}
   #launch label:first-child:after{display:none}
@@ -88,18 +69,13 @@
   #launch strong{font-size:17px;margin:2px 0}
   #launch label{font-size:13px;padding:12px 4px}
   #launch small{font-size:12px}
-  .tablet-set,.craft-path{grid-template-columns:1fr;gap:12px}
+  .tablet-set{grid-template-columns:1fr;gap:12px}
   #t15 .mod-preview p{font-size:15px}
   .tablet-pair h3{font-size:16px}
-  .craft-path>div,#t15 .abyss-route li{padding:14px}
-  .bone-list{gap:7px}
-  .bone-list a{font-size:13px}
+  #t15 .abyss-route li{padding:14px}
   #kit-count{font-size:14px}
-  #t15 details{padding-top:6px}
 }
 @media(max-width:370px){
-  .bone-list{grid-template-columns:1fr}
-  .bone-list a{flex-direction:row;gap:14px;padding:5px 14px;font-size:15px}
   #launch strong{font-size:15px}
   #launch input{width:16px;height:16px}
 }
@@ -194,28 +170,19 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 
 /* Трейд для островов и фильтр добычи */
 .exp-set .mod-preview{margin:0;align-self:center;background:#10121b}
-.exp-set details p{font-size:14px}
 .exp-set .tablet-search{display:flex;flex-wrap:wrap;gap:8px}
 .exp-set .tablet-search a{flex:auto;white-space:nowrap}
 .journal-search{display:flex;align-items:center;gap:16px;margin-top:14px;padding:17px 21px;background:var(--panel);border:1px solid var(--line);border-radius:9px}
 .journal-search img{width:58px}
 .journal-search h3{font:550 17px/1.35 Golos,sans-serif}
 .journal-search .gold-button{flex:none;margin-left:auto;min-height:44px}
-#t15 .journal-search p,.loot-samples p{font-size:15px;margin-top:6px}
-.loot-samples{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
-.loot-samples>div{background:#12191d;border:1px solid var(--line);border-radius:9px;padding:20px}
-.loot-samples span{display:inline-block;padding:2px 9px;font:600 18px/1.35 Lora,Georgia,serif;background:#62e1db;color:#081b23;border:1px solid #c0fffc}
-.loot-samples>div:nth-child(2) span{color:#adcfef;background:#172e51;border-color:#172e51}
-.loot-samples>div:nth-child(3) span{color:#c3d6d8;background:#18242c;border-color:#507a7e}
-#loot-filter h3{margin-top:20px}
+#t15 .journal-search p{font-size:15px;margin-top:6px}
 @media(max-width:900px){
   .journal-search{display:grid;grid-template-columns:48px 1fr;padding:15px;gap:12px}
   .journal-search img{width:100%}
   .journal-search .gold-button{grid-column:1/-1;width:100%}
-  .loot-samples{grid-template-columns:1fr;gap:10px}
-  .loot-samples>div{padding:15px}
 }
 @media(max-width:540px){
-  #loot-filter .gold-button,#exp-tablets .switcher{width:100%}
+  #loot-filter .gold-button{width:100%}
   #loot-filter .gold-button{padding:10px 6px;gap:6px;font-size:13px}
 }

@@ -5,46 +5,46 @@ const mechanics = (() => {
   const info = {
     breach: {
       title:'Разлом', terms:'рука ладонь breach обильные дары утробы кровь дерево зарождения',
-      goal:'На шаге 2 возьми обильные дары. Шаги 4 и 6 дадут ещё 7 очков для катализаторов в Дереве зарождения.',
+      goal:'Обильные дары утробы для катализаторов. Шаги 4 и 6 дают 7 дополнительных очков Дерева зарождения.',
       stages:[[1,'Дары и очки'], [7,'Редкие монстры'], [11,'Руун'], [17,'Ульи'], [25,'Крепости']]
     },
     genesis: {
       title:'Дерево зарождения', heading:'Катализаторы', terms:'дерево разлома за кровь улья генезис катализаторы панцирный genesis tree hiveblood lavish wombgift',
-      goal:'Вставь обильный дар утробы в ячейку слева вверху. С шага 6 за кровь улья получишь только катализаторы.'
+      goal:'Обильный дар утробы · слева вверху. Только катализаторы, без панцирных.'
     },
     rings: {
       title:'Утроба для колец', heading:'Кольца Разлома', terms:'дерево зарождения кольцо опечатанный дар',
-      goal:'Снизу слева вставь «Опечатанный дар утробы». Иди вверх-влево к «Очищенной хватке».'
+      goal:'Опечатанный дар утробы · слева внизу. Цель — очищенные базы колец Разлома.'
     },
     amulets: {
       title:'Утроба для амулетов', heading:'Особые базы амулетов', terms:'дерево зарождения украшенный дар',
-      goal:'Сверху справа вставь «Украшенный дар утробы». Иди по длинной правой ветке к «Бремени власти», затем возьми экономию крови.'
+      goal:'Украшенный дар утробы · справа вверху. Особые базы и максимальные значения суффиксов.'
     },
     belts: {
       title:'Утроба для поясов', heading:'Пояса на продажу', terms:'дерево зарождения обмотанный дар ремень',
-      goal:'Снизу справа вставь «Обмотанный дар утробы». По длинной ветке вправо поднимись до «Нечестивой охоты». Затем вернись к узлу 1.'
+      goal:'Обмотанный дар утробы · справа внизу. Охотничий ремень и ремень из сухожилий.'
     },
     expedition: {
       title:'Экспедиция', heading:'Большие экспедиции', terms:'экспедиции expedition голубая синяя спираль журнал реликт остров океан',
-      goal:'Первые 6 очков вложи в цепочку реликтов. Затем вернись к старту и возьми 7–12 для уровня области и бонусов пустыни на островах.',
+      goal:'Биом «Пустыня» для островов. За каждое руническое свойство с монстров выпадает на 1% больше предметов.',
       stages:[[1,'Реликты'], [7,'Острова'], [13,'Веризий'], [19,'Журналы']]
     },
     delirium: {
       title:'Делириум', terms:'delirium фиолетовая туман жидкие эмоции симулякр',
-      goal:'Сначала бери короткую ветку вверх-вправо. Затем от старта иди по соседней ветке правее за жидкими эмоциями.'
+      goal:'Жидкие эмоции и дополнительные демоны в редких монстрах.'
     },
     ritual: {
       title:'Ритуал', terms:'ritual красная рога череп отложить дары дань алтарь',
-      goal:'Иди влево-вверх к дополнительному обновлению даров. На шаге 4 откладывать награды станет дешевле.'
+      goal:'Дополнительное обновление даров и снижение стоимости отсрочки наград.'
     },
     abyss: {
       title:'Бездна', heading:'Сундуки и боссы Бездны', terms:'abyss зелёное кольцо провалы древняя челюсть кости',
-      goal:'Иди вправо за дополнительными провалами, затем вверх от старта. В узле 10 выбери предзнаменования, в 12 — Уламана. От узла 11 иди влево к «Гневу Бездны».',
+      goal:'Предзнаменования, сундуки Уламана и боссы Глубин. За закрытые провалы до +100% к эффективности монстров Бездны.',
       stages:[[1,'Сундуки'], [13,'Боссы Глубин'], [16,'Провалы'], [22,'Раны Бездны']]
     },
     temple: {
       title:'Храм ваал', terms:'атзири храм ваал треугольник храм атзири atziri temple incursion 0/36',
-      goal:'Из нижнего центра иди по диагонали вверх-вправо за медальонами. Потом вернись в центр и иди горизонтально влево за наградами особых комнат.'
+      goal:'Медальоны, награды особых комнат и улучшение комнат до 4-го уровня.'
     }
   }
 
@@ -60,7 +60,7 @@ const mechanics = (() => {
       if (!i) return
       const name = row.key ? i + '. ' + row[4] : row[4]
       if (entries.some(e => e.category === title && e.name === name)) return
-      entries.push({id:id + '-' + (row.key || i), name, alias:row.key && 'узел ' + i, category:title, text:row.slice(5).join(' ')})
+      entries.push({id:id + '-' + (row.key || i), name, alias:row.key && 'узел ' + i, category:title, text:row[5]})
     })
   }
 
@@ -73,46 +73,19 @@ const mechanics = (() => {
     return 'https://poe2db.tw/ru/' + path + '/' + code
   }
 
-  function drawPlan(root, key, focus, limit) {
+  function drawPlan(root, key, focus) {
     const {title,heading} = info[key]
-    const rows = limit ? routes[key].slice(0,limit+1) : routes[key]
+    const rows = routes[key]
     // Ключ «15» в старых отметках относится к другому узлу.
     const progressKeys = key === 'genesis' ? {15:String(routes.genesis[15][0])} : {}
     drawTree(root, {id:prefix(key), title, heading, rows, focus, genesis:Object.hasOwn(wombs,key), progressKeys})
   }
 
-  function currencyPlan(root, embedded, focus) {
-    const stages = [6,8,10,13,15]
-    const hash = embedded ? 'atlas-breach-genesis' : 'genesis'
-    const requested = Number(location.hash.split('-').pop())
-    const stage = location.hash.startsWith('#'+hash+'-') && stages.includes(requested) ? requested : 15
-    root.innerHTML = `
-      ${embedded ? `<h2>Дерево зарождения</h2><p>${info.genesis.goal}</p>` : ''}
-      <div class="blood-plan" role="group" aria-label="Этапы прокачки валютной утробы">
-        <strong>Очки</strong>
-        ${stages.map(n => `<button type="button" value="${n}">${n}</button>`).join('')}
-      </div>
-      <div class="route-plan"></div>`
-    const buttons = root.querySelectorAll('.blood-plan button')
-    function select(limit, step) {
-      for (const b of buttons) b.setAttribute('aria-pressed', Number(b.value) === limit)
-      drawPlan(root.querySelector('.route-plan'),'genesis',step,limit)
-    }
-    for (const button of buttons) {
-      button.onclick = () => {
-        history.replaceState(null,'','#' + hash + '-' + button.value)
-        select(Number(button.value))
-      }
-    }
-    select(stage, focus)
-  }
-
-  function display(key, number) {
+  function display(key, number, currencyStep) {
     const {title,stages} = info[key]
     const rows = routes[key]
-    const wombNav = Object.hasOwn(wombs,key) ? `<div class="wombs" role="navigation" aria-label="Утробы Дерева зарождения">
+    const wombNav = Object.hasOwn(wombs,key) || key === 'breach' ? `<div class="wombs" role="navigation" aria-label="Утробы Дерева зарождения">
       ${Object.entries(wombs).map(([k,name]) => `<a href="#${prefix(k)}" ${k===key ? 'aria-current="page"' : ''}>${name}</a>`).join('')}
-      <a href="#stones">Камни Разлома</a>
     </div>` : ''
     const jumps = stages ? `<nav class="atlas-jumps" aria-label="Этапы прокачки · ${title}">
       ${stages.map(([start,label],i) => {
@@ -120,7 +93,7 @@ const mechanics = (() => {
         return `<a href="#${prefix(key)}-${rows[start].key}">${start}–${end} · ${label}</a>`
       }).join('')}
     </nav>` : ''
-    panel.innerHTML = wombNav + jumps
+    panel.innerHTML = (key === 'breach' ? '' : wombNav) + jumps
     if (key !== 'genesis') {
       const root = document.createElement('div')
       root.className = 'route-plan'
@@ -131,7 +104,12 @@ const mechanics = (() => {
       const section = document.createElement('section')
       section.className = 'currency-tree'
       panel.append(section)
-      currencyPlan(section,key === 'breach',key === 'genesis' ? number : 0)
+      if (key === 'breach') section.innerHTML = `<h2>Дерево зарождения</h2><p>${info.genesis.goal}</p>`
+      const root = document.createElement('div')
+      root.className = 'route-plan'
+      section.append(root)
+      drawPlan(root,'genesis',key === 'genesis' ? number : currencyStep)
+      if (key === 'breach') section.insertAdjacentHTML('beforeend',wombNav)
     }
   }
 
@@ -156,9 +134,11 @@ const mechanics = (() => {
       : genesis ? '<a href="#atlas-breach">Атлас Разлома '+icon('arrow')+'</a>' : ''
     $('.hero-links').innerHTML = next +
       (genesis ? '' : '<a href="#t15">План фарма '+icon('arrow')+'</a>') +
-      (key === 'expedition' ? '<a href="#farm-expedition">Как пройти остров '+icon('arrow')+'</a>' : '') +
+      (key === 'expedition' ? '<a href="#farm-expedition">Большие экспедиции '+icon('arrow')+'</a>' : '') +
       (key === 'abyss' ? '<a href="#farm-plan">Комплект Бездны '+icon('arrow')+'</a>' : '')
-    display(key,Math.max(0,number))
+    // Прежние ссылки на неполную схему выделяют соответствующий шаг на полной.
+    const currencyStep = Number(target.match(/^genesis-(\d+)$/)?.[1] || 0)
+    display(key,Math.max(0,number),currencyStep)
     return true
   }
   return {show, entries, treeLink}

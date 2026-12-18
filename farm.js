@@ -2,38 +2,21 @@
 
 const farm = (() => {
   const kit = [...document.querySelectorAll('#launch input')]
+  const done = read('done')
+  for (const input of kit) {
+    input.checked = done.has(input.value)
+    input.onchange = () => {
+      if (input.checked) done.add(input.value)
+      else done.delete(input.value)
+      save('done', done)
+    }
+  }
   function showKit() {
     const count = kit.filter(input => input.checked).length
     $('#kit-count').textContent = count === kit.length ? 'Комплект собран' : 'Собрано ' + count + ' из ' + kit.length
   }
   $('#launch').addEventListener('change', showKit)
   showKit()
-
-  const note = $('#tablet-note')
-  const rareNote = note.innerHTML
-  const controls = document.querySelectorAll('#tablets .switcher button')
-  function setRarity(value) {
-    const rare = value === 'rare'
-    controls.forEach(b => b.setAttribute('aria-pressed', b.value === value))
-    for (const row of document.querySelectorAll('#tablets .bone-mod')) row.hidden = !rare
-    $('#tablets .tablet-set').classList.toggle('magic', !rare)
-    note.innerHTML = rare ? rareNote : 'У синей плитки только один суффикс. Бери две с наградами и одну с дополнительной Бездной. Можно запускать все три без улучшения до редких.'
-  }
-  controls.forEach(b => b.onclick = () => setRarity(b.value))
-
-  const charges = document.querySelectorAll('#exp-tablets .switcher button')
-  const searches = [...document.querySelectorAll('#exp-tablets a[data-trade]')].map(link => ({
-    link, full:link.href, any:new URL(link.dataset.trade,link.href).href
-  }))
-  for (const button of charges) {
-    button.onclick = () => {
-      for (const b of charges) b.setAttribute('aria-pressed', b === button)
-      for (const search of searches) search.link.href = search[button.value]
-      $('#charge-note').textContent = button.value === 'full'
-        ? 'Все четыре поиска показывают плитки с 10 зарядами.'
-        : 'Подойдут и начатые плитки. Для сравнения раздели цену на оставшиеся заряды.'
-    }
-  }
 
   const form = $('#farm-compare')
   const runs = [...form.querySelectorAll('fieldset')]
