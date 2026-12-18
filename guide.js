@@ -4,11 +4,9 @@
   const pages = {
     home: ['Стрела молнии', 'База знаний по Path of Exile 2'],
     'loot-filter': ['Лут-фильтр для Т15', 'T15 Expedition · Большие экспедиции, Бездна, Разлом и верховные боссы.'],
-    t15: ['Максимальный фарм на Т15', 'Основной маршрут — Большие экспедиции. По пути закрывай цитадели и Залы, фрагменты трать на Арбитров.'],
+    t15: ['Максимальный фарм на Т15', 'Большие экспедиции проходи с Дориани. Для фарма очерняющей валюты в Бездне ставь Хильду.'],
     'farm-expedition': ['Большие экспедиции', 'Т15 с восемью свойствами, три заражённые плитки и биом «Пустыня» на островах.'],
-    'farm-plan': ['Бездна на Т15', 'Фарм очерняющей валюты в провалах Уламана и боссов в Глубинах.'],
-    'farm-bosses': ['Арбитры и Кулемак', '«Голова змеи» даёт 25% шанса на дополнительный уникальный предмет с верховного босса. Бой без возрождений.'],
-    earn: ['Доход в час', 'Сравнение чистой прибыли за десять карт с учётом затрат и времени на торговлю.'],
+    'farm-plan': ['Бездна на Т15', 'Фарми очерняющую валюту в провалах Уламана и убивай боссов в Глубинах.'],
     atlas: [$('#title').textContent, $('#intro').textContent, ['masters', 'Мастера'], ['choices', 'Ключевые узлы'], ['t15', 'План фарма']]
   }
   const sections = [...document.querySelectorAll('main > section')]
@@ -16,8 +14,6 @@
   const finder = $('#finder')
   const keyword = $('#keyword')
   const results = $('#results')
-  const inline = $('#home-query')
-  const suggestions = $('.suggestions')
   const contents = $('#contents')
 
   for (const link of document.querySelectorAll('main a[href^="https:"]')) {
@@ -38,16 +34,19 @@
   }
 
   const redirects = new Map([
-    ['points','atlas'], ['gates','atlas'], ['atlas-plan','farm-bosses'],
+    ['points','atlas'], ['gates','atlas'], ['atlas-plan','t15'],
     ['stones','atlas-breach-genesis'], ['exp-kit','exp-tablets'], ['farm-build','t15'],
     ['stone-help','farm-plan'], ['tablet-craft','tablets'], ['abyss-sources','tablets'],
-    ['abyss-loot','farm-prices'], ['farm','farm-abyss']
+    ['abyss-loot','farm-plan'], ['farm','farm-abyss'], ['launch','farm-plan'],
+    ['farm-bosses','t15'], ['farm-kulemak','farm-plan'], ['earn','t15'], ['farm-prices','t15']
   ])
 
   function navigate() {
     const hash = location.hash.slice(1) || 'home'
     // Ссылки на прежние настройки и карточки ведут к актуальной схеме.
-    const sectionId = redirects.get(hash) || hash.replace(/^(atlas-\w+|genesis(?:-\w+)?)-points$/, '$1')
+    const redirect = redirects.get(hash) || (hash.startsWith('step-abyss-') && 'farm-plan')
+    if (redirect) history.replaceState(null, '', '#' + redirect)
+    const sectionId = redirect || hash.replace(/^(atlas-\w+|genesis(?:-\w+)?)-points$/, '$1')
     const oldMaster = /^(hilda|jado|doryani)(-|$)/.test(hash) && !document.getElementById(hash)
     const id = oldMaster ? hash.split('-')[0] : sectionId.replace(/^genesis(-\d+)?(?:-quantity)?$/, 'atlas-genesis$1')
     const node = atlas.entries.find(e => e.id === id)
@@ -58,8 +57,6 @@
     document.querySelector('.tree-dialog[open]')?.close()
     if (contents.open) contents.close()
     if (finder.open) finder.close()
-    suggestions.hidden = true
-    inline.value = ''
     document.querySelector('[data-jump]')?.removeAttribute('data-jump')
     document.body.dataset.page = page
     for (const element of sections) element.hidden = element !== section
@@ -72,7 +69,6 @@
     document.title = heading + ' · База знаний PoE 2'
     $('#to-top').href = '#' + (farmTab || page)
     if (page === 'home') {
-      handbook.refresh()
       window.scrollTo(0,0)
       return
     }
@@ -134,6 +130,10 @@
     const [name, intro] = pages[part.id]
     const text = part.dataset.terms ? [intro, part.dataset.terms, part.textContent].join(' ') : intro
     add({id:part.id, name, category, text})
+    for (const panel of part.querySelectorAll('[data-farm][id]')) {
+      const [name, text] = pages[panel.id]
+      add({id:panel.id, name, category, text})
+    }
     for (const t of part.querySelectorAll('article[id],details[id]')) {
       add({id:t.id, name:t.dataset.title || t.querySelector('h2,h3,summary').textContent,
         category, text:[t.dataset.terms, t.id === 'masters' ? '' : t.textContent].join(' ')})
@@ -149,10 +149,10 @@
     return (/[а-яa-z]/.test(words) ? words : value).split(/\s+/)
   }
 
-  function search(input, list, status) {
-    const term = simplify(input.value)
+  function search() {
+    const term = simplify(keyword.value)
     const words = term.split(/\s+/)
-    const statWords = /[#%+]|(?:^|\s)\d+\s+(?:к|до)\s|:\s*\d/.test(input.value) ? propertyTerms(term) : words
+    const statWords = /[#%+]|(?:^|\s)\d+\s+(?:к|до)\s|:\s*\d/.test(keyword.value) ? propertyTerms(term) : words
     const rank = e => {
       if (e.key === term || e.alias === term) return 4
       if (e.key.startsWith(term)) return 3
@@ -164,10 +164,10 @@
       return terms.every(w => e.body.includes(w))
     })
       .sort((a,b) => rank(b) - rank(a))
-      : ['t15','exp-tablets','loot-filter','farm-expedition','farm-plan','farm-bosses','earn','tablets','masters','atlas-expedition','atlas-abyss','atlas-breach','atlas','choices']
+      : ['t15','exp-tablets','loot-filter','farm-expedition','farm-plan','tablets','masters','atlas-expedition','atlas-abyss','atlas-breach','atlas','choices']
         .map(id => catalogue.find(e => e.id === id)).filter(Boolean)
-    status.textContent = term ? 'Найдено · ' + found.length : 'Быстрые ссылки'
-    list.replaceChildren()
+    $('#matches').textContent = term ? 'Найдено · ' + found.length : 'Быстрые ссылки'
+    results.replaceChildren()
     for (const e of found) {
       const link = document.createElement('a')
       link.href = '#' + e.id
@@ -176,49 +176,31 @@
       const section = document.createElement('small')
       section.textContent = e.category
       link.append(title, section)
-      list.append(link)
+      results.append(link)
     }
-    if (!found.length) list.textContent = 'Совпадений нет.'
-    list.scrollTop = 0
+    if (!found.length) results.textContent = 'Совпадений нет.'
+    results.scrollTop = 0
   }
   $('#find').onclick = () => {
     keyword.value = ''
-    search(keyword, results, $('#matches'))
+    search()
     finder.showModal()
     keyword.focus()
   }
-  for (const [input,list,status] of [[keyword,results,$('#matches')],[inline,$('#home-results'),$('.suggestions p')]]) {
-    input.oninput = () => {
-      if (input === inline) suggestions.hidden = false
-      search(input, list, status)
+  keyword.oninput = search
+  keyword.onkeydown = results.onkeydown = e => {
+    if (e.key === 'Escape') {
+      e.preventDefault()
+      finder.close()
+    } else if (e.key === 'Enter' && e.target === keyword) {
+      e.preventDefault()
+      results.querySelector('a')?.click()
+    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault()
+      if (e.key === 'ArrowUp') (e.target.previousElementSibling?.closest('a') || keyword).focus()
+      else (e.target === keyword ? results.firstElementChild : e.target.nextElementSibling)?.focus()
     }
-    function onKey(e) {
-      if (e.key === 'Escape') {
-        e.preventDefault()
-        if (input === keyword) finder.close()
-        else {
-          inline.focus({preventScroll:true})
-          suggestions.hidden = true
-        }
-      } else if (e.key === 'Enter' && e.target === input) {
-        e.preventDefault()
-        if (input === inline && suggestions.hidden) input.oninput()
-        list.querySelector('a')?.click()
-      } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
-        e.preventDefault()
-        if (input === inline && suggestions.hidden) input.oninput()
-        if (e.key === 'ArrowUp') (e.target.previousElementSibling?.closest('a') || input).focus()
-        else (e.target === input ? list.firstElementChild : e.target.nextElementSibling)?.focus()
-      }
-    }
-    input.onkeydown = list.onkeydown = onKey
   }
-  inline.onfocus = inline.onclick = inline.oninput
-  function hideSuggestions(e) {
-    if (!e.target.closest('.library-search')) suggestions.hidden = true
-  }
-  document.addEventListener('pointerdown', hideSuggestions)
-  document.addEventListener('focusin', hideSuggestions)
   $('#finder button').onclick = () => finder.close()
   finder.onclick = e => { if (e.target === finder) finder.close() }
   document.addEventListener('keydown', e => {

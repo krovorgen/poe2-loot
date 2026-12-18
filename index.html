@@ -4,25 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101315">
-  <meta name="description" content="Фарм на Т15 в Path of Exile 2 для Снайпера со Стрелой молнии. Схемы Атласа и трёх мастеров, Большие экспедиции, Бездна, боссы, редкие плитки на трейде и расчёт дохода.">
+  <meta name="description" content="Фарм на Т15 в Path of Exile 2 для Снайпера со Стрелой молнии. Схемы Атласа и трёх мастеров, Большие экспедиции, Бездна и редкие плитки на трейде.">
   <title>Стрела молнии · База знаний PoE 2</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/ranger.webp" as="image">
-  <link rel="stylesheet" href="style.css?v=3">
-  <link rel="stylesheet" href="guide.css?v=6">
+  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="guide.css?v=7">
   <link rel="stylesheet" href="mechanics.css?v=7">
-  <link rel="stylesheet" href="farm.css?v=11">
-  <link rel="stylesheet" href="handbook.css?v=9">
+  <link rel="stylesheet" href="farm.css?v=12">
+  <link rel="stylesheet" href="handbook.css?v=10">
   <link rel="stylesheet" href="masters.css?v=4">
   <script src="app.js?v=6" defer></script>
   <script src="tree.js?v=7" defer></script>
   <script src="atlas.js?v=11" defer></script>
   <script src="routes.js?v=6" defer></script>
   <script src="mechanics.js?v=10" defer></script>
-  <script src="farm.js?v=10" defer></script>
-  <script src="handbook.js?v=15" defer></script>
+  <script src="farm.js?v=11" defer></script>
+  <script src="handbook.js?v=16" defer></script>
   <script src="masters.js?v=4" defer></script>
-  <script src="guide.js?v=22" defer></script>
+  <script src="guide.js?v=23" defer></script>
   <script src="loot.js?v=1" defer></script>
 </head>
 <body data-page="home">
@@ -68,17 +68,6 @@
           <div class="eyebrow">Path of Exile 2 <i></i> <a href="#freshness">1.0.0c · 18.12.26</a></div>
           <h1>Стрела молнии</h1>
           <div class="character"><svg aria-hidden="true"><use href="#bolt"/></svg>94-й уровень<i></i>Conquerors of Wraeclast</div>
-          <div class="library-search" role="search">
-            <div class="searchbox">
-              <svg aria-hidden="true"><use href="#search"/></svg>
-              <input type="search" id="home-query" aria-label="Поиск по всей базе" aria-controls="home-results" placeholder="Найти узел, плитку или босса…" autocomplete="off" maxlength="90" spellcheck="false">
-              <kbd>/</kbd>
-            </div>
-            <div class="suggestions" hidden>
-              <p class="eyebrow" role="status"></p>
-              <div id="home-results"></div>
-            </div>
-          </div>
         </div>
       </div>
       <div class="wrap dashboard">
@@ -90,10 +79,8 @@
           <a href="#t15"><img src="assets/portal.webp" alt=""><span>Фарм на Т15<small>Большие экспедиции</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
           <a href="#atlas"><img src="assets/compass.webp" alt=""><span>Атлас<small>Маршрут на 75 очков</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
           <a href="#farm-plan"><img src="assets/chest.webp" alt=""><span>Бездна<small>Плитки и Глубины</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
-          <a href="#farm-bosses"><img src="assets/boss.webp" alt=""><span>Боссы<small>Арбитры и Кулемак</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
+          <a href="#atlas-breach"><img src="assets/boss.webp" alt=""><span>Разлом<small>Маршрут на 32 очка</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
         </div>
-        <div class="shelf-title"><h2>Мой прогресс</h2></div>
-        <div id="resume"></div>
         <div class="shelf-title"><h2>Под рукой</h2></div>
         <div class="tools-list">
           <a href="#exp-tablets"><img src="assets/TabletGeneric.webp" alt="">Плитки для островов</a>
@@ -118,8 +105,6 @@
         <a href="#t15">План фарма</a>
         <a href="#farm-expedition">Экспедиция</a>
         <a href="#farm-plan">Бездна</a>
-        <a href="#farm-bosses">Боссы</a>
-        <a href="#earn">Доход в час</a>
       </nav>
 
       <div data-farm="t15">
@@ -144,7 +129,7 @@
                 <span><strong>Т15 с 8 свойствами</strong>Три редкие заражённые плитки. На каждой +1 свойство карты, эффективность монстров и количество редких монстров.</span>
               </div>
               <a href="#exp-tablets" class="gold-button">Купить плитки для островов <svg aria-hidden="true"><use href="#east"/></svg></a>
-              <p class="links"><a href="#exp-runes">Порядок взрывов</a><a href="#loot-filter">Лут-фильтр</a><a href="#earn">Доход в час</a></p>
+              <p class="links"><a href="#exp-runes">Порядок взрывов</a><a href="#loot-filter">Лут-фильтр</a></p>
             </aside>
           </div>
         </article>
@@ -197,45 +182,14 @@
           <h2>В каком порядке взрывать реликты</h2>
           <p>Сначала ищи <strong>Opulent</strong>, затем Power, Death и Bond. Собирай разные эффекты, одинаковые не складываются. Слабые ранние варианты с пятью рунами или меньше меняй жидким веризием. Сохраняй награды от одной божественной сферы.</p>
           <p>К концу цепочки оставляй комбинации из <strong>7 и более рун</strong>. Каждое руническое свойство добавляет 1% к количеству предметов с монстров благодаря «Расчётливым вложениям» на шаге 6.</p>
-          <p class="links"><a href="#earn">Сравнить доход</a><a href="https://mobalytics.gg/poe-2/atlas-trees/fubgun-atlas-tree-strats">Стратегия Fubgun</a><a href="https://www.youtube.com/watch?v=dhq32DLp5wM&amp;t=589s">Пример цепочки на видео</a></p>
+          <p class="links"><a href="https://mobalytics.gg/poe-2/atlas-trees/fubgun-atlas-tree-strats">Стратегия Fubgun</a><a href="https://www.youtube.com/watch?v=dhq32DLp5wM&amp;t=589s">Пример цепочки на видео</a></p>
         </article>
       </div>
 
-      <div data-farm="farm-plan">
-        <article class="topic" id="farm-plan" data-title="Бездна на Т15 · комплект для запуска" data-terms="план т15 сборка комплект сколько ставить вставлять плитки машина картоходца">
-          <div class="kit-head">
-            <h2>Камень и три редкие плитки</h2>
-            <span id="kit-count" role="status"></span>
-          </div>
-          <p>На каждой плитке <strong>от 25% к шансу получить очерняющую валюту</strong>. На двух ищи удвоенный шанс награды в провалах, на третьей — дополнительную Бездну.</p>
-          <div class="checklist" id="launch" aria-label="Комплект для одного запуска">
-            <label id="step-abyss-stone">
-              <input type="checkbox" value="abyss-stone">
-              <img src="assets/abyss/t15.webp" alt="">
-              <span><small>Путевой камень</small><strong>Т15</strong>8 явных свойств</span>
-            </label>
-            <label id="step-abyss-chest-1">
-              <input type="checkbox" value="abyss-chest-1">
-              <img src="assets/abyss/tablet.webp" alt="">
-              <span><small>Плитка Бездны · 1</small><strong>×2 к шансу</strong>награды в провале</span>
-            </label>
-            <label id="step-abyss-chest-2">
-              <input type="checkbox" value="abyss-chest-2">
-              <img src="assets/abyss/tablet.webp" alt="">
-              <span><small>Плитка Бездны · 2</small><strong>×2 к шансу</strong>награды в провале</span>
-            </label>
-            <label id="step-abyss-extra">
-              <input type="checkbox" value="abyss-extra">
-              <img src="assets/abyss/tablet.webp" alt="">
-              <span><small>Плитка Бездны · 3</small><strong>+1 Бездна</strong>на карте</span>
-            </label>
-          </div>
-          <p class="links"><a href="#atlas-abyss">Схема Бездны · 35 очков</a><a href="#farm-kulemak">Боссы Глубин и Кулемак</a><a href="#hilda">Хильда</a></p>
-        </article>
-
-        <article class="topic" id="tablets" data-title="Плитки Бездны · трейд" data-terms="редкие плитки бездны статы свойства моды аффиксы суффикс окостенение в два раза выше шанс получения наград в провалах Бездны на карте увеличение шанса получения очерняющей валюты из Бездн на карте трейд купить дополнительная бездна">
+      <div id="farm-plan" data-farm="farm-plan">
+        <article class="topic" id="tablets" data-title="Плитки Бездны · трейд" data-terms="комплект для запуска машина картоходца редкие плитки бездны статы свойства моды аффиксы суффикс окостенение в два раза выше шанс получения наград в провалах Бездны на карте увеличение шанса получения очерняющей валюты из Бездн на карте трейд купить дополнительная бездна">
           <h2>Купить плитки Бездны</h2>
-          <p>Только редкие плитки с 10 зарядами. При равной цене выбирай плитку с большей эффективностью монстров.</p>
+          <p>Ставь путевой камень <strong>Т15 с 8 явными свойствами</strong> и три редкие плитки по 10 зарядов. При равной цене бери плитки с большей эффективностью монстров.</p>
           <div class="tablet-set">
             <div class="tablet-pair">
               <h3><span>× 2</span> На награды в провалах</h3>
@@ -256,81 +210,16 @@
               <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QS07DQAyGr4JmXVUz5ZGqV0HVyCUOsjSZRPOoqKJs2LLiBFyBBQgE6h3cG9VpBAqis_H4H_v3N-5UTJByVKtONW2ixquVgi2Qg41D1c9U2rUoGr_wN38eHvmLXy_4md_5g994f3hSs5OFONx2P8XgS5ErcgnD-EClyPjQOrqjNB8arNGFXpqbwhgZc76iMHqhdXF5JW5bcBkHzJqEcXEtaCXFgVIaK3ARf13aiLls5mOwPtcbDLapbI4YbcAayJO__-dpdN-v-_UEfPyQneSTa4BAafdncSLJzoZzBIfp899YAQAA">На +1 Бездну<svg aria-hidden="true"><use href="#out"/></svg></a></div>
             </div>
           </div>
-          <p class="links"><a href="https://poe2db.tw/ru/Abyss_Tablet">Свойства плитки</a><a href="#farm-prices">Цены древних костей</a></p>
+          <p class="links"><a href="#atlas-abyss">Схема Бездны · 35 очков</a><a href="#hilda">Хильда</a><a href="https://poe2db.tw/ru/Abyss_Tablet">Свойства плитки</a></p>
         </article>
 
         <article class="topic" id="farm-abyss" data-terms="бездна провалы сундуки уламан атлас гниющие кости">
-          <h2>Валюта и боссы Бездны</h2>
+          <h2>Валюта и Глубины Бездны</h2>
           <ol class="abyss-route">
             <li><strong>Сундуки Уламана</strong><p>Соедини <a href="#atlas-abyss-6">«Странные антипатии»</a> и <a href="#atlas-abyss-12">«Баланс сил»</a>. Выбери Уламана для сундуков с валютой в Безднах без расселин.</p></li>
             <li><strong>Древние кости</strong><p><a href="#atlas-abyss-8">«Гниющие кости»</a> дают +25% к шансу найти древнюю очернённую валюту. В <a href="#atlas-abyss-10">«Нечистых сокровищах»</a> бери предзнаменования.</p></li>
             <li><strong>Глубины</strong><p><a href="#atlas-abyss-25">«Гнев Бездны»</a> даёт 25% шанса на босса в Глубинах. Узел <a href="#atlas-abyss-27">«Вблизи поверхности»</a> переносит туда свойства камня.</p></li>
           </ol>
-        </article>
-      </div>
-
-      <div data-farm="farm-bosses">
-        <article class="topic" id="farm-bosses" data-terms="цитадели залы фрагменты кризиса арбитр пепла как фармить боссов">
-          <h2>Цитадели и Залы по пути</h2>
-          <p>На пути к цитаделям и перед верховным боссом ставь <a href="#doryani">Дориани</a>. Для фарма исключительных баз на отдельной карте с могучим боссом ставь <a href="#jado">Джадо</a>.</p>
-          <ol class="abyss-route">
-            <li><strong>Раскрывай цитадели</strong><p>Убивай могучих боссов карт. С <a href="#doryani-10">«Головой змеи» Дориани</a> каждая победа даёт 5% шанса раскрыть ближайшую цитадель.</p></li>
-            <li><strong>Отложи лучшие камни</strong><p>Для цитаделей и Залов ищи высокий шанс выпадения путевых камней на самом камне. В <a href="https://poe2db.tw/us/Version_1.0.0">версии 1.0</a> одноимённое свойство плиток перестало влиять на фрагменты.</p></li>
-            <li><strong>Арбитры</strong><p>Три разных фрагмента кризиса трать на Арбитра пепла. Искру и Колыбель Истока из Залов объединяй в Ядро для Божественного Арбитра. Учитывай <a href="#farm-prices">цену входа</a> даже для своих фрагментов.</p></li>
-          </ol>
-        </article>
-
-        <article class="topic" id="farm-kulemak" data-terms="бездна гнев босс глубины сосуд кулемака приглашение лич палец">
-          <h2>Глубины Бездны и Сосуд Кулемака</h2>
-          <div class="topic-pair">
-            <div>
-              <h3>Боссы Глубин</h3>
-              <p>С <a href="#atlas-abyss-25">«Гневом Бездны»</a> в провале Уламана рядом с боссом карты есть отдельный шанс 25% встретить Царевну инкубатора.</p>
-              <p>В <a href="#atlas-abyss-16">«Повелителе Ямы» на шаге 19</a> выбери +10% к эффективности монстров Бездны за каждый закрытый провал, максимум +100%.</p>
-              <a href="#tablets">Плитки Бездны →</a>
-            </div>
-            <div>
-              <h3>Кулемак на полной силе</h3>
-              <p>Трижды забери силу лича, затем верни палец и победи босса.</p>
-              <p>В <a href="https://farmofexile.com/poe2/article/vessel-of-kulemak-empowered">100 забегах игроков</a> выпало 36 древних челюстей, 35 рёбер и 29 ключиц. По ценам на 18 декабря это в среднем 2,23 божественной за кость, на 0,35 больше стоимости входа. В 64 боях из 100 одной кости не хватило бы на новое приглашение.</p>
-              <a href="#farm-prices">Сверить цены →</a>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <div data-farm="earn">
-        <article class="topic" id="earn" data-title="Доход в час · калькулятор" data-terms="прибыль за час сколько диванов дивины валюта расходы сравнить заработок">
-          <h2>Сравни две серии по 10 карт</h2>
-          <p>Считай в божественных сферах. В расходы включи журналы, входы, камни, веризий и потраченные заряды. Один заряд стоит десятую часть цены полной плитки. Засекай время от закупки до продажи добычи.</p>
-          <form id="farm-compare">
-            <div class="topic-pair">
-              <fieldset><legend>Большие экспедиции</legend></fieldset>
-              <fieldset><legend>Бездна на Т15</legend></fieldset>
-            </div>
-            <div class="kit-head">
-              <output id="farm-difference" aria-live="polite"></output>
-              <button type="reset" class="gold-button">Очистить расчёт</button>
-            </div>
-          </form>
-          <p class="fine">Чистый доход в час = (выручка − расходы) × 60 / минуты. Во втором расчёте из выручки вычитается и лучшая находка.</p>
-        </article>
-
-        <article class="topic" id="farm-prices" data-terms="цены курс ядро истока искра колыбель входы Кулемака">
-          <h2>Стоимость входов и добычи</h2>
-          <p>«Завоеватели Рэкласта» · 18 декабря 2026 года, 11:17 по Алматы. Цены меняются, перед покупкой проверь обмен в игре.</p>
-          <table>
-            <thead><tr><th>Предмет</th><th>Божественные сферы</th></tr></thead>
-            <tbody>
-              <tr><td>Журнал Экспедиции</td><td>0,18</td></tr>
-              <tr><td>Три разных фрагмента кризиса<small>1,94 + 1,85 + 1,95</small></td><td>5,74</td></tr>
-              <tr><td>Искра Истока / Колыбель Истока</td><td>1,64 / 0,80</td></tr>
-              <tr><td>Ядро Истока</td><td>2,85</td></tr>
-              <tr><td>Приглашение Кулемака</td><td>1,88</td></tr>
-              <tr><td>Древняя челюсть / ребро / ключица</td><td>3,52 / 1,43 / 1,60</td></tr>
-            </tbody>
-          </table>
-          <p class="links"><a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/expedition">Экспедиция на poe.ninja</a><a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/fragments">Фрагменты</a><a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/abyss">Кости Бездны</a></p>
         </article>
       </div>
     </section>

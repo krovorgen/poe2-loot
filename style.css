@@ -33,7 +33,7 @@ svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .symbols{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%)}
 .wrap{width:min(1160px,90%);margin-inline:auto}
 header{position:sticky;top:0;background:rgba(13,16,18,.98);z-index:5;border-bottom:1px solid #38342d}
-.bar,.brand,nav,nav a,.gold-button,.eyebrow,.searchbox,footer,footer a,.links{display:flex;align-items:center}
+.bar,.brand,nav,nav a,.gold-button,.eyebrow,footer,footer a,.links{display:flex;align-items:center}
 .bar{height:calc(var(--offset) - 1px);justify-content:space-between;gap:35px}
 .brand{white-space:nowrap;font-size:22px;gap:11px;letter-spacing:-.04em}
 nav{height:100%;gap:clamp(24px,3vw,44px);font-size:15px}
@@ -60,19 +60,9 @@ nav a[aria-current]:after{content:'';position:absolute;bottom:-1px;width:100%;he
 .eyebrow i{content:'';display:inline-block;width:6px;height:6px;background:currentColor;transform:rotate(45deg);flex:none}
 h1{font-size:clamp(44px,4.4vw,66px);line-height:1.15;letter-spacing:-.045em;margin:14px 0}
 .hero p{font-size:17px;line-height:1.55;color:#c5c9c8}
-.searchbox{margin-top:25px;width:min(510px,100%);border:1px solid #595647;border-radius:7px;background:#121719ed;height:52px;gap:13px;padding:0 14px 0 18px;color:var(--gold)}
-.searchbox>svg{width:21px;height:21px}
-.searchbox:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px #f0c47910}
-.searchbox input{flex:1;width:0;height:100%;outline:none;color:var(--ivory);appearance:none}
-.searchbox input::-webkit-search-cancel-button{display:none}
-.searchbox input::placeholder{color:#a6a9a8;opacity:1}
-kbd{display:grid;place-items:center;width:24px;height:25px;border:1px solid #464849;border-radius:4px;color:#b1b2ad;font:14px Golos,sans-serif;background:#222629}
-input:not(:placeholder-shown)+kbd{display:none}
 strong{font-weight:550;color:var(--ivory)}
 
 .chapter{margin-top:58px;border-top:1px solid var(--line);padding-top:44px}
-.checklist{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0;margin:26px 0}
-.checklist label{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:24px 26px;color:#c5c7c8}
 details p,details ul{margin-top:12px}
 .links{gap:10px 26px;flex-wrap:wrap;font-size:14px;margin-top:21px}
 .links a:after{content:' ↗'}
@@ -82,29 +72,12 @@ summary::marker{color:var(--gold)}
 details p,details ul{max-width:880px;color:#c0c4c5}
 details ul{padding-left:20px}
 details li{margin-top:8px}
-table{width:100%;border-collapse:collapse;font-size:15px;margin:17px 0}
-th,td{text-align:right;padding:8px 0 8px 10px;border-bottom:1px solid #343a3c;white-space:nowrap}
-th{font-size:13px;font-weight:500;color:var(--dim)}
-td:last-child{color:var(--gold)}
-th:first-child,td:first-child{text-align:left;white-space:normal;padding-left:0}
-td small{display:block;color:var(--dim)}
-.checklist{gap:12px}
-.checklist label{display:flex;gap:15px;align-items:flex-start;cursor:pointer;font-size:15px;padding:19px}
-.checklist label:hover{border-color:#75654e}
-.checklist strong{display:block;margin-bottom:7px;font-size:17px}
-.checklist input{width:18px;height:18px;flex:none;accent-color:var(--gold);cursor:pointer;margin:5px 0 0}
-.checklist label:has(:checked){background:#131d1d;color:#adb8b8}
-.checklist input:checked~span strong{color:var(--teal);text-decoration:line-through}
 footer{justify-content:space-between;gap:25px;margin-top:55px;padding:25px 0 35px;font-size:13px;border-top:1px solid var(--line);color:var(--dim)}
 footer a{gap:6px}
 
 body:has(dialog[open]){overflow:hidden}
 dialog{padding:0;background:var(--panel);color:#d2d5d5;border:1px solid #766347;border-radius:12px;max-height:90dvh;width:min(600px,94vw);overscroll-behavior:contain}
 dialog::backdrop{background:#050709cc;backdrop-filter:blur(4px)}
-fieldset{margin-top:20px;background:#101516;border-radius:6px;padding:16px 18px;border:1px solid var(--line)}
-fieldset{min-width:0;font-size:14px}
-legend{color:var(--gold);padding:0 4px;font-size:16px}
-output{color:var(--teal);font-size:16px}
 
 @media(min-width:1281px){
   .hero:before{mask-image:linear-gradient(to right,transparent calc(50% - 605px),black calc(50% - 365px),black calc(50% + 470px),transparent calc(50% + 675px))}
@@ -113,7 +86,6 @@ output{color:var(--teal);font-size:16px}
   .hero:before{background-position:calc(50% + 5px) center}
   .hero .wrap{padding-block:34px}
   .hero p{font-size:16px}
-  .searchbox{width:47vw}
 }
 @media(max-width:990px){
   .wrap{width:92%}
@@ -132,10 +104,8 @@ output{color:var(--teal);font-size:16px}
   .brand img{width:30px}
   .hero .wrap{padding-block:29px}
   .hero p{max-width:55%;font-size:15px}
-  kbd{display:none}
   .eyebrow{font-size:10.5px;letter-spacing:.09em;gap:10px}
   .eyebrow b{margin-left:-5px}
-  .checklist{grid-template-columns:1fr}
 }
 @media(max-width:710px){
   .wrap{width:calc(100% - 32px)}
@@ -144,13 +114,10 @@ output{color:var(--teal);font-size:16px}
   .hero .wrap{padding-block:23px}
   h1{font-size:clamp(30px,7.7vw,43px);margin:11px 0}
   .hero p{max-width:75%;font-size:14px;line-height:1.45}
-  .searchbox{width:100%;height:47px;margin-top:20px}
   .chapter{margin-top:32px;padding-top:30px}
   .chapter p:not(.links),.chapter li,summary{font-size:15px}
-  .checklist{margin:20px 0;gap:12px}
   h3{font-size:20px}
   footer{flex-direction:column;align-items:start;gap:12px;margin-top:35px;padding:23px 0}
-  fieldset{padding:13px}
 }
 @media(max-width:470px){
   .hero:before{background-size:148% auto;background-position:66% 43%}
@@ -160,8 +127,6 @@ output{color:var(--teal);font-size:16px}
   .brand{font-size:18px}
   nav{font-size:13px}
   .bar .gold-button{font-size:12px}
-  .checklist label{padding:15px}
-  table{font-size:14px}
 }
 @media(max-width:374px){
   .wrap{width:calc(100% - 24px)}

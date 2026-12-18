@@ -4,7 +4,6 @@ nav{gap:clamp(15px,2.1vw,32px)}
 .utilities,#find,.hero-links,.hero-links a,.atlas-top,.atlas-foot,.atlas-foot a,.finder-row{display:flex;align-items:center}
 .utilities{gap:12px}
 #find{border:1px solid #393f41;border-radius:6px;gap:10px;padding:0 10px 0 13px;color:#c2c5c3;font-size:14px;height:40px}
-#find kbd{margin-left:16px}
 #find:hover,.finder-row button:hover{color:var(--gold);border-color:#816845}
 body[data-page=atlas] .hero:before{
   background-image:url(assets/atlas.webp);
@@ -24,14 +23,10 @@ main>.chapter{margin-top:0;border:0;padding-top:30px}
 .chapter .fine{color:var(--dim);font-size:14px;line-height:1.5}
 :is(.topic,details,.atlas-top){scroll-margin-top:22px}
 .links a[href^="#"]:after{content:' →'}
-.searchbox{width:100%;margin-top:26px;height:48px}
 
 /* Главы */
-.topic-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
-.topic-pair>*{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:24px 26px}
 .topic{color:#c5c9c9}
 .topic p,.topic ol{margin-top:12px}
-.topic-pair p+a{display:inline-block;margin-top:14px}
 
 /* Поиск по базе */
 #finder{margin:10dvh auto 0;max-height:80dvh;width:min(620px,94vw);overflow:hidden}
@@ -44,7 +39,6 @@ main>.chapter{margin-top:0;border:0;padding-top:30px}
 #results a:hover,#results a:focus-visible{color:var(--ivory);background:#2b3335}
 #results small{color:var(--teal)}
 @media(max-width:1100px){
-  #find kbd{display:none}
   nav{font-size:14px;gap:16px}
   .bar{gap:10px}
 }
@@ -53,12 +47,10 @@ main>.chapter{margin-top:0;border:0;padding-top:30px}
   #find{padding:0;width:40px;justify-content:center}
   .utilities{gap:8px}
   .hero p{max-width:56%}
-  .topic-pair>*{padding:20px}
 }
 @media(max-width:820px){
   .bar{gap:0}
   #find{height:36px;width:36px}
-  .topic-pair{grid-template-columns:1fr;gap:12px}
   body[data-page=atlas] .hero:before{background-position:73% 43%}
   .hero .wrap{padding-block:25px}
 }
@@ -72,9 +64,6 @@ main>.chapter{margin-top:0;border:0;padding-top:30px}
   main>.chapter{padding-top:21px}
   .atlas-foot{margin-bottom:28px}
   .chapter .fine{font-size:13px}
-  .topic-pair{margin-top:16px}
-  .topic-pair>*{padding:16px}
-  .searchbox{margin-top:17px}
 }
 @media(max-width:500px){
   body[data-page=atlas] .hero:before{background-position:80% 44%;background-size:720px auto}
