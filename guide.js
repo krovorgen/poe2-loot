@@ -3,8 +3,8 @@
 ;(() => {
   const pages = {
     home: ['Стрела молнии', 'База знаний по Path of Exile 2'],
-    t15: ['Бездна на Т15', 'Собирай сундуки и древние кости. На один запуск нужны две плитки на награды и одна на дополнительную Бездну.', ['farm-plan', 'Комплект'], ['tablets', 'Свойства плиток'], ['farm-abyss', 'На карте'], ['abyss-loot', 'Добыча']],
-    atlas: ['Прокачка Атласа', $('#intro').textContent, ['points', 'Где взять очки'], ['masters', 'Мастера'], ['atlas-genesis', 'Зарождение']],
+    t15: ['Максимальный фарм на Т15', 'Для Снайпера, который уверенно убивает боссов. Фарми Большие экспедиции, по пути забирай цитадели и Залы.'],
+    atlas: ['Прокачка Атласа', $('#intro').textContent, ['points', 'Где взять очки'], ['masters', 'Мастера'], ['t15', 'План фарма']],
     castle: ['Речная крепость', 'Развитие замка Эзомитов. Начни с бесплатных казарм и лекарей для рыцарей, затем усиливай дальний ряд.', ['castle-build', 'Постройки'], ['castle-army', 'Войска'], ['castle-quests', 'Походы Варрика'], ['castle-command', 'Командиры']],
     items: ['Оценка предметов', 'Сравни строки на своей вещи с примерами. Переключи подписи, чтобы разобраться, что даёт каждое свойство.', ['item-bow', 'Калькулятор лука'], ['item-unique', 'Уникальные предметы'], ['sekhemas', 'Тайники Сехем']]
   }
@@ -57,8 +57,9 @@
       else link.removeAttribute('aria-current')
     }
     const [heading, description, ...links] = pages[page]
+    const farmTab = page === 't15' && farm.show(target)
     document.title = heading + ' · База знаний PoE 2'
-    $('#to-top').href = '#' + page
+    $('#to-top').href = '#' + (farmTab || page)
     if (page === 'home') {
       handbook.refresh()
       window.scrollTo(0,0)
@@ -71,13 +72,15 @@
     const sideTree = page === 'atlas' && mechanics.show(id)
     if (page === 'atlas' && !sideTree) atlas.showNode(node && Number(id.slice(5)))
     if (target?.closest('details')) target.closest('details').open = true
-    if (inMasters) {
+    if (id === farmTab) {
+      window.scrollTo(0,0)
+    } else if (inMasters) {
       inMasters.scrollIntoView({block:'start'})
       masters.show(target)
     } else if (sideTree && id.endsWith('-points')) {
       $('#league-panel .topic-pair').scrollIntoView({block:'start'})
     } else if (sideTree && /-\d+$/.test(id)) {
-      $('#league-panel .route-plan').scrollIntoView({block:'start'})
+      $('#league-panel .atlas-jumps, #league-panel .route-plan').scrollIntoView({block:'start'})
     } else if (sideTree || id === 'atlas') {
       showTree(sideTree ? $('#league-panel .route-plan') : $('#atlas-main'))
     } else if (target && target !== section && section.contains(target)) {
@@ -139,7 +142,7 @@
     const words = term.split(/\s+/)
     const statWords = /[#%+]|(?:^|\s)\d+\s+(?:к|до)\s|:\s*\d/.test(input.value) ? propertyTerms(term) : words
     const rank = e => {
-      if (e.key === term || e.alias === term || (e.id.startsWith('node-') && 'узл ' + e.id.slice(5) === term)) return 4
+      if (e.key === term || e.alias === term) return 4
       if (e.key.startsWith(term)) return 3
       if (e.key.includes(term)) return 2
       if (e.id.startsWith('item-') && statWords !== words && e.body.includes(statWords.join(' '))) return 2
@@ -150,7 +153,7 @@
       return terms.every(w => e.body.includes(w))
     })
       .sort((a,b) => rank(b) - rank(a))
-      : ['t15','tablets','masters','tablet-craft','abyss-loot','atlas-abyss','castle','points','atlas-plan','item-boots','item-ring','item-bow']
+      : ['t15','farm-expedition','farm-plan','farm-bosses','earn','tablets','masters','atlas-expedition','atlas-abyss','castle','points','item-bow']
         .map(id => catalogue.find(e => e.id === id)).filter(Boolean)
     status.textContent = term ? 'Найдено · ' + found.length : 'Быстрые ссылки'
     list.replaceChildren()

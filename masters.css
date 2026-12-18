@@ -66,3 +66,7 @@
   #masters .master-order li{padding-left:36px}
   .master-order strong{display:block;margin:0;font-size:16px}
 }
+@media(max-width:570px){
+  #doryani .master-plans{flex-wrap:wrap}
+  #doryani .master-plans button:first-child{flex-basis:100%}
+}

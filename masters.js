@@ -67,24 +67,29 @@ const masters = (() => {
         info.scrollIntoView({block:'nearest'})
       }
     }
+    // Порядок на экране может отличаться от ключей, сохранённых до появления Экспедиции.
+    const planKey = (plan,i) => Number(plan.dataset.key ?? i)
     plans.forEach((plan, i) => {
       plan.onclick = () => {
         select(plan)
-        save(key, [i])
+        save(key, [planKey(plan,i)])
+        if (location.hash.startsWith('#' + panel.id + '-') && location.hash !== '#' + plan.id) {
+          history.replaceState(null, '', '#' + (plan.id || panel.id))
+        }
       }
     })
     const [savedIndex] = read(key)
-    select(plans[Number.isInteger(savedIndex) ? savedIndex : 0] || plans[0])
+    select(plans.find((plan,i) => planKey(plan,i) === savedIndex) || plans[0])
   }
 
   function show(target) {
-    const panel = target.closest('#masters > article') || $('#hilda')
+    const panel = target.closest('#masters > article') || $('#doryani')
     for (const tab of tabs) {
       if (tab.hash === '#' + panel.id) tab.setAttribute('aria-current', 'page')
       else tab.removeAttribute('aria-current')
     }
     for (const p of panels) p.hidden = p !== panel
-    if (target.matches('.master-grid button')) target.click()
+    if (target.matches('.master-grid button, .master-plans button')) target.click()
   }
   show($('#masters'))
   return {entries, show}

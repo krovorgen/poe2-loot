@@ -1,5 +1,20 @@
 'use strict'
 
+function sequence(first, last) {
+  return Array.from({length:last-first+1}, (_,i) => first+i)
+}
+
+// Номера шагов меняются, а ссылки и отметки остаются у прежних умений.
+function farmRoute(rows, order) {
+  const steps = [0,...order]
+  const position = new Map(steps.map((key, i) => [key, i]))
+  return steps.map(key => {
+    const [skill,x,y,from,...text] = rows[key]
+    const links = from.map(n => position.get(n))
+    return Object.assign([skill,x,y,links,...text], {key:String(key)})
+  })
+}
+
 // В каждом дереве индекс строки совпадает с номером шага. Ноль — старт.
 // Первая связь ведёт по маршруту, остальные нужны только для ориентира.
 function treeDiagram(id, title, rows) {
@@ -20,9 +35,11 @@ function treeDiagram(id, title, rows) {
 
   // Оставляем просветы между лучами старта и под связями залов загадок.
   if (main) {
-    for (const i of [4,46]) coords[i][1] += 12
-    for (const i of [1,70]) coords[i][1] -= 7
-    for (const i of [60,67,59,66]) coords[i][1] += 11
+    rows.forEach(({key},i) => {
+      if ([4,46].includes(+key)) coords[i][1] += 12
+      if ([1,70].includes(+key)) coords[i][1] -= 7
+      if ([60,67,59,66].includes(+key)) coords[i][1] += 11
+    })
   }
   // В Ритуале узел 15 вплотную примыкает к соседней ветке 10 → 11.
   if (id === 'atlas-ritual') {
@@ -131,11 +148,15 @@ function drawTree(root, {id,title,heading,rows,focus,genesis=false,progressKeys=
     const box = label.querySelector('input')
     const dot = map.querySelector(`[data-step="${box.value}"]`)
     const edge = map.querySelector(`[data-to="${box.value}"]`)
-    box.checked = stored.has(progressKeys[box.value] || box.value)
+    box.checked = stored.has(storageKey(box))
     return {label,box,dot,edge}
   })
   let next, highlighted
   let linked = steps[focus-1] ? focus : 0
+
+  function storageKey(box) {
+    return progressKeys[box.value] || rows[box.value].key || box.value
+  }
 
   function highlight(n) {
     if (highlighted === n) return
@@ -185,7 +206,7 @@ function drawTree(root, {id,title,heading,rows,focus,genesis=false,progressKeys=
   }
   path.onchange = e => {
     const box = e.target
-    const key = progressKeys[box.value] || box.value
+    const key = storageKey(box)
     if (box.checked) stored.add(key)
     else stored.delete(key)
     save(id,stored)

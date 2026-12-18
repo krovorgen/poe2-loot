@@ -39,11 +39,12 @@ const mechanics = (() => {
       ref:'Banded_Wombgift', more:'Оценить пояс', link:'#item-belt'
     },
     expedition: {
-      title: 'Экспедиция', terms: 'экспедиции expedition голубая синяя спираль журнал реликт',
-      goal: 'Собирай журналы. Первые четыре очка отдай ветке вверх-вправо ради дополнительного заряда и новых журналов. Затем вернись к центру.',
-      where: 'Очки дают боссы Больших экспедиций. Продвигайся по заданиям с журналами Макору, Вораны, Утреда и Олрота. За каждого из четырёх боссов дают по 6 очков.',
-      tip: 'Сначала читай свойства реликтов. Пропусти опасные для тебя усиления. Если рунические монстры слишком живучие, начни с ветки 5–6. Уровень области Больших экспедиций повышай, когда будешь готов.',
-      ref: 'Expedition', more: 'Боссы Экспедиции', link: 'https://poe2source.com/learn/poe2/endgame/expedition-four-leaders'
+      title: 'Экспедиция', heading: 'Большие экспедиции', terms: 'экспедиции expedition голубая синяя спираль журнал реликт остров океан',
+      goal: 'Первые 6 очков вложи в цепочку реликтов. Иди от центра вниз и влево. Затем вернись к старту и возьми 7–12 для уровня области и бонусов пустыни на островах.',
+      stages: [[1,'Реликты'], [7,'Острова'], [13,'Веризий'], [19,'Журналы']],
+      where: 'Начни с журнала Макору. Победи по очереди Медведя, Ворану, Утреда и Олрота. За каждого получишь 6 очков. После Олрота задание «Великая экспедиция» продолжается до встречи с Отродьем.',
+      tip: 'В начале цепочки ищи руну Opulent, затем Power, Death и Bond. Одинаковые эффекты не складываются. С узлом 16 меняй слабые руны за жидкий веризий. Реликты с семью и более рунами оставь на конец.',
+      ref: 'The_Grand_Expedition', more: 'Боссы Экспедиции', link: 'https://poe2source.com/learn/poe2/endgame/expedition-four-leaders'
     },
     delirium: {
       title: 'Делириум', terms: 'delirium фиолетовая туман жидкие эмоции симулякр',
@@ -60,10 +61,11 @@ const mechanics = (() => {
       ref: 'Legacy_of_the_Maji', more: 'Механика Ритуала', link: 'https://poe2db.tw/ru/Ritual'
     },
     abyss: {
-      title: 'Бездна', terms: 'abyss зелёное кольцо провалы древняя челюсть кости',
-      goal: 'Первые четыре очка ведут вправо к дополнительным провалам. Затем вернись к старту и иди вверх через узел 6 к узлу 8, чтобы чаще находить древние кости.',
-      where: 'Закрывай отмеченные карты рядом с Колодцем душ. Заходи в Глубины Бездны, когда вход появляется у последнего провала.',
-      tip: 'На Т15 начни с 1–8. Для древних костей выбирай области 75+. В узле 10 выбери предзнаменования, в 12 — Уламана. Если ещё не закрыл раны Бездны, после шага 18 вернись к узлу 11 и возьми 25. В областях 78+ это даст шанс встретить босса в Глубинах.',
+      title: 'Бездна', heading: 'Сундуки и боссы Бездны', terms: 'abyss зелёное кольцо провалы древняя челюсть кости',
+      goal: 'Иди вправо за дополнительными провалами, затем вверх от старта. В узле 10 выбери предзнаменования, в 12 — Уламана. От узла 11 иди влево к «Гневу Бездны».',
+      stages: [[1,'Сундуки'], [13,'Боссы Глубин'], [16,'Провалы'], [22,'Раны Бездны']],
+      where: 'Проходи отмеченные карты у Колодца душ. Южные раны Бездны откроют узлы 23 и 25, северные — 27, 29, 31, 33 и 35.',
+      tip: 'Узел 13 даёт 25% шанса встретить босса в Глубинах области 78+. С узлом 15 в Глубинах действуют и свойства путевого камня. В узле 19 выбери +10% к эффективности монстров Бездны за закрытый провал.',
       ref: 'Abyss', more: 'Фарм Бездны', link: '#farm-abyss'
     },
     temple: {
@@ -84,9 +86,11 @@ const mechanics = (() => {
     const {title,terms,goal,where,tip} = info[key]
     const id = prefix(key)
     entries.push({id, name:title, category:Object.hasOwn(wombs,key) ? 'Разлом' : 'Атлас', text:[terms,goal,where,tip].join(' ')})
-    routes[key].forEach(([, , , , name, hint, requirement],i) => {
-      if (!i || entries.some(e => e.category === title && e.name === name)) return
-      entries.push({id:id + '-' + i, name, category:title, text:[hint,requirement].filter(Boolean).join(' ')})
+    routes[key].forEach((row,i) => {
+      if (!i) return
+      const name = row.key ? i + '. ' + row[4] : row[4]
+      if (entries.some(e => e.category === title && e.name === name)) return
+      entries.push({id:id + '-' + (row.key || i), name, alias:row.key && 'узел ' + i, category:title, text:row.slice(5).join(' ')})
     })
   }
   entries.push({id:'atlas-genesis-15', name:saleNode[4], category:info.genesis.title, text:saleNode[5]})
@@ -151,17 +155,28 @@ const mechanics = (() => {
     const data = info[key]
     const genesis = Object.hasOwn(wombs, key)
     const id = prefix(key)
-    const extra = key === 'expedition' || genesis ? '' : ' За каждую победу над верховным боссом этой механики владелец области получает ещё 3 очка.'
+    const boss = key === 'abyss' ? 'Сосудом Кулемака' : 'верховным боссом этой механики'
+    const extra = key === 'expedition' || genesis ? '' : ` За каждую победу над ${boss} владелец области получает ещё 3 очка.`
     const external = data.link.startsWith('https:') ? 'target="_blank" rel="noopener"' : ''
     const wombNav = genesis ? `<div class="wombs" role="navigation" aria-label="Утробы Дерева зарождения">
       ${Object.entries(wombs).map(([k,name]) => `<a href="#${prefix(k)}" ${k===key ? 'aria-current="page"' : ''}>${name}</a>`).join('')}
       <a href="#stones">Камни Разлома</a>
     </div>` : ''
     const currency = key === 'genesis'
-    panel.innerHTML = wombNav + `<div class="route-plan"></div>
+    const rows = routes[key]
+    const jumps = data.stages ? `<nav class="atlas-jumps" aria-label="Этапы прокачки · ${data.title}">
+      ${data.stages.map(([start,label],i) => {
+        const end = (data.stages[i+1]?.[0] || rows.length) - 1
+        return `<a href="#${id}-${rows[start].key}">${start}–${end} · ${label}</a>`
+      }).join('')}
+    </nav>` : ''
+    panel.innerHTML = wombNav + jumps + `<div class="route-plan"></div>
       <div class="topic-pair">
         <article class="topic"><h3>Где взять очки</h3><p>${data.where}${extra}</p></article>
-        <article class="topic"><h3>${currency ? 'Как тратить кровь улья' : 'На что обратить внимание'}</h3><p>${data.tip}</p></article>
+        <article class="topic"><h3>${currency ? 'Как тратить кровь улья' : 'На что обратить внимание'}</h3><p>${data.tip}</p>
+          ${key === 'expedition' ? `<p class="links"><a href="#node-44">24 · Знание пустыни</a><a href="#node-45">25 · Адепт пустынь</a>
+            <a href="https://mobalytics.gg/poe-2/atlas-trees/fubgun-atlas-tree-strats" target="_blank" rel="noopener">Гайд Fubgun</a></p>` : ''}
+        </article>
       </div>
       ${currency ? `<article class="topic">
         <h3>Как выбрать последнее очко</h3>
@@ -178,7 +193,7 @@ const mechanics = (() => {
 
     const renderPlan = currency ? currencyPlan : drawTree
     renderPlan(panel.querySelector('.route-plan'), {
-      id, title:data.title, heading:data.heading, rows:routes[key], genesis, focus:number
+      id, title:data.title, heading:data.heading, rows, genesis, focus:number
     })
   }
 
@@ -193,7 +208,8 @@ const mechanics = (() => {
     panel.hidden = !key
     if (!key) return false
     const {title,goal} = info[key]
-    const number = Number(id.slice(prefix(key).length+1)) || 0
+    const target = id.slice(prefix(key).length+1)
+    const number = routes[key].findIndex((row,i) => (row.key || String(i)) === target)
     document.title = title + (genesis ? ' · Разлом' : ' · Атлас') + ' · База знаний PoE 2'
     if (genesis) $('#to-top').href = '#' + prefix(key)
     $('#title').textContent = title
@@ -201,8 +217,10 @@ const mechanics = (() => {
     const next = key === 'breach' ? '<a href="#genesis">Дерево зарождения '+icon('arrow')+'</a>'
       : genesis ? '<a href="#atlas-breach">Атлас Разлома '+icon('arrow')+'</a>' : ''
     $('.hero-links').innerHTML = `<a href="#${prefix(key)}-points">Где взять очки ${icon('down')}</a>
-      ${next}${genesis ? '' : '<a href="#t15">Бездна на Т15 '+icon('arrow')+'</a>'}`
-    display(key,number)
+      ${next}${genesis ? '' : '<a href="#t15">План фарма '+icon('arrow')+'</a>'}
+      ${key === 'expedition' ? '<a href="#farm-expedition">Как пройти остров '+icon('arrow')+'</a>' : ''}
+      ${key === 'abyss' ? '<a href="#farm-plan">Комплект Бездны '+icon('arrow')+'</a>' : ''}`
+    display(key,Math.max(0,number))
     return true
   }
   return {show, entries, treeLink}

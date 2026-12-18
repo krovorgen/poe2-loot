@@ -9,7 +9,7 @@ const handbook = (() => {
   const contents = $('#contents')
   const groups = [
     ['home', 'Главная', 'book', [['freshness','Что изменилось']]],
-    ['t15', 'Бездна на Т15', 'map', [['farm-plan','Комплект'], ['stone-help','Третье гнездо'], ['tablets','Свойства плиток'], ['tablet-craft','Улучшение'], ['farm-abyss','На карте'], ['abyss-loot','Добыча']]],
+    ['t15', 'Фарм на Т15', 'map', [['farm-route','Что качать'], ['farm-expedition','Большие экспедиции'], ['farm-plan','Бездна'], ['tablets','Плитки Бездны'], ['farm-bosses','Боссы'], ['earn','Доход в час'], ['farm-build','Снайпер']]],
     ['atlas', 'Атлас', 'compass', [['points','Где брать очки'], ['atlas-plan','Ключи и боссы'], ['hilda','Охота Хильды'], ['jado','Шпионаж Джадо'], ['doryani','Наука Дориани'], ['atlas-genesis','Дерево зарождения']]],
     ['castle', 'Замок Эзомитов', 'tower', [['castle-build','Постройки'], ['castle-army','Войска'], ['castle-quests','Походы Варрика'], ['castle-loot','Награда за осаду'], ['castle-command','Командиры']]],
     ['items', 'Предметы', 'grid', [['item-ring','Кольца'], ['item-bow','Калькулятор лука'], ['item-unique','Уникальные предметы'], ['item-currency','Валюта и Бездна'], ['sekhemas','Тайники Сехем']]]
@@ -48,7 +48,13 @@ const handbook = (() => {
     const pending = steps.filter(step => !step.input.checked)
     const nodes = read('atlas')
     const next = atlas.entries.find(e => !nodes.has(e.id.slice(5)))
+    const expedition = read('atlas-expedition')
+    const path = routes.expedition.slice(1)
+    const pendingNodes = path.filter(row => !expedition.has(row.key))
+    const step = pendingNodes[0]
     $('#resume').innerHTML = [
+      track('atlas-expedition','Экспедиция','map',path.length,path.length - pendingNodes.length,
+        step && {id:'atlas-expedition-' + step.key, title:(path.indexOf(step)+1) + '. ' + step[4]}),
       track('farm-plan','Бездна на Т15','map',steps.length,steps.length - pending.length,pending[0]),
       track('atlas','Основное дерево','compass',atlas.entries.length,nodes.size,
         next && {id:next.id, title:next.name}),

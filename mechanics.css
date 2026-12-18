@@ -203,9 +203,10 @@ body[data-page=atlas] .hero-links{margin-top:7px}
   .expand-tree{font-size:0;gap:0;padding:9px}
 }
 
-.atlas-jumps{height:auto;flex-wrap:wrap;gap:4px 18px;margin:0 0 14px;font-size:14px}
+.atlas-jumps{height:auto;flex-wrap:wrap;gap:4px 18px;margin:0 0 14px;font-size:14px;scroll-margin-top:12px}
 .atlas-jumps a{min-height:24px;color:var(--gold)}
 .atlas-jumps a:hover{text-decoration:underline}
 @media(max-width:710px){
   .atlas-jumps{display:grid;grid-template-columns:auto auto;gap:3px 8px;font-size:clamp(11px,3.35vw,14px)}
+  .atlas-jumps a{min-height:32px}
 }

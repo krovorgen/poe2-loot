@@ -1,5 +1,5 @@
 /* Один камень и три плитки */
-#t15>article+article,#atlas-plan{padding-top:28px;margin-top:28px;border-top:1px solid var(--line)}
+#atlas-plan{padding-top:28px;margin-top:28px;border-top:1px solid var(--line)}
 #atlas-plan .checklist{grid-template-columns:1fr;margin:0;gap:0;padding-block:6px}
 #atlas-plan .checklist label{border:0;padding:15px 0;gap:12px;background:none}
 #atlas-plan .checklist label+label{border-top:1px solid var(--line)}
@@ -80,7 +80,6 @@
 }
 @media(max-width:740px){
   .kit-head{gap:8px}
-  #t15>article+article{padding-top:22px;margin-top:20px}
   #t15 p,.kit-warning{font-size:15px}
   #launch{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-block:13px}
   #launch label:first-child{margin:0}
@@ -103,4 +102,92 @@
   .bone-list a{flex-direction:row;gap:14px;padding:5px 14px;font-size:15px}
   #launch strong{font-size:15px}
   #launch input{width:16px;height:16px}
+}
+
+/* План фарма, острова и сравнение двух серий */
+body[data-page=t15] .hero-links{display:none}
+body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
+#t15{padding-top:0}
+#t15 [data-farm]>article:first-child{scroll-margin-top:450px}
+.farm-tabs{height:auto;gap:clamp(18px,3vw,42px);border-bottom:1px solid #3a3a36;margin-bottom:26px}
+.farm-tabs a{min-height:54px;color:#c7cccb;font-weight:500}
+.farm-tabs a:hover,.farm-tabs a[aria-current]{color:var(--gold)}
+#t15 [data-farm]>article+article{padding-top:26px;margin-top:26px;border-top:1px solid var(--line)}
+.farm-overview{display:grid;grid-template-columns:1.65fr 1fr;gap:clamp(32px,5vw,86px);align-items:start}
+#t15 .farm-priorities{list-style:none;counter-reset:farm-step;padding:0;margin-top:12px}
+#t15 .farm-priorities li{margin:0;counter-increment:farm-step}
+.farm-priorities li+li{border-top:1px solid var(--line)}
+.farm-priorities a{
+  display:grid;grid-template-columns:24px 56px 1fr auto;gap:16px;align-items:center;
+  padding:14px 4px;color:#c1c8ca;font-size:14px;line-height:1.45
+}
+.farm-priorities a:before{content:counter(farm-step,decimal-leading-zero);color:var(--gold);font-variant-numeric:tabular-nums}
+.farm-priorities strong,.exp-stages strong,.island-kit strong{display:block;font-size:17px;font-weight:550;color:var(--ivory);margin-bottom:3px}
+.farm-priorities svg{color:var(--gold)}
+.farm-priorities img,.farm-art{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.farm-art{background:url(assets/farms.webp) 0 50% / 300% auto}
+.breach-art{background-position:50% 0}
+.island-start{
+  position:relative;isolation:isolate;background:#151c21;
+  padding:clamp(100px,12vw,160px) 24px 22px;border:1px solid #404b50;border-radius:12px;
+  font-size:15px;overflow:hidden
+}
+.island-start:before{
+  content:'';position:absolute;inset:0 0 auto;aspect-ratio:2;z-index:-1;
+  background:linear-gradient(180deg,#111b2240 20%,#151c21),url(assets/boss.webp) center/cover
+}
+.island-start .eyebrow,.island-start h3{text-shadow:0 1px 6px #050709}
+.island-start h3{font-size:clamp(24px,2.2vw,32px);margin-top:6px;letter-spacing:-.035em}
+.island-kit{display:flex;gap:14px;align-items:center;padding:17px 0;margin:18px 0;border-block:1px solid #3b494c;font-size:14px}
+.island-kit img{width:58px}
+.island-start .gold-button{width:100%;min-height:44px}
+.exp-stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}
+.exp-stages a{padding:18px 19px;background:var(--panel);border:1px solid #3d4548;border-radius:9px;color:#c5c9c9;font-size:15px}
+.exp-stages small{display:block;color:var(--teal);font-size:14px;font-weight:500;margin-bottom:9px}
+.exp-stages strong{margin-bottom:6px}
+.exp-stages strong:after{content:' →';color:var(--gold)}
+.exp-stages a:hover{border-color:#a88856}
+.farm-priorities a:hover strong,.exp-stages a:hover strong{color:var(--gold)}
+#farm-compare fieldset{min-width:0;margin:0;padding-top:14px}
+#farm-compare legend{float:left;width:100%;color:var(--ivory);font:600 22px/1.25 Lora,Georgia,serif;margin:5px 0 16px;padding:0}
+#farm-compare label{display:flex;clear:both;align-items:center;justify-content:space-between;gap:12px;margin:9px 0;font-size:15px}
+#farm-compare input{
+  background:#0e1317;color:var(--ivory);width:40%;padding:8px 12px;border:1px solid #43494b;
+  border-radius:6px;text-align:right;font-size:16px;font-variant-numeric:tabular-nums
+}
+#farm-compare fieldset output{display:block;padding-top:13px;border-top:1px solid #39454b;margin-top:18px;color:var(--teal);font-weight:500}
+#farm-compare .kit-head{margin-top:18px;flex-wrap:nowrap;color:var(--gold)}
+#farm-compare button{flex:none}
+#farm-prices table{max-width:790px}
+#farm-prices th{white-space:normal}
+@media(max-width:1020px){
+  .farm-overview{grid-template-columns:1.4fr 1fr;gap:25px}
+  .farm-priorities a{grid-template-columns:20px 44px 1fr auto;gap:10px}
+  .island-start{padding-inline:17px}
+  .exp-stages{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:800px){
+  .farm-overview{grid-template-columns:1fr;gap:16px}
+  .island-start{padding:22px;background:var(--panel)}
+  .island-start:before{display:none}
+  .farm-tabs{gap:0;justify-content:space-between}
+  .farm-tabs a{font-size:14px}
+  body[data-page=t15] .hero h1{max-width:95%}
+}
+@media(max-width:600px){
+  .farm-tabs{gap:0 6px;display:grid;grid-template-columns:repeat(6,1fr);margin-bottom:20px}
+  .farm-tabs a{justify-content:center;grid-column:span 2;min-height:44px;font-size:13px;text-align:center}
+  .farm-tabs a:nth-last-child(-n+2){grid-column:span 3}
+  .farm-tabs a[aria-current]:after{bottom:1px}
+  .farm-priorities a{padding:12px 0;gap:9px;grid-template-columns:17px 38px 1fr auto;font-size:13px}
+  .farm-priorities strong{font-size:16px}
+  .farm-priorities svg{width:15px}
+  .exp-stages{grid-template-columns:1fr;gap:10px}
+  .exp-stages a,.island-start{padding:15px}
+  .exp-stages small{margin-bottom:4px}
+  #t15 [data-farm]>article+article{padding-top:22px;margin-top:20px}
+  #farm-compare .kit-head{align-items:flex-start;flex-direction:column}
+  #farm-compare .kit-head output:empty{display:none}
+  #farm-prices table{font-size:14px}
+  body[data-page=t15] .hero h1{font-size:clamp(26px,6.6vw,36px)}
 }
