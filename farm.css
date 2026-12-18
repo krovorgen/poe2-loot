@@ -70,9 +70,16 @@ body[data-page=t15] .hero-links{display:none}
 body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 #t15{padding-top:0}
 #t15 [data-farm]{scroll-margin-top:450px}
-.farm-tabs{height:auto;gap:clamp(18px,3vw,42px);border-bottom:1px solid #3a3a36;margin-bottom:26px}
-.farm-tabs a{min-height:54px;color:#c7cccb;font-weight:500}
+#t15 [data-farm]>article:first-child{scroll-margin-top:100px}
+.farm-toolbar{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #3a3a36;margin-bottom:26px}
+.farm-tabs{height:auto;gap:clamp(18px,3vw,42px);align-items:stretch}
+.farm-tabs a{height:auto;min-height:54px;color:#c7cccb;font-weight:500}
 .farm-tabs a:hover,.farm-tabs a[aria-current]{color:var(--gold)}
+#waystone{display:flex;align-items:center;gap:18px;padding-block:12px;scroll-margin-top:12px}
+#waystone-stats{display:grid;text-align:right;color:var(--dim);font-size:13px}
+#waystone-stats b{font-weight:550;color:var(--teal)}
+.waystone-trade{padding:6px 14px 6px 10px;gap:10px}
+.waystone-trade img{object-fit:contain}
 #t15 [data-farm]>article+article{padding-top:26px;margin-top:26px;border-top:1px solid var(--line)}
 .farm-overview{display:grid;grid-template-columns:1.65fr 1fr;gap:clamp(32px,5vw,86px);align-items:start}
 #t15 .farm-priorities{list-style:none;counter-reset:farm-step;padding:0;margin-top:12px}
@@ -108,6 +115,13 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
   .farm-priorities a{grid-template-columns:20px 44px 1fr auto;gap:10px}
   .island-start{padding-inline:17px}
 }
+@media(max-width:920px){
+  .farm-toolbar{flex-direction:column;gap:0}
+  .farm-tabs{border-bottom:1px solid #3a3a36}
+  #waystone{justify-content:space-between;flex-wrap:wrap;gap:10px}
+  #waystone-stats{text-align:left}
+  #t15 [data-farm]>article:first-child{scroll-margin-top:160px}
+}
 @media(max-width:800px){
   .farm-overview{grid-template-columns:1fr;gap:16px}
   .island-start{padding:22px;background:var(--panel)}
@@ -117,7 +131,8 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
   body[data-page=t15] .hero h1{max-width:95%}
 }
 @media(max-width:600px){
-  .farm-tabs{gap:6px;margin-bottom:20px}
+  .farm-toolbar{margin-bottom:20px}
+  .farm-tabs{gap:6px}
   .farm-tabs a{min-height:44px;font-size:clamp(12px,3.6vw,14px)}
   .farm-tabs a[aria-current]:after{bottom:1px}
   .farm-priorities a{padding:12px 0;gap:9px;grid-template-columns:17px 38px 1fr auto;font-size:13px}
