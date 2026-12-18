@@ -22,7 +22,8 @@
 .loot-legend :is(dt,dd){margin:0;padding:12px 0;border-top:1px solid var(--line)}
 .loot-legend dt{display:flex;align-items:baseline;gap:8px;padding-right:28px;font-weight:600;color:var(--ivory)}
 .loot-legend dt:first-of-type{color:#ff8e81}
-.loot-legend dt:nth-of-type(2){color:#74e2d9}
+.loot-legend dt:nth-of-type(2){color:#ffb76d}
+.loot-legend dt:nth-of-type(3){color:#74e2d9}
 .loot-legend dt span{width:18px;text-align:center}
 @media(max-width:700px){
   .loot-legend{grid-template-columns:1fr}

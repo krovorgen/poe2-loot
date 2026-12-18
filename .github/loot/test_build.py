@@ -45,6 +45,24 @@ class FilterTest(unittest.TestCase):
         self.assertEqual(probe(dict(item, StackSize=10), rules)[0], "Show")
         self.assertTrue(SOUND.intersection(probe(dict(item, StackSize=150), rules)[1]))
 
+    def test_logbook_follows_price_by_class_and_keeps_audible_fallback(self):
+        book = dict(BASE, Class="Expedition Logbook", BaseType="Expedition Logbook")
+        drop = dict(book, BaseType="Different base", Rarity="Rare")
+        for price in (0.1924, 1, 2, 0.9999, 0.001, None):
+            with self.subTest(price=price):
+                rules = self.fixed if price is None else self.reprice((price, book))
+                action, fx, _ = probe(drop, rules)
+                self.assertEqual(action, "Show")
+                self.assertTrue(SOUND.intersection(fx))
+                icon = "0 Red Star" if price is not None and price >= 1 else "1 Orange Star"
+                self.assertEqual(fx["MinimapIcon"], icon)
+
+    def test_verify_rejects_missing_logbook_promotion(self):
+        book = dict(BASE, Class="Expedition Logbook", BaseType="Expedition Logbook")
+        start, end = build.split_base(self.source)
+        with self.assertRaisesRegex(ValueError, "Incorrect Expedition Logbook alert"):
+            build.verify(start + end, [("Expedition", "Expedition Logbook", 1, book)])
+
     def test_gem_levels_and_no_untrusted_filter_syntax(self):
         gem = dict(BASE, BaseType="Uncut Spirit Gem", Class="Uncut Gems", GemLevel=14)
         rules = self.reprice((0.65, gem))

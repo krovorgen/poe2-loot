@@ -25,6 +25,7 @@ VISIBLE = Decimal("0.01")
 ALERT = Decimal("0.10")
 UNIQUE_ALERT = Decimal("0.05")
 PREMIUM = Decimal("1")
+LOGBOOK = "Expedition Logbook"
 STACKABLE = {"Stackable Currency", "Omen"}
 FARM = {"Abyss Tablet", "Breach Tablet", "Irradiated Tablet", "Expedition Tablet"}
 STYLES = {
@@ -64,12 +65,22 @@ def quantity(target, price):
     return int((target / price).to_integral_value(rounding=ROUND_CEILING))
 
 
+def daily_rule(style, conditions):
+    commands = [*conditions, *STYLES[style].splitlines()]
+    return f"Show # Daily - {style}\n\t" + "\n\t".join(commands) + "\n\n"
+
+
 def price_rules(quotes, fixed):
     # Accept only names from the checked-in game filter. Never emit free-form API text.
     known = {name for _, _, tests, _ in fixed for key, args in tests
              if key == "BaseType" for name in args if name not in ("=", "==", "!=")}
     values = {}
+    premium_logbook = False
     for _, _, value, item in quotes:
+        # Logbooks have a dedicated class, not a checked-in BaseType.
+        if item["Class"] == LOGBOOK:
+            premium_logbook |= value >= PREMIUM
+            continue
         rarity, base, level = item["Rarity"], item["BaseType"], item["GemLevel"]
         if base not in known:
             continue  # Generic class rules still apply and are tested below.
@@ -116,6 +127,8 @@ def price_rules(quotes, fixed):
                     groups["visible", minimum, tuple(tests)].add(base)
 
     result = []
+    if premium_logbook:
+        result.append(daily_rule("premium", [f'Class == "{LOGBOOK}"']))
     for style in STYLES:
         for (key, size, tests), names in sorted(groups.items()):
             if style != key:
@@ -127,8 +140,7 @@ def price_rules(quotes, fixed):
                 if size > 1:
                     commands.append(f"StackSize >= {size}")
                 commands.append("BaseType == " + " ".join(f'"{name}"' for name in chunk))
-                commands.extend(STYLES[style].splitlines())
-                result.append(f"Show # Daily - {style}\n\t" + "\n\t".join(commands) + "\n\n")
+                result.append(daily_rule(style, commands))
     return "".join(result)
 
 
@@ -150,6 +162,12 @@ def verify(text, quotes):
             for size in {minimum, 10, 20, 40}:
                 if minimum <= size <= 1000 and probe(dict(item, StackSize=size), rules)[0] != "Show":
                     raise ValueError(f"Hidden stack {size} x {name!r}")
+
+    action, effects, _ = probe(dict(BASE, Class=LOGBOOK, BaseType=LOGBOOK), rules)
+    premium = any(item["Class"] == LOGBOOK and price >= PREMIUM for _, _, price, item in quotes)
+    icon = "0 Red Star" if premium else "1 Orange Star"
+    if action != "Show" or not SOUND.intersection(effects) or effects.get("MinimapIcon") != icon:
+        raise ValueError("Incorrect Expedition Logbook alert")
 
     for name in FARM:
         action, effects, _ = probe(dict(BASE, Class="Tablet", BaseType=name, Rarity="Rare"), rules)
