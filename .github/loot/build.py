@@ -28,6 +28,9 @@ PREMIUM = Decimal("1")
 LOGBOOK = "Expedition Logbook"
 STACKABLE = {"Stackable Currency", "Omen"}
 FARM = {"Abyss Tablet", "Breach Tablet", "Irradiated Tablet", "Expedition Tablet"}
+# Verified against PoE2DB Unique_item and Runeforging, independent of NeverSink tiers.
+CATALOGUE = Path(__file__).with_name("unique-bases.tsv")
+UNIQUE_BASES = dict(line.split("\t") for line in CATALOGUE.read_text(encoding="utf-8").splitlines())
 STYLES = {
     "premium": """SetFontSize 45
 SetTextColor 255 0 0 255
@@ -46,6 +49,11 @@ MinimapIcon 1 Orange Star""",
     "visible": """SetFontSize 37
 SetTextColor 249 192 133 255
 SetBorderColor 249 192 133 186
+SetBackgroundColor 14 18 23 228
+DisableDropSound True""",
+    "quiet unique": """SetFontSize 37
+SetTextColor 233 150 81 255
+SetBorderColor 233 150 81 186
 SetBackgroundColor 14 18 23 228
 DisableDropSound True""",
 }
@@ -70,13 +78,51 @@ def daily_rule(style, conditions):
     return f"Show # Daily - {style}\n\t" + "\n\t".join(commands) + "\n\n"
 
 
+def unique_prices(quotes):
+    # Unidentified items share a signal. Runeforged and Runemastered bases have
+    # their own in-game names and must not raise the price of the ordinary drop.
+    prices = {}
+    for _, _, value, item in quotes:
+        if item["Rarity"] != "Unique":
+            continue
+        base = item["BaseType"]
+        if UNIQUE_BASES.get(base) != item["Class"]:
+            raise ValueError(f"Check unique base and class against PoE2DB: {base!r}, {item['Class']!r}")
+        prices[base] = max(prices.get(base, 0), Decimal(str(value)))
+    return prices
+
+
+def unique_style(price):
+    if price >= PREMIUM:
+        return "premium"
+    return "alert" if price >= UNIQUE_ALERT else "quiet unique"
+
+
 def price_rules(quotes, fixed):
-    # Accept only names from the checked-in game filter. Never emit free-form API text.
+    # Never emit free-form API text. Uniques have a separate game catalogue.
     known = {name for _, _, tests, _ in fixed for key, args in tests
              if key == "BaseType" for name in args if name not in ("=", "==", "!=")}
+    groups = defaultdict(set)
+    for base, price in unique_prices(quotes).items():
+        style = unique_style(price)
+        tests = ["Rarity Unique"]
+        if style != "premium":
+            # Let the fixed filter give these exceptional drops a stronger signal.
+            tests += ["TwiceCorrupted False", "HasVaalUniqueMod False"]
+            if base == "Ring":
+                tests.append("Sockets 0")
+        if style == "quiet unique":
+            # Only the combination of corruption AND enchantment needs an alert.
+            for condition in ("Corrupted False", "AnyEnchantment False"):
+                groups[style, 1, (*tests, condition)].add(base)
+        else:
+            groups[style, 1, tuple(tests)].add(base)
+
     values = {}
     premium_logbook = False
     for _, _, value, item in quotes:
+        if item["Rarity"] == "Unique":
+            continue
         # Logbooks have a dedicated class, not a checked-in BaseType.
         if item["Class"] == LOGBOOK:
             premium_logbook |= value >= PREMIUM
@@ -88,16 +134,13 @@ def price_rules(quotes, fixed):
             raise ValueError("Invalid item variant")
         key = (base, rarity, level)
         if key not in values or value > values[key][0]:
-            # Unidentified uniques sharing a base must use the highest valuation.
             values[key] = (value, dict(item, Corrupted=False, AreaLevel=83, ItemLevel=83))
 
-    groups = defaultdict(set)
     for (base, rarity, level), (value, item) in values.items():
         price = Decimal(str(value))
-        unique = rarity == "Unique"
         tablet = item["Class"] == "Tablet"
         tests = []
-        if unique or tablet:
+        if tablet:
             tests.append(f"Rarity {rarity}")
         if level:
             tests.append(f"GemLevel {level}")
@@ -111,7 +154,7 @@ def price_rules(quotes, fixed):
         loud = bool(SOUND.intersection(effects))
         stack = item["Class"] in STACKABLE
         if not loud:
-            minimum = quantity(UNIQUE_ALERT if unique else ALERT, price)
+            minimum = quantity(ALERT, price)
             if minimum == 1 or (stack and minimum <= 40):
                 groups["alert", minimum, tuple(tests)].add(base)
             if minimum == 1:
@@ -149,12 +192,19 @@ def verify(text, quotes):
     if len(rules) < 280 or any(action == "Hide" and ("Rarity", ["Unique"]) in tests
                                 for _, action, tests, _ in rules):
         raise ValueError("Unexpected changes to the base filter")
+    prices = unique_prices(quotes)
+    unique_effects = {style: dict(command.split(" ", 1) for command in body.splitlines())
+                      for style, body in STYLES.items()}
     for _, name, value, item in quotes:
         price = Decimal(str(value))
         for area in (79, 80, 81, 82, 83, 84):
             action, effects, line = probe(dict(item, AreaLevel=area, ItemLevel=area), rules)
             if action == "Hide" and (item["Rarity"] == "Unique" or price >= VISIBLE):
                 raise ValueError(f"Hidden drop {name!r} at line {line}, area {area}")
+            if item["Rarity"] == "Unique":
+                expected = unique_style(prices[item["BaseType"]])
+                if effects != unique_effects[expected]:
+                    raise ValueError(f"Incorrect unique signal for {name!r} at line {line}, expected {expected}")
             if price >= ALERT and not SOUND.intersection(effects):
                 raise ValueError(f"Unmarked valuable drop {name!r} at line {line}")
         if item["Class"] in STACKABLE:
@@ -162,6 +212,14 @@ def verify(text, quotes):
             for size in {minimum, 10, 20, 40}:
                 if minimum <= size <= 1000 and probe(dict(item, StackSize=size), rules)[0] != "Show":
                     raise ValueError(f"Hidden stack {size} x {name!r}")
+
+    for base, item_class in UNIQUE_BASES.items():
+        if base in prices:
+            continue
+        item = dict(BASE, Class=item_class, BaseType=base, Rarity="Unique")
+        action, effects, line = probe(item, rules)
+        if action != "Show" or not SOUND.intersection(effects) or effects.get("MinimapIcon") != "0 Yellow Diamond":
+            raise ValueError(f"Lost alert for unpriced unique {base!r} at line {line}")
 
     action, effects, _ = probe(dict(BASE, Class=LOGBOOK, BaseType=LOGBOOK), rules)
     premium = any(item["Class"] == LOGBOOK and price >= PREMIUM for _, _, price, item in quotes)
