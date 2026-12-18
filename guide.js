@@ -9,7 +9,7 @@
     'farm-plan': ['Бездна на Т15', 'Фарм очерняющей валюты в провалах Уламана и боссов в Глубинах.'],
     'farm-bosses': ['Арбитры и Кулемак', '«Голова змеи» даёт 25% шанса на дополнительный уникальный предмет с верховного босса. Бой без возрождений.'],
     earn: ['Доход в час', 'Сравнение чистой прибыли за десять карт с учётом затрат и времени на торговлю.'],
-    atlas: [$('#title').textContent, $('#intro').textContent, ['masters', 'Дориани'], ['choices', 'Ключевые узлы'], ['t15', 'План фарма']]
+    atlas: [$('#title').textContent, $('#intro').textContent, ['masters', 'Мастера'], ['choices', 'Ключевые узлы'], ['t15', 'План фарма']]
   }
   const sections = [...document.querySelectorAll('main > section')]
   const nav = [...document.querySelectorAll('header nav a')]
@@ -49,7 +49,7 @@
     // Ссылки на прежние настройки и карточки ведут к актуальной схеме.
     const sectionId = redirects.get(hash) || hash.replace(/^(atlas-\w+|genesis(?:-\w+)?)-points$/, '$1')
     const oldMaster = /^(hilda|jado|doryani)(-|$)/.test(hash) && !document.getElementById(hash)
-    const id = oldMaster ? 'masters' : sectionId.replace(/^genesis(-\d+)?(?:-quantity)?$/, 'atlas-genesis$1')
+    const id = oldMaster ? hash.split('-')[0] : sectionId.replace(/^genesis(-\d+)?(?:-quantity)?$/, 'atlas-genesis$1')
     const node = atlas.entries.find(e => e.id === id)
     const target = node ? $('#atlas-main') : document.getElementById(id)
     const inMasters = target?.closest('#masters')
@@ -86,7 +86,6 @@
     if (id === farmTab) {
       window.scrollTo(0,0)
     } else if (inMasters) {
-      inMasters.scrollIntoView({block:'start'})
       masters.show(target)
     } else if (sideTree && id.startsWith('atlas-breach-genesis')) {
       $('#league-panel .currency-tree').scrollIntoView({block:'start'})
@@ -114,7 +113,7 @@
   const catalogue = []
   const simplify = s => s.toLowerCase().replaceAll('ё', 'е').trim()
     .replaceAll('получнения', 'получения')
-    .replace(/(дориани|плитк|бездн)[а-я]*/g, '$1')
+    .replace(/(дориани|хильд|джадо|мастер|плитк|бездн)[а-я]*/g, '$1')
     .replace(/кольц[оаеуы]/g, 'кольц')
     .replace(/кам(н[а-я]+|ень)/g, 'камн')
     .replace(/(ключ|очк|атлас|босс|алтар|карт|лук|узл)[а-я]*/g, '$1')

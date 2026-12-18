@@ -1,6 +1,10 @@
 #masters{margin-top:32px;padding-top:28px;border-top:1px solid var(--line)}
-.master-board{display:grid;grid-template-columns:36% 1fr;margin-top:18px;background:var(--panel);border-radius:12px;border:1px solid #42433e;overflow:hidden}
-.master-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-content:center;padding:28px max(20px,calc(50% - 136px));background:radial-gradient(ellipse at 50% 42%,#44342185,transparent 72%),#101315;border-right:1px solid #3b3d39}
+#masters>.links{margin-top:18px}
+.master-board{display:grid;grid-template-columns:36% 1fr;margin-top:18px;background:var(--panel);border-radius:12px;border:1px solid #42433e;overflow:hidden;scroll-margin-top:18px}
+.master-profile{display:grid;align-content:center;justify-items:center;padding:24px;background:radial-gradient(ellipse at 50% 56%,#44342185,transparent 72%),#101315;border-right:1px solid #3b3d39;text-align:center}
+.master-profile h3{font-size:23px}
+#masters .master-profile p{max-width:320px;font-size:14px;line-height:1.5;margin:8px 0 20px}
+.master-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(100%,250px)}
 .master-grid>*{position:relative;padding:7px;aspect-ratio:1;background:#141413;border:1px solid #393631;border-radius:9px}
 .master-grid img{width:100%;height:100%;display:block;object-fit:contain;opacity:.48}
 .master-grid a{border-color:#d3a05a;background:#392813;box-shadow:inset 0 0 18px #d699422e}
@@ -9,10 +13,11 @@
 .master-grid a:after,.master-order li:before{display:grid;place-items:center;position:absolute;box-sizing:border-box;width:27px;height:27px;border-radius:50%;background:var(--gold);color:#291a0a;font:700 15px/1 Golos,sans-serif}
 .master-grid a:after{content:attr(data-step);top:-5px;right:-5px;border:2px solid #21190f}
 .master-order{padding:24px 30px;align-self:center}
-.master-order h3{font-size:23px}
-#masters .master-order ol{list-style:none;padding:0;margin:10px 0 0;counter-reset:master}
+#masters .master-order ol{list-style:none;padding:0;margin:0;counter-reset:master}
 #masters .master-order li{counter-increment:master;position:relative;padding:13px 0 13px 42px;margin:0;line-height:1.5;font-size:15px;scroll-margin-block:14px}
 #masters .master-order li+li{border-top:1px solid #343b3c}
+#masters .master-order li:first-child{padding-top:0}
+#masters .master-order li:first-child:before{top:0}
 #masters .master-order li:last-child{padding-bottom:0}
 .master-order li:before{content:counter(master);left:0;top:12px}
 .master-order strong{font-size:17px;margin-right:12px;color:var(--ivory)}
@@ -22,18 +27,18 @@
 .master-order li.picked strong{color:var(--teal)}
 .master-order b{font-weight:550;color:var(--gold)}
 @media(max-width:970px){
-  .master-order{padding:20px}
+  .master-profile,.master-order{padding:20px}
+  .master-profile h3{font-size:20px}
   .master-grid{gap:9px}
   .master-grid>*{padding:4px}
 }
 @media(max-width:740px){
   #masters{padding-top:20px}
   .master-board{grid-template-columns:1fr}
-  .master-grid{border-right:0;border-bottom:1px solid #3b3d39;gap:8px;padding:18px max(16px,calc(50% - 105px))}
+  .master-profile{border-right:0;border-bottom:1px solid #3b3d39}
+  .master-grid{gap:8px;max-width:210px}
   .master-grid a:after{width:24px;height:24px;font-size:13px}
   .master-order{padding:16px}
-  .master-order h3{font-size:20px}
-  #masters .master-order ol{margin-top:5px}
   #masters .master-order li{padding-left:36px}
   .master-order strong{display:block;margin:0;font-size:16px}
 }

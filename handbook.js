@@ -6,7 +6,8 @@ const handbook = (() => {
     ['home', 'Главная', 'book', [['freshness','Патч 1.0.0c'], ['earn','Доход в час']]],
     ['loot-filter', 'Лут-фильтр', 'down', [['loot-signals','Метки и звуки'], ['loot-install','Установка']]],
     ['t15', 'Фарм на Т15', 'map', [['farm-expedition','Большие экспедиции'], ['exp-tablets','Плитки для островов'], ['farm-plan','Бездна'], ['tablets','Плитки Бездны'], ['farm-bosses','Арбитры'], ['farm-kulemak','Кулемак']]],
-    ['atlas', 'Атлас', 'compass', [['masters','Дориани'], ['atlas-expedition','Экспедиция'], ['atlas-abyss','Бездна'], ['atlas-delirium','Делириум'], ['atlas-ritual','Ритуал'], ['atlas-temple','Храм ваал']]],
+    ['atlas', 'Атлас', 'compass', [['atlas-expedition','Экспедиция'], ['atlas-abyss','Бездна'], ['atlas-delirium','Делириум'], ['atlas-ritual','Ритуал'], ['atlas-temple','Храм ваал']]],
+    ['masters', 'Мастера Атласа', 'compass', [['doryani','Дориани'], ['hilda','Хильда'], ['jado','Джадо']]],
     ['atlas-breach', 'Разлом', 'bolt', [['atlas-breach-genesis','Дерево зарождения'], ['atlas-rings','Кольца'], ['atlas-amulets','Амулеты'], ['atlas-belts','Пояса']]]
   ]
   $('.contents-list').innerHTML = groups.map(([id, title, glyph, links]) =>

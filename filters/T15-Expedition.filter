@@ -1,9 +1,12 @@
-# T15 Expedition r2 - standalone PoE 2 filter for Conquerors of Wraeclast
+# T15 Expedition r3 - standalone PoE 2 filter for Conquerors of Wraeclast
 # Based on NeverSink 6 Uber Plus Strict, default style, 1.0.1a (2026-12-17).
 # Source https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases/tag/1.0.1a
 # Economy reference https://poe.ninja/poe2/economy/conquerorsofwraeclast (2026-12-18).
+# Price check: 2026-12-18, Conquerors of Wraeclast. No live price lookup.
+# All unique bases stay visible. Shared bases can match inexpensive variants.
+# Equipment safeguards use base, tier, sockets and quality. Individual rolls can vary in value.
 # Static snapshot for T15 maps, Grand Expeditions, Abyss, Breach and pinnacle bosses.
-# Custom rules marked 'T15 -'. The upstream defaults follow each override.
+# Custom rules marked 'T15 -'. Includes safeguards for uniques, exceptional gear, gems and stacks.
 # Red star: premium drops. Cyan hexagon: rare farming tablets, regardless of rolls.
 # Hidden: Breach Splinters below 4, Verisium below 30, standard lower waystones.
 # This file does not auto-update.
@@ -213,6 +216,167 @@ Show # T15 - Single currency drops
 	SetTextColor 251 193 132 255
 	SetBorderColor 251 193 132 195
 	SetBackgroundColor 12 18 25 230
+	DisableDropSound True
+
+Show # T15 - Large crafting stacks 5+
+	BaseType == "Ancient Liquid Disgust" "Lesser Essence of Opulence"
+	StackSize >= 5
+	SetFontSize 45
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 178 49 63 255
+	PlayAlertSound 1 265
+	PlayEffect Red
+	MinimapIcon 0 Red Circle
+
+Show # T15 - Large crafting stacks 6+
+	BaseType == "Ancient Liquid Paranoia" "Diluted Liquid Greed" "Lesser Essence of Haste"
+	StackSize >= 6
+	SetFontSize 45
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 178 49 63 255
+	PlayAlertSound 1 265
+	PlayEffect Red
+	MinimapIcon 0 Red Circle
+
+Show # T15 - Large crafting stacks 7+
+	BaseType == "Lesser Essence of Grounding"
+	StackSize >= 7
+	SetFontSize 45
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 178 49 63 255
+	PlayAlertSound 1 265
+	PlayEffect Red
+	MinimapIcon 0 Red Circle
+
+Show # T15 - Large crafting stacks 8+
+	BaseType == "Glassblower's Bauble" "Lesser Essence of the Infinite"
+	StackSize >= 8
+	SetFontSize 45
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 178 49 63 255
+	PlayAlertSound 1 265
+	PlayEffect Red
+	MinimapIcon 0 Red Circle
+
+Show # T15 - Large crafting stacks 9+
+	BaseType == "Lesser Essence of Thawing"
+	StackSize >= 9
+	SetFontSize 45
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 178 49 63 255
+	PlayAlertSound 1 265
+	PlayEffect Red
+	MinimapIcon 0 Red Circle
+
+Show # T15 - Large crafting stacks 10+
+	BaseType == "Armourer's Scrap"
+	StackSize >= 10
+	SetFontSize 45
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 178 49 63 255
+	PlayAlertSound 1 265
+	PlayEffect Red
+	MinimapIcon 0 Red Circle
+
+Show # T15 - Large crafting stacks 11+
+	BaseType == "Thaumaturgic Flux (Level 18)"
+	StackSize >= 11
+	SetFontSize 45
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 178 49 63 255
+	PlayAlertSound 1 265
+	PlayEffect Red
+	MinimapIcon 0 Red Circle
+
+Show # T15 - Large crafting stacks 14+
+	BaseType == "Blacksmith's Whetstone"
+	StackSize >= 14
+	SetFontSize 45
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 178 49 63 255
+	PlayAlertSound 1 265
+	PlayEffect Red
+	MinimapIcon 0 Red Circle
+
+Show # T15 - Large crafting stacks 22+
+	BaseType == "Greater Orb of Transmutation"
+	StackSize >= 22
+	SetFontSize 45
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 178 49 63 255
+	PlayAlertSound 1 265
+	PlayEffect Red
+	MinimapIcon 0 Red Circle
+
+Show # T15 - Additional currency and augments 1+
+	BaseType == "Ancient Liquid Disgust" "Ancient Liquid Paranoia" "Ancient Rune of Retaliation" "Ancient Rune of Shattering" "Diluted Liquid Greed" "Glassblower's Bauble" "Greater Adept Rune" "Greater Body Rune" "Greater Robust Rune" "Inspiration Rune" "Lesser Adept Rune" "Lesser Essence of Grounding" "Lesser Essence of Haste" "Lesser Essence of Opulence" "Lesser Essence of Thawing" "Lesser Essence of the Infinite" "Lesser Glacial Rune" "Lesser Resolve Rune" "Lesser Robust Rune" "Lesser Storm Rune" "Rebirth Rune" "Resolve Rune" "Robust Rune" "Rune of Consistency" "Rune of the Hunt" "Storm Rune" "Warding Rune of Salvaging"
+	SetFontSize 37
+	SetTextColor 249 192 133 255
+	SetBorderColor 249 192 133 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+
+Show # T15 - Additional currency and augments 2+
+	BaseType == "Ancient Diluted Liquid Greed" "Ancient Diluted Liquid Guilt" "Ancient Liquid Envy" "Arcanist's Etcher" "Armourer's Scrap" "Artificer's Orb" "Blacksmith's Whetstone" "Chance Shard" "Diluted Liquid Guilt" "Greater Orb of Transmutation" "Lesser Essence of Alacrity" "Lesser Essence of Battle" "Lesser Essence of Command" "Lesser Essence of Enhancement" "Lesser Essence of Flames" "Lesser Essence of Ice" "Lesser Essence of Insulation" "Lesser Essence of Ruin" "Lesser Essence of Seeking" "Lesser Essence of Sorcery" "Lesser Essence of the Body" "Omen of the Liege" "Thaumaturgic Flux (Level 16)" "Thaumaturgic Flux (Level 18)" "Transmutation Shard"
+	StackSize >= 2
+	SetFontSize 37
+	SetTextColor 249 192 133 255
+	SetBorderColor 249 192 133 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+
+Show # T15 - Additional currency and augments 3+
+	BaseType == "Artificer's Shard" "Diluted Liquid Ire" "Greater Orb of Augmentation" "Lesser Essence of Electricity" "Vorana's Crest of the Scythe"
+	StackSize >= 3
+	SetFontSize 37
+	SetTextColor 249 192 133 255
+	SetBorderColor 249 192 133 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+
+Show # T15 - Additional currency and augments 4+
+	BaseType == "Lesser Essence of the Mind"
+	StackSize >= 4
+	SetFontSize 37
+	SetTextColor 249 192 133 255
+	SetBorderColor 249 192 133 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+
+Show # T15 - Additional currency and augments 8+
+	BaseType == "Medved's Crest of the Circle"
+	StackSize >= 8
+	SetFontSize 37
+	SetTextColor 249 192 133 255
+	SetBorderColor 249 192 133 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+
+Show # T15 - Additional currency and augments 9+
+	BaseType == "Orb of Transmutation"
+	StackSize >= 9
+	SetFontSize 37
+	SetTextColor 249 192 133 255
+	SetBorderColor 249 192 133 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+
+Show # T15 - Additional currency and augments 10+
+	BaseType == "Lesser Jeweller's Orb" "Orb of Augmentation" "Regal Shard" "Scroll of Wisdom"
+	StackSize >= 10
+	SetFontSize 37
+	SetTextColor 249 192 133 255
+	SetBorderColor 249 192 133 186
+	SetBackgroundColor 14 18 23 228
 	DisableDropSound True
 
 Show # %D7 $type->gold $tier->stack3 !gold_pilehuge
@@ -2152,6 +2316,39 @@ Show # $type->special->alwaysshow $tier->any !exotics_dtier
 #	SetBackgroundColor 20 20 0 140
 #	DisableDropSound True
 
+Show # T15 - Exceptional sockets on equipment 2+
+	Rarity Normal Magic Rare
+	Class == "Boots" "Bucklers" "Crest Shields" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Sceptres" "Spears" "Targes" "Tower Shields" "Wands"
+	Sockets >= 2
+	SetFontSize 40
+	SetTextColor 163 204 255 255
+	SetBorderColor 163 204 255 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+	MinimapIcon 2 Blue Diamond
+
+Show # T15 - Exceptional sockets on equipment 3+
+	Rarity Normal Magic Rare
+	Class == "Body Armours" "Bows" "Crossbows" "Quarterstaves" "Staves" "Talismans" "Traps" "Two Hand Maces" "Two Hand Swords"
+	Sockets >= 3
+	SetFontSize 40
+	SetTextColor 163 204 255 255
+	SetBorderColor 163 204 255 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+	MinimapIcon 2 Blue Diamond
+
+Show # T15 - Exceptional equipment quality
+	Rarity Normal Magic Rare
+	Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Charms" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "Life Flasks" "Mana Flasks" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Rings" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+	Quality >= 21
+	SetFontSize 40
+	SetTextColor 163 204 255 255
+	SetBorderColor 163 204 255 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+	MinimapIcon 2 Blue Diamond
+
 Hide # $type->hidelayer $tier->normalmagicendgame
 	Rarity Normal Magic
 	Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Charms" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "Life Flasks" "Mana Flasks" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Rings" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
@@ -2490,6 +2687,17 @@ Show # %D6 $type->rr->jewellery $tier->t1 !gear_jewellery1
 #	SetBorderColor 0 0 0 0
 #	SetBackgroundColor 20 20 0 140
 #	DisableDropSound True
+
+Show # T15 - Unidentified tier four and five rares
+	Rarity Rare
+	UnidentifiedItemTier >= 4
+	Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Rings" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"
+	SetFontSize 40
+	SetTextColor 255 231 128 255
+	SetBorderColor 255 231 128 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+	MinimapIcon 2 Yellow Diamond
 
 Show # T15 - Rare endgame bow and quiver
 	Rarity Rare
@@ -3053,6 +3261,56 @@ Show # %H6 $type->gems->uncut $tier->skill19 !typebased_gems1
 	MinimapIcon 1 Cyan Triangle
 
 # Spirit Gem Progression
+
+Show # T15 - Selected spirit gem levels
+	BaseType "Uncut Spirit Gem"
+	GemLevel >= 8
+	GemLevel <= 9
+	SetFontSize 45
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 178 49 63 255
+	PlayAlertSound 1 265
+	PlayEffect Red
+	MinimapIcon 0 Red Circle
+
+Show # T15 - Valued spirit gems
+	BaseType "Uncut Spirit Gem"
+	GemLevel >= 14
+	GemLevel <= 16
+	SetFontSize 45
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 178 49 63 255
+	PlayAlertSound 1 265
+	PlayEffect Red
+	MinimapIcon 0 Red Circle
+
+Show # T15 - Remaining uncut spirit gems
+	BaseType "Uncut Spirit Gem"
+	SetFontSize 40
+	SetTextColor 145 221 233 255
+	SetBorderColor 145 221 233 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+
+Show # T15 - Upper support gem levels
+	BaseType "Uncut Support Gem"
+	GemLevel >= 3
+	SetFontSize 38
+	SetTextColor 145 221 233 255
+	SetBorderColor 145 221 233 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+
+Show # T15 - Valued lower skill gem levels
+	BaseType "Uncut Skill Gem"
+	GemLevel <= 11
+	SetFontSize 37
+	SetTextColor 145 221 233 255
+	SetBorderColor 145 221 233 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
 
 Show # %H6 $type->gems->uncut $tier->spiritgemprogression18 !typebased_gems2
 	GemLevel 18
@@ -4398,31 +4656,49 @@ Show # T15 - Other unique tablets after high tier uniques
 	PlayEffect Red
 	MinimapIcon 0 Red Circle
 
-Hide # %H5 $type->uniques $tier->t3boss !uniques_xbossdrop
+Show # T15 - Premium shared unique bases
 	Rarity Unique
-	BaseType == "Abyssal Signet" "Chiming Staff" "Closed Helm" "Explorer Armour" "Grand Cuisses" "Grand Manchettes" "Grand Visage" "Lapis Amulet" "Omen Crest Shield" "Penetrating Quiver" "Silk Robe" "Ultimate Life Flask" "Venerable Defender" "Visceral Quiver" "Wide Belt"
-	SetFontSize 42
-	SetTextColor 188 96 37 255
-	SetBorderColor 188 96 37 255
-	SetBackgroundColor 53 13 13 255
+	BaseType == "Leather Vest"
+	SetFontSize 45
+	SetTextColor 255 0 0 255
+	SetBorderColor 255 0 0 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect Red
+	MinimapIcon 0 Red Star
 
-Hide # %H5 $type->uniques $tier->t3 !uniques_b
+Show # T15 - Valuable shared unique bases
+	Rarity Unique
+	BaseType == "Amethyst Ring" "Composite Bow" "Fur Plate" "Heavy Crown" "Knight Armour" "Mail Belt" "Plate Belt" "Pyrophyte Staff" "Shaman Mantle" "Sombre Gloves" "Transcendent Mana Flask"
+	SetFontSize 44
+	SetTextColor 255 208 136 255
+	SetBorderColor 255 170 61 255
+	SetBackgroundColor 70 25 12 255
+	PlayAlertSound 3 270
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # T15 - Keep lower tier uniques visible without an alert
 	Rarity Unique
 	BaseType == "Amethyst Ring" "Amphora Relic" "Ancient Mail" "Antler Focus" "Artillery Bow" "Barbed Spear" "Barricade Tower Shield" "Bolstered Mitts" "Broadhead Quiver" "Bronze Greaves" "Coffer Relic" "Composite Bow" "Crescent Quarterstaff" "Delirium Tablet" "Double Belt" "Doubled Gauntlets" "Emblem Crest Shield" "Execratus Hammer" "Forked Spear" "Full Plate" "Gold Amulet" "Havoc Raiment" "Heavy Crown" "Helix Spear" "Hermit Garb" "Hooded Mask" "Hunter Hood" "Iron Buckler" "Iron Cuirass" "Iron Greaves" "Iron Ring" "Jade Tiara" "Leaden Greathammer" "Leather Vest" "Linen Belt" "Long Belt" "Magus Tiara" "Mail Belt" "Mail Sabatons" "Mail Vestments" "Maraketh Cuirass" "Martyr Crown" "Overseer Tablet" "Pathfinder Coat" "Pauascale Gloves" "Pelage Targe" "Plate Belt" "Plated Mace" "Plated Vestments" "Pointed Maul" "Rampart Tower Shield" "Rawhide Belt" "Rope Cuffs" "Ruby Ring" "Sacral Quiver" "Seal Relic" "Secured Leggings" "Serpentscale Coat" "Shaman Mantle" "Shortbow" "Shrouded Vest" "Solid Mask" "Sombre Gloves" "Spiked Club" "Spined Bracers" "Stacked Sabatons" "Stone Tower Shield" "Strider Vest" "Studded Vest" "Tapestry Relic" "Tempered Mitts" "Tenebrous Crown" "Titan Mitts" "Topaz Ring" "Torn Gloves" "Transcendent Mana Flask" "Vaal Cuirass" "Volatile Wand" "Voodoo Focus" "Warrior Greathelm" "Wayfarer Jacket" "Wrapped Greathelm" "Wrapped Sandals"
-	SetFontSize 42
-	SetTextColor 188 96 37 255
-	SetBorderColor 188 96 37 255
-	SetBackgroundColor 53 13 13 255
+	SetFontSize 37
+	SetTextColor 233 150 81 255
+	SetBorderColor 233 150 81 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
 
 #------------------------------------
 #   [2906] Tier 4 uniques
 #------------------------------------
 
-Hide # %H4 $type->uniques $tier->hideable !uniques_c
+Show # T15 - Keep lower tier uniques visible without an alert
 	Rarity Unique
 	BaseType == "Acrid Wand" "Aged Cuffs" "Ancient Visor" "Ashen Staff" "Assassin Garb" "Attuned Wand" "Beaded Circlet" "Blazon Crest Shield" "Blunt Quiver" "Bone Raiment" "Bone Wand" "Braced Sabatons" "Braced Tower Shield" "Chain Mail" "Changeling Talisman" "Cleric Vestments" "Cloaked Mail" "Covered Sabatons" "Cowled Helm" "Crescent Targe" "Crumbling Maul" "Crystal Focus" "Cultist Crown" "Cultist Greathammer" "Dyad Crossbow" "Effigial Tower Shield" "Elementalist Robe" "Elite Greathelm" "Embossed Boots" "Engraved Focus" "Familial Talisman" "Feathered Robe" "Feathered Tiara" "Felled Greatclub" "Fire Quiver" "Firm Bracers" "Flanged Mace" "Forge Maul" "Fur Plate" "Gelid Staff" "Gothic Quarterstaff" "Guarded Helm" "Hardwood Spear" "Hardwood Targe" "Hewn Mask" "Hexer's Robe" "Horned Crown" "Hunting Spear" "Intricate Gloves" "Ironhead Spear" "Jingling Crest Shield" "Kalguuran Cuffs" "Kalguuran Forgehammer" "Keth Raiment" "Knight Armour" "Laced Boots" "Leather Buckler" "Linen Wraps" "Lizardscale Boots" "Long Quarterstaff" "Lumbering Talisman" "Makeshift Crossbow" "Nettle Talisman" "Oak Greathammer" "Omen Sceptre" "Ornate Buckler" "Painted Tower Shield" "Plate Gauntlets" "Plated Buckler" "Pyrophyte Staff" "Quilted Vest" "Raider Plate" "Rattling Sceptre" "Recurve Bow" "Ridged Buckler" "Ringmail Gauntlets" "Rogue Armour" "Rough Greaves" "Rusted Cuirass" "Rusted Greathelm" "Scout's Vest" "Shabby Hood" "Shielded Helm" "Sigil Crest Shield" "Silk Slippers" "Slim Mace" "Smithing Hammer" "Soldier Greathelm" "Spiked Buckler" "Splintered Tower Shield" "Steel Plate" "Steelpoint Quarterstaff" "Stitched Gloves" "Straw Sandals" "Studded Greatclub" "Suede Bracers" "Temple Maul" "Tense Crossbow" "Threaded Shoes" "Tideseer Mantle" "Tonal Focus" "Toxic Quiver" "Twig Circlet" "Twig Focus" "Vagabond Armour" "Veiled Mask" "Velour Shoes" "Vicious Talisman" "Visored Helm" "Voltaic Staff" "Votive Raiment" "War Spear" "Warden Bow" "Warpick" "Wicker Tiara" "Withered Wand" "Wooden Buckler" "Wooden Club" "Woven Focus" "Wrapped Quarterstaff" "Zealot Bow"
-	SetFontSize 40
-	SetTextColor 188 96 37 255
+	SetFontSize 37
+	SetTextColor 233 150 81 255
+	SetBorderColor 233 150 81 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
 
 Show # $type->uniques $tier->restex !utility_unknownitem
 	Rarity Unique
@@ -4532,9 +4808,31 @@ Show # T15 - Rare farming tablets
 	PlayEffect Cyan
 	MinimapIcon 0 Cyan Hexagon
 
+Show # T15 - Additional trade tablet bases
+	Rarity Normal Magic Rare
+	BaseType == "Delirium Tablet" "Ritual Tablet"
+	SetFontSize 40
+	SetTextColor 212 239 255 255
+	SetBorderColor 155 203 234 255
+	SetBackgroundColor 18 34 50 240
+	PlayAlertSound 2 125
+	PlayEffect Blue Temp
+	MinimapIcon 2 Blue Hexagon
+
+Show # T15 - Craftable high value tablet bases
+	Rarity Normal Magic
+	BaseType == "Abyss Tablet" "Breach Tablet" "Irradiated Tablet"
+	SetFontSize 40
+	SetTextColor 212 239 255 255
+	SetBorderColor 155 203 234 255
+	SetBackgroundColor 18 34 50 240
+	PlayAlertSound 2 125
+	PlayEffect Blue Temp
+	MinimapIcon 2 Blue Hexagon
+
 Show # T15 - Farming tablet bases for crafting
 	Rarity Normal Magic
-	BaseType == "Abyss Tablet" "Breach Tablet" "Expedition Tablet" "Irradiated Tablet"
+	BaseType == "Expedition Tablet"
 	SetFontSize 37
 	SetTextColor 137 229 223 255
 	SetBorderColor 137 229 223 195
@@ -4543,7 +4841,7 @@ Show # T15 - Farming tablet bases for crafting
 
 Show # T15 - Other non-unique tablets
 	Rarity Normal Magic Rare
-	BaseType == "Delirium Tablet" "Overseer Tablet" "Ritual Tablet" "Temple Tablet"
+	BaseType == "Overseer Tablet" "Temple Tablet"
 	SetFontSize 34
 	SetTextColor 184 190 203 255
 	SetBorderColor 184 190 203 195
