@@ -2,6 +2,22 @@
 #t15 a{text-underline-offset:3px}
 #t15 p{line-height:1.55}
 .kit-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.loot-sync{display:flex;align-items:center;justify-content:space-between;gap:18px 28px;background:var(--panel);border:1px solid #354747;border-radius:10px;padding:20px 24px;margin:20px 0;scroll-margin-top:18px}
+.loot-sync h3{font-size:21px}
+#loot-filter .loot-sync p{margin-top:7px}
+#loot-version,#loot-status{color:var(--teal);font-size:14px}
+#loot-filter [data-warning]{color:var(--gold)}
+#loot-controls{display:grid;gap:8px;flex:none}
+#loot-controls button{font-size:14px;font-weight:600;min-height:42px;padding:8px 16px;color:var(--teal);border-radius:6px}
+#loot-copy{background:#192e2c;border:1px solid #49877d}
+#loot-controls button:hover{color:var(--ivory);background:#25413f}
+#loot-controls button:disabled{opacity:.65;cursor:wait}
+@media(max-width:760px){
+  .loot-sync{flex-direction:column;align-items:stretch;padding:16px;gap:0}
+  .loot-sync>div:first-child{display:contents}
+  .loot-sync p{order:1}
+  #loot-controls{margin:14px 0 6px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+}
 .loot-legend{display:grid;grid-template-columns:max-content 1fr;margin:18px 0;border-bottom:1px solid var(--line)}
 .loot-legend :is(dt,dd){margin:0;padding:12px 0;border-top:1px solid var(--line)}
 .loot-legend dt{display:flex;align-items:baseline;gap:8px;padding-right:28px;font-weight:600;color:var(--ivory)}

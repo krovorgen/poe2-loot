@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="style.css?v=3">
   <link rel="stylesheet" href="guide.css?v=6">
   <link rel="stylesheet" href="mechanics.css?v=7">
-  <link rel="stylesheet" href="farm.css?v=10">
+  <link rel="stylesheet" href="farm.css?v=11">
   <link rel="stylesheet" href="handbook.css?v=9">
   <link rel="stylesheet" href="masters.css?v=4">
   <script src="app.js?v=6" defer></script>
@@ -23,6 +23,7 @@
   <script src="handbook.js?v=15" defer></script>
   <script src="masters.js?v=4" defer></script>
   <script src="guide.js?v=22" defer></script>
+  <script src="loot.js?v=1" defer></script>
 </head>
 <body data-page="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -467,28 +468,37 @@
       <p class="links"><a href="https://poe2db.tw/ru/Atlas_passive_skill">Свойства узлов</a><a href="#exp-tablets">Плитки для островов</a><a href="#tablets">Плитки Бездны</a></p>
     </section>
 
-    <section id="loot-filter" class="wrap chapter" aria-label="Лут-фильтр для Т15" data-terms="фильтр лута предметов лутфильтр неверсинк neversink 4 5 6 uber plus strict loot filter скачать установить">
+    <section id="loot-filter" class="wrap chapter" aria-label="Лут-фильтр для Т15" data-terms="фильтр лута предметов лутфильтр неверсинк neversink 4 5 6 uber plus strict loot filter скачать установить poe.ninja подписка обновление файл windows">
       <div class="topic">
         <div class="kit-head">
-          <h2>NeverSink 6 Uber Plus Strict</h2>
-          <a class="gold-button" href="filters/T15-Expedition.filter?v=20261218-3" download="T15-Expedition.filter">Скачать T15-Expedition.filter <svg aria-hidden="true"><use href="#down"/></svg></a>
+          <h2>T15 Expedition</h2>
+          <a class="gold-button" id="loot-follow" href="https://ru.pathofexile.com/item-filter/PjjoWytL">Подписаться в PoE 2 <svg aria-hidden="true"><use href="#out"/></svg></a>
         </div>
-        <p><strong>Сборка 3 показывает все уникальные предметы.</strong> Если дорогой и дешёвый предметы делят одну базу, сигнал прозвучит для обоих. Т16, жидкий веризий и стопки от 150 веризия тоже дают сигнал.</p>
+        <p id="loot-install">Войди в PoE и нажми <strong>«Отслеживать»</strong>. Автору подписка не нужна. В разделе «Настройки → Игра» выбери <strong>T15 Expedition</strong>. После обновления перезагрузи фильтр в игре.</p>
+        <div class="loot-sync">
+          <div>
+            <h3>Ежедневная сборка</h3>
+            <p>В <strong>08:00 по Казахстану</strong> сайт запускает пересчёт подсветки по ценам <a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency">poe.ninja</a>. Автор переносит обновления в PoE вручную, поэтому файл здесь может быть новее версии по подписке.</p>
+            <p id="loot-version" role="status">Проверяем дату сборки…</p>
+            <p id="loot-status" role="status" hidden></p>
+          </div>
+          <div id="loot-controls">
+            <a class="gold-button" id="loot-download" href="filters/T15-Expedition.filter" download="T15-Expedition.filter">Скачать файл <svg aria-hidden="true"><use href="#down"/></svg></a>
+            <button type="button" id="loot-copy" disabled>Скопировать и открыть PoE</button>
+          </div>
+        </div>
+        <p><strong>Все уникальные предметы видны.</strong> Если дорогой и дешёвый предметы делят одну базу, сигнал может прозвучать для обоих. Т16, жидкий веризий и стопки от 150 веризия тоже дают сигнал.</p>
         <dl class="loot-legend" id="loot-signals">
           <dt><span aria-hidden="true">★</span>Красная звезда</dt>
           <dd>Божественные сферы, журналы Экспедиции, древние кости, приглашение Кулемака и фрагменты кризиса.</dd>
           <dt><span aria-hidden="true">⬢</span>Бирюзовая метка</dt>
           <dd>Редкие заражённые плитки и редкие плитки Экспедиции, Бездны и Разлома. Проверь свойства и заряды перед запуском.</dd>
-          <dt>Без звука</dt>
+          <dt>Обычно без звука</dt>
           <dd>Обычные Т15, 30–149 веризия, 4–19 осколков Разлома, одиночные сферы возвышения и уникальные вещи на дешёвых базах.</dd>
-          <dt>Скрыто</dt>
+          <dt>Обычно скрыто</dt>
           <dd>Обычные Т13–Т14, стопки до 29 веризия и до 3 осколков Разлома.</dd>
         </dl>
-        <p><strong>Проверка по <a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency">poe.ninja</a> · 18 декабря 2026</strong></p>
-        <p>Из 1 467 проверенных позиций 1 045 стоили от 0,01 божественной сферы за штуку. В симуляции фильтр показал их все, включая <a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/unique-armours/the-wanderer-leather-vest">The Wanderer</a> за 1,78 и <a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/unique-accessories/original-sin-amethyst-ring">Original Sin</a> за 0,65. Для валюты учтён размер стопки.</p>
-        <p class="fine">Это проверка правил по снимку рынка. Фильтр не видит цену конкретной редкой вещи и может скрыть удачное сочетание свойств. Редкое снаряжение 4-го и 5-го рангов остаётся видимым.</p>
-        <p id="loot-install">Замени файл в папке фильтров PoE 2 и заново выбери <strong>T15-Expedition</strong> в настройках игры.</p>
-        <p class="fine">Сборка 3 от 18 декабря 2026 года · <a href="https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases/tag/1.0.1a">NeverSink 1.0.1a</a> · Без автообновления</p>
+        <p class="fine">В основе фильтра <a href="https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases/tag/1.0.1a">NeverSink 6 Uber Plus Strict, версия 1.0.1a</a>. Фильтр учитывает размер стопки, но не знает стоимость конкретных свойств редкой вещи. Редкое снаряжение 4-го и 5-го рангов остаётся видимым.</p>
       </div>
     </section>
   </main>
