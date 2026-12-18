@@ -6,7 +6,7 @@
     'loot-filter': ['Лут-фильтр для Т15', 'T15 Expedition · Большие экспедиции, Бездна, Разлом и верховные боссы.'],
     t15: ['Максимальный фарм на Т15', 'Большие экспедиции проходи с Дориани. Для фарма очерняющей валюты в Бездне ставь Хильду.'],
     'farm-expedition': ['Большие экспедиции', 'Т15 с восемью свойствами, три заражённые плитки и биом «Пустыня» на островах.'],
-    'farm-plan': ['Бездна на Т15', 'Фарми очерняющую валюту в провалах Уламана и убивай боссов в Глубинах.'],
+    'farm-plan': ['Бездна на Т15', 'На каждой из трёх плиток ищи от 25% к шансу получить очерняющую валюту.'],
     atlas: [$('#title').textContent, $('#intro').textContent, ['masters', 'Мастера'], ['choices', 'Ключевые узлы'], ['t15', 'План фарма']]
   }
   const sections = [...document.querySelectorAll('main > section')]
@@ -37,7 +37,7 @@
     ['points','atlas'], ['gates','atlas'], ['atlas-plan','t15'],
     ['stones','atlas-breach-genesis'], ['exp-kit','exp-tablets'], ['farm-build','t15'],
     ['stone-help','farm-plan'], ['tablet-craft','tablets'], ['abyss-sources','tablets'],
-    ['abyss-loot','farm-plan'], ['farm','farm-abyss'], ['launch','farm-plan'],
+    ['abyss-loot','farm-plan'], ['farm','farm-plan'], ['farm-abyss','farm-plan'], ['launch','farm-plan'],
     ['farm-bosses','t15'], ['farm-kulemak','farm-plan'], ['earn','t15'], ['farm-prices','t15']
   ])
 

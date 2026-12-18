@@ -54,13 +54,7 @@
 #t15 .mod-preview p{margin:0 6%;padding:12px 0;font-size:16px;line-height:1.45}
 .mod-preview b{color:#f1f0ff;font-weight:550}
 .mod-preview p+p{border-top:1px solid #414257}
-#t15 .abyss-route{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px;padding:0;list-style:none}
-#t15 .abyss-route{counter-reset:pit}
-#t15 .abyss-route li{margin:0;counter-increment:pit;padding:20px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
-.abyss-route li:before{content:'0' counter(pit);font-size:14px;color:var(--teal);margin-right:7px}
-#t15 .abyss-route p{font-size:15px;margin-top:8px}
 @media(max-width:900px){
-  #t15 .abyss-route{grid-template-columns:1fr;gap:10px}
   .tablet-pair{padding:14px}
 }
 @media(max-width:740px){
@@ -69,14 +63,13 @@
   .tablet-set{grid-template-columns:1fr;gap:12px}
   #t15 .mod-preview p{font-size:15px}
   .tablet-pair h3{font-size:16px}
-  #t15 .abyss-route li{padding:14px}
 }
 
 /* План фарма и острова */
 body[data-page=t15] .hero-links{display:none}
 body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 #t15{padding-top:0}
-#t15 [data-farm],#farm-expedition{scroll-margin-top:450px}
+#t15 [data-farm]{scroll-margin-top:450px}
 .farm-tabs{height:auto;gap:clamp(18px,3vw,42px);border-bottom:1px solid #3a3a36;margin-bottom:26px}
 .farm-tabs a{min-height:54px;color:#c7cccb;font-weight:500}
 .farm-tabs a:hover,.farm-tabs a[aria-current]{color:var(--gold)}
@@ -90,7 +83,7 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
   padding:14px 4px;color:#c1c8ca;font-size:14px;line-height:1.45
 }
 .farm-priorities a:before{content:counter(farm-step,decimal-leading-zero);color:var(--gold);font-variant-numeric:tabular-nums}
-.farm-priorities strong,.exp-stages strong,.island-kit strong{display:block;font-size:17px;font-weight:550;color:var(--ivory);margin-bottom:3px}
+.farm-priorities strong,.island-kit strong{display:block;font-size:17px;font-weight:550;color:var(--ivory);margin-bottom:3px}
 .farm-priorities svg{color:var(--gold)}
 .farm-priorities img,.farm-art{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
 .farm-art{background:url(assets/farms.webp) 0 50% / 300% auto}
@@ -109,18 +102,11 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 .island-kit{display:flex;gap:14px;align-items:center;padding:17px 0;margin:18px 0;border-block:1px solid #3b494c;font-size:14px}
 .island-kit img{width:58px}
 .island-start .gold-button{width:100%;min-height:44px}
-.exp-stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}
-.exp-stages a{padding:18px 19px;background:var(--panel);border:1px solid #3d4548;border-radius:9px;color:#c5c9c9;font-size:15px}
-.exp-stages small{display:block;color:var(--teal);font-size:14px;font-weight:500;margin-bottom:9px}
-.exp-stages strong{margin-bottom:6px}
-.exp-stages strong:after{content:' →';color:var(--gold)}
-.exp-stages a:hover{border-color:#a88856}
-.farm-priorities a:hover strong,.exp-stages a:hover strong{color:var(--gold)}
+.farm-priorities a:hover strong{color:var(--gold)}
 @media(max-width:1020px){
   .farm-overview{grid-template-columns:1.4fr 1fr;gap:25px}
   .farm-priorities a{grid-template-columns:20px 44px 1fr auto;gap:10px}
   .island-start{padding-inline:17px}
-  .exp-stages{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:800px){
   .farm-overview{grid-template-columns:1fr;gap:16px}
@@ -137,9 +123,7 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
   .farm-priorities a{padding:12px 0;gap:9px;grid-template-columns:17px 38px 1fr auto;font-size:13px}
   .farm-priorities strong{font-size:16px}
   .farm-priorities svg{width:15px}
-  .exp-stages{grid-template-columns:1fr;gap:10px}
-  .exp-stages a,.island-start{padding:15px}
-  .exp-stages small{margin-bottom:4px}
+  .island-start{padding:15px}
   #t15 [data-farm]>article+article{padding-top:22px;margin-top:20px}
   body[data-page=t15] .hero h1{font-size:clamp(26px,6.6vw,36px)}
 }

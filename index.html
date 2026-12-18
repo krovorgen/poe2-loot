@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="style.css?v=4">
   <link rel="stylesheet" href="guide.css?v=7">
   <link rel="stylesheet" href="mechanics.css?v=7">
-  <link rel="stylesheet" href="farm.css?v=12">
+  <link rel="stylesheet" href="farm.css?v=13">
   <link rel="stylesheet" href="handbook.css?v=10">
   <link rel="stylesheet" href="masters.css?v=4">
   <script src="app.js?v=6" defer></script>
@@ -22,7 +22,7 @@
   <script src="farm.js?v=11" defer></script>
   <script src="handbook.js?v=16" defer></script>
   <script src="masters.js?v=4" defer></script>
-  <script src="guide.js?v=23" defer></script>
+  <script src="guide.js?v=24" defer></script>
   <script src="loot.js?v=1" defer></script>
 </head>
 <body data-page="home">
@@ -78,7 +78,7 @@
         <div class="shortcuts">
           <a href="#t15"><img src="assets/portal.webp" alt=""><span>Фарм на Т15<small>Большие экспедиции</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
           <a href="#atlas"><img src="assets/compass.webp" alt=""><span>Атлас<small>Маршрут на 75 очков</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
-          <a href="#farm-plan"><img src="assets/chest.webp" alt=""><span>Бездна<small>Плитки и Глубины</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
+          <a href="#farm-plan"><img src="assets/chest.webp" alt=""><span>Бездна<small>Три редкие плитки</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
           <a href="#atlas-breach"><img src="assets/boss.webp" alt=""><span>Разлом<small>Маршрут на 32 очка</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
         </div>
         <div class="shelf-title"><h2>Под рукой</h2></div>
@@ -135,23 +135,7 @@
         </article>
       </div>
 
-      <div data-farm="farm-expedition">
-        <article class="topic" id="farm-expedition" data-title="Большие экспедиции · 24 очка" data-terms="журнал острова большие экспедиции реликты пустыня т15 8 свойств камень дориани прокачка">
-          <div class="kit-head">
-            <h2>Атлас Экспедиции · 24 очка</h2>
-            <a href="#atlas-expedition" class="gold-button">Схема Экспедиции <svg aria-hidden="true"><use href="#east"/></svg></a>
-          </div>
-          <p class="links"><a href="#exp-tablets">Купить плитки</a><a href="#loot-filter">Скачать лут-фильтр</a><a href="#exp-runes">Порядок взрывов</a></p>
-          <p>При трёх активных плитках <a href="#node-23">«Сила Матриарха»</a> усиливает их свойства на 15%, а <a href="#node-25">«Сила Патриарха»</a> усиливает свойства путевого камня на 9%.</p>
-          <div class="exp-stages">
-            <a href="#atlas-expedition-7"><small>Шаги 1–6</small><strong>Награды реликтов</strong>+10% к шансу на дополнительный реликт. За каждое руническое свойство получишь на 1% больше предметов с монстров.</a>
-            <a href="#atlas-expedition-13"><small>Шаги 7–12</small><strong>Пустыня на островах</strong>+1 к уровню области и 25% шанса на ещё одно руническое свойство. Биом «Пустыня» переносит на острова бонусы Атласа.</a>
-            <a href="#atlas-expedition-1"><small>Шаги 13–18</small><strong>Жидкий веризий</strong>Добавь реликт и меняй веризий у Фарроя. Продолжай взрывы после убийства 50% монстров.</a>
-            <a href="#atlas-expedition-3"><small>Шаги 19–24</small><strong>Журналы и стражи</strong>«Посеянные семена» повышают шанс найти журнал на 50% за каждое руническое свойство.</a>
-          </div>
-          <p class="links"><a href="#node-44">24 · Знание пустыни</a><a href="#node-45">25 · Адепт пустынь</a><a href="#doryani">Дориани</a></p>
-        </article>
-
+      <div id="farm-expedition" data-farm="farm-expedition">
         <article class="topic" id="exp-tablets" data-title="Плитки Экспедиции · трейд" data-terms="купить трейд торговля три заражённые заряды префиксы дополнительное случайное свойство карты увеличение эффективности монстров увеличение количества редких монстров на карте увеличение количества журналов Экспедиции, выпадающих из рунических монстров на карте">
           <h2>Купить плитки для Экспедиции</h2>
           <p>На остров ставь <strong>три редкие заражённые плитки</strong> с полным набором свойств. Оба поиска показывают только плитки с 10 зарядами.</p>
@@ -211,15 +195,6 @@
             </div>
           </div>
           <p class="links"><a href="#atlas-abyss">Схема Бездны · 35 очков</a><a href="#hilda">Хильда</a><a href="https://poe2db.tw/ru/Abyss_Tablet">Свойства плитки</a></p>
-        </article>
-
-        <article class="topic" id="farm-abyss" data-terms="бездна провалы сундуки уламан атлас гниющие кости">
-          <h2>Валюта и Глубины Бездны</h2>
-          <ol class="abyss-route">
-            <li><strong>Сундуки Уламана</strong><p>Соедини <a href="#atlas-abyss-6">«Странные антипатии»</a> и <a href="#atlas-abyss-12">«Баланс сил»</a>. Выбери Уламана для сундуков с валютой в Безднах без расселин.</p></li>
-            <li><strong>Древние кости</strong><p><a href="#atlas-abyss-8">«Гниющие кости»</a> дают +25% к шансу найти древнюю очернённую валюту. В <a href="#atlas-abyss-10">«Нечистых сокровищах»</a> бери предзнаменования.</p></li>
-            <li><strong>Глубины</strong><p><a href="#atlas-abyss-25">«Гнев Бездны»</a> даёт 25% шанса на босса в Глубинах. Узел <a href="#atlas-abyss-27">«Вблизи поверхности»</a> переносит туда свойства камня.</p></li>
-          </ol>
         </article>
       </div>
     </section>
