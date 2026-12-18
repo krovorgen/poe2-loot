@@ -4,7 +4,7 @@
   const pages = {
     home: ['Стрела молнии', 'База знаний по Path of Exile 2'],
     t15: ['Максимальный фарм на Т15', 'Для Снайпера, который уверенно убивает боссов. Фарми Большие экспедиции, по пути забирай цитадели и Залы.'],
-    atlas: ['Прокачка Атласа', $('#intro').textContent, ['points', 'Где взять очки'], ['masters', 'Мастера'], ['t15', 'План фарма']],
+    atlas: ['Прокачка Атласа', $('#intro').textContent, ['points', 'Где взять очки'], ['masters', 'Дориани'], ['t15', 'План фарма']],
     castle: ['Речная крепость', 'Развитие замка Эзомитов. Начни с бесплатных казарм и лекарей для рыцарей, затем усиливай дальний ряд.', ['castle-build', 'Постройки'], ['castle-army', 'Войска'], ['castle-quests', 'Походы Варрика'], ['castle-command', 'Командиры']],
     items: ['Оценка предметов', 'Сравни строки на своей вещи с примерами. Переключи подписи, чтобы разобраться, что даёт каждое свойство.', ['item-bow', 'Калькулятор лука'], ['item-unique', 'Уникальные предметы'], ['sekhemas', 'Тайники Сехем']]
   }
@@ -36,7 +36,10 @@
 
   function navigate() {
     const hash = location.hash.slice(1) || 'home'
-    const id = hash.replace(/^genesis(?:-\d+|-quantity)?(?=-points$|$)/, 'atlas-genesis')
+    // Ссылки на прежние настройки и карточки ведут к актуальной схеме.
+    const sectionId = hash.replace(/^(atlas-\w+|genesis(?:-\w+)?)-points$/, '$1')
+    const oldMaster = /^(hilda|jado|doryani)(-|$)/.test(hash) && !document.getElementById(hash)
+    const id = oldMaster ? 'masters' : sectionId.replace(/^genesis(?:-\d+|-quantity)?$/, 'atlas-genesis')
     const item = items.find(i => 'item-' + i.id === id)
     const node = atlas.entries.find(e => e.id === id)
     const target = item ? $('#items') : node ? $('#atlas-main') : document.getElementById(id)
@@ -77,8 +80,8 @@
     } else if (inMasters) {
       inMasters.scrollIntoView({block:'start'})
       masters.show(target)
-    } else if (sideTree && id.endsWith('-points')) {
-      $('#league-panel .topic-pair').scrollIntoView({block:'start'})
+    } else if (sideTree && id.startsWith('atlas-breach-genesis')) {
+      $('#league-panel .currency-tree').scrollIntoView({block:'start'})
     } else if (sideTree && /-\d+$/.test(id)) {
       $('#league-panel .atlas-jumps, #league-panel .route-plan').scrollIntoView({block:'start'})
     } else if (sideTree || id === 'atlas') {
@@ -104,7 +107,7 @@
   const catalogue = []
   const simplify = s => normalize(s)
     .replaceAll('получнения', 'получения')
-    .replace(/(хильд|шпионаж|дориани|охот|плитк|бездн)[а-я]*/g, '$1')
+    .replace(/(дориани|плитк|бездн)[а-я]*/g, '$1')
     .replace(/кольц[оаеуы]/g, 'кольц')
     .replace(/кам(н[а-я]+|ень)/g, 'камн')
     .replace(/(ключ|очк|атлас|босс|алтар|карт|лук|узл)[а-я]*/g, '$1')

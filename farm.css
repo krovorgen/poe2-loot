@@ -193,7 +193,8 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 }
 
 /* Трейд для островов и фильтр добычи */
-.exp-set .mod-preview{background:#10121b}
+.exp-set .mod-preview{margin:0;align-self:center;background:#10121b}
+.exp-set details p{font-size:14px}
 .exp-set .tablet-search{display:flex;flex-wrap:wrap;gap:8px}
 .exp-set .tablet-search a{flex:auto;white-space:nowrap}
 .journal-search{display:flex;align-items:center;gap:16px;margin-top:14px;padding:17px 21px;background:var(--panel);border:1px solid var(--line);border-radius:9px}

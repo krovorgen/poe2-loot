@@ -10,7 +10,7 @@ const handbook = (() => {
   const groups = [
     ['home', 'Главная', 'book', [['freshness','Что изменилось']]],
     ['t15', 'Фарм на Т15', 'map', [['farm-route','Что качать'], ['farm-expedition','Большие экспедиции'], ['exp-tablets','Плитки для Экспедиции'], ['loot-filter','Лут-фильтр'], ['farm-plan','Бездна'], ['tablets','Плитки Бездны'], ['farm-bosses','Боссы'], ['earn','Доход в час'], ['farm-build','Снайпер']]],
-    ['atlas', 'Атлас', 'compass', [['points','Где брать очки'], ['atlas-plan','Ключи и боссы'], ['hilda','Охота Хильды'], ['jado','Шпионаж Джадо'], ['doryani','Наука Дориани'], ['atlas-genesis','Дерево зарождения']]],
+    ['atlas', 'Атлас', 'compass', [['points','Где брать очки'], ['atlas-plan','Ключи и боссы'], ['masters','Наука Дориани'], ['atlas-breach','Разлом'], ['atlas-breach-genesis','Дерево зарождения']]],
     ['castle', 'Замок Эзомитов', 'tower', [['castle-build','Постройки'], ['castle-army','Войска'], ['castle-quests','Походы Варрика'], ['castle-loot','Награда за осаду'], ['castle-command','Командиры']]],
     ['items', 'Предметы', 'grid', [['item-ring','Кольца'], ['item-bow','Калькулятор лука'], ['item-unique','Уникальные предметы'], ['item-currency','Валюта и Бездна'], ['sekhemas','Тайники Сехем']]]
   ]

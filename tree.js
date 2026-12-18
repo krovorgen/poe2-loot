@@ -98,7 +98,7 @@ function treeDiagram(id, title, rows) {
   const [x,y] = [0,1].map(axis => coords.map(c => c[axis]))
   const left = Math.min(...x)-25, top = Math.min(...y)-25
   const box = [left,top,Math.max(...x)-left+25,Math.max(...y)-top+25]
-  return `<svg class="route-map" id="${main ? 'tree' : 'branch-map'}" viewBox="${box.join(' ')}"
+  return `<svg class="route-map" id="${main ? 'tree' : id + '-map'}" viewBox="${box.join(' ')}"
       role="group" aria-label="${title}. Порядок прокачки от старта до узла ${rows.length-1}">
     ${guides.join('')}${edges.join('')}${dots.join('')}</svg>`
 }
@@ -117,7 +117,7 @@ function drawTree(root, {id,title,heading,rows,focus,genesis=false,progressKeys=
   })
   root.innerHTML = `<div class="atlas-top">
       <h2>${heading || (main ? title : 'Порядок прокачки')}</h2>
-      <span class="tree-progress" aria-label="Отмечено узлов" id="${main ? 'progress' : 'branch-progress'}" role="status"></span>
+      <span class="tree-progress" aria-label="Отмечено узлов" id="${main ? 'progress' : id + '-progress'}" role="status"></span>
       <button class="expand-tree" type="button" aria-haspopup="dialog">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Развернуть
       </button>
@@ -133,11 +133,10 @@ function drawTree(root, {id,title,heading,rows,focus,genesis=false,progressKeys=
       </div>
     </div>
     <div class="atlas-foot">
-      <p class="fine">Нажимай на номера или ставь галочки. Отметки сохранятся в этом браузере.</p>
+      ${main ? '<p class="fine">Нажимай на номера или ставь галочки. Отметки сохранятся в этом браузере.</p>' : ''}
       <button class="clear-tree" type="button" hidden>Снять отметки</button>
       <a ${main ? 'id="atlas-external"' : ''} href="${mechanics.treeLink(skills,genesis)}" target="_blank" rel="noopener">Узлы 1–${total} на PoE2DB ${icon('out')}</a>
-    </div>
-    ${id === 'atlas-genesis' && total >= 14 ? '<p class="tree-note">Пропусти узел с красным крестиком. «Разросшаяся жадность» превратит все предметы в золото.</p>' : ''}`
+    </div>`
 
   const chart = root.querySelector('.chart')
   const map = chart.querySelector('svg')
