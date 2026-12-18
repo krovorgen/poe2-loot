@@ -2,6 +2,17 @@
 #t15 a{text-underline-offset:3px}
 #t15 p{line-height:1.55}
 .kit-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.loot-legend{display:grid;grid-template-columns:max-content 1fr;margin:18px 0;border-bottom:1px solid var(--line)}
+.loot-legend :is(dt,dd){margin:0;padding:12px 0;border-top:1px solid var(--line)}
+.loot-legend dt{display:flex;align-items:baseline;gap:8px;padding-right:28px;font-weight:600;color:var(--ivory)}
+.loot-legend dt:first-of-type{color:#ff8e81}
+.loot-legend dt:nth-of-type(2){color:#74e2d9}
+.loot-legend dt span{width:18px;text-align:center}
+@media(max-width:700px){
+  .loot-legend{grid-template-columns:1fr}
+  .loot-legend dt{padding:12px 0 2px}
+  .loot-legend dd{border:0;padding:0 0 12px}
+}
 #kit-count{color:var(--teal);font-size:15px;font-weight:500}
 #launch{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:19px 0 14px}
 #launch label{

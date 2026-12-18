@@ -11,8 +11,8 @@
   <link rel="stylesheet" href="style.css?v=3">
   <link rel="stylesheet" href="guide.css?v=6">
   <link rel="stylesheet" href="mechanics.css?v=7">
-  <link rel="stylesheet" href="farm.css?v=9">
-  <link rel="stylesheet" href="handbook.css?v=8">
+  <link rel="stylesheet" href="farm.css?v=10">
+  <link rel="stylesheet" href="handbook.css?v=9">
   <link rel="stylesheet" href="masters.css?v=3">
   <script src="app.js?v=6" defer></script>
   <script src="tree.js?v=7" defer></script>
@@ -20,9 +20,9 @@
   <script src="routes.js?v=6" defer></script>
   <script src="mechanics.js?v=10" defer></script>
   <script src="farm.js?v=10" defer></script>
-  <script src="handbook.js?v=13" defer></script>
+  <script src="handbook.js?v=14" defer></script>
   <script src="masters.js?v=3" defer></script>
-  <script src="guide.js?v=20" defer></script>
+  <script src="guide.js?v=21" defer></script>
 </head>
 <body data-page="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -48,6 +48,7 @@
         <a href="#home" aria-current="page">Главная</a>
         <a href="#t15">Фарм Т15</a>
         <a href="#atlas">Атлас</a>
+        <a href="#loot-filter">Лут-фильтр</a>
       </nav>
       <div class="utilities">
         <button id="find" aria-haspopup="dialog" aria-label="Поиск по всей базе" title="Поиск по всей базе (/)"><svg aria-hidden="true"><use href="#search"/></svg></button>
@@ -196,15 +197,6 @@
           <p>Сначала ищи <strong>Opulent</strong>, затем Power, Death и Bond. Собирай разные эффекты, одинаковые не складываются. Слабые ранние варианты с пятью рунами или меньше меняй жидким веризием. Сохраняй награды от одной божественной сферы.</p>
           <p>К концу цепочки оставляй комбинации из <strong>7 и более рун</strong>. Каждое руническое свойство добавляет 1% к количеству предметов с монстров благодаря «Расчётливым вложениям» на шаге 6.</p>
           <p class="links"><a href="#earn">Сравнить доход</a><a href="https://mobalytics.gg/poe-2/atlas-trees/fubgun-atlas-tree-strats">Стратегия Fubgun</a><a href="https://www.youtube.com/watch?v=dhq32DLp5wM&amp;t=589s">Пример цепочки на видео</a></p>
-        </article>
-
-        <article class="topic" id="loot-filter" data-title="Лут-фильтр для Т15 · T15 Expedition" data-terms="фильтр лута предметов лутфильтр неверсинк neversink 4 5 loot filter скачать установить">
-          <div class="kit-head">
-            <h2>Лут-фильтр для Т15</h2>
-            <a class="gold-button" href="filters/T15-Expedition.filter" download="T15-Expedition.filter">Скачать T15-Expedition.filter <svg aria-hidden="true"><use href="#down"/></svg></a>
-          </div>
-          <p><strong>NeverSink 5 Uber Strict</strong> с подсветкой заражённых плиток, веризия, луков и колчанов для Снайпера. Журналы, древние кости и фрагменты боссов остаются видимыми.</p>
-          <p class="fine">Сохрани файл в папку фильтров PoE 2 и выбери T15-Expedition в настройках игры. Сборка от 18 декабря 2026 года на базе <a href="https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases/tag/1.0.1a">NeverSink 1.0.1a</a> без автообновления.</p>
         </article>
       </div>
 
@@ -408,6 +400,28 @@
         <p><strong><a href="https://poe2db.tw/us/Version_1.0.0C">1.0.0c</a>.</strong> «Адепт пустынь» теперь повышает шанс дополнительного редкого монстра и шанс свойств у редких монстров. Прежние бонусы к стойкости и удвоенной эффективности убрали. Учтено в <a href="#node-45">основном дереве</a> и <a href="#farm-expedition">плане Экспедиции</a>.</p>
       </details>
       <p class="links"><a href="https://poe2db.tw/ru/Atlas_passive_skill">Свойства узлов</a><a href="#exp-tablets">Плитки для островов</a><a href="#tablets">Плитки Бездны</a></p>
+    </section>
+
+    <section id="loot-filter" class="wrap chapter" aria-label="Лут-фильтр для Т15" data-terms="фильтр лута предметов лутфильтр неверсинк neversink 4 5 6 uber plus strict loot filter скачать установить">
+      <div class="topic">
+        <div class="kit-head">
+          <h2>NeverSink 6 Uber Plus Strict</h2>
+          <a class="gold-button" href="filters/T15-Expedition.filter?v=20261218-2" download="T15-Expedition.filter">Скачать T15-Expedition.filter <svg aria-hidden="true"><use href="#down"/></svg></a>
+        </div>
+        <p>Т16, жидкий веризий и стопки от 150 веризия дают звуковой сигнал. Фильтр также показывает 15 баз уникальных предметов с боссов, которые скрывает стандартный NeverSink 6.</p>
+        <dl class="loot-legend" id="loot-signals">
+          <dt><span aria-hidden="true">★</span>Красная звезда</dt>
+          <dd>Божественные сферы, журналы Экспедиции, древние кости, приглашение Кулемака и фрагменты кризиса.</dd>
+          <dt><span aria-hidden="true">⬢</span>Бирюзовая метка</dt>
+          <dd>Редкие заражённые плитки и редкие плитки Экспедиции, Бездны и Разлома. Проверь свойства и заряды перед запуском.</dd>
+          <dt>Без звука</dt>
+          <dd>Обычные Т15, 30–149 веризия, 4–19 осколков Разлома и одиночные сферы возвышения.</dd>
+          <dt>Скрыто</dt>
+          <dd>Обычные Т13–Т14, стопки до 29 веризия и до 3 осколков Разлома.</dd>
+        </dl>
+        <p id="loot-install">Замени файл в папке фильтров PoE 2 и заново выбери <strong>T15-Expedition</strong> в настройках игры.</p>
+        <p class="fine">Сборка 2 от 18 декабря 2026 года · <a href="https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases/tag/1.0.1a">NeverSink 1.0.1a</a> · Без автообновления</p>
+      </div>
     </section>
   </main>
 

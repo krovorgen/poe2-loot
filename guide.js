@@ -3,6 +3,7 @@
 ;(() => {
   const pages = {
     home: ['Стрела молнии', 'База знаний по Path of Exile 2'],
+    'loot-filter': ['Лут-фильтр для Т15', 'T15 Expedition · Большие экспедиции, Бездна, Разлом и верховные боссы.'],
     t15: ['Максимальный фарм на Т15', 'Основной маршрут — Большие экспедиции. По пути закрывай цитадели и Залы, фрагменты трать на Арбитров.'],
     'farm-expedition': ['Большие экспедиции', 'Т15 с восемью свойствами, три заражённые плитки и биом «Пустыня» на островах.'],
     'farm-plan': ['Бездна на Т15', 'Фарм очерняющей валюты в провалах Уламана и боссов в Глубинах.'],
@@ -132,7 +133,8 @@
     if (part.id === 'home') continue
     const category = nav.find(a => a.hash === '#' + part.id).textContent
     const [name, intro] = pages[part.id]
-    add({id:part.id, name, category, text:intro})
+    const text = part.dataset.terms ? [intro, part.dataset.terms, part.textContent].join(' ') : intro
+    add({id:part.id, name, category, text})
     for (const t of part.querySelectorAll('article[id],details[id]')) {
       add({id:t.id, name:t.dataset.title || t.querySelector('h2,h3,summary').textContent,
         category, text:[t.dataset.terms, t.id === 'masters' ? '' : t.textContent].join(' ')})
