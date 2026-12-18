@@ -2,6 +2,14 @@
 
 [План фарма](https://krovorgen.github.io/poe2-loot/#t15) · [Атлас и мастера](https://krovorgen.github.io/poe2-loot/#atlas) · [Лут-фильтр](https://krovorgen.github.io/poe2-loot/#loot-filter)
 
+## Переход на Uber Endgame
+
+[План Снайпера](https://krovorgen.github.io/poe2-loot/#uber-endgame) открывается с главной и из оглавления. В основе — [Uber Endgame от Fubgun](https://mobalytics.gg/poe-2/builds/lightning-arrow-farmer-fubgun?weaponSet=set1&ws-ngf5-f7d82102-7e77-4a44-ad24-33b67e8ae7bf=activeVariantId%2C4). Версия с редким поясом рассчитана на два комплекта оружия.
+
+При обновлении сверяй выбранную вкладку, дерево, умения, требования вещей и цены в текущей лиге. В [калькуляторе](https://krovorgen.github.io/poe2-loot/#uber-refund) используй [стоимость возврата по уровням](https://poe2db.tw/ru/Gold) из таблицы Gold Respec. Цены вещей указаны на дату проверки. Ежедневная сборка лут-фильтра их не меняет.
+
+Публикуй только общую схему. Профили, экспорты персонажей, их экипировку и персональные расчёты храни вне этого репозитория.
+
 ## T15 Expedition
 
 У проекта есть собственный лут-фильтр **T15 Expedition** на базе [NeverSink 6 Uber Plus Strict](https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases/tag/1.0.1a). Он настроен для Больших экспедиций, Бездны, Разлома и верховных боссов.

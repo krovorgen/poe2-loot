@@ -3,6 +3,7 @@
 ;(() => {
   const pages = {
     home: ['Стрела молнии', 'База знаний по Path of Exile 2'],
+    'uber-endgame': ['Переход на Uber Endgame', 'Стрела молнии · Снайпер по гайду Fubgun. Сохраняем редкий пояс и меняем пассивы под два комплекта оружия.', ['uber-talents', 'Таланты'], ['uber-gear', 'Покупки'], ['uber-refund', 'Золото'], ['uber-skills', 'Умения']],
     'loot-filter': ['Лут-фильтр для Т15', 'T15 Expedition · Большие экспедиции, Бездна, Разлом и верховные боссы.'],
     t15: ['Максимальный фарм на Т15', 'Большие экспедиции проходи с Дориани. Для фарма очерняющей валюты в Бездне ставь Хильду.'],
     'farm-expedition': ['Большие экспедиции', 'Т15 с восемью свойствами, три заражённые плитки и биом «Пустыня» на островах.'],
@@ -126,7 +127,7 @@
   }
   for (const part of sections) {
     if (part.id === 'home') continue
-    const category = nav.find(a => a.hash === '#' + part.id).textContent
+    const category = part.dataset.category || nav.find(a => a.hash === '#' + part.id).textContent
     const [name, intro] = pages[part.id]
     const text = part.dataset.terms ? [intro, part.dataset.terms, part.textContent].join(' ') : intro
     add({id:part.id, name, category, text})
@@ -164,7 +165,7 @@
       return terms.every(w => e.body.includes(w))
     })
       .sort((a,b) => rank(b) - rank(a))
-      : ['t15','exp-tablets','loot-filter','farm-expedition','farm-plan','tablets','masters','atlas-expedition','atlas-abyss','atlas-breach','atlas','choices']
+      : ['t15','exp-tablets','loot-filter','uber-endgame','farm-expedition','farm-plan','tablets','masters','atlas-expedition','atlas-abyss','atlas-breach','atlas','choices']
         .map(id => catalogue.find(e => e.id === id)).filter(Boolean)
     $('#matches').textContent = term ? 'Найдено · ' + found.length : 'Быстрые ссылки'
     results.replaceChildren()
