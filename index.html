@@ -4,25 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101315">
-  <meta name="description" content="Фарм на Т15 в Path of Exile 2 для Снайпера со Стрелой молнии. Схемы Атласа и трёх мастеров, Большие экспедиции, Бездна и редкие плитки на трейде.">
+  <meta name="description" content="Фарм на Т15 в Path of Exile 2 для Снайпера со Стрелой молнии. Схемы Атласа и трёх мастеров, Большие экспедиции, Бездна, Разлом и редкие плитки на трейде.">
   <title>Стрела молнии · База знаний PoE 2</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/ranger.webp" as="image">
   <link rel="stylesheet" href="style.css?v=4">
   <link rel="stylesheet" href="guide.css?v=8">
   <link rel="stylesheet" href="mechanics.css?v=7">
-  <link rel="stylesheet" href="farm.css?v=15">
+  <link rel="stylesheet" href="farm.css?v=16">
   <link rel="stylesheet" href="handbook.css?v=10">
   <link rel="stylesheet" href="masters.css?v=4">
   <script src="app.js?v=6" defer></script>
   <script src="tree.js?v=7" defer></script>
   <script src="atlas.js?v=11" defer></script>
   <script src="routes.js?v=6" defer></script>
-  <script src="mechanics.js?v=10" defer></script>
+  <script src="mechanics.js?v=11" defer></script>
   <script src="farm.js?v=11" defer></script>
-  <script src="handbook.js?v=18" defer></script>
+  <script src="handbook.js?v=19" defer></script>
   <script src="masters.js?v=4" defer></script>
-  <script src="guide.js?v=25" defer></script>
+  <script src="guide.js?v=26" defer></script>
   <script src="uber.js?v=1" defer></script>
   <script src="loot.js?v=1" defer></script>
 </head>
@@ -81,7 +81,7 @@
           <a href="#t15"><img src="assets/portal.webp" alt=""><span>Фарм на Т15<small>Большие экспедиции</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
           <a href="#atlas"><img src="assets/compass.webp" alt=""><span>Атлас<small>Маршрут на 75 очков</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
           <a href="#farm-plan"><img src="assets/chest.webp" alt=""><span>Бездна<small>Три редкие плитки</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
-          <a href="#atlas-breach"><img src="assets/boss.webp" alt=""><span>Разлом<small>Маршрут на 32 очка</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
+          <a href="#farm-breach"><img src="assets/boss.webp" alt=""><span>Разлом<small>Плитки и катализаторы</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
         </div>
         <div class="shelf-title"><h2>Под рукой</h2></div>
         <div class="tools-list">
@@ -167,8 +167,9 @@
           <a href="#t15">План фарма</a>
           <a href="#farm-expedition">Экспедиция</a>
           <a href="#farm-plan">Бездна</a>
+          <a href="#farm-breach">Разлом</a>
         </nav>
-        <article id="waystone" data-title="Путевой камень Т15 · 8 свойств" data-terms="купить редкий карта карты 8 модов трейд мгновенный выкуп экспедиция бездна">
+        <article id="waystone" data-title="Путевой камень Т15 · 8 свойств" data-terms="купить редкий карта карты 8 модов трейд мгновенный выкуп экспедиция бездна разлом">
           <div id="waystone-stats">
             <span>Эффективность монстров <b>от 25%</b></span>
             <span>Редкость монстров <b>от 15%</b></span>
@@ -206,7 +207,7 @@
               <h2>Деревья для Т15</h2>
               <ol class="farm-priorities">
                 <li><a href="#atlas"><img src="assets/compass.webp" alt=""><span><strong>Основной Атлас · 75 очков</strong>Шаг 8 даёт +25% к эффективности редких монстров, шаг 10 — ещё +25% ко всем монстрам. Шаги 24–25 усиливают пустыню.</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
-                <li><a href="#masters"><img src="assets/DoryaniKeystone12.webp" alt=""><span><strong>Мастера Атласа · по 4 очка</strong>Дориани для Экспедиций и верховных боссов, Хильда для Бездны, Джадо для исключительных баз.</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
+                <li><a href="#masters"><img src="assets/DoryaniKeystone12.webp" alt=""><span><strong>Мастера Атласа · по 4 очка</strong>Дориани для Экспедиций и верховных боссов, Хильда для Бездны, Джадо для Разломов и исключительных баз.</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
                 <li><a href="#atlas-expedition"><span class="farm-art islands"></span><span><strong>Экспедиция · 24 очка</strong>Шаг 6 даёт +1% к количеству предметов за каждое руническое свойство. На шаге 12 выбери «Пустыню».</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
                 <li><a href="#atlas-abyss"><img src="assets/abyss/jaw.webp" alt=""><span><strong>Бездна · 35 очков</strong>Уламан для валюты, «Гнев Бездны» для боссов и «Повелитель Ямы» для усиления монстров за каждый провал.</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
                 <li><a href="#atlas-breach"><span class="farm-art breach-art"></span><span><strong>Разлом · 32 очка</strong>Трать кровь улья на обильные дары. На шаге 15 Дерева зарождения исключи панцирные катализаторы.</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
@@ -289,6 +290,28 @@
           <p class="links"><a href="#atlas-abyss">Схема Бездны · 35 очков</a><a href="#hilda">Хильда</a><a href="https://poe2db.tw/ru/Abyss_Tablet">Свойства плитки</a></p>
         </article>
       </div>
+
+      <div id="farm-breach" data-farm="farm-breach">
+        <article class="topic" id="breach-tablets" data-title="Плитки Разлома · трейд" data-terms="купить фарм разломов нестабильный разлом катализаторы обильный дар утробы кровь улья увеличение количества находимой на карте крови улья breach tablet hiveblood lavish wombgift">
+          <h2>Купить плитки Разлома</h2>
+          <p>Ставь <strong>три редкие плитки</strong> по 10 зарядов. Каждая добавит один Разлом. При равной цене бери плитки с бонусом к количеству даров утробы.</p>
+          <div class="tablet-set exp-set">
+            <div class="mod-preview">
+              <div><img src="assets/TabletBreach.webp" alt="">Плитка Разлома</div>
+              <p>Добавляет Потусторонний Разлом на карту<br>Осталось зарядов — <b>10</b></p>
+              <p><b>60%</b> увеличение количества находимой на карте крови улья</p>
+            </div>
+            <div class="tablet-pair">
+              <h3><span>× 3</span> +180% к количеству крови улья</h3>
+              <p>Три плитки дают этот бонус до усилений. «Частичный перевод» Джадо усиливает их свойства ещё на 0–40%.</p>
+              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE2WQX0rEQAyHryK_52FZi9plriLLMLtNJTCdlvkjLmVevIgeoW-KK54h3khqFSrmJQlJPj4yIiabcoQe0Q-Jew-NSMcc7MERikI6DQQNeZKzvH4-yptMF_Isk7zIWT7kXSaob0iEvh1_161voNCySxSWATfQoIfB8ZHTZj4wVV3vqt11dVVD4d66TLNGxx76ZlsUGo6zRQPdWhepqB_KECk3_WZJxufuQMH0rcmRognUWfbs7_4xL7el7Mt-pbXomlW_KoMNnE5_HhNsIJQ5vgAazvc8OAEAAA">Купить плитки с 60% крови улья<svg aria-hidden="true"><use href="#out"/></svg></a></div>
+            </div>
+          </div>
+          <p><strong>На карте</strong> зачищай внешний край Разлома. После стабилизации вернись в центр, добей волны редких монстров и забери обильные дары утробы.</p>
+          <p><strong>В Дереве зарождения</strong> трать кровь на обильные дары в верхней левой утробе. На шаге 6 оставь только катализаторы, на шаге 15 исключи панцирные. Продавай катализаторы партиями на бирже.</p>
+          <p class="links"><a href="#atlas-breach">Схема Разлома · 32 очка</a><a href="#atlas-breach-genesis">Дерево зарождения · 15 очков</a><a href="#jado">Джадо</a><a href="https://poe2db.tw/ru/Breach_Tablet">Свойства плитки</a></p>
+        </article>
+      </div>
     </section>
 
     <section id="atlas" class="wrap chapter" aria-label="Атлас">
@@ -317,7 +340,7 @@
         <p class="links">
           <a href="#doryani">Дориани · Экспедиции и цитадели</a>
           <a href="#hilda">Хильда · Бездна</a>
-          <a href="#jado">Джадо · Исключительные базы</a>
+          <a href="#jado">Джадо · Разлом и исключительные базы</a>
         </p>
         <div id="doryani" class="master-board" data-master="Дориани" data-terms="science цитадель остров верховный босс">
           <div class="master-profile">
@@ -373,10 +396,10 @@
             </ol>
           </div>
         </div>
-        <div id="jado" class="master-board" data-master="Джадо" data-terms="spycraft исключительные предметы базы осквернение">
+        <div id="jado" class="master-board" data-master="Джадо" data-terms="spycraft исключительные предметы базы осквернение разлом кровь улья">
           <div class="master-profile">
             <h3>Шпионаж Джадо</h3>
-            <p>Для фарма исключительных баз. Выбери карту с могучим боссом и открой её осквернённым путевым камнем Т15.</p>
+            <p>В <a href="#farm-breach">Разломах</a> «Частичный перевод» усилит бонус к крови улья. Для исключительных баз открой карту с могучим боссом осквернённым путевым камнем Т15.</p>
             <div class="master-grid"></div>
           </div>
           <div class="master-order">
@@ -421,7 +444,7 @@
         <summary>Патч 1.0.0c · 18 декабря 2026</summary>
         <p><strong><a href="https://poe2db.tw/us/Version_1.0.0C">1.0.0c</a>.</strong> «Адепт пустынь» теперь повышает шанс дополнительного редкого монстра и шанс свойств у редких монстров. Прежние бонусы к стойкости и удвоенной эффективности убрали. Учтено в <a href="#node-45">основном дереве</a> и <a href="#farm-expedition">плане Экспедиции</a>.</p>
       </details>
-      <p class="links"><a href="https://poe2db.tw/ru/Atlas_passive_skill">Свойства узлов</a><a href="#exp-tablets">Плитки для островов</a><a href="#tablets">Плитки Бездны</a></p>
+      <p class="links"><a href="https://poe2db.tw/ru/Atlas_passive_skill">Свойства узлов</a><a href="#exp-tablets">Плитки для островов</a><a href="#tablets">Плитки Бездны</a><a href="#breach-tablets">Плитки Разлома</a></p>
     </section>
 
     <section id="loot-filter" class="wrap chapter" aria-label="Лут-фильтр для Т15" data-terms="фильтр лута предметов лутфильтр неверсинк neversink 4 5 6 uber plus strict loot filter скачать установить poe.ninja подписка обновление файл windows">

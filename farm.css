@@ -111,6 +111,9 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 .island-start .gold-button{width:100%;min-height:44px}
 .farm-priorities a:hover strong{color:var(--gold)}
 @media(max-width:1020px){
+  .farm-tabs{gap:18px}
+  #waystone{gap:12px}
+  .waystone-trade{gap:6px;padding-inline:8px}
   .farm-overview{grid-template-columns:1.4fr 1fr;gap:25px}
   .farm-priorities a{grid-template-columns:20px 44px 1fr auto;gap:10px}
   .island-start{padding-inline:17px}

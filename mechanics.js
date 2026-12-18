@@ -134,6 +134,7 @@ const mechanics = (() => {
       : genesis ? '<a href="#atlas-breach">Атлас Разлома '+icon('arrow')+'</a>' : ''
     $('.hero-links').innerHTML = next +
       (genesis ? '' : '<a href="#t15">План фарма '+icon('arrow')+'</a>') +
+      (key === 'breach' || key === 'genesis' ? '<a href="#farm-breach">Плитки Разлома '+icon('arrow')+'</a>' : '') +
       (key === 'expedition' ? '<a href="#farm-expedition">Большие экспедиции '+icon('arrow')+'</a>' : '') +
       (key === 'abyss' ? '<a href="#farm-plan">Комплект Бездны '+icon('arrow')+'</a>' : '')
     // Прежние ссылки на неполную схему выделяют соответствующий шаг на полной.

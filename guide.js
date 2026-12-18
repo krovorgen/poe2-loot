@@ -5,9 +5,10 @@
     home: ['Стрела молнии', 'База знаний по Path of Exile 2'],
     'uber-endgame': ['Переход на Uber Endgame', 'Стрела молнии · Снайпер по гайду Fubgun. Сохраняем редкий пояс и меняем пассивы под два комплекта оружия.', ['uber-talents', 'Таланты'], ['uber-gear', 'Покупки'], ['uber-refund', 'Золото'], ['uber-skills', 'Умения']],
     'loot-filter': ['Лут-фильтр для Т15', 'T15 Expedition · Большие экспедиции, Бездна, Разлом и верховные боссы.'],
-    t15: ['Максимальный фарм на Т15', 'Большие экспедиции проходи с Дориани. Для фарма очерняющей валюты в Бездне ставь Хильду.'],
+    t15: ['Максимальный фарм на Т15', 'Большие экспедиции проходи с Дориани, Бездны с Хильдой, а Разломы с Джадо.'],
     'farm-expedition': ['Большие экспедиции', 'Т15 с восемью свойствами, три заражённые плитки и биом «Пустыня» на островах.'],
     'farm-plan': ['Бездна на Т15', 'На каждой из трёх плиток ищи от 25% к шансу получить очерняющую валюту.'],
+    'farm-breach': ['Разлом на Т15', 'С Джадо собирай кровь улья и обильные дары утробы для фарма катализаторов.'],
     atlas: [$('#title').textContent, $('#intro').textContent, ['masters', 'Мастера'], ['choices', 'Ключевые узлы'], ['t15', 'План фарма']]
   }
   const sections = [...document.querySelectorAll('main > section')]
@@ -110,7 +111,7 @@
   const catalogue = []
   const simplify = s => s.toLowerCase().replaceAll('ё', 'е').trim()
     .replaceAll('получнения', 'получения')
-    .replace(/(дориани|хильд|джадо|мастер|плитк|бездн)[а-я]*/g, '$1')
+    .replace(/(дориани|хильд|джадо|мастер|плитк|бездн|разлом|катализатор)[а-я]*/g, '$1')
     .replace(/кольц[оаеуы]/g, 'кольц')
     .replace(/кам(н[а-я]+|ень)/g, 'камн')
     .replace(/(ключ|очк|атлас|босс|алтар|карт|лук|узл)[а-я]*/g, '$1')
@@ -165,7 +166,7 @@
       return terms.every(w => e.body.includes(w))
     })
       .sort((a,b) => rank(b) - rank(a))
-      : ['t15','exp-tablets','loot-filter','uber-endgame','farm-expedition','farm-plan','tablets','masters','atlas-expedition','atlas-abyss','atlas-breach','atlas','choices']
+      : ['t15','exp-tablets','loot-filter','uber-endgame','farm-expedition','farm-plan','tablets','farm-breach','breach-tablets','masters','atlas-expedition','atlas-abyss','atlas-breach','atlas','choices']
         .map(id => catalogue.find(e => e.id === id)).filter(Boolean)
     $('#matches').textContent = term ? 'Найдено · ' + found.length : 'Быстрые ссылки'
     results.replaceChildren()
