@@ -153,7 +153,7 @@
       return terms.every(w => e.body.includes(w))
     })
       .sort((a,b) => rank(b) - rank(a))
-      : ['t15','farm-expedition','farm-plan','farm-bosses','earn','tablets','masters','atlas-expedition','atlas-abyss','castle','points','item-bow']
+      : ['t15','exp-tablets','loot-filter','farm-expedition','farm-plan','farm-bosses','earn','tablets','masters','atlas-expedition','atlas-abyss','castle','points','item-bow']
         .map(id => catalogue.find(e => e.id === id)).filter(Boolean)
     status.textContent = term ? 'Найдено · ' + found.length : 'Быстрые ссылки'
     list.replaceChildren()

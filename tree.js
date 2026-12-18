@@ -134,6 +134,7 @@ function drawTree(root, {id,title,heading,rows,focus,genesis=false,progressKeys=
     </div>
     <div class="atlas-foot">
       <p class="fine">Нажимай на номера или ставь галочки. Отметки сохранятся в этом браузере.</p>
+      <button class="clear-tree" type="button" hidden>Снять отметки</button>
       <a ${main ? 'id="atlas-external"' : ''} href="${mechanics.treeLink(skills,genesis)}" target="_blank" rel="noopener">Узлы 1–${total} на PoE2DB ${icon('out')}</a>
     </div>
     ${id === 'atlas-genesis' && total >= 14 ? '<p class="tree-note">Пропусти узел с красным крестиком. «Разросшаяся жадность» превратит все предметы в золото.</p>' : ''}`
@@ -143,6 +144,7 @@ function drawTree(root, {id,title,heading,rows,focus,genesis=false,progressKeys=
   const tip = chart.querySelector('.tree-tip')
   const path = root.querySelector('.branch-list')
   const status = root.querySelector('.tree-progress')
+  const clear = root.querySelector('.clear-tree')
   const stored = read(id)
   const steps = [...path.querySelectorAll('label')].map(label => {
     const box = label.querySelector('input')
@@ -200,9 +202,22 @@ function drawTree(root, {id,title,heading,rows,focus,genesis=false,progressKeys=
       }
     }
     status.textContent = count + ' из ' + total
+    clear.hidden = !count
     highlighted = undefined
     highlight(linked)
     if (follow) reveal(linked || next)
+  }
+  clear.onclick = () => {
+    if (!confirm('Снять все отметки на открытой схеме «' + (heading || title) + '» в этом браузере? В игре очки останутся на месте.')) return
+    for (const {box} of steps) {
+      box.checked = false
+      stored.delete(storageKey(box))
+    }
+    save(id,stored)
+    linked = 0
+    path.scrollTop = 0
+    refresh()
+    root.querySelector('.atlas-top').scrollIntoView({block:'start'})
   }
   path.onchange = e => {
     const box = e.target

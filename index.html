@@ -10,22 +10,22 @@
   <link rel="preload" href="assets/ranger.webp" as="image">
   <link rel="stylesheet" href="style.css?v=2">
   <link rel="stylesheet" href="guide.css?v=5">
-  <link rel="stylesheet" href="mechanics.css?v=4">
-  <link rel="stylesheet" href="farm.css?v=6">
+  <link rel="stylesheet" href="mechanics.css?v=5">
+  <link rel="stylesheet" href="farm.css?v=7">
   <link rel="stylesheet" href="handbook.css?v=7">
   <link rel="stylesheet" href="masters.css?v=2">
   <link rel="stylesheet" href="castle.css?v=2">
   <script src="items.js?v=7" defer></script>
   <script src="app.js?v=5" defer></script>
-  <script src="tree.js?v=4" defer></script>
-  <script src="atlas.js?v=8" defer></script>
+  <script src="tree.js?v=5" defer></script>
+  <script src="atlas.js?v=9" defer></script>
   <script src="routes.js?v=4" defer></script>
   <script src="mechanics.js?v=8" defer></script>
-  <script src="farm.js?v=8" defer></script>
+  <script src="farm.js?v=9" defer></script>
   <script src="castle.js?v=3" defer></script>
-  <script src="handbook.js?v=10" defer></script>
+  <script src="handbook.js?v=11" defer></script>
   <script src="masters.js?v=2" defer></script>
-  <script src="guide.js?v=17" defer></script>
+  <script src="guide.js?v=18" defer></script>
 </head>
 <body data-page="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -155,10 +155,11 @@
                 <span><strong>Т15 с 6 свойствами</strong>Три заражённые плитки. Ищи эффективность монстров и больше редких монстров.</span>
               </div>
               <a href="#farm-expedition" class="gold-button">Как пройти остров <svg aria-hidden="true"><use href="#east"/></svg></a>
+              <p class="links"><a href="#exp-tablets">Купить плитки</a><a href="#loot-filter">Лут-фильтр</a></p>
               <p class="fine">Если последние волны гибнут быстро, переходи на Т15 с 8 свойствами. Проверяй, как меняется <a href="#earn">чистый доход в час</a>.</p>
             </aside>
           </div>
-          <p>Если уже взял 25 узлов по старой схеме, проверь две развилки. В <a href="#node-16">«Явлении немезиды» на шаге 8</a> выбери +25% к эффективности редких монстров, в <a href="#node-18">«Пути впереди» на шаге 10</a> — +25% к эффективности всех монстров. Затем добери <a href="#node-26">шаги 22–25</a> для пустыни.</p>
+          <p>В основном Атласе начни с шагов 1–10. На <a href="#node-16">шаге 8</a> выбери +25% к эффективности редких монстров, на <a href="#node-18">шаге 10</a> — +25% к эффективности всех монстров. На шагах 11–21 усиль плитки и возьми <a href="#node-20">+20% к эффективности в травяных областях на шаге 16</a>. Затем добери <a href="#node-26">шаги 22–25</a> для пустыни.</p>
           <p class="fine">У каждого дерева свои очки. Пропускай уже взятые узлы. Отметки на схемах сохраняются в этом браузере.</p>
           <p class="links"><a href="#atlas-plan">Ключи и Арбитры</a><a href="#choices">Развилки Атласа</a><a href="#genesis">Катализаторы</a><a href="https://poexile.com/factions/guide/take-a-castle/">Бонус фракции</a></p>
         </article>
@@ -175,6 +176,7 @@
             <h2>Четыре босса и 24 очка</h2>
             <a href="#atlas-expedition" class="gold-button">Схема Экспедиции <svg aria-hidden="true"><use href="#east"/></svg></a>
           </div>
+          <p class="links"><a href="#exp-tablets">Купить плитки</a><a href="#loot-filter">Скачать лут-фильтр</a><a href="#exp-runes">Порядок взрывов</a></p>
           <p>Возьми журнал Макору по заданию «Великая экспедиция». После победы подбирай следующий журнал. За каждого из четырёх боссов получишь по 6 очков. После Олрота задание продолжается до Отродья.</p>
           <div class="exp-stages">
             <a href="#atlas-expedition-7"><small>Медведь · 1–6</small><strong>Награды реликтов</strong>На шаге 2 возьми 10% шанса на ещё один реликт. На 6 — +1% к количеству предметов за каждое руническое свойство.</a>
@@ -189,16 +191,78 @@
           <h2>Камень и три заражённые плитки</h2>
           <ol class="abyss-route">
             <li><strong>Первые острова</strong><p>Улучши Т15 сферой алхимии. Открывай валютные сундуки и выбирай реликты с дорогими наградами. Пока можно обойтись без плиток.</p></li>
-            <li><strong>Цепочки реликтов</strong><p>Т15 с 6 свойствами и три <a href="https://poe2db.tw/ru/Irradiated_Tablet">заражённые плитки</a>. На каждой ищи два бонуса из трёх — эффективность монстров, количество редких монстров, редкость монстров.</p></li>
+            <li><strong>Цепочки реликтов</strong><p>Т15 с 6 свойствами и три <a href="#exp-tablets">заражённые плитки</a>. На каждой ищи два бонуса из трёх — эффективность монстров, количество редких монстров, редкость монстров.</p></li>
             <li><strong>Если волны гибнут быстро</strong><p>Возьми Т15 с 8 свойствами и высокой эффективностью монстров. Затем попробуй плитки, добавляющие по случайному свойству карте. Покупать Т16 необязательно.</p></li>
           </ol>
           <p class="kit-warning"><b>Выбери <a href="#doryani-expedition">Дориани для Экспедиции</a>.</b> «Эволюционное давление» при 8 свойствах даёт +16% к эффективности монстров. Плитки Экспедиции оставь для поиска журналов на обычных картах.</p>
+        </article>
+        <article class="topic" id="exp-tablets" data-title="Плитки для Экспедиции · трейд" data-terms="плитки экспедиция купить трейд торговля три заражённые заряды префиксы свойства">
+          <div class="kit-head">
+            <h2>Купить плитки для Экспедиции</h2>
+            <div class="switcher" role="group" aria-label="Оставшиеся заряды плиток">
+              <button value="full" aria-pressed="true">10 зарядов</button>
+              <button value="any" aria-pressed="false">Любой остаток</button>
+            </div>
+          </div>
+          <p>На остров возьми <strong>три заражённые плитки</strong>. Начни с первого варианта. Для Т15 с 8 свойствами попробуй второй, если последние волны быстро умирают.</p>
+          <p class="fine"><span id="charge-note" role="status">Все четыре поиска показывают плитки с 10 зарядами.</span> Трейд «Завоевателей Рэкласта» откроется с мгновенным выкупом и личным обменом.</p>
+          <div class="tablet-set exp-set">
+            <div class="tablet-pair">
+              <h3><span>01</span> Два бонуса из трёх</h3>
+              <div class="mod-preview">
+                <div><img src="assets/TabletGeneric.webp" alt="">Заражённая плитка</div>
+                <p><b>10–15%</b> к эффективности монстров</p>
+                <p><b>25–35%</b> к количеству редких монстров</p>
+                <p><b>15–20%</b> к редкости монстров</p>
+              </div>
+              <p>Ищи редкую плитку с любой парой этих свойств. При равной цене бери эффективность и количество редких монстров.</p>
+              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WR3WrDIBiGb2V4HEo0Tdf2VkYR29ghGA3-lJUQGL2BsqPdRo7G2Bi7hS93tC8NKx3J9EB95Xl4xZr4IEL0ZF0TWwVlDVkTcRBKi62WpElIOFYSM3iFtnuGFt66F_jC2XbnO_iGT3jvTvABLUkuKjQ91L-QMAXGe6WDdMOFKjCuvIyFnQ0LN7HcSsftnkcvPXeyFMoo84jkQego-2qlwl40bZpNk1ztOxtNmPLLp0qrnQqzvhBn6SLP05TR1aQxmYSy-1VGEVuyEcTy_6A5nbNFni2zMUQR2oxMl-xaf3gYvznfbJ1wKhz_fBNG-EP9-AGSjvTvxgEAAA" data-trade="H4sIAAAAAAAC_3WQ0QqCMBiFXyV2LeE2NetVImTZgsFKsSmJCNELRFe9hlcRRfQKv2_Ur1IU1naznbPvcPYXZGOESTdkUpAoNipakwkRmVBazLUkpUVMHkvU4ARVvYMKzvUR7rir-jCAB9zgUu_hChWx2ihMmhYvKIzStUFjqbSRSWepBRpyG2sVKjNskIDZnuvaNqNjfJsJncqmzkphF2qXpfUT4qMxp4j5rAcx9x_kUId5Lvd5H6IIzXpJrfau330s-Lh_HBORKJN_DRIlnGGzngPBQPZoAQAA">Найти две строки из трёх<svg aria-hidden="true"><use href="#out"/></svg></a></div>
+            </div>
+            <div class="tablet-pair">
+              <h3><span>02</span> Ещё одно свойство карты</h3>
+              <div class="mod-preview">
+                <div><img src="assets/TabletGeneric.webp" alt="">Заражённая плитка</div>
+                <p><b>+1</b> случайное свойство карты</p>
+                <p><b>10–15%</b> к эффективности монстров<br>или <b>25–35%</b> к количеству редких монстров</p>
+              </div>
+              <p>Первый поиск допускает синие и жёлтые плитки. Для максимального усиления второй требует оба бонуса и +1 на одной редкой плитке.</p>
+              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_4WR30rDMBSHX0VyXUabGdftVWSEbM3kQJt0-TMcJTD2AuKVr9ErEUV8hfSNPLUTKiuYXCQ5Od-PL6Qh1gnnLVk1RNcOtCIrIg4CSrEpJQkJccdaYi2-xLY7xTa-ds_xE2fbPd3Er_gR37pzfI8tSX6iMOm--YWEKrC8g9JJM1xAgWX5WJewBTfrAc7ynGX0Nl9g60GUXvYuFaBIFkJyQWorfaFnw8KVrzbScL3j3krLjawEKFAP1wlpCOs-5CK01V65_5VoesdYmtJsOZmYTELzxXKeIZbTK4gy1Jh43XpkMjjy0Xm0NcKAO_75JKWVV7DHwNCPb1tf_ajJAQAA" data-trade="H4sIAAAAAAAC_4WQQQrCMBBFryJZF2mj0epVRCRqhIGY1pqKUgLiBcSV1-hKRBGvML2RU0WpWDDZZH7yH49kbGmlTZesn7EothAZ1mdyJUHLsVbMecxuYkUZHjEvtpjjqTjgjXZe7Bt4xyueix1eMGfeE0WkQfYuSTOleAbaquR1AVOK1TrWMAHbLAsjEYYi4O2wS09XUqeqdJkDiQTODZ33oU2i1Nj_PO53hPB9HvR-gb4reTWlVrfXCqgW8p8SF6RRp1YxeTmOKnPlmMgE7Obrh01kUgMLArpyPQDBwalShgEAAA">+1 и один бонус<svg aria-hidden="true"><use href="#out"/></svg></a> <a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQTWrDMBCFr1K0NsFWqsbJVUoQSq2EAVk2-gkNxlB6gdJVr-FVKS0lVxjfKOOYUpekmoU0T_ONRq9hPqgQPVs1rKoDVJatmNorMGpjNGsTFg61Jg3fsOufsMP3_hW_Kbr-5QaP-IUf_TN-YseScyvqdN_8QMoWJG_BBO3GCyhI1o-1gQcIswGQIs9Fxm_zBZXulYl6mKUEGiRr2-QqwtM7IdKUZ8tLJv0Pmi-W84ywnF9AXPxCtdexqGbjJm0sN9rJaiuj1146XSqwYHdX312368lvRxfkJJ8cnXIQDn9cJ4kMH9YJRs4n1ZUBAAA" data-trade="H4sIAAAAAAAC_3WQQQrCMBBFryJZF2lSo61XEZGoEQLRljYVpQTEC4grr5GViCJeYXIjp4pQqU42Mz95n5-pSGGEKQsyrEiaGZWuyJCItVBaTLUkNiBmm0nU4ATO78DB2R_hjsf5QwcecIOL38MVHAleVug0qj6QWM1RXihtZP6-UHOU5SbTaqZMtwYmPI45Zb14gE_XQpeyzrJUGIRaG_xEWNjnPAwZTdpM-A-KBklEEYtZC2Lc2rEdN6K-vzBpzI02F7ky26-VoYTbqusJkR_-RlIBAAA">+1 и оба бонуса<svg aria-hidden="true"><use href="#out"/></svg></a></div>
+            </div>
+          </div>
+          <div class="journal-search">
+            <img src="assets/TabletExpedition.webp" alt="">
+            <div><h3>Плитка Экспедиции · для обычных карт</h3>
+              <p>Если нужны журналы, ищи от <strong>20%</strong> к количеству журналов Экспедиции с рунических монстров. На островах оставь три заражённые плитки.</p>
+            </div>
+            <a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2WQTYrCQBCFrzL0OoiaheJVBmnaSSkFne7YPzISeqELr-EJBBcKQRdzhfJGVowDGaY31fWq3sejauGDCtGLWS1sFdAaMRNqo1CrhQaRMhG2FbBGR7pT89jTjc4fdKLbY0c_dKULiwdqqBHZC8Wkz_rXpEzB8hJ1ANcNsGAZviuNXxgGrUGOhtM8n07y8YR3N0pHaMOUyEnGw5Syt6nyEAs76Io0sVyAk3YpowcvHZQKDZrVP8SIEfM076Xo0sle3_s65TBs_1zDWBMNrpmZ2vcExSUDlzIBAAA" data-trade="H4sIAAAAAAAC_1WPQQqCUBCGrxKzljBdKF4lRF75goHX0_QpibxFLbpGJwhaFIgtusJ4o8YksFnN_DP_xz8tlEaYqoSohSw3mGmIQNQCldgoCdYB0-SSNbrSi7rhTD3dF3SjfjjRm570YPFCHXXgfFFMWrc_k9ApyztURhbTAlOW5TFXuEWzHA3Jyg19Pwx8L-DbWqhKjmH2yEk819rYxjPEhE5m86wtRIGm-XtFZ7rSeGCmHesDqstmpu8AAAA">Журналы от 20%<svg aria-hidden="true"><use href="#out"/></svg></a>
+          </div>
+          <p class="links"><a href="https://poe2db.tw/ru/Irradiated_Tablet">Заражённая плитка</a><a href="https://poe2db.tw/ru/Expedition_Tablet">Плитка Экспедиции</a><a href="#loot-filter">Скачать лут-фильтр</a></p>
         </article>
         <article class="topic" id="exp-runes" data-terms="экспедиция руны веризий фиолетовые рунический реликт роскошь изобилие">
           <h2>В каком порядке взрывать реликты</h2>
           <p>Сначала ищи <strong>Opulent</strong>, затем Power, Death и Bond. Собирай разные эффекты, одинаковые не складываются. Слабые ранние варианты с пятью рунами или меньше меняй жидким веризием. Сохраняй награды от одной божественной сферы.</p>
           <p>К концу цепочки оставляй комбинации из <strong>7 и более рун</strong>. Если последняя волна занимает слишком много времени, убери случайные свойства с плиток или замени эффективность на редкость предметов в <a href="#node-18">«Пути впереди»</a>.</p>
           <p class="links"><a href="#earn">Сравнить доход</a><a href="https://mobalytics.gg/poe-2/atlas-trees/fubgun-atlas-tree-strats">Стратегия Fubgun</a><a href="https://www.youtube.com/watch?v=dhq32DLp5wM&amp;t=589s">Пример цепочки на видео</a></p>
+        </article>
+        <article class="topic" id="loot-filter" data-title="Лут-фильтр для Т15 · T15 Expedition" data-terms="фильтр лута предметов лутфильтр неверсинк neversink 4 5 loot filter скачать установить">
+          <div class="kit-head">
+            <h2>Лут-фильтр для Т15</h2>
+            <a class="gold-button" href="filters/T15-Expedition.filter" download="T15-Expedition.filter">Скачать T15-Expedition.filter <svg aria-hidden="true"><use href="#down"/></svg></a>
+          </div>
+          <p>Если быстро чистишь Т15 и уверенно убиваешь боссов, попробуй <strong>T15 Expedition</strong> на основе NeverSink 5 Uber Strict. Он скрывает больше баз и часть недорогих уникальных вещей. Если подбираешь много редкого снаряжения для оценки, оставь NeverSink 4.</p>
+          <div class="loot-samples">
+            <div><span>Заражённая плитка</span><p>Бирюзовый луч и шестиугольник на мини-карте отмечают тип плитки. Бонусы проверь отдельно.</p></div>
+            <div><span>Веризий</span><p>Стопки меньше 30 видны без звука. Жидкий веризий и стопки от 30 выпадают со звуковым сигналом.</p></div>
+            <div><span>Путевой камень Т13</span><p>Для переходов по Атласу видны и обычные Т13. Для Т14–Т16 действует подсветка NeverSink.</p></div>
+          </div>
+          <p>С 79-го уровня предмета фильтр показывает редкие <a href="https://poe2db.tw/ru/Obliterator_Bow" title="Obliterator Bow">луки изничтожителя</a> и <a href="https://poe2db.tw/ru/Primed_Quiver" title="Primed Quiver">колчаны боевых стрел</a>. Журналы, древние кости, фрагменты боссов и редкие золотые кольца остаются видимыми.</p>
+          <h3>Как поставить на игровом ПК</h3>
+          <ol>
+            <li>В PoE 2 открой «Настройки» → «Игра» и нажми кнопку папки рядом с фильтром предметов.</li>
+            <li>Сохрани файл прямо в эту папку. Убедись, что имя заканчивается на <strong>.filter</strong> без .txt.</li>
+            <li>Обнови список, выбери <strong>T15-Expedition</strong> и сохрани настройки. Для возврата выбери прежний NeverSink-4.</li>
+          </ol>
+          <p class="fine">Версия от 18 декабря 2026 года на базе <a href="https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases/tag/1.0.1a">NeverSink 1.0.1a</a>. Файл автономный, без автообновлений. Если после патча игра сообщает об ошибке, переключись на <a href="https://www.pathofexile.com/account/view-profile/NeverSink-3349/item-filters">актуальный фильтр NeverSink для PoE 2</a>.</p>
         </article>
       </div>
 
@@ -405,7 +469,7 @@
       </nav>
       <div id="atlas-main" class="route-plan"></div>
       <p id="bonus">При открытых узлах на Т15 бонус к количеству путевых камней с боссов достигает <strong>+40%</strong> за первые 10 очков, <strong>+55%</strong> за 15 и <strong>+65%</strong> за 28.</p>
-      <p class="tree-note">Для <a href="#t15">максимального фарма</a> проверь <a href="#choices">выбор на развилках</a>. Старые отметки сохранены за умениями. На <a href="#atlas-expedition-18">шаге 12 Экспедиции</a> выбери «Пустыню», чтобы перенести бонусы шагов 24–25 на острова.</p>
+      <p class="tree-note">Для <a href="#t15">максимального фарма</a> проверь <a href="#choices">выбор на развилках</a>. На <a href="#atlas-expedition-18">шаге 12 Экспедиции</a> выбери «Пустыню», чтобы перенести бонусы шагов 24–25 на острова.</p>
       <article id="points" class="topic" data-terms="очки пассивки пассивные умения атласа крепость башня значок маяк">
         <h2>Где взять очки Атласа</h2>
         <ol class="steps">
@@ -526,13 +590,14 @@
       </details>
       <details id="choices" data-terms="путь впереди немезида бонус развилки старые отметки фарм">
         <summary>Что выбрать в развилках</summary>
-        <p>Если начинал по старому маршруту, проверь выбранные эффекты. Номер рядом с умением показывает его место в новом порядке прокачки.</p>
+        <p>Номер рядом с умением показывает порядок прокачки. На шагах 8 и 10 бери эффективность монстров, на 24 и 25 — бонусы пустыни.</p>
         <ul>
           <li><a href="#node-16">8 · Явление немезиды.</a> Возьми +25% к эффективности редких монстров.</li>
           <li><a href="#node-18">10 · Путь впереди.</a> Возьми +25% к эффективности всех монстров. Если на последние волны уходит слишком много времени, попробуй +15% к редкости предметов.</li>
           <li><a href="#node-11">11 · Эволюционирующие толпы.</a> Увеличь размер волшебной группы на 30%.</li>
           <li><a href="#node-13">13 · Влияние Повелителя.</a> Добавь один алтарь на карты с могучим боссом.</li>
-          <li><a href="#node-44">24 · Знание пустыни.</a> Выбери +10% к эффективности монстров и возьми «Адепта пустынь» от шага 7.</li>
+          <li><a href="#node-20">16 · Знание трав.</a> Возьми +20% к эффективности монстров в областях с травой. Если это замедляет зачистку, выбери 12% шанса улучшить базовую валюту до большой.</li>
+          <li><a href="#node-44">24 · Знание пустыни.</a> Выбери +10% к эффективности монстров и от шага 7 возьми <a href="#node-45">25 · Адепт пустынь</a>. Для островов включи «Пустыню» на <a href="#atlas-expedition-18">шаге 12 Экспедиции</a>.</li>
           <li><a href="#node-19">29 · Избранный путь.</a> Выбери алтари для увеличения шанса их появления на 300%.</li>
           <li><a href="#node-34">30 · Былинное столкновение.</a> Передавай усиление алтаря боссу с шансом 25% ради дополнительной награды. Активируй алтари до боя.</li>
           <li><a href="#node-28">31 · История Предтеч.</a> В городах можно поставить ещё одну плитку, но добавленные свойства всех плиток станут на 25% слабее.</li>

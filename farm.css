@@ -191,3 +191,30 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
   #farm-prices table{font-size:14px}
   body[data-page=t15] .hero h1{font-size:clamp(26px,6.6vw,36px)}
 }
+
+/* Трейд для островов и фильтр добычи */
+.exp-set .mod-preview{background:#10121b}
+.exp-set .tablet-search{display:flex;flex-wrap:wrap;gap:8px}
+.exp-set .tablet-search a{flex:auto;white-space:nowrap}
+.journal-search{display:flex;align-items:center;gap:16px;margin-top:14px;padding:17px 21px;background:var(--panel);border:1px solid var(--line);border-radius:9px}
+.journal-search img{width:58px}
+.journal-search h3{font:550 17px/1.35 Golos,sans-serif}
+.journal-search .gold-button{flex:none;margin-left:auto;min-height:44px}
+#t15 .journal-search p,.loot-samples p{font-size:15px;margin-top:6px}
+.loot-samples{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.loot-samples>div{background:#12191d;border:1px solid var(--line);border-radius:9px;padding:20px}
+.loot-samples span{display:inline-block;padding:2px 9px;font:600 18px/1.35 Lora,Georgia,serif;background:#62e1db;color:#081b23;border:1px solid #c0fffc}
+.loot-samples>div:nth-child(2) span{color:#adcfef;background:#172e51;border-color:#172e51}
+.loot-samples>div:nth-child(3) span{color:#c3d6d8;background:#18242c;border-color:#507a7e}
+#loot-filter h3{margin-top:20px}
+@media(max-width:900px){
+  .journal-search{display:grid;grid-template-columns:48px 1fr;padding:15px;gap:12px}
+  .journal-search img{width:100%}
+  .journal-search .gold-button{grid-column:1/-1;width:100%}
+  .loot-samples{grid-template-columns:1fr;gap:10px}
+  .loot-samples>div{padding:15px}
+}
+@media(max-width:540px){
+  #loot-filter .gold-button,#exp-tablets .switcher{width:100%}
+  #loot-filter .gold-button{padding:10px 6px;gap:6px;font-size:13px}
+}
