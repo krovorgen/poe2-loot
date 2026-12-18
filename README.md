@@ -4,7 +4,7 @@
 
 ## Переход на Uber Endgame
 
-[План Снайпера](https://krovorgen.github.io/poe2-loot/#uber-endgame) открывается с главной и из оглавления. В основе — [Uber Endgame от Fubgun](https://mobalytics.gg/poe-2/builds/lightning-arrow-farmer-fubgun?weaponSet=set1&ws-ngf5-f7d82102-7e77-4a44-ad24-33b67e8ae7bf=activeVariantId%2C4). Версия с редким поясом рассчитана на два комплекта оружия.
+[План Снайпера](https://krovorgen.github.io/poe2-loot/#uber-endgame) открывается из шапки сайта по ссылке «Uber Endgame», с главной и из оглавления. В основе — [Uber Endgame от Fubgun](https://mobalytics.gg/poe-2/builds/lightning-arrow-farmer-fubgun?weaponSet=set1&ws-ngf5-f7d82102-7e77-4a44-ad24-33b67e8ae7bf=activeVariantId%2C4). Версия с редким поясом рассчитана на два комплекта оружия.
 
 При обновлении сверяй выбранную вкладку, дерево, умения, требования вещей и цены в текущей лиге. В [калькуляторе](https://krovorgen.github.io/poe2-loot/#uber-refund) используй [стоимость возврата по уровням](https://poe2db.tw/ru/Gold) из таблицы Gold Respec. Цены вещей указаны на дату проверки. Ежедневная сборка лут-фильтра их не меняет.
 
