@@ -11,19 +11,19 @@
   <link rel="stylesheet" href="style.css?v=4">
   <link rel="stylesheet" href="guide.css?v=10">
   <link rel="stylesheet" href="mechanics.css?v=8">
-  <link rel="stylesheet" href="farm.css?v=17">
+  <link rel="stylesheet" href="farm.css?v=18">
   <link rel="stylesheet" href="handbook.css?v=10">
   <link rel="stylesheet" href="masters.css?v=4">
   <script src="app.js?v=6" defer></script>
   <script src="tree.js?v=8" defer></script>
-  <script src="atlas.js?v=12" defer></script>
+  <script src="atlas.js?v=13" defer></script>
   <script src="routes.js?v=9" defer></script>
   <script src="mechanics.js?v=12" defer></script>
-  <script src="farm.js?v=11" defer></script>
-  <script src="handbook.js?v=23" defer></script>
+  <script src="farm.js?v=12" defer></script>
+  <script src="handbook.js?v=24" defer></script>
   <script src="masters.js?v=4" defer></script>
   <script src="uber.js?v=6" defer></script>
-  <script src="guide.js?v=33" defer></script>
+  <script src="guide.js?v=34" defer></script>
   <script src="loot.js?v=1" defer></script>
 </head>
 <body data-page="home">
@@ -80,7 +80,7 @@
         <div class="shortcuts">
           <a href="#t15"><img src="assets/portal.webp" alt=""><span>Фарм на Т15<small>Камни и плитки</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
           <a href="#atlas"><img src="assets/compass.webp" alt=""><span>Атлас<small>Маршрут на 75 очков</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
-          <a href="#farm-plan"><img src="assets/chest.webp" alt=""><span>Бездна<small>Три редкие плитки</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
+          <a href="#farm-plan"><img src="assets/chest.webp" alt=""><span>Бездна<small>Города и обычные карты</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
           <a href="#farm-breach"><img src="assets/boss.webp" alt=""><span>Разлом<small>Плитки и катализаторы</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
         </div>
         <div class="shelf-title"><h2>Под рукой</h2></div>
@@ -339,7 +339,7 @@
               <h2>Обычные Т15 · Бездна</h2>
               <a href="#hilda">Хильда <svg aria-hidden="true"><use href="#east"/></svg></a>
             </div>
-            <p>Две плитки на удвоенный шанс награды в провалах и одна на дополнительную Бездну. На каждой <strong>от 25% к шансу получить очерняющую валюту</strong>.</p>
+            <p>Две плитки на удвоенный шанс награды в провалах и одна на дополнительную Бездну. На каждой <strong>от 25% к шансу получить очерняющую валюту</strong>. Для городов бери <a href="#city-abyss">другой комплект из четырёх плиток</a>.</p>
             <ul class="map-bonuses" aria-label="Расход плиток">
               <li>3 редкие плитки по 10 зарядов</li>
               <li>8% шанса сохранить заряд с узлом 20</li>
@@ -406,8 +406,52 @@
       </div>
 
       <div id="farm-plan" data-farm="farm-plan">
+        <article class="topic" id="city-abyss" data-title="Усиленная Бездна в городах" data-terms="город city цитадель ваал фаридун эзомит Уламан Хильда изгнанники Непредвиденные последствия 4 плитки Сердце колодца">
+          <div class="kit-head">
+            <h2>Усиленная Бездна в городах</h2>
+            <a href="#tablets">Обычные карты · 3 плитки ↓</a>
+          </div>
+          <p>Для города бери <a href="#city-shop">Т15 с редкостью монстров от 30%</a>. Верхняя кнопка с порогом 15% — для обычных карт. Здесь четвёртая плитка добавляет ещё одного изгнанника и усиливает бонус Хильды. Цель серии — «Сердце колодца» с изгнанников и предзнаменования из глубин Бездны.</p>
+          <div class="city-search">
+            <strong>Поиск в Атласе</strong>
+            <button type="button" data-city="город">город <small>RU · копировать</small></button>
+            <button type="button" data-city="city">city <small>EN · копировать</small></button>
+            <span role="status"></span>
+          </div>
+          <p>Вставь слово без кавычек в строку поиска вверху Атласа. Наведи курсор на подсвеченную непройденную карту и проверь биом. В первую очередь бери <strong>город ваал</strong> у Каменной цитадели, затем город фаридун у Медной и город эзомитов у Железной. Если подсветки нет, ищи «цитадель» и открывай башнями соседние области. Близости к цитадели недостаточно.</p>
+          <h3>Что поменять в Атласе</h3>
+          <ol>
+            <li><a href="#node-28">31 · История Предтеч</a> — обязательно смени «Вершину могущества» на <strong>«Промышленные улучшения»</strong>. В городе откроется четвёртое место за 25% ослабления эффекта добавленных свойств плиток.</li>
+            <li><a href="#node-19">29 · Избранный путь</a> — на серию смени «Алтари» на <strong>«Бродячие изгнанники»</strong>. Шанс их появления вырастет на 300%. Сохрани шаги 26–27 и 51–55, особенно <a href="#node-54">54 · Знаменитые местные</a> для пар изгнанников в городе.</li>
+            <li>Оставь <a href="#hilda">Хильду</a>. «Древние письмена» дают +32% к эффекту добавленных свойств за четыре разных типа плиток. Это отдельный бонус к свойствам, а не к количеству добычи.</li>
+            <li>Дерево Бездны сбрасывать не нужно. Проверь <a href="#atlas-abyss-10">10 · Предзнаменования</a>, <a href="#atlas-abyss-12">12 · Баланс сил → Уламан</a> для Бездн без расселин, <a href="#atlas-abyss-25">13 · Гнев Бездны</a> и <a href="#atlas-abyss-16">19 · Повелитель Ямы</a>. Для «Сердца колодца» оставь <a href="#atlas-abyss-29">29 · Тень несмертия</a> и <a href="#atlas-abyss-31">31 · Благословение источника</a>.</li>
+          </ol>
+          <h3 id="city-shop">Покупка на 10 городских карт</h3>
+          <p>На пробу купи по одной штуке из каждой строки. <strong>Уникальная плитка расходуется за один запуск.</strong> На редких нужен именно дополнительный изгнанник. На камне проверяй редкость монстров, не предметов. Для города используй поиск из таблицы.</p>
+          <table>
+            <thead><tr><th>Мгновенный выкуп · Conquerors of Wraeclast</th><th>Хаосов за шт.</th><th>На 10 карт</th></tr></thead>
+            <tbody>
+              <tr><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VPW2rDMBC8itFXCyGkKYGSq5QgNrYcRCxL6FGSGEFpf3uHfvQCodCPliZnWN-oqzpNHEr0s9oZZnamYc6DD45NG6aNl7pmU-ZEHizMK8HigPm1EYTha_vcPuEHvuMePzP8wi1-07prX7IrfGsfh9nN5JoNfv3I7r75U0JdEFzKygvbEbIg2DgRCj3sBq-DmgvLdcmhLOWKK104Uj1AFUTKpiQFu4txFmc9r-4G7-29rwUr_fqsGEHUKVIrBeaCLDEKFjKnDLU7oun-eHJQJp__9O3oQBvIl05uTsHHo5jeD7nYq31tAQAA" target="_blank" rel="noopener">Путевой камень Т15 ↗</a><small>8 свойств · эффективность монстров ≥25% · редкость монстров ≥30% · размер групп ≥20%</small></td><td>6–7</td><td>10 шт.</td></tr>
+              <tr><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQXUoDMRC-SpnnpVgs1e1VpIS0m8rAbnbNj7QsAeurD-IBxCuIuFiU2itMbuTE7cOKeZhM5ptvvm_SgnXSeQvzFurGYa1hDlatvJHLUkHIfnGGr1pw20YxKnUBGayxdMr0ABZcbqzyRT3uL6F9tVRG1GvhrbLCqEqiRn3NzFtZepX0KmSxSQjZaYLaNCWu0I2TpDif5meTy4t8mv_nzEJYhMXARG9ODN6D1EiDbvtnQ6_xhgcGPhloWaW96Jk6OsY7ju_0RnuOHR3oEB-oG9GRvuOOvhIYd_E-NcRHdnb6FHphbM_1T3od0RO3fTCfuRB-AB_btHJjAQAA" target="_blank" rel="noopener">Непредвиденные последствия ↗</a><small>Плитка Бездны · от 16 дополнительных Бездн · 1 заряд</small></td><td>21–23</td><td>10 шт.</td></tr>
+              <tr><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VPS4rCQBC9itQ6iB8cHK8i0rSmHAqSTuiPKKEXuvAanmDAhQNBF16hcqMpJyNErE1VvUfVe68C57UPDmYVFKWnwsAMHK6C1csMISZ_vNDzCvyuRGG1SSGBNWUebUtQKnDpMKRFv23KhHyJVhVrFRw6ZTHXZMh8yeVGZwEfejmJ2HAQY_L_ArdlRivy_YemGk8mg-HHdDT9fD-KcREXHROtOdXZO6PVlvzuJaFAEk4qeabiE9-4bg585XOPv_na7PnOP3wR8Mg11xB_AYFQ_QUsAQAA" target="_blank" rel="noopener">Плитка Экспедиции ↗</a><small>+1 бродячий изгнанник · 10 зарядов</small></td><td>1</td><td>1 шт.</td></tr>
+              <tr><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VPSwrCQAy9imRdxCqK9ioiw2ijBNppmY8oZUC8iCv3XYp6iPRGTq1CxWySvEfy3qvAWGmdgaSCorRUKEjA4MZpuc4QfPTmA72swB5LDKxUKUSwpcyi7ghKA1wadGkx7JpQLl-jFsVWOINGaMwlKVK7cLmXmcNWL6cgFo-8jz4v8FBmtCE7bDXFZDodxbP5eL74P_J-5Vc9E5050dt7o5aa7PEnYYBCuFDRNxVf-MG35sx3rgd8bU5c85Nr8C-edHDsIgEAAA" target="_blank" rel="noopener">Плитка Храма ↗</a><small>+1 бродячий изгнанник · 10 зарядов</small></td><td>1</td><td>1 шт.</td></tr>
+              <tr><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VPW2rDQAy8StC3MXaKQ-KrlLBsYrkI7LXZR2gw-9OLNEfwX0JbcgblRlHqFlyqH0kzSDMzgPPaBwflAF3vqTNQgsN9sHrXIMTkmxf6eQB_7FFYbSpIoKbGo50IqgTuHYaqS6emTGh3aFVXq-DQKYutJkPmRS4Pugn40GtJxPIsxuTnBb72De3Jpw9N9VQUWb5aL9eb_0cxbuN2ZmIyp2b7bLTakj_-SSiQhJNKflPxO3_y5fbGHzwu-MQjnwW48hePEO82mhf7JgEAAA" target="_blank" rel="noopener">Плитка Разлома ↗</a><small>+1 бродячий изгнанник · 10 зарядов</small></td><td>2</td><td>1 шт.</td></tr>
+            </tbody>
+          </table>
+          <div class="city-cost">
+            <div>Первая закупка<strong>31 хаос</strong>6 + 21 + 4 за редкие</div>
+            <div>Проба на 3 карты<strong>87 хаосов</strong>18 + 65 + 4 за редкие</div>
+            <div>Серия на 10 карт<strong>296 хаосов</strong>66 + 226 + 4 за редкие</div>
+          </div>
+          <p>Цены первых лотов на 20 декабря 2026 по Алматы. В среднем 29,6 хаоса за карту до учёта сохранённых зарядов и золота. Для сравнения, <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQXUrDQBC-SpnnUCwGNL2KlGXbTGUh2cT9EUtYsL76IB5AvIKIwaLUXmH2Rs6aPqS4D7Oz88033zfbgXXSeQvzDprWqUbDHCyuvJHLCiFkfzjDVx24TYuMSl1CBmtVOTQDoEoutxZ92UyHS2hfL9GIZi28RSsM1lJppa-ZeSsrj0mvViw2CyE7TsC7tlIr5aZJUpznxdns8qLIi_-cPIRFWIxMDObE6D1KjTTKbU429Frd8MDAJwMt67QXvVBPh3jP8YPeacexpz3t4yP1EzrQT9zSdwLjNj6khvjEzo6fQq-M7bj-RW8Teua2T-YzF8IvcDblFmMBAAA" target="_blank" rel="noopener">+14 Бездн ↗</a> стоили от 20 хаосов, а <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQXUoDMRC-SpnnpVgstNurSAlpN5WB3eyaH7EsgdZXH8QDiFcQcbEotVeY3MiJ24cV8zCZzDfffN-kBeuk8xYWLdSNw1rDAqxaeyNXpYKQ_eIMX7Xgto1iVOoCMthg6ZTpASy43Fjli3rcX0L7aqWMqDfCW2WFUZVEjfqambey9CrpVchikxCy8wR115S4RjdOkuJyml9M5rN8mv_nzENYhuXARG9ODN6D1EiDbvtnQ6_xhgcGPhloWaW96Jk6OsUdx3d6owPHjo50jA_UjehE33FPXwmM-3ifGuIjOzt_Cr0wduD6J72O6InbPpjPXAg_U19wlGMBAAA" target="_blank" rel="noopener">+18 Бездн ↗</a> — от 29. На первых трёх картах +18 обойдутся на 24 хаоса дороже, чем +16. Начни с +16.</p>
+          <h3>Как пройти карту</h3>
+          <p>Перед запуском проверь, что активны все четыре плитки. Убивай изгнанников, закрывай провалы и открывай сундуки Уламана. В глубинах зачищай всё до последнего редкого монстра. «Сердце колодца» выпадает не каждый раз.</p>
+          <p>Когда города закончатся, верни «Алтари» и «Вершину могущества» и переходи на <a href="#tablets">три обычные плитки</a>. Сравни серии по чистому доходу за час с учётом закупки, поиска карт и неудачных заходов.</p>
+          <p class="city-sources">Источники · <a href="https://farmofexile.com/poe2/article/abyss-city-farm-with-ulaman">Сборка Redviles</a> · <a href="https://exilesbase.com/blog/poe2-abyss-farm-1-0">Сравнение стратегий</a> · <a href="https://www.poe2wiki.net/wiki/List_of_maps">Биомы карт</a> · <a href="https://poe2db.tw/ru/Industrial_Improvements">Четвёртая плитка</a> · <a href="https://poe2db.tw/ru/Atlas_Masters">Хильда</a> · <a href="https://www.reddit.com/r/PathOfExile2/comments/1uftgny/what_the_hell_is_the_city_biome_and_how_do_i/">Поиск City</a></p>
+        </article>
+
         <article class="topic" id="tablets" data-title="Плитки Бездны · трейд" data-terms="комплект для запуска машина картоходца редкие плитки бездны статы свойства моды аффиксы суффикс окостенение в два раза выше шанс получения наград в провалах Бездны на карте увеличение шанса получения очерняющей валюты из Бездн на карте трейд купить дополнительная бездна">
-          <h2>Купить плитки Бездны</h2>
+          <h2>Обычная Бездна · три плитки</h2>
           <p>Ставь <strong>Т15 с 8 явными свойствами</strong> и три редкие плитки по 10 зарядов. На каждой от 25% к шансу получить очерняющую валюту. При равной цене бери бо́льшую эффективность монстров.</p>
           <div class="tablet-set">
             <div class="tablet-pair">
@@ -529,7 +573,7 @@
               </li>
               <li id="hilda-9">
                 <strong>Древние письмена</strong><small>Ряд 3 · справа</small>
-                <p>Каждый тип плиток усиливает добавленные свойства всех плиток на 8%. Три <a href="#tablets">плитки Бездны</a> считаются одним типом и дают +8%.</p>
+                <p>Каждый тип плиток усиливает добавленные свойства всех плиток на 8%. Три <a href="#tablets">плитки Бездны</a> считаются одним типом и дают +8%. В <a href="#city-abyss">городском комплекте</a> четыре типа дают +32%.</p>
               </li>
               <li id="hilda-12">
                 <strong>Основательная облава</strong><small>Ряд 4 · справа</small>
@@ -576,9 +620,9 @@
           <li><a href="#node-13">13 · Влияние Повелителя.</a> Добавь один алтарь на карты с могучим боссом.</li>
           <li><a href="#node-20">16 · Знание трав.</a> Возьми +20% к эффективности монстров в областях с травой.</li>
           <li><a href="#node-44">24 · Знание пустыни.</a> Выбери +10% к эффективности монстров и от шага 7 возьми <a href="#node-45">25 · Адепт пустынь</a>. Для островов включи «Пустыню» на <a href="#atlas-expedition-18">шаге 12 Экспедиции</a>.</li>
-          <li><a href="#node-19">29 · Избранный путь.</a> Выбери алтари для увеличения шанса их появления на 300%.</li>
+          <li><a href="#node-19">29 · Избранный путь.</a> На обычных картах выбери алтари, для <a href="#city-abyss">городской Бездны</a> — бродячих изгнанников. Шанс появления выбранной цели увеличится на 300%.</li>
           <li><a href="#node-34">30 · Былинное столкновение.</a> Передавай усиление алтаря боссу с шансом 25% ради дополнительной награды. Активируй алтари до боя.</li>
-          <li><a href="#node-28">31 · История Предтеч.</a> Выбери второй вариант «Вершина могущества». Плитки сохранят полную силу. После победы над 5 могучими боссами карт в городе усилится босс цитадели.</li>
+          <li><a href="#node-28">31 · История Предтеч.</a> Для <a href="#city-abyss">четырёх плиток в городе</a> выбери «Промышленные улучшения». Для обычного фарма выбери «Вершину могущества». Плитки сохранят полную силу. После победы над 5 могучими боссами карт в городе усилится босс цитадели.</li>
         </ul>
         <p class="links"><a href="#t15">План фарма</a><a href="https://poe2db.tw/ru/Atlas_passive_skill">Свойства узлов</a><a href="https://www.youtube.com/watch?v=dhq32DLp5wM&amp;t=321s">Выбор Fubgun</a></p>
       </details>

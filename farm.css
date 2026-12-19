@@ -172,3 +172,19 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
   #loot-filter .gold-button{width:100%}
   #loot-filter .gold-button{padding:10px 6px;gap:6px;font-size:13px}
 }
+
+/* Усиленная Бездна в городах */
+#city-abyss h3{margin:24px 0 10px;color:var(--gold)}
+#city-abyss ol{padding-left:22px;line-height:1.55}
+#city-abyss li+li{margin-top:10px}
+.city-search,.city-cost{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin:16px 0;background:#162626;border:1px solid #354747;border-radius:10px;padding:16px}
+.city-search button{background:#233b39;color:var(--ivory);border:1px solid #49877d;border-radius:6px;font-size:18px;padding:8px 12px}
+.city-search button:hover{background:#30504d}
+.city-search small,.city-search span{color:var(--teal);font-size:13px}
+.city-cost div{flex:1 0 160px;font-size:14px}
+.city-cost strong{display:block;color:var(--gold);font-size:22px;margin:4px 0}
+#city-abyss table{width:100%;border-collapse:collapse;margin:16px 0}
+#city-abyss :is(td,th){padding:12px 6px;border-bottom:1px solid var(--line);text-align:left}
+#city-abyss :is(td,th):nth-child(n+2){text-align:right;white-space:nowrap}
+#city-abyss th,.city-sources{font-size:14px}
+#city-abyss td small{display:block;margin-top:4px;line-height:1.5}
