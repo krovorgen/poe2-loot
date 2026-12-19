@@ -49,9 +49,38 @@ body[data-page=atlas] .hero-links{margin-top:7px}
 }
 #league-panel:not([hidden])~*{display:none}
 .route-plan,.currency-tree{scroll-margin-top:14px}
-.wombs{display:flex;flex-wrap:wrap;gap:5px 18px;margin:0 0 16px;border-bottom:1px solid var(--line);font-size:15px}
-.wombs a{padding:6px 0 9px;color:#c0c4c5}
-.wombs a[aria-current],.wombs a:hover{color:var(--teal);box-shadow:inset 0 -2px var(--teal)}
+.wombs{
+  display:grid;grid-template-columns:auto repeat(4,1fr);align-items:center;gap:8px;
+  margin-bottom:16px;font-size:15px;scroll-margin-top:8px
+}
+.wombs strong{font:600 19px/1.25 Lora,Georgia,serif;letter-spacing:-.03em;margin-right:12px}
+.wombs a{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:0 14px;min-height:44px;color:var(--ivory);font-weight:500;
+  background:#152021;border:1px solid #344c4b;border-radius:7px
+}
+.wombs small{color:var(--teal);font-size:13px;white-space:nowrap}
+.wombs a[aria-current],.wombs a:hover{background:#203938;border-color:#608e87;color:#bcf2e9}
+.wombs a[aria-current]{box-shadow:inset 0 -2px var(--teal)}
+#farm-breach .wombs{margin-bottom:24px}
+#breach-tablets{scroll-margin-top:124px}
+#league-panel{--branch-offset:68px}
+#league-panel>.wombs{
+  position:sticky;top:var(--offset);z-index:2;background:var(--bg);
+  padding-block:8px;margin-block:-8px 8px
+}
+#league-panel>.wombs~:is(.atlas-jumps,.route-plan,.currency-tree),
+#league-panel>.wombs~* .atlas-top{scroll-margin-top:var(--branch-offset)}
+@media(max-width:1020px){
+  .wombs{font-size:14px}
+  .wombs strong{font-size:17px;margin-right:3px}
+  .wombs a{padding-inline:10px}
+}
+@media(max-width:860px){
+  .wombs{grid-template-columns:repeat(4,1fr)}
+  .wombs strong{grid-column:1/-1}
+  #league-panel{--branch-offset:98px}
+}
 .route-plan+.currency-tree{border-top:1px solid var(--line);margin-top:28px;padding-top:26px}
 .currency-tree>h2{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.035em}
 .currency-tree>p{margin:8px 0 15px;color:#c5c9c9;font-size:15px}
@@ -173,7 +202,9 @@ body[data-page=atlas] .hero-links{margin-top:7px}
   .branch-list{padding:0 12px}
   .branch-list label{font-size:15px}
   .branch-list small,.tree-legend{font-size:13px}
-  .wombs{font-size:13px;gap:0 13px;margin-top:0}
+  .wombs{font-size:13px;grid-template-columns:repeat(2,1fr)}
+  #league-panel{--branch-offset:150px}
+  #breach-tablets{scroll-margin-top:160px}
 }
 @media(max-width:420px){
   body[data-page=atlas] .hero-links{font-size:12px}

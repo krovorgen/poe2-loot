@@ -31,7 +31,8 @@
     if (bottom <= innerHeight || $('.tree-tabs').hidden) return
     const tabs = $('.tree-tabs')
     const room = innerHeight - $('header').offsetHeight
-    const anchor = bottom - tabs.getBoundingClientRect().top < room ? tabs : plan
+    const branches = plan.parentElement.querySelector(':scope > .wombs')
+    const anchor = bottom - tabs.getBoundingClientRect().top < room ? tabs : branches || plan
     anchor.scrollIntoView({block:'start'})
   }
 
@@ -88,7 +89,7 @@
     } else if (sideTree && id.startsWith('atlas-breach-genesis')) {
       $('#league-panel .currency-tree').scrollIntoView({block:'start'})
     } else if (sideTree && /-\d+$/.test(id)) {
-      $('#league-panel .atlas-jumps, #league-panel .route-plan').scrollIntoView({block:'start'})
+      $('#league-panel .wombs, #league-panel .atlas-jumps, #league-panel .route-plan').scrollIntoView({block:'start'})
     } else if (sideTree || id === 'atlas') {
       showTree(sideTree ? $('#league-panel .route-plan') : $('#atlas-main'))
     } else if (target && target !== section && section.contains(target)) {

@@ -19,10 +19,10 @@ function farmRoute(rows, order) {
 // Первая связь ведёт по маршруту, остальные нужны только для ориентира.
 function treeDiagram(id, title, rows) {
   const main = id === 'atlas'
-  const avoid = id === 'atlas-genesis' && rows.length > 14
+  const greedParent = id === 'atlas-genesis' ? rows.findIndex(([skill]) => skill === 61017) : -1
   const points = rows.map(([,x,y]) => [x,y])
-  if (avoid) points.push([-66,-1445])
-  const width = main ? 446 : id === 'atlas-rings' ? 280 : 436
+  if (greedParent > 0) points.push([-66,-1446])
+  const width = main ? 446 : id === 'atlas-belts' ? 280 : 436
   const height = main ? 558 : 420
   const radius = i => i ? 15 : 22
   const coords = points.map(() => [])
@@ -79,8 +79,8 @@ function treeDiagram(id, title, rows) {
   }
   for (const [i,[x,y]] of coords.entries()) {
     const at = `transform="translate(${x} ${y})"`
-    if (avoid && i === rows.length) {
-      connect(14,i,false)
+    if (i === rows.length) {
+      connect(greedParent,i,false)
       dots.push(`<g class="avoid" ${at}><title>Пропусти «Разросшуюся жадность»</title>
           <circle r="13"/><path d="M-5 -5L5 5M5 -5L-5 5"/></g>`)
       continue

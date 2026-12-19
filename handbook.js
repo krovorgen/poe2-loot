@@ -8,7 +8,7 @@
     ['t15', 'Фарм на Т15', 'map', [['map-tablets','Обычные карты Т15'], ['farm-expedition','Большие экспедиции'], ['exp-tablets','Плитки для островов'], ['farm-plan','Бездна'], ['tablets','Плитки Бездны'], ['farm-breach','Фарм Разломов'], ['breach-tablets','Плитки Разлома']]],
     ['atlas', 'Атлас', 'compass', [['atlas-expedition','Экспедиция'], ['atlas-abyss','Бездна'], ['atlas-delirium','Делириум'], ['atlas-ritual','Ритуал'], ['atlas-temple','Храм ваал']]],
     ['masters', 'Мастера Атласа', 'compass', [['doryani','Дориани'], ['hilda','Хильда'], ['jado','Джадо']]],
-    ['atlas-breach', 'Разлом', 'bolt', [['atlas-breach-genesis','Дерево зарождения'], ['atlas-rings','Кольца'], ['atlas-amulets','Амулеты'], ['atlas-belts','Пояса']]]
+    ['atlas-breach', 'Разлом', 'bolt', [['atlas-genesis','Валюта'], ['atlas-rings','Кольца'], ['atlas-amulets','Амулеты'], ['atlas-belts','Пояса']]]
   ]
   $('.contents-list').innerHTML = groups.map(([id, title, glyph, links]) =>
     `<div><a href="#${id}">${icon(glyph)}${title}</a>
