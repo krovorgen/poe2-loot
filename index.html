@@ -17,14 +17,16 @@
   <script src="app.js?v=6" defer></script>
   <script src="passives.js?v=1" defer></script>
   <script src="tree.js?v=9" defer></script>
-  <script src="atlas.js?v=13" defer></script>
+  <script src="atlas.js?v=14" defer></script>
   <script src="routes.js?v=9" defer></script>
   <script src="mechanics.js?v=13" defer></script>
   <script src="farm.js?v=13" defer></script>
-  <script src="handbook.js?v=24" defer></script>
+  <script src="handbook.js?v=25" defer></script>
   <script src="masters.js?v=4" defer></script>
   <script src="uber.js?v=7" defer></script>
-  <script src="guide.js?v=35" defer></script>
+  <link rel="stylesheet" href="sekhemas.css?v=1">
+  <script src="sekhemas.js?v=1" defer></script>
+  <script src="guide.js?v=36" defer></script>
   <script src="loot.js?v=2" defer></script>
 </head>
 <body data-page="home">
@@ -84,7 +86,7 @@
           <a href="#farm-plan"><img src="assets/chest.webp" alt=""><span>Бездна<small>Города и обычные карты</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
           <a href="#farm-breach"><img src="assets/TabletBreach.webp" alt=""><span>Разлом<small>Плитки и катализаторы</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
         </div>
-        <div class="shelf-title"><h2>Под рукой</h2></div>
+        <div class="shelf-title"><h2>Под рукой</h2><a class="sek-link" href="#sekhemas"><img src="assets/sekhemas/Djinn_Barya.webp" alt="">Фарм Сехем ↗</a></div>
         <div class="tools-list">
           <a href="#exp-tablets"><img src="assets/TabletGeneric.webp" alt="">Плитки для островов</a>
           <a href="#tablets"><img src="assets/abyss/tablet.webp" alt="">Плитки Бездны</a>
@@ -341,7 +343,7 @@
         </div>
         <details>
           <summary>Показать строки · 8 явных свойств проверь отдельно</summary>
-          <p>Во вкладке Т15 вставь строку в поиск. Сначала отложи города, затем проверь остальные карты. Эффективность ≥25%, размер групп ≥20%.</p>
+          <p>Во вкладке Т15 вставь строку в поиск. Сначала отложи камни под города. Биом проверь отдельно в Атласе. Эффективность ≥25%, размер групп ≥20%.</p>
           <label>Города · редкость монстров ≥30%
             <input id="stash-city" readonly value='"групп.*([2-9]\d|\d{3})%" "дкость м.*([3-9]\d|\d{3})%" "вность.*(2[5-9]|[3-9]\d|\d{3})%"'>
           </label>
@@ -352,6 +354,7 @@
       </article>
 
       <div data-farm="t15">
+        <a class="sek-link" href="#sekhemas"><img src="assets/sekhemas/Djinn_Barya.webp" alt="">Фарм Сехем · Бария 80, алтарь и маршрут →</a>
         <article class="journal-search" id="map-tablets" data-title="Обычные карты Т15 · Бездна" data-terms="провалы Уламан очерняющая валюта">
           <img src="assets/abyss/tablet.webp" alt="">
           <div>
@@ -359,7 +362,7 @@
               <h2>Обычные Т15 · Бездна</h2>
               <a href="#hilda">Хильда <svg aria-hidden="true"><use href="#east"/></svg></a>
             </div>
-            <p>2 × удвоенный шанс наград + 1 × дополнительная Бездна. На каждой ≥25% к шансу очерняющей валюты. <a href="#city-abyss">Города · 4 плитки →</a></p>
+            <p>2 × удвоенный шанс наград + 1 × дополнительная Бездна. На каждой ≥25% к шансу очерняющей валюты. <a href="#city-abyss">Городской биом · 4 плитки →</a></p>
             <ul class="map-bonuses" aria-label="Расход плиток">
               <li>3 редкие плитки по 10 зарядов</li>
               <li>8% шанса сохранить заряд с узлом 20</li>
@@ -439,7 +442,11 @@
             <button type="button" data-city="city">city <small>EN · копировать</small></button>
             <span role="status"></span>
           </div>
-          <p>Проверь биом при наведении. Приоритет — <strong>Ваал → Фаридун → Эзомиты</strong>.</p>
+          <p>Поиск находит и названия карт. Смотри строку <strong>«Биом»</strong>. Приоритет — <strong>Ваал → Фаридун → Эзомиты</strong>.</p>
+          <div class="city-switch biome-check">
+            <a href="#tablets"><img src="assets/passives/GrassBiome.webp" alt=""><span>Vaal City · Биом «Трава»<small>◆ ◆ ◆　3 плитки Бездны</small></span></a>
+            <a href="#node-28"><img src="assets/passives/CityBiome.webp" alt=""><span>Биом города + шаг 31<small>◆ ◆ ◆ ◆　4 разных типа</small></span></a>
+          </div>
           <div class="city-switch">
             <a href="#node-28"><img src="assets/passives/CityBiome.webp" alt=""><span>31 · Промышленные улучшения<small>Вместо Вершины могущества · 4-я плитка</small></span></a>
             <a href="#node-19"><img src="assets/passives/StreamOfConsciousnessKeystone.webp" alt=""><span>29 · Бродячие изгнанники<small>Вместо Алтарей · +300% к шансу</small></span></a>
@@ -451,6 +458,7 @@
             <p>Бездна · <a href="#atlas-abyss-10">10 · Предзнаменования</a> → <a href="#atlas-abyss-12">12 · Уламан</a> → <a href="#atlas-abyss-25">13 · Гнев Бездны</a> → <a href="#atlas-abyss-16">19 · Повелитель Ямы</a> → <a href="#atlas-abyss-29">29 · Тень несмертия</a> → <a href="#atlas-abyss-31">31 · Благословение источника</a>.</p>
           </details>
           <h3 id="city-shop">Закупка на 10 городов</h3>
+          <p>Видишь 3 слота? <a href="#tablets">Бери обычный комплект</a>, пропусти дорогую уникальную плитку.</p>
           <p>Для города бери <strong>Т15 с 30% редкости монстров</strong>. На каждой редкой плитке — <strong>+1 изгнанник · 10 зарядов · 2 бонуса</strong>.</p>
           <table>
             <thead><tr><th>Мгновенный выкуп ↗</th><th>Хаосов за шт.</th><th>Купить</th></tr></thead>
@@ -471,7 +479,7 @@
             <summary>Какие бонусы брать и за что не переплачивать</summary>
             <p>Т15 · эффективность ≥25%, редкость монстров ≥30%, размер групп ≥20%.</p>
             <p>Экспедиция · дублирование рунических монстров или больше меток.</p>
-            <p>Храм · размер групп ≥6%, редкость монстров ≥12%, количество редких монстров ≥12% или эффективность ≥10%. У маяков бери больше монстров.</p>
+            <p>Храм можно заменить другим типом с +1 изгнанником. Дерево Храма не требуется. Бонусы · размер групп ≥6%, редкость монстров ≥12%, количество редких монстров ≥12% или эффективность ≥10%. У маяков бери больше монстров.</p>
             <p>Разлом · больше крови улья, крупнее группы или выше эффективность редких монстров. Пропускаешь механику? Выбирай алтарь, ларец или духа азмири.</p>
             <p>Три редкие плитки с бонусами стоят 20 хаосов против 5 за базовые. Доплата — 1,5 хаоса за карту. Второй бонус стартовую цену не поднял.</p>
             <p><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQXUrDQBC-SpnnUCwGNL2KlGXbTGUh2cT9EUtYsL76IB5AvIKIwaLUXmH2Rs6aPqS4D7Oz88033zfbgXXSeQvzDprWqUbDHCyuvJHLCiFkfzjDVx24TYuMSl1CBmtVOTQDoEoutxZ92UyHS2hfL9GIZi28RSsM1lJppa-ZeSsrj0mvViw2CyE7TsC7tlIr5aZJUpznxdns8qLIi_-cPIRFWIxMDObE6D1KjTTKbU429Frd8MDAJwMt67QXvVBPh3jP8YPeacexpz3t4yP1EzrQT9zSdwLjNj6khvjEzo6fQq-M7bj-RW8Teua2T-YzF8IvcDblFmMBAAA" target="_blank" rel="noopener">+14 Бездн ↗</a> от 20 хаосов · +16 от 21 · <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQXUoDMRC-SpnnpVgstNurSAlpN5WB3eyaH7EsgdZXH8QDiFcQcbEotVeY3MiJ24cV8zCZzDfffN-kBeuk8xYWLdSNw1rDAqxaeyNXpYKQ_eIMX7Xgto1iVOoCMthg6ZTpASy43Fjli3rcX0L7aqWMqDfCW2WFUZVEjfqambey9CrpVchikxCy8wR115S4RjdOkuJyml9M5rN8mv_nzENYhuXARG9ODN6D1EiDbvtnQ6_xhgcGPhloWaW96Jk6OsUdx3d6owPHjo50jA_UjehE33FPXwmM-3ifGuIjOzt_Cr0wduD6J72O6InbPpjPXAg_U19wlGMBAAA" target="_blank" rel="noopener">+18 Бездн ↗</a> от 29. Бери +16.</p>
@@ -534,6 +542,57 @@
           <p class="links"><a href="#atlas-breach">Схема Разлома · 32 очка</a><a href="#jado">Джадо</a><a href="https://poe2db.tw/ru/Breach_Tablet">Свойства плитки</a></p>
         </article>
       </div>
+    </section>
+
+    <section id="sekhemas" class="wrap chapter" aria-label="Фарм Сехем" data-category="Испытания" data-terms="сихемы секемы сехема бария артефакты зарок sekhemas">
+      <div class="sek-entry">
+        <img src="assets/sekhemas/Djinn_Barya.webp" alt="">
+        <div><b>Бария Джинна · область 80 · 4 испытания</b><small>Одна на забег. Смотри уровень области, а не предмета.</small></div>
+        <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VEqqSxIBYpdmHhhw8WGCzsu9itcmHJh24UdF_YC4QYlHbABQP3R1TCliXkpQOG0zJyS1CKQRGxtLBK3Wik3szg5HomPxEwsSk2Mz0ktS82BKAS6xsJARyk3sQLEqAUBALeAEgayAAAA">Трейд · 1 <img src="assets/items/Exalted_Orb.webp" alt="сферу возвышения"> ↗</a>
+      </div>
+      <details>
+        <summary>Почему 80 и где искать 82?</summary>
+        <p>Все четыре этажа доступны <a href="https://mobalytics.gg/poe-2/guides/trial-of-the-sekhemas">с 75-го уровня области</a>. Для тренировки бери <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VEqqSxIBYpdmHhhw8WGCzsu9itcmHJh24UdF_YC4QYlHbABQP3R1TCliXkpQOG0zJyS1CKQRGxtLBK3Wik3szg5HomPxEwsSk2Mz0ktS82BKAS6xtxURyk3sQLIsKwFAQAneDhqsgAAAA">75–79 за ту же цену ↗</a>. На <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VEqqSxIBYpdmHhhw8WGCzsu9itcmHJh24UdF_YC4QYlHbABQP3R1TCliXkpQOG0zJyS1CKQRGxtLBK3Wik3szg5HomPxEwsSk2Mz0ktS82BKAS6xsJIRyk3sQLEqAUBAC2QXOOyAAAA">82-й уровень ↗</a> при проверке не было мгновенного выкупа.</p>
+      </details>
+      <article id="sek-altar">
+        <h2>Что купить для алтаря</h2>
+        <div class="sek-picker" role="group" aria-label="Открытые ячейки алтаря">
+          Открыто ячеек
+          <button type="button" aria-pressed="false">6</button><button type="button" aria-pressed="false">9</button><button type="button" aria-pressed="false">12</button><button type="button" aria-pressed="false">15</button><button type="button" aria-pressed="true">18</button>
+          <span>Каждый пройденный этаж открывает ещё 3</span>
+        </div>
+        <div class="sek-kit">
+          <div class="sek-grid" role="img"></div>
+          <div class="sek-buy" aria-live="polite">
+            <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VEqqSxIBYpdmH9h68X2CxsuNl3sUdIB6wJqiq6GySfmpQCF0zJzSlKLIBKZKSCjEvOSS0pz9UDq442MLMwtjA2NDC2BSssSc0pTQdbmZgLtNLSsrdXBpsfY0tzA0MjY2MwAU49pbW1sbSySrRDXxCPxkZhFiUWZJZUoHs1NTM9MVqoFAQBi2qb8CQEAAA"><img src="assets/sekhemas/Seal_Relic.webp" alt=""><span><b>Печать × <span id="seal-count"></span> ↗</b><small>≥19% сопротивления чести<br>≥15% к максимуму чести</small></span><strong id="seal-price"></strong></a>
+            <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE22PUQqDMBBE7zLfoaihVnOVIpKaWAIxikkKIoHepRfoBXoHe6OSSsGC-7XL7L6ZnWEdd96CzegHp3oDBisbP_KLlggEbhokGJbH-768lifI98KCneefxo0AQau0k-MqKBEx3DTOd4e4X6d5kZR5RosSBDeuvYyWnTJg6TEQCGWjowBrubYykD0ILU9JmlGaJ3uQUIVqE2ONV2_mTTvyUbnp7-uOX1WDEOsDyMSFFhYBAAA"><img src="assets/sekhemas/Urn_Relic.webp" alt=""><span><b>Урна × <span id="urn-count"></span> ↗</b><small>≥15% к количеству реликвий с монстров<br>≥15% к максимуму чести</small></span><strong id="urn-price"></strong></a>
+            <div>Разовая покупка <b id="sek-total"></b></div>
+          </div>
+          <div class="sek-stats" aria-live="polite"></div>
+        </div>
+        <p>Сначала ставь печати до 75% сопротивления чести. Урны увеличат добычу реликвий. <a href="https://poe2db.tw/ru/Relics">Синие реликвии</a> остаются после забега. Докупай только недостающие.</p>
+        <details><summary>Цены на 20.12.2026 · Conquerors of Wraeclast</summary>
+          <p>Мгновенный выкуп по первым лотам в хаосах. Печати — 4 + 6 + 6 + 6. Урны — 3 + 3 + 4 + 4 + 4. За урну с 18% добычи и 15% чести просили от 30 хаосов. Для старта хватит 15%.</p>
+          <a href="https://www.poe2wiki.net/wiki/Trial_of_the_Sekhemas#Relic_altar">Как открываются ячейки ↗</a>
+        </details>
+      </article>
+      <article id="sek-run">
+        <h2>Четыре этажа до Зарока</h2>
+        <div class="sek-floors">
+          <div><small>01 · Громокост</small><b>Священная вода</b>Копи на дары. Обходи лаву.</div>
+          <div><small>02 · Хади и Рафик</small><b>Торговец</b>Бери скорость бега. Держи обоих боссов в поле зрения.</div>
+          <div><small>03 · Ашар</small><b>Честь и ключи</b>При низкой чести иди к фонтану. Иначе бери ключи.</div>
+          <div><small>04 · Зарок</small><b>Песочные часы</b>Собери все часы до полного оборота стрелки.</div>
+        </div>
+        <p>На развилке смотри на две комнаты вперёд. Не бери замедление, потерю чести и отключение реликвий даже ради золотого ключа.</p>
+        <div class="sek-combo"><a href="#uber-play">На боссе</a>
+          <span><img src="assets/uber/play/lightning-rod.webp" alt="Громоотвод" title="Громоотвод">I · Q ×6+</span> → <span><img src="assets/uber/play/frost-bomb.webp" alt="Морозная бомба" title="Морозная бомба">II · F</span> → <span><img src="assets/uber/play/voltaic-mark.webp" alt="Громовая метка" title="Громовая метка">E</span> → <span><img src="assets/uber/play/electrocuting-arrow.webp" alt="Стрела-проводник" title="Стрела-проводник">R</span> → <span><img src="assets/uber/play/blazing-vortex.webp" alt="Пылающий вихрь" title="Пылающий вихрь">W</span> → <span><img src="assets/uber/play/lightning-arrow.webp" alt="Стрела молнии" title="Стрела молнии">I · ПКМ</span>
+        </div>
+        <h2>Что забирать</h2>
+        <div class="sek-reward"><div><img src="assets/sekhemas/Gold_Key.webp" alt=""><img src="assets/sekhemas/Silver_Key.webp" alt=""><img src="assets/sekhemas/Bronze_Key.webp" alt=""></div><span><b>Ключи → сундуки того же цвета</b><small>Arcanist’s → валюта · Time-lost → затерянные во времени самоцветы · Royal → обычные и редкие самоцветы.</small></span></div>
+        <div class="sek-reward"><div><img src="assets/sekhemas/The_Last_Flame.webp" alt=""><img src="assets/sekhemas/The_Desperate_Alliance.webp" alt=""></div><span><b>Отложи для оценки и продажи</b><small><a href="https://poe2db.tw/ru/The_Last_Flame">Последнее пламя</a> оставляет 1 честь. <a href="https://poe2db.tw/ru/The_Desperate_Alliance">Отчаянный союз</a> усиливает Зарока. Для обычного фарма в алтарь их не ставь.</small></span></div>
+        <p>После 5 забегов сложи стоимость продаж и вычти 5 барий. Для окупаемости первой серии вычти ещё и покупку реликвий.</p>
+      </article>
     </section>
 
     <section id="atlas" class="wrap chapter" aria-label="Атлас">
@@ -658,7 +717,7 @@
           <li><a href="#node-44">24 · Знание пустыни.</a> +10% эффективности. От шага 7 → <a href="#node-45">25 · Адепт пустынь</a>. Острова · Пустыня на <a href="#atlas-expedition-18">шаге 12 Экспедиции</a>.</li>
           <li><a href="#node-19">29 · Избранный путь.</a> +300% к шансу алтарей. Для <a href="#city-abyss">городской Бездны</a> выбери изгнанников.</li>
           <li><a href="#node-34">30 · Былинное столкновение.</a> Алтари до боя → 25% шанса передать усиление боссу ради награды.</li>
-          <li><a href="#node-28">31 · История Предтеч.</a> <a href="#city-abyss">4 плитки в городе</a> → Промышленные улучшения. Обычно → Вершина могущества для полной силы плиток. 5 могучих боссов города усилят босса цитадели.</li>
+          <li><a href="#node-28">31 · История Предтеч.</a> <a href="#city-abyss">4 плитки только в городском биоме</a> → Промышленные улучшения. Обычно → Вершина могущества для полной силы плиток. 5 могучих боссов города усилят босса цитадели.</li>
         </ul>
         <p class="links"><a href="#t15">План фарма</a><a href="https://poe2db.tw/ru/Atlas_passive_skill">Свойства узлов</a><a href="https://www.youtube.com/watch?v=dhq32DLp5wM&amp;t=321s">Выбор Fubgun</a></p>
       </details>

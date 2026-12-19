@@ -1,0 +1,48 @@
+.sek-link, .sek-entry, .sek-entry a, .sek-picker, .sek-buy a, .sek-buy strong, .sek-buy > div,
+.sek-reward, .sek-combo, .sek-stats {display:flex; align-items:center; gap:14px}
+.sek-link img, .sek-combo img {width:36px; height:36px; object-fit:contain}
+#city-abyss .biome-check a:first-child small {color:#e5ad81}
+#city-abyss .biome-check a:last-child small {color:#86ddc7}
+#sekhemas {max-width:1050px; padding-bottom:80px}
+#sekhemas h2 {margin:32px 0 16px}
+#sekhemas small {display:block; font-size:15px; line-height:1.45; font-weight:400; color:#c1c7c8}
+#sekhemas details {margin-top:12px}
+#sekhemas p {margin:14px 0; color:#c2c9ca}
+.sek-entry, .sek-kit, .sek-floors > div, .sek-combo {border:1px solid #554933; background:#191c1e; border-radius:10px; padding:18px}
+.sek-entry > img {width:56px}
+.sek-entry a, .sek-buy a {text-decoration:none; border:1px solid #735d38; border-radius:7px; padding:10px 15px}
+.sek-entry a, .sek-buy strong {margin-left:auto; gap:6px; color:#ffd389; white-space:nowrap}
+.sek-entry a img, .sek-buy strong img {width:26px}
+.sek-picker {flex-wrap:wrap; gap:8px; margin-bottom:14px}
+.sek-picker span {font-size:14px; color:#adbaba; margin-left:8px}
+.sek-picker button {border:1px solid #655736; color:#f3d39b; border-radius:5px; min-width:44px; padding:6px; background:#1b1a18; cursor:pointer; font:inherit}
+.sek-picker button[aria-pressed=true], .sek-picker button:hover {background:#e7c185; color:#161718}
+.sek-kit {display:grid; grid-template-columns: minmax(240px, 32%) 1fr; align-items:center; gap:16px 28px}
+.sek-grid {display:grid; grid-template:repeat(4,1fr)/repeat(5,1fr); aspect-ratio:5/4; gap:4px}
+.sek-grid div {min-height:0; min-width:0; display:grid; place-items:center; border:1px solid; border-radius:5px; position:relative}
+.sek-grid img {position:absolute; width:94%; height:94%; object-fit:contain}
+.sek-grid .seal, .sek-buy a:first-child {color:#f4ca82; background:#32291d; border-color:#977643}
+.sek-grid .urn, .sek-buy a:nth-child(2) {color:#92dfce; background:#132e2c; border-color:#39746a}
+.sek-grid .locked {color:#505354; background:#101213}
+.sek-grid .free {color:#b5b2a8}
+.sek-buy a > img {width:52px; height:60px; object-fit:contain}
+.sek-entry a:hover, .sek-buy a:hover {filter:brightness(1.25); border-color:#ffd389}
+.sek-buy a {margin-bottom:10px}
+.sek-buy > div, .sek-stats {justify-content:space-between}
+.sek-stats {grid-column:1/-1; border-top:1px solid #484337; padding-top:12px; justify-content:space-around; font-size:15px; text-align:center}
+.sek-stats b {display:block; color:#9cdccb; font-size:23px}
+.sek-floors {display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
+.sek-floors > div {font-size:16px; line-height:1.5; padding:14px}
+.sek-floors b {display:block; color:#efcb8a; margin:8px 0}
+.sek-combo {justify-content:space-evenly; font-size:15px; color:#f0c580}
+.sek-combo img {display:block; margin:0 auto 6px}
+.sek-reward {border-top:1px solid #484337; padding:14px 0}
+.sek-reward div {flex:none; width:135px; text-align:center}
+.sek-reward img {width:44px; height:56px; object-fit:contain}
+@media (max-width:960px) {
+  .sek-floors {grid-template-columns:repeat(2,1fr)}
+  .sek-kit {gap:12px}
+  .sek-buy a {gap:8px; padding:8px}
+  .sek-buy a > img {width:38px}
+  .sek-combo {gap:5px}
+}
