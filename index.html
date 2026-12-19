@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="style.css?v=4">
   <link rel="stylesheet" href="guide.css?v=11">
   <link rel="stylesheet" href="mechanics.css?v=8">
-  <link rel="stylesheet" href="farm.css?v=19">
+  <link rel="stylesheet" href="farm.css?v=20">
   <link rel="stylesheet" href="handbook.css?v=10">
   <link rel="stylesheet" href="masters.css?v=4">
   <script src="app.js?v=6" defer></script>
@@ -20,7 +20,7 @@
   <script src="atlas.js?v=13" defer></script>
   <script src="routes.js?v=9" defer></script>
   <script src="mechanics.js?v=13" defer></script>
-  <script src="farm.js?v=12" defer></script>
+  <script src="farm.js?v=13" defer></script>
   <script src="handbook.js?v=24" defer></script>
   <script src="masters.js?v=4" defer></script>
   <script src="uber.js?v=7" defer></script>
@@ -331,6 +331,25 @@
           </a>
         </article>
       </div>
+
+      <article id="stash-t15" data-title="Поиск Т15 в тайнике" data-terms="regex регулярки строки поиска осквернённые путевые камни города обычные карты">
+        <div class="stash-actions">
+          <strong><img class="game-icon" src="assets/abyss/t15.webp" alt="">Поиск Т15 в тайнике</strong>
+          <button type="button" data-stash="stash-city" aria-live="polite">Города · 30%+ <span>Копировать</span></button>
+          <button type="button" data-stash="stash-normal" aria-live="polite">Обычные · 15%+ <span>Копировать</span></button>
+          <span role="status"></span>
+        </div>
+        <details>
+          <summary>Показать строки · 8 явных свойств проверь отдельно</summary>
+          <p>Во вкладке Т15 вставь строку в поиск. Сначала отложи города, затем проверь остальные карты. Эффективность ≥25%, размер групп ≥20%.</p>
+          <label>Города · редкость монстров ≥30%
+            <input id="stash-city" readonly value='"групп.*([2-9]\d|\d{3})%" "дкость м.*([3-9]\d|\d{3})%" "вность.*(2[5-9]|[3-9]\d|\d{3})%"'>
+          </label>
+          <label>Обычные карты · редкость монстров ≥15%
+            <input id="stash-normal" readonly value='"групп.*([2-9]\d|\d{3})%" "дкость м.*(1[5-9]|[2-9]\d|\d{3})%" "вность.*(2[5-9]|[3-9]\d|\d{3})%"'>
+          </label>
+        </details>
+      </article>
 
       <div data-farm="t15">
         <article class="journal-search" id="map-tablets" data-title="Обычные карты Т15 · Бездна" data-terms="провалы Уламан очерняющая валюта">

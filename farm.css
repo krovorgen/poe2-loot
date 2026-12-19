@@ -201,3 +201,17 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 #city-abyss details p{font-size:14px}
 #city-shop{scroll-margin-top:24px}
 .city-cost{text-align:center}
+
+/* Поиск путевых камней в тайнике */
+#stash-t15{margin:-10px 0 22px;font-size:14px;scroll-margin-top:18px}
+.stash-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
+.stash-actions strong{font-size:16px}
+.stash-actions button{padding:9px 12px;border:1px solid #49877d;border-radius:6px;color:var(--ivory);background:#192e2c;font-size:14px}
+.stash-actions button:hover{background:#30504d}
+.stash-actions span{color:var(--teal)}
+.stash-actions button span{display:inline-block;min-width:82px;margin-left:8px;font-size:13px}
+#stash-t15 details{padding:10px 0 14px}
+#stash-t15 summary{font-size:14px;color:var(--dim)}
+#stash-t15 summary:hover{color:var(--gold)}
+#stash-t15 label{display:block;color:var(--teal);margin-top:12px}
+#stash-t15 input{display:block;width:100%;font:14px/1.5 monospace;color:var(--ivory);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px;margin-top:5px}
