@@ -16,7 +16,7 @@
     Wind_Dancer: 'Танцующий с ветром',
     Rapid_Attacks_II: 'Быстрые атаки II',
     Innervate: 'Возбуждение',
-    Fork: 'Разветвление',
+    Dominus_Grasp: 'Хватка Владыки',
     Elemental_Armament_II: 'Стихийное оружие II',
     Heavy_Projectiles_II: 'Тяжёлые снаряды II',
     Concentrated_Area: 'Средоточие',
@@ -36,12 +36,13 @@
     Multishot_II: 'Залповый огонь II',
     Cooldown_Recovery_II: 'Ускорение перезарядки II'
   }
-  // Цены poe.ninja в div на 18.12.2026 в 19:23 по Алматы. Расходы на гнёзда зависят от вещи.
-  const support = 0.01739
+  // Цены poe.ninja в div на 19.12.2026 в 19:02 по Алматы. Расходы на гнёзда зависят от вещи.
+  const support = 0.01823
   const prices = {
-    Hyrris_Draw: 1.17,
-    Frost_Bomb: 0.05873,
-    Ghost_Dance: 0.1255 + 4 * 0.01339
+    Dominus_Grasp: 0.2143,
+    Hyrris_Draw: 2.53,
+    Frost_Bomb: 0.08321,
+    Ghost_Dance: 0.1312 + 4 * 0.01337
   }
   const mirage = {
     action: 'Быстрые атаки II → Тяжёлые снаряды II',
@@ -51,10 +52,9 @@
   const setup = [
     {
       skill: 'Lightning_Arrow', slot: 'I · Основной лук',
-      action: 'Заряженные выстрелы II → Тяжёлые снаряды II',
-      note: 'Оставь «Разветвление» в этой связке.',
-      buy: ['Heavy_Projectiles_II'],
-      sockets: ['Rapid_Attacks_II', 'Innervate', 'Fork', 'Elemental_Armament_II', 'Heavy_Projectiles_II']
+      action: 'Заряженные выстрелы II → Тяжёлые снаряды II<br>Разветвление → Хватка Владыки',
+      buy: ['Heavy_Projectiles_II', 'Dominus_Grasp'],
+      sockets: ['Rapid_Attacks_II', 'Innervate', 'Dominus_Grasp', 'Elemental_Armament_II', 'Heavy_Projectiles_II']
     },
     {skill: 'Projected_Mirage', slot: '60 духа', ...mirage},
     {skill: 'Mirage_Deadeye', slot: 'Восхождение', ...mirage},
