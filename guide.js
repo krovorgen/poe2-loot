@@ -67,6 +67,16 @@
       if (link.hash === '#' + page) link.setAttribute('aria-current', 'page')
       else link.removeAttribute('aria-current')
     }
+    if (page === 'uber-endgame') {
+      const playing = id === 'uber-play'
+      for (const topic of section.querySelectorAll(':scope > .topic')) {
+        topic.hidden = playing !== (topic.id === 'uber-play')
+      }
+      for (const tab of section.querySelectorAll('.uber-tabs a')) {
+        if ((tab.hash === '#uber-play') === playing) tab.setAttribute('aria-current', 'page')
+        else tab.removeAttribute('aria-current')
+      }
+    }
     const farmTab = page === 't15' && farm.show(target)
     const [heading, description, ...links] = pages[farmTab || page]
     document.title = heading + ' · База знаний PoE 2'
@@ -82,7 +92,9 @@
     const sideTree = page === 'atlas' && mechanics.show(id)
     if (page === 'atlas' && !sideTree) atlas.showNode(node && Number(id.slice(5)))
     if (target?.closest('details')) target.closest('details').open = true
-    if (id === farmTab) {
+    if (id === 'uber-play') {
+      $('.uber-tabs').scrollIntoView({block:'start'})
+    } else if (id === farmTab) {
       window.scrollTo(0,0)
     } else if (inMasters) {
       masters.show(target)

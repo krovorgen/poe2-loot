@@ -36,13 +36,13 @@
     Multishot_II: 'Залповый огонь II',
     Cooldown_Recovery_II: 'Ускорение перезарядки II'
   }
-  // Цены poe.ninja в div на 19.12.2026 в 19:02 по Алматы. Расходы на гнёзда зависят от вещи.
-  const support = 0.01823
+  // Цены poe.ninja в div на 19.12.2026 в 21:36 по Алматы. Расходы на гнёзда зависят от вещи.
+  const support = 0.01774
   const prices = {
-    Dominus_Grasp: 0.2143,
-    Hyrris_Draw: 2.53,
-    Frost_Bomb: 0.08321,
-    Ghost_Dance: 0.1312 + 4 * 0.01337
+    Dominus_Grasp: 0.1898,
+    Hyrris_Draw: 2.60,
+    Frost_Bomb: 0.08051,
+    Ghost_Dance: 0.1288 + 4 * 0.01296
   }
   const mirage = {
     action: 'Быстрые атаки II → Тяжёлые снаряды II',
@@ -120,6 +120,50 @@
     </details>`
   }).join('')
   $('#uber-gem-total').textContent = '≈ ' + price(total)
+
+  const controls = {
+    Lightning_Arrow: 'ПКМ', Lightning_Rod: 'Q', Voltaic_Mark: 'E', Electrocuting_Arrow: 'R',
+    Tornado_Shot: 'W', Blazing_Vortex: 'W', Barrage: 'F', Frost_Bomb: 'F'
+  }
+  const playNames = {...gems, Tornado_Shot: 'Вихрь стрел', Barrage: 'Очередь'}
+  function move(skill, hint, set = '') {
+    const key = controls[skill]
+    const file = skill.toLowerCase().replaceAll('_', '-')
+    return `<li>
+      <img src="assets/uber/play/${file}.webp" alt="">
+      <div><b>${playNames[skill]}</b>${set ? ` <small>· ${set}</small>` : ''}<span>${hint}</span></div>
+      ${key ? `<kbd>${key}</kbd>` : ''}
+    </li>`
+  }
+  $('.play-clear').innerHTML = `<ul>
+    ${move('Lightning_Arrow', 'Пачки · Стреляй на ходу в толпу.')}
+    ${move('Lightning_Rod', 'Редкий враг · Поставь 2–3 стержня под него и зажми ПКМ.')}
+  </ul>`
+  $('.play-boss').innerHTML = `
+    <section><h3>Босс до перехода</h3><ol>
+      ${move('Lightning_Rod', 'Заранее поставь 6–8 стержней под босса.')}
+      ${move('Electrocuting_Arrow', 'Попади в босса для накопления электризации.')}
+      ${move('Voltaic_Mark', 'Сразу отметь босса.')}
+      ${move('Tornado_Shot', 'Создай вихрь у стержней.')}
+      ${move('Lightning_Arrow', 'Стреляй в центр вихря, чтобы он копировал стрелы.')}
+      ${move('Barrage', 'Нажми, когда электризация обездвижит босса.')}
+      ${move('Lightning_Arrow', 'Сразу выстрели в вихрь. Очередь повторит атаку.')}
+    </ol></section>
+    <section><h3>Босс после перехода</h3><ol>
+      ${move('Lightning_Rod', 'Поставь минимум 6 стержней под босса.', 'I')}
+      ${move('Frost_Bomb', 'Брось под босса для снижения сопротивлений.', 'II')}
+      ${move('Voltaic_Mark', 'На верховном боссе наложи метку.', 'II')}
+      ${move('Electrocuting_Arrow', 'Попади в отмеченную цель.', 'II')}
+      ${move('Blazing_Vortex', 'Поставь вихрь от «Пламени надежды» у стержней.', 'II')}
+      ${move('Lightning_Arrow', 'Стреляй в вихрь из основного лука.', 'I')}
+    </ol><p class="fine">I и II — комплекты оружия. На обычном боссе можно пропустить E и R, если урона хватает.</p></section>`
+  $('.play-auto').innerHTML = `<ul>
+    ${move('Projected_Mirage', 'Пробел · Кувырок вызывает лучника со Стрелой молнии.')}
+    ${move('Mirage_Deadeye', 'Призрак появляется при выстреле.')}
+    ${move('Herald_of_Thunder', 'Включи для зачистки пачек.')}
+    ${move('Wind_Dancer', 'Оставь включённым для защиты.')}
+    ${move('Ghost_Dance', 'После перехода включи для восстановления щита.')}
+  </ul>`
 
   // Gold Respec, уровни 80–100, https://poe2db.tw/ru/Gold
   const fees = [2904,3089,3281,3480,3686,3899,4120,4349,4585,4829,

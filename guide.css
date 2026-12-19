@@ -158,3 +158,24 @@ body[data-page=uber-endgame] .hero:before{
 @media(max-width:374px){
   .hero-links{font-size:12px;column-gap:9px}
 }
+
+/* Управление Снайпером */
+.uber-tabs{border-bottom:1px solid #3a3a36;scroll-margin-top:12px}
+#uber-endgame>.uber-tabs+.topic{margin-top:24px}
+#uber-play h3{font-size:22px;margin:24px 0 12px}
+#uber-play :is(ol,ul){margin:0;padding:0;list-style:none;counter-reset:move}
+#uber-play :is(.play-boss,ul){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}
+#uber-play li{display:flex;gap:14px;align-items:center;margin:0;padding:12px 0;border-bottom:1px solid #353d40;font-size:15px;line-height:1.4}
+#uber-play ol li{counter-increment:move;min-height:92px}
+#uber-play ol li:before{content:counter(move);color:var(--gold);font:20px Lora,serif}
+#uber-play img{width:48px;height:48px;border:1px solid #836a46;border-radius:6px}
+#uber-play b{color:var(--ivory);font-size:16px}
+#uber-play small{color:var(--teal);font-weight:600}
+#uber-play span{display:block;margin-top:3px}
+#uber-play kbd{margin-left:auto;min-width:46px;padding:5px;text-align:center;background:#202e30;color:var(--teal);border:1px solid #426061;border-bottom-width:3px;border-radius:6px;font:600 15px Golos,sans-serif}
+#uber-play .play-clear{margin-top:18px;padding:4px 18px;background:var(--panel);border-radius:10px}
+#uber-play .play-clear li{border:0}
+@media(max-width:880px){
+  #uber-play :is(.play-boss,ul){grid-template-columns:1fr}
+  #uber-play ol li{min-height:0}
+}
