@@ -175,8 +175,6 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 
 /* Усиленная Бездна в городах */
 #city-abyss h3{margin:24px 0 10px;color:var(--gold)}
-#city-abyss ol{padding-left:22px;line-height:1.55}
-#city-abyss li+li{margin-top:10px}
 .city-search,.city-cost{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin:16px 0;background:#162626;border:1px solid #354747;border-radius:10px;padding:16px}
 .city-search button{background:#233b39;color:var(--ivory);border:1px solid #49877d;border-radius:6px;font-size:18px;padding:8px 12px}
 .city-search button:hover{background:#30504d}
@@ -188,3 +186,18 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 #city-abyss :is(td,th):nth-child(n+2){text-align:right;white-space:nowrap}
 #city-abyss th,.city-sources{font-size:14px}
 #city-abyss td small{display:block;margin-top:4px;line-height:1.5}
+#city-abyss img{width:48px;height:48px;object-fit:contain;flex:none}
+#city-abyss td a,.city-switch a{display:flex;align-items:center;gap:14px;text-decoration:none}
+#city-abyss td a:hover,.city-switch a:hover{color:var(--ivory);background:#202927}
+#city-abyss td{padding-block:6px}
+#city-abyss td:nth-child(2){color:var(--teal);font-weight:600}
+#city-abyss :is(td,.city-switch,.city-run) small{display:block;color:var(--dim);font-size:14px;font-weight:400;margin-top:3px}
+.city-switch,.city-run{display:grid;gap:12px;margin:16px 0;align-items:center}
+.city-switch{grid-template-columns:1fr 1fr}
+.city-switch a{border:1px solid var(--line);border-radius:8px;padding:12px;align-self:stretch}
+.city-run{grid-template-columns:repeat(3,auto 1fr);color:var(--ivory);margin-top:24px}
+#city-abyss details{padding:10px 0;border-block:1px solid var(--line)}
+#city-abyss summary{cursor:pointer;color:var(--gold);font-size:15px}
+#city-abyss details p{font-size:14px}
+#city-shop{scroll-margin-top:24px}
+.city-cost{text-align:center}

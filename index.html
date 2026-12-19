@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="style.css?v=4">
   <link rel="stylesheet" href="guide.css?v=10">
   <link rel="stylesheet" href="mechanics.css?v=8">
-  <link rel="stylesheet" href="farm.css?v=18">
+  <link rel="stylesheet" href="farm.css?v=19">
   <link rel="stylesheet" href="handbook.css?v=10">
   <link rel="stylesheet" href="masters.css?v=4">
   <script src="app.js?v=6" defer></script>
@@ -411,45 +411,58 @@
             <h2>Усиленная Бездна в городах</h2>
             <a href="#tablets">Обычные карты · 3 плитки ↓</a>
           </div>
-          <p>Для города бери <a href="#city-shop">Т15 с редкостью монстров от 30%</a>. Верхняя кнопка с порогом 15% — для обычных карт. Здесь четвёртая плитка добавляет ещё одного изгнанника и усиливает бонус Хильды. Цель серии — «Сердце колодца» с изгнанников и предзнаменования из глубин Бездны.</p>
           <div class="city-search">
+            <img src="assets/compass.webp" alt="">
             <strong>Поиск в Атласе</strong>
             <button type="button" data-city="город">город <small>RU · копировать</small></button>
             <button type="button" data-city="city">city <small>EN · копировать</small></button>
             <span role="status"></span>
           </div>
-          <p>Вставь слово без кавычек в строку поиска вверху Атласа. Наведи курсор на подсвеченную непройденную карту и проверь биом. В первую очередь бери <strong>город ваал</strong> у Каменной цитадели, затем город фаридун у Медной и город эзомитов у Железной. Если подсветки нет, ищи «цитадель» и открывай башнями соседние области. Близости к цитадели недостаточно.</p>
-          <h3>Что поменять в Атласе</h3>
-          <ol>
-            <li><a href="#node-28">31 · История Предтеч</a> — обязательно смени «Вершину могущества» на <strong>«Промышленные улучшения»</strong>. В городе откроется четвёртое место за 25% ослабления эффекта добавленных свойств плиток.</li>
-            <li><a href="#node-19">29 · Избранный путь</a> — на серию смени «Алтари» на <strong>«Бродячие изгнанники»</strong>. Шанс их появления вырастет на 300%. Сохрани шаги 26–27 и 51–55, особенно <a href="#node-54">54 · Знаменитые местные</a> для пар изгнанников в городе.</li>
-            <li>Оставь <a href="#hilda">Хильду</a>. «Древние письмена» дают +32% к эффекту добавленных свойств за четыре разных типа плиток. Это отдельный бонус к свойствам, а не к количеству добычи.</li>
-            <li>Дерево Бездны сбрасывать не нужно. Проверь <a href="#atlas-abyss-10">10 · Предзнаменования</a>, <a href="#atlas-abyss-12">12 · Баланс сил → Уламан</a> для Бездн без расселин, <a href="#atlas-abyss-25">13 · Гнев Бездны</a> и <a href="#atlas-abyss-16">19 · Повелитель Ямы</a>. Для «Сердца колодца» оставь <a href="#atlas-abyss-29">29 · Тень несмертия</a> и <a href="#atlas-abyss-31">31 · Благословение источника</a>.</li>
-          </ol>
-          <h3 id="city-shop">Покупка на 10 городских карт</h3>
-          <p>На пробу купи по одной штуке из каждой строки. <strong>Уникальная плитка расходуется за один запуск.</strong> На каждой редкой плитке фильтр требует <strong>+1 бродячего изгнанника, 10 зарядов и ещё два полезных свойства</strong>. На камне проверяй редкость монстров, не предметов. Для города используй поиск из таблицы.</p>
+          <p>Проверь биом при наведении. Приоритет — <strong>Ваал → Фаридун → Эзомиты</strong>.</p>
+          <div class="city-switch">
+            <a href="#node-28"><img src="assets/TabletGeneric.webp" alt=""><span>31 · Промышленные улучшения<small>Вместо Вершины могущества · 4-я плитка</small></span></a>
+            <a href="#node-19"><img src="assets/boss.webp" alt=""><span>29 · Бродячие изгнанники<small>Вместо Алтарей · +300% к шансу</small></span></a>
+          </div>
+          <details>
+            <summary>Где искать города и какие узлы оставить</summary>
+            <p>Ищи «цитадель» и открывай башни рядом. Каменная → Ваал, Медная → Фаридун, Железная → Эзомиты.</p>
+            <p>Оставь шаги 26–27 и 51–55, включая <a href="#node-54">54 · Знаменитые местные</a>. Четвёртая плитка ослабляет добавленные свойства на 25%. <a href="#hilda">Хильда</a> даёт +32% за четыре разных типа.</p>
+            <p>Бездна · <a href="#atlas-abyss-10">10 · Предзнаменования</a> → <a href="#atlas-abyss-12">12 · Уламан</a> → <a href="#atlas-abyss-25">13 · Гнев Бездны</a> → <a href="#atlas-abyss-16">19 · Повелитель Ямы</a> → <a href="#atlas-abyss-29">29 · Тень несмертия</a> → <a href="#atlas-abyss-31">31 · Благословение источника</a>.</p>
+          </details>
+          <h3 id="city-shop">Закупка на 10 городов</h3>
+          <p>Для города бери <strong>Т15 с 30% редкости монстров</strong>. На каждой редкой плитке — <strong>+1 изгнанник · 10 зарядов · 2 бонуса</strong>.</p>
           <table>
-            <thead><tr><th>Мгновенный выкуп · Conquerors of Wraeclast</th><th>Хаосов за шт.</th><th>На 10 карт</th></tr></thead>
+            <thead><tr><th>Мгновенный выкуп ↗</th><th>Хаосов за шт.</th><th>Купить</th></tr></thead>
             <tbody>
-              <tr><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VPW2rDMBC8itFXCyGkKYGSq5QgNrYcRCxL6FGSGEFpf3uHfvQCodCPliZnWN-oqzpNHEr0s9oZZnamYc6DD45NG6aNl7pmU-ZEHizMK8HigPm1EYTha_vcPuEHvuMePzP8wi1-07prX7IrfGsfh9nN5JoNfv3I7r75U0JdEFzKygvbEbIg2DgRCj3sBq-DmgvLdcmhLOWKK104Uj1AFUTKpiQFu4txFmc9r-4G7-29rwUr_fqsGEHUKVIrBeaCLDEKFjKnDLU7oun-eHJQJp__9O3oQBvIl05uTsHHo5jeD7nYq31tAQAA" target="_blank" rel="noopener">Путевой камень Т15 ↗</a><small>8 свойств · эффективность монстров ≥25% · редкость монстров ≥30% · размер групп ≥20%</small></td><td>6–7</td><td>10 шт.</td></tr>
-              <tr><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQXUoDMRC-SpnnpVgs1e1VpIS0m8rAbnbNj7QsAeurD-IBxCuIuFiU2itMbuTE7cOKeZhM5ptvvm_SgnXSeQvzFurGYa1hDlatvJHLUkHIfnGGr1pw20YxKnUBGayxdMr0ABZcbqzyRT3uL6F9tVRG1GvhrbLCqEqiRn3NzFtZepX0KmSxSQjZaYLaNCWu0I2TpDif5meTy4t8mv_nzEJYhMXARG9ODN6D1EiDbvtnQ6_xhgcGPhloWaW96Jk6OsY7ju_0RnuOHR3oEB-oG9GRvuOOvhIYd_E-NcRHdnb6FHphbM_1T3od0RO3fTCfuRB-AB_btHJjAQAA" target="_blank" rel="noopener">Непредвиденные последствия ↗</a><small>Плитка Бездны · от 16 дополнительных Бездн · 1 заряд</small></td><td>21–23</td><td>10 шт.</td></tr>
-              <tr><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VSS2rDMBC9StHaBMn6WMpVijGOrRSBf1hSaTBatIteoycodNGCSRe9gnKjKnUKDrG1kWbevPc0wwxAm9xYDbYDaDuj2gZsgZaF7fNdJYGL_vAA3w_AHDoZ0LwpQQT2qjKynwBVhnSnpS3bzXRlja13ss_afWa11Fkv61w1qnkIzMe8svLsV6tghqBz0UVCPnWVKpTZnD0zTClEjMdc3JLWODFkgQVjtMDBzqVn2qWNorWNWVBeaO3aAzECBaOYErDyiyQRghFK2FoBFgwLQihDaxWIMJ7ghLNkVSMmEHFMMV-toBzFAsFgkrp01tc0g2wWz5593itzuNqHkAqrEE70Pzz_5r_9eHrxR_9x59_98fTsf_yX_wzJVz_6EbhfPL3UeFoCAAA" target="_blank" rel="noopener">Плитка Экспедиции ↗</a><small>Эффективность монстров ≥13%. Из бонусов Экспедиции выбирай дублирование рунических монстров или больше меток.</small></td><td>2–3</td><td>1 шт.</td></tr>
-              <tr><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_61SS2rDMBS8StHaBH1sWcpVijGOrRSBf9hSaTCC0ot01b2Xpe0hlBv1uUnBwfaiUG0kvXmjmTdoQL3JjO3RfkBNa3RToz3qVW677FAq5IIfHOD7AZlTqwDN6gIF6KhLo7oLoAsot72yRbO7bGltq4Pq0uaY2l71aaeqTNe6fgDmY1ZaNelVGsQIdi64PqGe2lLn2uwmzZRFESZcUCGXJOeSiXV1lDe2NitNKy5vJSgmMShElCzYfMtWSELKIyYYXSrSzVliyQjMI_5CopgDBVMiV1P7lwQ4o1zCLARtmBAS4xDLkG81kJCLmMWCx1sdjIaYCAaZbXZEglBJMLhIXDIzfRkwnd1nxy7rtDnd_FwowaeFFfwm41_9p38_v_gPP975t_OzH_2XH5H7BvfKYD76AgAA" target="_blank" rel="noopener">Плитка Храма ↗</a><small>Один бонус на всю карту из четырёх — размер групп ≥6%, редкость монстров ≥12%, количество редких монстров ≥12% или эффективность ≥10%. У маяков выбирай больше монстров или крупнее группы.</small></td><td>8–9</td><td>1 шт.</td></tr>
-              <tr><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VSQW7DIBD8SsXZigzYhuQrVWQRm1RINrYMVI0sLv1I-wTfWrVV30B_1HWdSo4SuAA7Ozs7qx2RscI6g3Yj6nqrOo12yMjKDeLQSOSTPxzg-xHZUy8BFbpGCTqqxsphAVQN4d5IV3eb5Sq1aw9yKLtj6Yw05SBbobTSD8B8FI2Ts16rQAyn3ifnEvKpb1Sl7GbWLGmep7jghG-vSTFOhjNS5JRTcs3h3u9n2tlG1Tltb1S-Ye1SgzAGTeUkYyjSBSY4ZUXKMY9lgKmcMp6xbbRGVnAGKUVUhZIsxZyC22hGzjHZ4hQjcL5fGVuGUK7-q-cgBmVPFwsBIdgFOMn_9MJL-AzvP8_hI0x34TVM4Q0C3-ErTMj_AhNtcV9VAgAA" target="_blank" rel="noopener">Плитка Разлома ↗</a><small>Редкость монстров ≥18%. В Разломах предпочитай больше крови улья, крупнее группы или выше эффективность редких монстров.</small></td><td>10–14</td><td>1 шт.</td></tr>
+              <tr><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VPW2rDMBC8itFXCyGkKYGSq5QgNrYcRCxL6FGSGEFpf3uHfvQCodCPliZnWN-oqzpNHEr0s9oZZnamYc6DD45NG6aNl7pmU-ZEHizMK8HigPm1EYTha_vcPuEHvuMePzP8wi1-07prX7IrfGsfh9nN5JoNfv3I7r75U0JdEFzKygvbEbIg2DgRCj3sBq-DmgvLdcmhLOWKK104Uj1AFUTKpiQFu4txFmc9r-4G7-29rwUr_fqsGEHUKVIrBeaCLDEKFjKnDLU7oun-eHJQJp__9O3oQBvIl05uTsHHo5jeD7nYq31tAQAA" target="_blank" rel="noopener"><img src="assets/abyss/t15.webp" alt=""><span>Путевой камень Т15 ↗<small>8 свойств · редкость монстров ≥30%</small></span></a></td><td>6–7</td><td>×10</td></tr>
+              <tr><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQXUoDMRC-SpnnpVgs1e1VpIS0m8rAbnbNj7QsAeurD-IBxCuIuFiU2itMbuTE7cOKeZhM5ptvvm_SgnXSeQvzFurGYa1hDlatvJHLUkHIfnGGr1pw20YxKnUBGayxdMr0ABZcbqzyRT3uL6F9tVRG1GvhrbLCqEqiRn3NzFtZepX0KmSxSQjZaYLaNCWu0I2TpDif5meTy4t8mv_nzEJYhMXARG9ODN6D1EiDbvtnQ6_xhgcGPhloWaW96Jk6OsY7ju_0RnuOHR3oEB-oG9GRvuOOvhIYd_E-NcRHdnb6FHphbM_1T3od0RO3fTCfuRB-AB_btHJjAQAA" target="_blank" rel="noopener"><img src="assets/abyss/AbyssUnique1.webp" alt=""><span>Непредвиденные последствия ↗<small>+16 Бездн и больше · 1 заряд</small></span></a></td><td>21–23</td><td>×10</td></tr>
+              <tr><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VSS2rDMBC9StHaBMn6WMpVijGOrRSBf1hSaTBatIteoycodNGCSRe9gnKjKnUKDrG1kWbevPc0wwxAm9xYDbYDaDuj2gZsgZaF7fNdJYGL_vAA3w_AHDoZ0LwpQQT2qjKynwBVhnSnpS3bzXRlja13ss_afWa11Fkv61w1qnkIzMe8svLsV6tghqBz0UVCPnWVKpTZnD0zTClEjMdc3JLWODFkgQVjtMDBzqVn2qWNorWNWVBeaO3aAzECBaOYErDyiyQRghFK2FoBFgwLQihDaxWIMJ7ghLNkVSMmEHFMMV-toBzFAsFgkrp01tc0g2wWz5593itzuNqHkAqrEE70Pzz_5r_9eHrxR_9x59_98fTsf_yX_wzJVz_6EbhfPL3UeFoCAAA" target="_blank" rel="noopener"><img src="assets/TabletExpedition.webp" alt=""><span>Экспедиция ↗<small>Эффективность монстров ≥13%</small></span></a></td><td>2–3</td><td>×1</td></tr>
+              <tr><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_61SS2rDMBS8StHaBH1sWcpVijGOrRSBf9hSaTCC0ot01b2Xpe0hlBv1uUnBwfaiUG0kvXmjmTdoQL3JjO3RfkBNa3RToz3qVW677FAq5IIfHOD7AZlTqwDN6gIF6KhLo7oLoAsot72yRbO7bGltq4Pq0uaY2l71aaeqTNe6fgDmY1ZaNelVGsQIdi64PqGe2lLn2uwmzZRFESZcUCGXJOeSiXV1lDe2NitNKy5vJSgmMShElCzYfMtWSELKIyYYXSrSzVliyQjMI_5CopgDBVMiV1P7lwQ4o1zCLARtmBAS4xDLkG81kJCLmMWCx1sdjIaYCAaZbXZEglBJMLhIXDIzfRkwnd1nxy7rtDnd_FwowaeFFfwm41_9p38_v_gPP975t_OzH_2XH5H7BvfKYD76AgAA" target="_blank" rel="noopener"><img src="assets/abyss/Incursion.webp" alt=""><span>Храм ↗<small>Размер групп ≥6% или другой бонус карте</small></span></a></td><td>8–9</td><td>×1</td></tr>
+              <tr><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VSQW7DIBD8SsXZigzYhuQrVWQRm1RINrYMVI0sLv1I-wTfWrVV30B_1HWdSo4SuAA7Ozs7qx2RscI6g3Yj6nqrOo12yMjKDeLQSOSTPxzg-xHZUy8BFbpGCTqqxsphAVQN4d5IV3eb5Sq1aw9yKLtj6Yw05SBbobTSD8B8FI2Ts16rQAyn3ifnEvKpb1Sl7GbWLGmep7jghG-vSTFOhjNS5JRTcs3h3u9n2tlG1Tltb1S-Ye1SgzAGTeUkYyjSBSY4ZUXKMY9lgKmcMp6xbbRGVnAGKUVUhZIsxZyC22hGzjHZ4hQjcL5fGVuGUK7-q-cgBmVPFwsBIdgFOMn_9MJL-AzvP8_hI0x34TVM4Q0C3-ErTMj_AhNtcV9VAgAA" target="_blank" rel="noopener"><img src="assets/TabletBreach.webp" alt=""><span>Разлом ↗<small>Редкость монстров ≥18%</small></span></a></td><td>10–14</td><td>×1</td></tr>
             </tbody>
           </table>
-          <p>Первый бонус действует на всю карту. Второй усиливает механику плитки или добавляет алтарь, ларец либо духа азмири. При равной цене бери бонус к той механике, которую проходишь. Если пропускаешь её, выбирай дополнительный объект на карте.</p>
-          <p>По первым лотам три редкие плитки стоят <strong>20 хаосов вместо 5</strong> за вариант только с требованием +1 изгнанника при тех же 10 зарядах и мгновенном выкупе. Доплата за карту — 1,5 хаоса. Без фильтра на второй бонус минимальные цены те же. За Храм с обязательной эффективностью просили от 18 хаосов, поэтому в поиске оставлены четыре варианта.</p>
           <div class="city-cost">
-            <div>Первая закупка<strong>47 хаосов</strong>6 + 21 + 20 за редкие</div>
-            <div>Проба на 3 карты<strong>103 хаоса</strong>18 + 65 + 20 за редкие</div>
-            <div>Серия на 10 карт<strong>312 хаосов</strong>66 + 226 + 20 за редкие</div>
+            <div>Первая закупка<strong>47 хаосов</strong></div>
+            <div>3 карты<strong>103 хаоса</strong></div>
+            <div>10 карт<strong>312 хаосов</strong></div>
           </div>
-          <p>Цены первых лотов на 20 декабря 2026 по Алматы. В таблице показан разброс цен первых лотов, в расчёте взяты самые дешёвые редкие плитки. В среднем 31,2 хаоса за карту до учёта сохранённых зарядов и золота. Для сравнения, <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQXUrDQBC-SpnnUCwGNL2KlGXbTGUh2cT9EUtYsL76IB5AvIKIwaLUXmH2Rs6aPqS4D7Oz88033zfbgXXSeQvzDprWqUbDHCyuvJHLCiFkfzjDVx24TYuMSl1CBmtVOTQDoEoutxZ92UyHS2hfL9GIZi28RSsM1lJppa-ZeSsrj0mvViw2CyE7TsC7tlIr5aZJUpznxdns8qLIi_-cPIRFWIxMDObE6D1KjTTKbU429Frd8MDAJwMt67QXvVBPh3jP8YPeacexpz3t4yP1EzrQT9zSdwLjNj6khvjEzo6fQq-M7bj-RW8Teua2T-YzF8IvcDblFmMBAAA" target="_blank" rel="noopener">+14 Бездн ↗</a> стоили от 20 хаосов, а <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQXUoDMRC-SpnnpVgstNurSAlpN5WB3eyaH7EsgdZXH8QDiFcQcbEotVeY3MiJ24cV8zCZzDfffN-kBeuk8xYWLdSNw1rDAqxaeyNXpYKQ_eIMX7Xgto1iVOoCMthg6ZTpASy43Fjli3rcX0L7aqWMqDfCW2WFUZVEjfqambey9CrpVchikxCy8wR115S4RjdOkuJyml9M5rN8mv_nzENYhuXARG9ODN6D1EiDbvtnQ6_xhgcGPhloWaW96Jk6OsUdx3d6owPHjo50jA_UjehE33FPXwmM-3ifGuIjOzt_Cr0wduD6J72O6InbPpjPXAg_U19wlGMBAAA" target="_blank" rel="noopener">+18 Бездн ↗</a> — от 29. На первых трёх картах +18 обойдутся на 24 хаоса дороже, чем +16. Начни с +16.</p>
-          <h3>Как пройти карту</h3>
-          <p>Перед запуском проверь, что активны все четыре плитки. Убивай изгнанников, закрывай провалы и открывай сундуки Уламана. В глубинах зачищай всё до последнего редкого монстра. «Сердце колодца» выпадает не каждый раз.</p>
-          <p>Когда города закончатся, верни «Алтари» и «Вершину могущества» и переходи на <a href="#tablets">три обычные плитки</a>. Сравни серии по чистому доходу за час с учётом закупки, поиска карт и неудачных заходов.</p>
-          <p class="city-sources">Источники · <a href="https://farmofexile.com/poe2/article/abyss-city-farm-with-ulaman">Сборка Redviles</a> · <a href="https://exilesbase.com/blog/poe2-abyss-farm-1-0">Сравнение стратегий</a> · <a href="https://www.poe2wiki.net/wiki/List_of_maps">Биомы карт</a> · <a href="https://poe2db.tw/ru/Industrial_Improvements">Четвёртая плитка</a> · <a href="https://poe2db.tw/ru/Atlas_Masters">Хильда</a> · <a href="https://www.reddit.com/r/PathOfExile2/comments/1uftgny/what_the_hell_is_the_city_biome_and_how_do_i/">Поиск City</a></p>
+          <details>
+            <summary>Какие бонусы брать и за что не переплачивать</summary>
+            <p>Т15 · эффективность ≥25%, редкость монстров ≥30%, размер групп ≥20%.</p>
+            <p>Экспедиция · дублирование рунических монстров или больше меток.</p>
+            <p>Храм · размер групп ≥6%, редкость монстров ≥12%, количество редких монстров ≥12% или эффективность ≥10%. У маяков бери больше монстров.</p>
+            <p>Разлом · больше крови улья, крупнее группы или выше эффективность редких монстров. Пропускаешь механику? Выбирай алтарь, ларец или духа азмири.</p>
+            <p>Три редкие плитки с бонусами стоят 20 хаосов против 5 за базовые. Доплата — 1,5 хаоса за карту. Второй бонус стартовую цену не поднял.</p>
+            <p><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQXUrDQBC-SpnnUCwGNL2KlGXbTGUh2cT9EUtYsL76IB5AvIKIwaLUXmH2Rs6aPqS4D7Oz88033zfbgXXSeQvzDprWqUbDHCyuvJHLCiFkfzjDVx24TYuMSl1CBmtVOTQDoEoutxZ92UyHS2hfL9GIZi28RSsM1lJppa-ZeSsrj0mvViw2CyE7TsC7tlIr5aZJUpznxdns8qLIi_-cPIRFWIxMDObE6D1KjTTKbU429Frd8MDAJwMt67QXvVBPh3jP8YPeacexpz3t4yP1EzrQT9zSdwLjNj6khvjEzo6fQq-M7bj-RW8Teua2T-YzF8IvcDblFmMBAAA" target="_blank" rel="noopener">+14 Бездн ↗</a> от 20 хаосов · +16 от 21 · <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQXUoDMRC-SpnnpVgstNurSAlpN5WB3eyaH7EsgdZXH8QDiFcQcbEotVeY3MiJ24cV8zCZzDfffN-kBeuk8xYWLdSNw1rDAqxaeyNXpYKQ_eIMX7Xgto1iVOoCMthg6ZTpASy43Fjli3rcX0L7aqWMqDfCW2WFUZVEjfqambey9CrpVchikxCy8wR115S4RjdOkuJyml9M5rN8mv_nzENYhuXARG9ODN6D1EiDbvtnQ6_xhgcGPhloWaW96Jk6OsUdx3d6owPHjo50jA_UjehE33FPXwmM-3ifGuIjOzt_Cr0wduD6J72O6InbPpjPXAg_U19wlGMBAAA" target="_blank" rel="noopener">+18 Бездн ↗</a> от 29. Бери +16.</p>
+            <p>Conquerors of Wraeclast · 20 декабря 2026, Алматы. На 10 карт — 66 за камни + 226 за Бездну + 20 за редкие. Без золота и сохранённых зарядов.</p>
+            <p class="city-sources">Источники · <a href="https://farmofexile.com/poe2/article/abyss-city-farm-with-ulaman">Сборка Redviles</a> · <a href="https://exilesbase.com/blog/poe2-abyss-farm-1-0">Сравнение стратегий</a> · <a href="https://www.poe2wiki.net/wiki/List_of_maps">Биомы карт</a> · <a href="https://poe2db.tw/ru/Industrial_Improvements">Четвёртая плитка</a> · <a href="https://poe2db.tw/ru/Atlas_Masters">Хильда</a> · <a href="https://www.reddit.com/r/PathOfExile2/comments/1uftgny/what_the_hell_is_the_city_biome_and_how_do_i/">Поиск City</a></p>
+          </details>
+          <div class="city-run">
+            <img src="assets/HildaKeystone9.webp" alt=""><span>Хильда + Уламан<small>4 активные плитки</small></span>
+            <img src="assets/uber/heart.webp" alt=""><span>Убей изгнанников<small>Шанс на Сердце колодца</small></span>
+            <img src="assets/chest.webp" alt=""><span>Зачисти глубины<small>Закрой провалы, открой сундуки</small></span>
+          </div>
+          <p>Вне города верни Алтари, Вершину могущества и <a href="#tablets">три плитки Бездны</a>.</p>
         </article>
 
         <article class="topic" id="tablets" data-title="Плитки Бездны · трейд" data-terms="комплект для запуска машина картоходца редкие плитки бездны статы свойства моды аффиксы суффикс окостенение в два раза выше шанс получения наград в провалах Бездны на карте увеличение шанса получения очерняющей валюты из Бездн на карте трейд купить дополнительная бездна">
