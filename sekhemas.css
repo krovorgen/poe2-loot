@@ -1,4 +1,4 @@
-.sek-link, .sek-entry, .sek-entry a, .sek-picker, .sek-buy a, .sek-buy strong, .sek-buy > div,
+.sek-link, .sek-entry, .sek-entry a, .sek-buy a, .sek-buy strong, .sek-buy > div,
 .sek-reward, .sek-combo, .sek-stats {display:flex; align-items:center; gap:14px}
 .sek-link img, .sek-combo img {width:36px; height:36px; object-fit:contain}
 #city-abyss .biome-check a:first-child small {color:#e5ad81}
@@ -13,18 +13,15 @@
 .sek-entry a, .sek-buy a {text-decoration:none; border:1px solid #735d38; border-radius:7px; padding:10px 15px}
 .sek-entry a, .sek-buy strong {margin-left:auto; gap:6px; color:#ffd389; white-space:nowrap}
 .sek-entry a img, .sek-buy strong img {width:26px}
-.sek-picker {flex-wrap:wrap; gap:8px; margin-bottom:14px}
-.sek-picker span {font-size:14px; color:#adbaba; margin-left:8px}
-.sek-picker button {border:1px solid #655736; color:#f3d39b; border-radius:5px; min-width:44px; padding:6px; background:#1b1a18; cursor:pointer; font:inherit}
-.sek-picker button[aria-pressed=true], .sek-picker button:hover {background:#e7c185; color:#161718}
 .sek-kit {display:grid; grid-template-columns: minmax(240px, 32%) 1fr; align-items:center; gap:16px 28px}
 .sek-grid {display:grid; grid-template:repeat(4,1fr)/repeat(5,1fr); aspect-ratio:5/4; gap:4px}
 .sek-grid div {min-height:0; min-width:0; display:grid; place-items:center; border:1px solid; border-radius:5px; position:relative}
 .sek-grid img {position:absolute; width:94%; height:94%; object-fit:contain}
+.sek-grid .seal {grid-column:span 2}
+.sek-grid .urn {grid-row:span 2}
 .sek-grid .seal, .sek-buy a:first-child {color:#f4ca82; background:#32291d; border-color:#977643}
 .sek-grid .urn, .sek-buy a:nth-child(2) {color:#92dfce; background:#132e2c; border-color:#39746a}
 .sek-grid .locked {color:#505354; background:#101213}
-.sek-grid .free {color:#b5b2a8}
 .sek-buy a > img {width:52px; height:60px; object-fit:contain}
 .sek-entry a:hover, .sek-buy a:hover {filter:brightness(1.25); border-color:#ffd389}
 .sek-buy a {margin-bottom:10px}
@@ -46,7 +43,3 @@
   .sek-buy a > img {width:38px}
   .sek-combo {gap:5px}
 }
-.sek-upgrade {margin:24px 0}
-.sek-upgrade .sek-combo {margin:10px 0; text-align:center}
-.sek-upgrade a {flex:1}
-.sek-upgrade img {width:65px; height:52px}

@@ -24,8 +24,7 @@
   <script src="handbook.js?v=25" defer></script>
   <script src="masters.js?v=4" defer></script>
   <script src="uber.js?v=7" defer></script>
-  <link rel="stylesheet" href="sekhemas.css?v=2">
-  <script src="sekhemas.js?v=1" defer></script>
+  <link rel="stylesheet" href="sekhemas.css?v=3">
   <script src="guide.js?v=36" defer></script>
   <script src="loot.js?v=2" defer></script>
 </head>
@@ -556,36 +555,34 @@
         <p>Все четыре этажа доступны <a href="https://mobalytics.gg/poe-2/guides/trial-of-the-sekhemas">с 75-го уровня области</a>. Для тренировки бери <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VEqqSxIBYpdmHhhw8WGCzsu9itcmHJh24UdF_YC4QYlHbABQP3R1TCliXkpQOG0zJyS1CKQRGxtLBK3Wik3szg5HomPxEwsSk2Mz0ktS82BKAS6xtxURyk3sQLIsKwFAQAneDhqsgAAAA">75–79 за ту же цену ↗</a>. На <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VEqqSxIBYpdmHhhw8WGCzsu9itcmHJh24UdF_YC4QYlHbABQP3R1TCliXkpQOG0zJyS1CKQRGxtLBK3Wik3szg5HomPxEwsSk2Mz0ktS82BKAS6xsJIRyk3sQLEqAUBAC2QXOOyAAAA">82-й уровень ↗</a> при проверке не было мгновенного выкупа.</p>
       </details>
       <article id="sek-altar">
-        <h2>Что купить для алтаря</h2>
-        <div class="sek-picker" role="group" aria-label="Открытые ячейки алтаря">
-          Открыто ячеек
-          <button type="button" aria-pressed="false">6</button><button type="button" aria-pressed="false">9</button><button type="button" aria-pressed="false">12</button><button type="button" aria-pressed="false">15</button><button type="button" aria-pressed="true">18</button>
-          <span>Каждый пройденный этаж открывает ещё 3</span>
-        </div>
+        <h2 id="sek-upgrade">Полный алтарь · 18 ячеек</h2>
         <div class="sek-kit">
-          <div class="sek-grid" role="img"></div>
-          <div class="sek-buy" aria-live="polite">
-            <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VEqqSxIBYpdmH9h68X2CxsuNl3sUdIB6wJqiq6GySfmpQCF0zJzSlKLIBKZKSCjEvOSS0pz9UDq442MLMwtjA2NDC2BSssSc0pTQdbmZgLtNLSsrdXBpsfY0tzA0MjY2MwAU49pbW1sbSySrRDXxCPxkZhFiUWZJZUoHs1NTM9MVqoFAQBi2qb8CQEAAA"><img src="assets/sekhemas/Seal_Relic.webp" alt=""><span><b>Печать × <span id="seal-count"></span> ↗</b><small>≥19% сопротивления чести<br>≥15% к максимуму чести</small></span><strong id="seal-price"></strong></a>
-            <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE22PUQqDMBBE7zLfoaihVnOVIpKaWAIxikkKIoHepRfoBXoHe6OSSsGC-7XL7L6ZnWEdd96CzegHp3oDBisbP_KLlggEbhokGJbH-768lifI98KCneefxo0AQau0k-MqKBEx3DTOd4e4X6d5kZR5RosSBDeuvYyWnTJg6TEQCGWjowBrubYykD0ILU9JmlGaJ3uQUIVqE2ONV2_mTTvyUbnp7-uOX1WDEOsDyMSFFhYBAAA"><img src="assets/sekhemas/Urn_Relic.webp" alt=""><span><b>Урна × <span id="urn-count"></span> ↗</b><small>≥15% к количеству реликвий с монстров<br>≥15% к максимуму чести</small></span><strong id="urn-price"></strong></a>
-            <div>Разовая покупка <b id="sek-total"></b></div>
+          <div class="sek-grid" role="img" aria-label="Сверху две печати слева, посередине пять вертикальных урн, снизу две печати справа">
+            <div class="seal" title="Печать"><img src="assets/sekhemas/Seal_Relic.webp" alt=""></div>
+            <div class="seal" title="Печать"><img src="assets/sekhemas/Seal_Relic.webp" alt=""></div>
+            <div class="locked">×</div>
+            <div class="urn" title="Урна"><img src="assets/sekhemas/Urn_Relic.webp" alt=""></div>
+            <div class="urn" title="Урна"><img src="assets/sekhemas/Urn_Relic.webp" alt=""></div>
+            <div class="urn" title="Урна"><img src="assets/sekhemas/Urn_Relic.webp" alt=""></div>
+            <div class="urn" title="Урна"><img src="assets/sekhemas/Urn_Relic.webp" alt=""></div>
+            <div class="urn" title="Урна"><img src="assets/sekhemas/Urn_Relic.webp" alt=""></div>
+            <div class="locked">×</div>
+            <div class="seal" title="Печать"><img src="assets/sekhemas/Seal_Relic.webp" alt=""></div>
+            <div class="seal" title="Печать"><img src="assets/sekhemas/Seal_Relic.webp" alt=""></div>
           </div>
-          <div class="sek-stats" aria-live="polite"></div>
-        </div>
-        <p>Сначала ставь печати до 75% сопротивления чести. Урны увеличат добычу реликвий. <a href="https://poe2db.tw/ru/Relics">Синие реликвии</a> остаются после забега. Докупай только недостающие.</p>
-        <div class="sek-upgrade" id="sek-upgrade">
-          <b>Полный алтарь · усиленный комплект</b>
-          <div class="sek-combo">
-            <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VEqqSxIBYpdmH9h68X2CxsuNl3sUdIB6wJqiq6GySfmpQCF0zJzSlKLIBKZKSCjEvOSS0pz9UDq442MLMwtjA2NDC2BSssSc0pTQdbmZgLtNLSsrdXBpsfY0tzA0MjY2MwAQ4-RaW1tbG0skq0Q18Qj8ZGYRYlFmSWVKB7NTUzPTFaqBQEADT3mZQkBAAA"><img src="assets/sekhemas/Seal_Relic.webp" alt="">4 печати · ≥19% сопр. чести ↗<small>≥25% чести · 72 хаоса</small></a>
-            <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE22PXQqDMBCE7zLPoaihVnOVIpKaWAIaJT8FkUDv0gv0Ar2DvVFJpWBp92mX2dn5doZ13HkLNmMYnRo0GKxsvOGnTiIQuGmUYFhuz-vyWO4gb4cFO84fjWsBglZ1TppVUCKe4bpxvt_F_TrNi6TMM1qUILjwzssY2SsNlhYhkH8eWh6SNKM0T349-0AglI2UAqzlnZWhCtUGY8WrN_OmNdwoN3193fOzahBivQAhOma8FgEAAA"><img src="assets/sekhemas/Urn_Relic.webp" alt="">5 урн · ≥18% реликвий ↗<small>≥15% чести · 3 div + 94 хаоса</small></a>
-            <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE22QawrCMBCE7zK_g6QN1jZXESmxSSXQF3kIpQS8ixfwAt6h3khiESp2f-0yu98MO8E64bwFn9APTvcdOKyqvBHnRiEQuHFQ4Jjvr9v8nB8gnwsLfpy-mugkCGrdOGUWQcuIEV3lfLuL-2WS5bTIUpYXILiKxqto2eoOPKWBQGobHSV4LRqrAtmCsOJAk5SxjP5Bkv0G5BROq1xL3nI1r1ojjHbjzxtacdEVQqw37hks8ycBAAA"><img src="assets/sekhemas/Urn_Relic.webp" alt="">5 урн · 20% реликвий ↗<small>≥15% чести · 31 div</small></a>
+          <div class="sek-buy">
+            <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VEqqSxIBYpdmH9h68X2CxsuNl3sUdIB6wJqiq6GySfmpQCF0zJzSlKLIBKZKSCjEvOSS0pz9UDq442MLMwtjA2NDC2BSssSc0pTQdbmZgLtNLSsrdXBpsfY0tzA0MjY2MwAQ4-RaW1tbG0skq0Q18Qj8ZGYRYlFmSWVKB7NTUzPTFaqBQEADT3mZQkBAAA"><img src="assets/sekhemas/Seal_Relic.webp" alt=""><span><b>Печать × 4 · Трейд ↗</b><small>≥19% сопротивления чести<br>≥25% к максимуму чести</small></span><strong>72 <img src="assets/items/Chaos_Orb.webp" alt="хаоса"></strong></a>
+            <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE22PXQqDMBCE7zLPoaihVnOVIpKaWAIaJT8FkUDv0gv0Ar2DvVFJpWBp92mX2dn5doZ13HkLNmMYnRo0GKxsvOGnTiIQuGmUYFhuz-vyWO4gb4cFO84fjWsBglZ1TppVUCKe4bpxvt_F_TrNi6TMM1qUILjwzssY2SsNlhYhkH8eWh6SNKM0T349-0AglI2UAqzlnZWhCtUGY8WrN_OmNdwoN3193fOzahBivQAhOma8FgEAAA"><img src="assets/sekhemas/Urn_Relic.webp" alt=""><span><b>Урна × 5 · Трейд ↗</b><small>≥18% к количеству реликвий с монстров<br>≥15% к максимуму чести</small></span><strong>3 <img src="assets/items/Divine_Orb.webp" alt="дивайна"> + 94 <img src="assets/items/Chaos_Orb.webp" alt="хаоса"></strong></a>
+            <div>Разовая покупка <b>3 div + 166 хаосов</b></div>
           </div>
-          <small>Рекомендую печати и урны от 18% за 3 div + 166 хаосов. Получишь 75% сопротивления чести, минимум +175% к максимуму чести и +90% к количеству реликвий.</small>
-          <small>Урны на 20% вместо 18% дают +100% к количеству реликвий. <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_21PXQrCMAy-S56HdCvObVeRMeLWSaH7oU2FMQrexQt4Ae8wb2TrECaap-RLvp_MYAjJGihmGEaSQw8FGFFbjSclwEVA0yg8ttye1-Wx3CF6MzzhOH922DcebqUiodeFbIIM9jXZbhfuqzjNWJ4mPMv96QWVFcGyk94vYd6mkSY4el6LyggX_RPh-YHFCecp-xXZO1e6chNjjVdt5k2rUUuavr7u8CxrcKFe6VQjyBYBAAA">С 25% чести ↗</a> пять таких урн стоят 55 div. Цены за набор по первым лотам на 20.12.2026.</small>
+          <div class="sek-stats">
+            <span><b>75%</b>сопротивление чести</span>
+            <span><b>+90–100%</b>реликвии с монстров</span>
+            <span><b>от +175%</b>максимум чести</span>
+          </div>
         </div>
-        <details><summary>Цены на 20.12.2026 · Conquerors of Wraeclast</summary>
-          <p>Мгновенный выкуп по первым лотам в хаосах. Печати — 4 + 6 + 6 + 6. Урны — 3 + 3 + 4 + 4 + 4. За урну с 18% добычи и 15% чести просили от 30 хаосов. Для старта хватит 15%.</p>
-          <a href="https://www.poe2wiki.net/wiki/Trial_of_the_Sekhemas#Relic_altar">Как открываются ячейки ↗</a>
-        </details>
+        <p>При одинаковой цене бери урны с 20% к количеству реликвий. Бонус действует только на реликвии с монстров. Реликвии можно использовать повторно.</p>
+        <small>Цены за 4 печати и 5 урн по первым лотам мгновенного выкупа · 20.12.2026 · Conquerors of Wraeclast</small>
       </article>
       <article id="sek-run">
         <h2>Четыре этажа до Зарока</h2>
