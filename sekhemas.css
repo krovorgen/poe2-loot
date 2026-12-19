@@ -46,3 +46,7 @@
   .sek-buy a > img {width:38px}
   .sek-combo {gap:5px}
 }
+.sek-upgrade {margin:24px 0}
+.sek-upgrade .sek-combo {margin:10px 0; text-align:center}
+.sek-upgrade a {flex:1}
+.sek-upgrade img {width:65px; height:52px}
