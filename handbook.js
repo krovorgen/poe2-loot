@@ -3,7 +3,7 @@
 ;(() => {
   const contents = $('#contents')
   const groups = [
-    ['home', 'Главная', 'book', [['uber-endgame','Переход на Uber Endgame'], ['uber-gear','Вещи и цены'], ['uber-play','Как играть'], ['uber-skills','Замена камней'], ['uber-talents','Таланты Снайпера'], ['freshness','Патч 1.0.0c']]],
+    ['home', 'Главная', 'book', [['uber-endgame','Переход на Uber Endgame'], ['uber-gear','Осталось купить'], ['uber-play','Как играть'], ['uber-skills','Связки камней'], ['uber-talents','Таланты Снайпера'], ['freshness','Патч 1.0.0c']]],
     ['loot-filter', 'Лут-фильтр', 'down', [['loot-signals','Метки и звуки'], ['loot-install','Установка']]],
     ['t15', 'Фарм на Т15', 'map', [['map-tablets','Обычные карты Т15'], ['farm-expedition','Большие экспедиции'], ['exp-tablets','Плитки для островов'], ['farm-plan','Бездна'], ['tablets','Плитки Бездны'], ['farm-breach','Фарм Разломов'], ['breach-tablets','Плитки Разлома']]],
     ['atlas', 'Атлас', 'compass', [['atlas-expedition','Экспедиция'], ['atlas-abyss','Бездна'], ['atlas-delirium','Делириум'], ['atlas-ritual','Ритуал'], ['atlas-temple','Храм ваал']]],
