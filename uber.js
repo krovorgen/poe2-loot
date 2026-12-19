@@ -36,13 +36,13 @@
     Multishot_II: 'Залповый огонь II',
     Cooldown_Recovery_II: 'Ускорение перезарядки II'
   }
-  // Цены poe.ninja в div на 19.12.2026 в 21:36 по Алматы. Расходы на гнёзда зависят от вещи.
-  const support = 0.01774
+  // Цены poe.ninja в div на 19.12.2026 в 22:21 по Алматы. Расходы на гнёзда зависят от вещи.
+  const support = 0.01749
   const prices = {
-    Dominus_Grasp: 0.1898,
-    Hyrris_Draw: 2.60,
-    Frost_Bomb: 0.08051,
-    Ghost_Dance: 0.1288 + 4 * 0.01296
+    Dominus_Grasp: 0.1659,
+    Hyrris_Draw: 2.38,
+    Frost_Bomb: 0.07677,
+    Ghost_Dance: 0.1242 + 4 * 0.01225
   }
   const mirage = {
     action: 'Быстрые атаки II → Тяжёлые снаряды II',
