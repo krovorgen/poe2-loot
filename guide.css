@@ -179,3 +179,28 @@ body[data-page=uber-endgame] .hero:before{
   #uber-play :is(.play-boss,ul){grid-template-columns:1fr}
   #uber-play ol li{min-height:0}
 }
+
+/* Предметы и короткие последовательности действий */
+.game-icon{display:inline-block;vertical-align:middle;object-fit:contain;width:34px;height:34px;margin-right:8px;flex:none}
+.farm-tabs .game-icon{width:28px;height:28px}
+.tree-tabs .game-icon{width:27px;height:27px;margin:0}
+.branch-list label:has(.passive-icon){grid-template-columns:auto auto minmax(0,1fr) auto;column-gap:9px}
+.passive-icon{width:32px;height:32px;border-radius:50%;background:#101415}
+.item-strip,.blast-order{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:15px 0;font-size:15px}
+.item-strip>span{display:inline-flex;align-items:center;gap:8px}
+.item-strip img,.uber-keep img{margin:0}
+.item-strip strong{color:var(--teal)}
+#exp-runes .blast-order{list-style:none;padding:0;gap:8px;color:var(--ivory)}
+.blast-order li{margin:0}
+.blast-order li:first-child{color:var(--gold);border:1px solid #906634;background:#2c2216;padding:6px 10px;border-radius:5px}
+.blast-order li+li:before{content:"→";margin-right:8px;color:var(--teal)}
+.extra-info summary{font-size:15px;color:var(--gold)}
+.extra-info p{font-size:14px}
+#loot-signals dd{display:flex;align-items:center;gap:6px}
+#loot-signals dt{align-items:center}
+#loot-signals dd img{width:37px;height:37px}
+#uber-endgame .uber-steps .item-strip{margin:6px 0}
+@media(max-width:1150px){
+  .farm-tabs .game-icon{width:22px;height:22px;margin-right:4px}
+  .branch-list .passive-icon{width:26px;height:26px}
+}

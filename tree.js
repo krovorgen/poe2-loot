@@ -108,10 +108,12 @@ function drawTree(root, {id,title,heading,rows,focus,genesis=false,progressKeys=
   const total = rows.length-1
   const skills = rows.slice(1).map(r => r[0])
   const source = i => rows[i][3][0] ? 'От узла ' + rows[i][3][0] : 'От старта'
-  const list = rows.slice(1).map(([,,,from,name,hint],index) => {
+  const list = rows.slice(1).map(([skill,,,from,name,hint],index) => {
     const i = index+1
     const via = !index || from[0] !== index ? `<span class="via">${source(i)} → ${i}</span>` : ''
-    return `<li><label data-step="${i}"><span class="number">${i}</span>
+    const image = passiveIcons.get(skill)
+    const badge = image ? `<img class="passive-icon" src="assets/passives/${image}.webp" alt="">` : ''
+    return `<li><label data-step="${i}"><span class="number">${i}</span>${badge}
       <span>${via}${name}<small>${hint}</small></span>
       <input type="checkbox" aria-label="${i}. ${name}" value="${i}"></label></li>`
   })

@@ -61,7 +61,7 @@
     {
       skill: 'Frost_Bomb', slot: 'II · Вместо «Очереди»',
       action: 'Вырежи бомбу 19-го уровня и добавь четыре поддержки.',
-      note: 'Большая сфера златокузнеца откроет четыре гнезда. Сохрани «Ускорение перезарядки II» от «Очереди» для вихря.',
+      note: 'Большая сфера → 4 гнезда. Ускорение перезарядки II из Очереди сохрани для вихря.',
       buy: ['Frost_Bomb', 'Potent_Exposure', 'Prolonged_Duration_II', 'Magnified_Area_II', 'Efficiency_II'],
       sockets: ['Potent_Exposure', 'Prolonged_Duration_II', 'Magnified_Area_II', 'Efficiency_II']
     },
@@ -75,7 +75,7 @@
     {
       skill: 'Blazing_Vortex', slot: 'II · Пламя надежды',
       action: 'Вихрь стрел → Пылающий вихрь от лука<br>Переизбыток II → Залповый огонь II<br>Прочность I → Прочность II',
-      note: 'Перенеси «Быстрые атаки II» из «Вихря стрел» и «Ускорение перезарядки II» из «Очереди». Добавь «Средоточие». Отдельный камень вихря не нужен.',
+      note: 'Из Вихря стрел → Быстрые атаки II. Из Очереди → Ускорение перезарядки II. Добавь Средоточие. Вихрь даёт лук.',
       buy: ['Multishot_II', 'Durability_II', 'Concentrated_Area'],
       transfer: ['Rapid_Attacks_II', 'Cooldown_Recovery_II'],
       sockets: ['Multishot_II', 'Cooldown_Recovery_II', 'Durability_II', 'Concentrated_Area', 'Rapid_Attacks_II']
@@ -89,7 +89,7 @@
     {
       skill: 'Ghost_Dance', slot: '25 духа · качество 20%',
       action: 'Добавь танец 19-го уровня и «Ускорение перезарядки II».',
-      note: 'Подними качество четырьмя призмами камнереза. Вместе с лучником, вестником и «Танцующим с ветром» понадобится 145 духа.',
+      note: '4 призмы → 20% качества. На все четыре эффекта нужно 145 духа.',
       buy: ['Ghost_Dance', 'Cooldown_Recovery_II'],
       sockets: ['Cooldown_Recovery_II']
     },
@@ -137,16 +137,16 @@
   }
   $('.play-clear').innerHTML = `<ul>
     ${move('Lightning_Arrow', 'Пачки · Стреляй на ходу в толпу.')}
-    ${move('Lightning_Rod', 'Редкий враг · Поставь 2–3 стержня под него и зажми ПКМ.')}
+    ${move('Lightning_Rod', 'Редкий враг · 2–3 стержня → зажми ПКМ.')}
   </ul>`
   $('.play-boss').innerHTML = `
     <section><h3>Босс до перехода</h3><ol>
       ${move('Lightning_Rod', 'Заранее поставь 6–8 стержней под босса.')}
-      ${move('Electrocuting_Arrow', 'Попади в босса для накопления электризации.')}
+      ${move('Electrocuting_Arrow', 'Копи электризацию.')}
       ${move('Voltaic_Mark', 'Сразу отметь босса.')}
       ${move('Tornado_Shot', 'Создай вихрь у стержней.')}
-      ${move('Lightning_Arrow', 'Стреляй в центр вихря, чтобы он копировал стрелы.')}
-      ${move('Barrage', 'Нажми, когда электризация обездвижит босса.')}
+      ${move('Lightning_Arrow', 'В центр вихря для копирования стрел.')}
+      ${move('Barrage', 'Когда босс обездвижен электризацией.')}
       ${move('Lightning_Arrow', 'Сразу выстрели в вихрь. Очередь повторит атаку.')}
     </ol></section>
     <section><h3>Босс после перехода</h3><ol>
@@ -154,15 +154,15 @@
       ${move('Frost_Bomb', 'Брось под босса для снижения сопротивлений.', 'II')}
       ${move('Voltaic_Mark', 'На верховном боссе наложи метку.', 'II')}
       ${move('Electrocuting_Arrow', 'Попади в отмеченную цель.', 'II')}
-      ${move('Blazing_Vortex', 'Поставь вихрь от «Пламени надежды» у стержней.', 'II')}
+      ${move('Blazing_Vortex', 'Вихрь у стержней.', 'II')}
       ${move('Lightning_Arrow', 'Стреляй в вихрь из основного лука.', 'I')}
     </ol><p class="fine">I и II — комплекты оружия. На обычном боссе можно пропустить E и R, если урона хватает.</p></section>`
   $('.play-auto').innerHTML = `<ul>
-    ${move('Projected_Mirage', 'Пробел · Кувырок вызывает лучника со Стрелой молнии.')}
+    ${move('Projected_Mirage', 'Кувырок → лучник со Стрелой молнии.')}
     ${move('Mirage_Deadeye', 'Призрак появляется при выстреле.')}
     ${move('Herald_of_Thunder', 'Включи для зачистки пачек.')}
     ${move('Wind_Dancer', 'Оставь включённым для защиты.')}
-    ${move('Ghost_Dance', 'После перехода включи для восстановления щита.')}
+    ${move('Ghost_Dance', 'После перехода · восстановление щита.')}
   </ul>`
 
   // Gold Respec, уровни 80–100, https://poe2db.tw/ru/Gold

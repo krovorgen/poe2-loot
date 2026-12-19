@@ -51,9 +51,9 @@
       const stale = Date.now() - time > 26 * 3600000
       download.hidden = false
       version.toggleAttribute('data-warning', stale)
-      version.textContent = 'Файл от ' + instant.format(time) + ' по Казахстану · Из ' +
-        current.checked.toLocaleString('ru-RU') + ' проверенных позиций ' +
-        current.protected.toLocaleString('ru-RU') + ' стоили от 0,01 божественной сферы. В тесте фильтр показал их все.' +
+      version.textContent = instant.format(time) + ' по Алматы · Проверено ' +
+        current.checked.toLocaleString('ru-RU') + ' позиций · Видны все от 0,01 div (' +
+        current.protected.toLocaleString('ru-RU') + ')' +
         (stale ? ' · Новая сборка задерживается' : '')
       copy.disabled = false
       checkAt = Date.now() + 5 * 60000
