@@ -4,9 +4,10 @@ import io
 import json
 import tempfile
 import unittest
+from http.client import RemoteDisconnected
 from pathlib import Path
 from unittest.mock import patch
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlsplit
 
 import market
@@ -101,6 +102,26 @@ class MarketTests(unittest.TestCase):
         with self.assertRaises(HTTPError):
             market.download(self.feed)
         self.get.assert_called_once()
+        self.assertFalse(self.feed.exists())
+
+    def test_disconnect_retries_only_interrupted_category(self):
+        def unstable(request, timeout):
+            if self.get.call_count == 3:
+                raise RemoteDisconnected()
+            return self.reply(request, timeout)
+
+        self.get.side_effect = unstable
+        market.download(self.feed)
+        calls = [call.args[0].full_url for call in self.get.call_args_list]
+        self.assertEqual(len(calls), 26)
+        self.assertEqual(calls[2], calls[3])
+        self.assertEqual(market.read_snapshot(self.feed), self.overviews)
+
+    def test_connection_retries_are_bounded(self):
+        self.get.side_effect = URLError(TimeoutError())
+        with self.assertRaisesRegex(ConnectionError, "leagues"):
+            market.download(self.feed)
+        self.assertEqual(self.get.call_count, 3)
         self.assertFalse(self.feed.exists())
 
     def test_failed_refresh_keeps_previous_snapshot(self):

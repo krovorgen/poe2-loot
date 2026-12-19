@@ -261,7 +261,7 @@ def update(folder, snapshot, now):
     quotes = cases(market.read_snapshot(snapshot))
     payload, info = generate(target.read_text(encoding="utf-8"), quotes, now)
     metadata = json.dumps(info, indent=2) + "\n"
-    # The workflow commits the pair in a single Git revision only on success.
+    # Finish both writes before replacing either file.
     with tempfile.TemporaryDirectory(dir=folder) as staging:
         stage = Path(staging)
         (stage / FILE).write_bytes(payload)
@@ -277,18 +277,23 @@ def daily_build_ready(folder, now):
         return False
     info = json.loads(manifest.read_bytes())
     updated = datetime.fromisoformat(info["updated_at"].replace("Z", "+00:00")).astimezone(LOCAL)
-    return (updated.date() == now.astimezone(LOCAL).date() and updated.hour >= DAILY_HOUR
-            and sha256((folder / FILE).read_bytes()).hexdigest() == info["sha256"])
+    if updated.date() != now.astimezone(LOCAL).date() or updated.hour < DAILY_HOUR or updated > now:
+        return False
+    payload = (folder / FILE).read_bytes()
+    return (info.get("schema") == 1 and info.get("league") == market.LEAGUE
+            and info.get("file") == FILE and info.get("bytes") == len(payload)
+            and info.get("sha256") == sha256(payload).hexdigest()
+            and f"# poe.ninja {info['updated_at']} / {info.get('checked')} prices\n".encode() in payload)
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--snapshot", type=Path, help="Use a previously downloaded local snapshot")
     parser.add_argument("--cache", type=Path, help="Directory for conditional HTTP requests")
-    parser.add_argument("--daily", action="store_true", help="Skip if today's data is already live")
+    parser.add_argument("--daily", action="store_true", help="Skip if today's verified local build exists")
     args = parser.parse_args()
     if args.daily and daily_build_ready(FOLDER, datetime.now(LOCAL)):
-        print("The daily update is already in the repository.")
+        print("Today's local build is already verified.")
         return
     with tempfile.TemporaryDirectory() as temp:
         snapshot = args.snapshot or args.cache or Path(temp) / "feed"

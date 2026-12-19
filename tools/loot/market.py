@@ -6,8 +6,9 @@ import math
 import re
 import tempfile
 import time
+from http.client import IncompleteRead
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode
 from urllib.request import Request, urlopen
 
@@ -113,6 +114,24 @@ def read_snapshot(directory: Path) -> dict[str, dict]:
     return snapshot
 
 
+def _request(url, headers):
+    # Retry only a broken connection. HTTP responses, including 429, are final.
+    delays = (0.4, 2, 5)
+    for attempt, delay in enumerate(delays, 1):
+        time.sleep(delay)
+        try:
+            with urlopen(Request(url, headers=headers), timeout=30) as reply:
+                if reply.status != 200:
+                    raise ValueError(f"Unexpected HTTP {reply.status} from {url}")
+                return reply.read(), reply.headers
+        except (ConnectionResetError, TimeoutError, IncompleteRead, URLError) as exc:
+            cause = exc.reason if isinstance(exc, URLError) else exc
+            if isinstance(exc, HTTPError) or not isinstance(cause, (ConnectionResetError, TimeoutError, IncompleteRead)):
+                raise
+            if attempt == len(delays):
+                raise ConnectionError(f"Connection interrupted after {attempt} attempts: {url}") from exc
+
+
 def _get(url, state, previous):
     """Reuse only matching bodies, never stale responses after HTTP failures."""
     cached = state.get(url, {})
@@ -125,15 +144,9 @@ def _get(url, state, previous):
         if cached.get("etag"):
             headers["If-None-Match"] = cached["etag"]
 
-    # One connection at a time. Abort on rate limits instead of polling again.
-    time.sleep(0.4)
     try:
-        with urlopen(Request(url, headers=headers), timeout=30) as reply:
-            if reply.status != 200:
-                raise ValueError(f"Unexpected HTTP {reply.status} from {url}")
-            raw = reply.read()
-            response = reply.headers
-            etag = response.get("ETag")
+        raw, response = _request(url, headers)
+        etag = response.get("ETag")
     except HTTPError as exc:
         if exc.code != 304 or "If-None-Match" not in headers:
             raise

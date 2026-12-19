@@ -138,7 +138,6 @@ class FilterTest(unittest.TestCase):
         now = datetime(2026, 12, 19, 11, 25, tzinfo=build.LOCAL)
         with tempfile.TemporaryDirectory() as temp:
             folder = Path(temp)
-            (folder / build.FILE).write_bytes(b"working")
             self.assertFalse(build.daily_build_ready(folder, now))
             for stamp, expected in [
                 ("2026-12-18T08:00:00Z", False),
@@ -146,10 +145,21 @@ class FilterTest(unittest.TestCase):
                 ("2026-12-19T05:59:59Z", False),
                 ("2026-12-19T06:00:00Z", True),
                 ("2026-12-19T06:14:00Z", True),
+                ("2026-12-19T06:35:00Z", False),
             ]:
-                info = {"updated_at": stamp, "sha256": sha256(b"working").hexdigest()}
+                payload = f"# poe.ninja {stamp} / 1200 prices\n".encode()
+                (folder / build.FILE).write_bytes(payload)
+                info = {"schema": 1, "league": build.market.LEAGUE, "file": build.FILE,
+                        "updated_at": stamp, "bytes": len(payload), "checked": 1200,
+                        "sha256": sha256(payload).hexdigest()}
                 (folder / build.MANIFEST).write_text(json.dumps(info))
                 self.assertEqual(build.daily_build_ready(folder, now), expected, stamp)
+            now = datetime(2026, 12, 19, 12, tzinfo=build.LOCAL)
+            self.assertTrue(build.daily_build_ready(folder, now))
+            for key, value in [("bytes", 1), ("league", "Standard"), ("checked", 1), ("sha256", "")]:
+                (folder / build.MANIFEST).write_text(json.dumps({**info, key: value}))
+                self.assertFalse(build.daily_build_ready(folder, now), key)
+            (folder / build.MANIFEST).write_text(json.dumps(info))
             (folder / build.FILE).write_bytes(b"damaged")
             self.assertFalse(build.daily_build_ready(folder, now))
 
