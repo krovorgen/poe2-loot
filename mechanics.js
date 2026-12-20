@@ -102,39 +102,31 @@ const mechanics = (() => {
 
   $('#farm-breach').insertAdjacentHTML('afterbegin',wombNav())
 
-  function display(key, number, currencyStep) {
+  function display(key, number, branch, branchStep) {
     const {title,stages} = info[key]
     const rows = routes[key]
-    const branches = key === 'breach' || Object.hasOwn(wombs,key) ? wombNav(currencyStep != null ? 'genesis' : key) : ''
     const jumps = stages ? `<nav class="atlas-jumps" aria-label="Этапы прокачки · ${title}">
       ${stages.map(([start,label],i) => {
         const end = (stages[i+1]?.[0] || rows.length) - 1
         return `<a href="#${prefix(key)}-${rows[start].key}">${start}–${end} · ${label}</a>`
       }).join('')}
+      ${key === 'breach' ? '<a href="#atlas-genesis">Дерево зарождения ↓</a>' : ''}
     </nav>` : ''
-    panel.innerHTML = branches + jumps
-    if (key !== 'genesis') {
-      const root = document.createElement('div')
-      root.className = 'route-plan'
-      panel.append(root)
-      drawPlan(root,key,number)
-    }
-    if (key === 'genesis' || key === 'breach') {
+    panel.innerHTML = jumps + '<div class="route-plan"></div>'
+    drawPlan(panel.lastElementChild,key,number)
+    if (key === 'breach') {
       const section = document.createElement('section')
-      section.className = 'currency-tree'
+      section.className = 'genesis-tree'
+      section.innerHTML = `${wombNav(branch)}<p>${info[branch].goal}</p><div class="route-plan"></div>`
       panel.append(section)
-      if (key === 'breach') section.innerHTML = `<h2>Валюта</h2><p>${info.genesis.goal}</p>`
-      const root = document.createElement('div')
-      root.className = 'route-plan'
-      section.append(root)
-      drawPlan(root,'genesis',key === 'genesis' ? number : currencyStep)
+      drawPlan(section.lastElementChild,branch,branchStep)
     }
   }
 
   function show(id) {
-    const key = keys.find(k => id === prefix(k) || id.startsWith(prefix(k)+'-'))
-    const genesis = Object.hasOwn(wombs, key)
-    $('.tree-tabs').hidden = genesis
+    const route = keys.find(k => id === prefix(k) || id.startsWith(prefix(k)+'-'))
+    const branch = Object.hasOwn(wombs,route)
+    const key = branch ? 'breach' : route
     for (const tab of document.querySelectorAll('.tree-tabs a')) {
       if (tab.hash === (key ? '#'+prefix(key) : '#atlas')) tab.setAttribute('aria-current','page')
       else tab.removeAttribute('aria-current')
@@ -142,23 +134,22 @@ const mechanics = (() => {
     panel.hidden = !key
     if (!key) return false
     const {title,goal} = info[key]
-    const target = id.slice(prefix(key).length+1)
-    const number = routes[key].findIndex((row,i) => (row.key || String(i)) === target)
-    document.title = title + (genesis ? ' · Разлом' : ' · Атлас') + ' · База знаний PoE 2'
+    const target = id.slice(prefix(route).length+1)
+    const number = routes[route].findIndex((row,i) => (row.key || String(i)) === target)
+    document.title = info[route].title + (branch ? ' · Разлом' : ' · Атлас') + ' · База знаний PoE 2'
     $('#to-top').href = '#' + prefix(key)
     $('#title').textContent = title
     $('#intro').textContent = goal
-    const next = key === 'breach' ? '<a href="#atlas-breach-genesis">Катализаторы '+icon('down')+'</a>'
-      : genesis ? '<a href="#atlas-breach">Атлас Разлома '+icon('arrow')+'</a>' : ''
-    $('.hero-links').innerHTML = next +
-      (genesis ? '' : '<a href="#t15">План фарма '+icon('arrow')+'</a>') +
-      (key === 'breach' || genesis ? '<a href="#farm-breach">Плитки Разлома '+icon('arrow')+'</a>' : '') +
+    $('.hero-links').innerHTML = '<a href="#t15">План фарма '+icon('arrow')+'</a>' +
+      (key === 'breach' ? '<a href="#farm-breach">Плитки Разлома '+icon('arrow')+'</a>' : '') +
       (key === 'expedition' ? '<a href="#farm-expedition">Большие экспедиции '+icon('arrow')+'</a>' : '') +
       (key === 'abyss' ? '<a href="#farm-plan">Комплект Бездны '+icon('arrow')+'</a>' : '')
-    // Прежние ссылки на неполную схему выделяют соответствующий шаг на полной.
-    const currencyStep = target.startsWith('genesis') ? Number(target.split('-')[1] || 0) : null
-    display(key,Math.max(0,number),currencyStep)
-    return true
+    // Поддерживаем старые ссылки atlas-breach-genesis и номера шагов.
+    const legacy = key === 'breach' && target.startsWith('genesis')
+    display(key,branch ? 0 : Math.max(0,number),branch ? route : 'genesis',
+      legacy ? Number(target.split('-')[1] || 0) : branch ? Math.max(0,number) : 0)
+    if (branch || legacy) return panel.querySelector('.genesis-tree')
+    return panel.querySelector('.route-plan')
   }
   return {show, entries, treeLink}
 })()

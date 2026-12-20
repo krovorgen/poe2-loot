@@ -10,8 +10,8 @@
   <link rel="preload" href="assets/ranger.webp" as="image">
   <link rel="stylesheet" href="style.css?v=4">
   <link rel="stylesheet" href="guide.css?v=11">
-  <link rel="stylesheet" href="mechanics.css?v=8">
-  <link rel="stylesheet" href="farm.css?v=20">
+  <link rel="stylesheet" href="mechanics.css?v=9">
+  <link rel="stylesheet" href="farm.css?v=21">
   <link rel="stylesheet" href="handbook.css?v=10">
   <link rel="stylesheet" href="masters.css?v=4">
   <script src="app.js?v=6" defer></script>
@@ -19,13 +19,13 @@
   <script src="tree.js?v=9" defer></script>
   <script src="atlas.js?v=14" defer></script>
   <script src="routes.js?v=9" defer></script>
-  <script src="mechanics.js?v=13" defer></script>
+  <script src="mechanics.js?v=14" defer></script>
   <script src="farm.js?v=13" defer></script>
   <script src="handbook.js?v=25" defer></script>
   <script src="masters.js?v=4" defer></script>
   <script src="uber.js?v=7" defer></script>
   <link rel="stylesheet" href="sekhemas.css?v=3">
-  <script src="guide.js?v=36" defer></script>
+  <script src="guide.js?v=37" defer></script>
   <script src="loot.js?v=2" defer></script>
 </head>
 <body data-page="home">
@@ -336,14 +336,14 @@
 
       <article id="stash-t15" data-title="Поиск Т15 в тайнике" data-terms="regex регулярки строки поиска осквернённые путевые камни города обычные карты">
         <div class="stash-actions">
-          <strong><img class="game-icon" src="assets/abyss/t15.webp" alt="">Поиск Т15 в тайнике</strong>
+          <strong><img class="game-icon" src="assets/abyss/t15.webp" alt="">В тайнике</strong>
           <button type="button" data-stash="stash-city" aria-live="polite">Города · 30%+ <span>Копировать</span></button>
           <button type="button" data-stash="stash-normal" aria-live="polite">Обычные · 15%+ <span>Копировать</span></button>
           <span role="status"></span>
         </div>
         <details>
-          <summary>Показать строки · 8 явных свойств проверь отдельно</summary>
-          <p>Во вкладке Т15 вставь строку в поиск. Сначала отложи камни под города. Биом проверь отдельно в Атласе. Эффективность ≥25%, размер групп ≥20%.</p>
+          <summary>Строки поиска</summary>
+          <p>Вставь строку в поиск вкладки Т15. Проверь 8 явных свойств вручную. Сначала отложи камни под города. Биом проверь отдельно в Атласе. Эффективность ≥25%, размер групп ≥20%.</p>
           <label>Города · редкость монстров ≥30%
             <input id="stash-city" readonly value='"групп.*([2-9]\d|\d{3})%" "дкость м.*([3-9]\d|\d{3})%" "вность.*(2[5-9]|[3-9]\d|\d{3})%"'>
           </label>
@@ -354,27 +354,33 @@
       </article>
 
       <div data-farm="t15">
-        <a class="sek-link" href="#sekhemas"><img src="assets/sekhemas/Djinn_Barya.webp" alt="">Фарм Сехем · Бария 80, алтарь и маршрут →</a>
-        <article class="journal-search" id="map-tablets" data-title="Обычные карты Т15 · Бездна" data-terms="провалы Уламан очерняющая валюта">
-          <img src="assets/abyss/tablet.webp" alt="">
-          <div>
-            <div class="map-heading">
-              <h2>Обычные Т15 · Бездна</h2>
-              <a href="#hilda">Хильда <svg aria-hidden="true"><use href="#east"/></svg></a>
-            </div>
-            <p>2 × удвоенный шанс наград + 1 × дополнительная Бездна. На каждой ≥25% к шансу очерняющей валюты. <a href="#city-abyss">Городской биом · 4 плитки →</a></p>
-            <ul class="map-bonuses" aria-label="Расход плиток">
-              <li>3 редкие плитки по 10 зарядов</li>
-              <li>8% шанса сохранить заряд с узлом 20</li>
-            </ul>
-          </div>
-          <a class="gold-button" href="#tablets">К плиткам Бездны <svg aria-hidden="true"><use href="#east"/></svg></a>
-        </article>
-
-        <article class="topic" id="farm-route" data-terms="план максимальный фарм денег валюты диваны дивины что качать порядок прокачки снайпер стрела молнии">
-          <div class="farm-overview">
-            <div>
-              <h2>Деревья для Т15</h2>
+        <article id="farm-route" data-title="План фарма Т15" data-terms="план фарм валюты порядок прокачки">
+          <article id="map-tablets" data-title="Обычные карты Т15 · Бездна" data-terms="провалы Уламан очерняющая валюта">
+            <img src="assets/abyss/tablet.webp" alt="">
+            <h2>Обычные карты<a href="#hilda">Бездна · Хильда</a></h2>
+            <span>2 плитки на награды + 1 на дополнительную Бездну</span>
+            <a href="#tablets">3 плитки →</a>
+          </article>
+          <article>
+            <img src="assets/passives/CityBiome.webp" alt="">
+            <h2>Городской биом<a href="#hilda">Бездна · Хильда</a></h2>
+            <span>4 разных типа плиток. Для 3 слотов бери обычный комплект.</span>
+            <a href="#city-abyss">4 плитки →</a>
+          </article>
+          <article>
+            <img src="assets/items/Expedition_Logbook.webp" alt="">
+            <h2>Большие экспедиции<a href="#doryani">Острова · Дориани</a></h2>
+            <span>Журнал с биржи → корабль с 3+ слухами → острова</span>
+            <a href="#exp-tablets">3 плитки →</a>
+          </article>
+          <article>
+            <img src="assets/TabletBreach.webp" alt="">
+            <h2>Разлом<a href="#jado">Катализаторы · Джадо</a></h2>
+            <span>Кровь улья → обильные дары → катализаторы</span>
+            <a href="#breach-tablets">3 плитки →</a>
+          </article>
+          <details>
+            <summary>Деревья Атласа и мастера</summary>
               <ol class="farm-priorities">
                 <li><a href="#atlas"><img src="assets/compass.webp" alt=""><span><strong>Основной Атлас · 75 очков</strong>8 · +25% эффективности редких → 10 · +25% всем → 24–25 · пустыня</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
                 <li><a href="#masters"><img src="assets/DoryaniKeystone12.webp" alt=""><span><strong>Мастера Атласа · по 4 очка</strong>Дориани · острова и боссы / Хильда · Бездна / Джадо · Разлом</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
@@ -382,19 +388,7 @@
                 <li><a href="#atlas-abyss"><img src="assets/abyss/jaw.webp" alt=""><span><strong>Бездна · 35 очков</strong>Уламан → Гнев Бездны → Повелитель Ямы</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
                 <li><a href="#atlas-breach"><span class="farm-art breach-art"></span><span><strong>Разлом · 32 очка</strong>Обильные дары → шаг 15 · исключи панцирные катализаторы</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
               </ol>
-            </div>
-            <aside class="island-start">
-              <div class="eyebrow">Острова · Дориани</div>
-              <h3>Большие экспедиции</h3>
-              <p><img class="game-icon" src="assets/items/Expedition_Logbook.webp" alt="">Журнал с биржи → корабль с 3+ слухами → острова.</p>
-              <div class="island-kit">
-                <img src="assets/abyss/t15.webp" alt="">
-                <span><strong>Т15 · 8 свойств</strong>Большая экспедиция · 3 заражённые плитки на эффективность и число редких монстров.</span>
-              </div>
-              <a href="#exp-tablets" class="gold-button">Купить плитки для островов <svg aria-hidden="true"><use href="#east"/></svg></a>
-              <p class="links"><a href="#exp-runes">Порядок взрывов</a><a href="#loot-filter">Лут-фильтр</a></p>
-            </aside>
-          </div>
+          </details>
         </article>
       </div>
 
@@ -496,7 +490,7 @@
 
         <article class="topic" id="tablets" data-title="Плитки Бездны · трейд" data-terms="комплект для запуска машина картоходца редкие плитки бездны статы свойства моды аффиксы суффикс окостенение в два раза выше шанс получения наград в провалах Бездны на карте увеличение шанса получения очерняющей валюты из Бездн на карте трейд купить дополнительная бездна">
           <h2>Обычная Бездна · три плитки</h2>
-          <p>Т15 · 8 свойств. Три редкие плитки по 10 зарядов, каждая ≥25% к шансу очерняющей валюты. При равной цене бери большую эффективность.</p>
+          <p>Т15 · 8 свойств. Три редкие плитки по 10 зарядов, каждая ≥25% к шансу очерняющей валюты. Узел 20 даёт 8% шанса сохранить заряд. При равной цене бери большую эффективность.</p>
           <div class="tablet-set">
             <div class="tablet-pair">
               <h3><span>× 2</span> На награды в провалах</h3>

@@ -83,7 +83,6 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 .waystone-trade{padding:6px 14px 6px 10px;gap:10px}
 .waystone-trade img{object-fit:contain}
 #t15 [data-farm]>.topic+.topic{padding-top:26px;margin-top:26px;border-top:1px solid var(--line)}
-.farm-overview{display:grid;grid-template-columns:1.65fr 1fr;gap:clamp(32px,5vw,86px);align-items:start}
 #t15 .farm-priorities{list-style:none;counter-reset:farm-step;padding:0;margin-top:12px}
 #t15 .farm-priorities li{margin:0;counter-increment:farm-step}
 .farm-priorities li+li{border-top:1px solid var(--line)}
@@ -92,33 +91,17 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
   padding:14px 4px;color:#c1c8ca;font-size:14px;line-height:1.45
 }
 .farm-priorities a:before{content:counter(farm-step,decimal-leading-zero);color:var(--gold);font-variant-numeric:tabular-nums}
-.farm-priorities strong,.island-kit strong{display:block;font-size:17px;font-weight:550;color:var(--ivory);margin-bottom:3px}
+.farm-priorities strong{display:block;font-size:17px;font-weight:550;color:var(--ivory);margin-bottom:3px}
 .farm-priorities svg{color:var(--gold)}
 .farm-priorities img,.farm-art{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
 .farm-art{background:url(assets/farms.webp) 0 50% / 300% auto}
 .breach-art{background-position:50% 0}
-.island-start{
-  position:relative;isolation:isolate;background:#151c21;
-  padding:clamp(100px,12vw,160px) 24px 22px;border:1px solid #404b50;border-radius:12px;
-  font-size:15px;overflow:hidden
-}
-.island-start:before{
-  content:'';position:absolute;inset:0 0 auto;aspect-ratio:2;z-index:-1;
-  background:linear-gradient(180deg,#111b2240 20%,#151c21),url(assets/boss.webp) center/cover
-}
-.island-start .eyebrow,.island-start h3{text-shadow:0 1px 6px #050709}
-.island-start h3{font-size:clamp(24px,2.2vw,32px);margin-top:6px;letter-spacing:-.035em}
-.island-kit{display:flex;gap:14px;align-items:center;padding:17px 0;margin:18px 0;border-block:1px solid #3b494c;font-size:14px}
-.island-kit img{width:58px}
-.island-start .gold-button{width:100%;min-height:44px}
 .farm-priorities a:hover strong{color:var(--gold)}
 @media(max-width:1020px){
   .farm-tabs{gap:18px}
   #waystone{gap:12px}
   .waystone-trade{gap:6px;padding-inline:8px}
-  .farm-overview{grid-template-columns:1.4fr 1fr;gap:25px}
   .farm-priorities a{grid-template-columns:20px 44px 1fr auto;gap:10px}
-  .island-start{padding-inline:17px}
 }
 @media(max-width:920px){
   .farm-toolbar{flex-direction:column;gap:0}
@@ -128,9 +111,6 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
   #t15 [data-farm]>article:first-child{scroll-margin-top:180px}
 }
 @media(max-width:800px){
-  .farm-overview{grid-template-columns:1fr;gap:16px}
-  .island-start{padding:22px;background:var(--panel)}
-  .island-start:before{display:none}
   .farm-tabs{gap:0;justify-content:space-between}
   .farm-tabs a{font-size:14px}
   body[data-page=t15] .hero h1{max-width:95%}
@@ -143,7 +123,6 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
   .farm-priorities a{padding:12px 0;gap:9px;grid-template-columns:17px 38px 1fr auto;font-size:13px}
   .farm-priorities strong{font-size:16px}
   .farm-priorities svg{width:15px}
-  .island-start{padding:15px}
   #t15 [data-farm]>.topic+.topic{padding-top:22px;margin-top:20px}
   body[data-page=t15] .hero h1{font-size:clamp(26px,6.6vw,36px)}
 }
@@ -157,12 +136,22 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 .journal-search h3{font:550 17px/1.35 Golos,sans-serif}
 .journal-search .gold-button{flex:none;margin-left:auto;min-height:44px}
 #t15 .journal-search p{font-size:15px;margin-top:6px}
-#map-tablets{margin:0 0 26px;gap:22px;background:linear-gradient(105deg,#172527,var(--panel) 60%);border-color:#374748;color:#c5c9c9}
-.map-heading,.map-bonuses{display:flex;align-items:center;flex-wrap:wrap;gap:6px 18px;font-size:14px}
-.map-heading h2{font-size:24px;letter-spacing:-.025em}
-.map-heading svg{width:16px}
-.map-bonuses{list-style:none;margin:11px 0 0;padding:0;color:var(--teal);font-weight:500;column-gap:12px}
-.map-bonuses li+li{border-left:1px solid #425455;padding-left:12px}
+#farm-route>article{
+  display:grid;grid-template-columns:48px minmax(220px,1fr) 2fr auto;align-items:center;
+  gap:20px;padding:18px 4px;border-bottom:1px solid var(--line);font-size:15px
+}
+#farm-route>article img{width:100%;object-fit:contain}
+#farm-route h2{font-size:21px;letter-spacing:-.025em}
+#farm-route h2 a{display:block;margin-top:5px;font:500 14px/1.4 Golos,sans-serif;letter-spacing:0;color:var(--teal)}
+#farm-route>article span{color:#c1c8ca}
+#farm-route>article>a{padding:10px 0 10px 10px;white-space:nowrap}
+#farm-route a:hover{text-decoration:underline}
+@media(max-width:940px){
+  #farm-route>article{grid-template-columns:40px 1fr auto;gap:5px 14px}
+  #farm-route>article span{grid-column:2}
+  #farm-route>article>a{grid-column:3;grid-row:1/3}
+  #farm-route>article img{grid-row:1/3}
+}
 @media(max-width:900px){
   .journal-search{display:grid;grid-template-columns:48px 1fr;padding:15px;gap:12px}
   .journal-search img{width:100%}
@@ -203,14 +192,16 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 .city-cost{text-align:center}
 
 /* Поиск путевых камней в тайнике */
-#stash-t15{margin:-10px 0 22px;font-size:14px;scroll-margin-top:18px}
+#stash-t15{margin:-10px 0 12px;font-size:14px;scroll-margin-top:18px;display:flex;align-items:baseline;flex-wrap:wrap;gap:10px 16px}
 .stash-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
 .stash-actions strong{font-size:16px}
 .stash-actions button{padding:9px 12px;border:1px solid #49877d;border-radius:6px;color:var(--ivory);background:#192e2c;font-size:14px}
 .stash-actions button:hover{background:#30504d}
 .stash-actions span{color:var(--teal)}
 .stash-actions button span{display:inline-block;min-width:82px;margin-left:8px;font-size:13px}
-#stash-t15 details{padding:10px 0 14px}
+#stash-t15 details{padding:0;border:0}
+#stash-t15 details[open]{width:100%}
+#stash-t15:has(+ [data-farm="t15"]:not([hidden])){margin-bottom:0;padding-bottom:14px;border-bottom:1px solid var(--line)}
 #stash-t15 summary{font-size:14px;color:var(--dim)}
 #stash-t15 summary:hover{color:var(--gold)}
 #stash-t15 label{display:block;color:var(--teal);margin-top:12px}

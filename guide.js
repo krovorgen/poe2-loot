@@ -5,7 +5,7 @@
     home: ['Стрела молнии', 'База знаний по Path of Exile 2'],
     'uber-endgame': ['Переход на Uber Endgame', 'Стрела молнии · два комплекта · редкий пояс без Headhunter.', ['uber-gear', 'Осталось купить'], ['uber-late', 'Проверка гнёзд'], ['uber-zarokh', 'Дар Зарока'], ['uber-charms', 'Обереги'], ['uber-rare', 'Самоцветы'], ['uber-equipment', 'Снаряжение'], ['uber-skills', 'Связки'], ['uber-talents', 'Дерево и золото']],
     'loot-filter': ['Лут-фильтр для Т15', 'T15 Expedition · Большие экспедиции, Бездна, Разлом и верховные боссы.'],
-    t15: ['Фарм на Т15', 'Бездна · Хильда　 Острова · Дориани　 Разлом · Джадо'],
+    t15: ['Фарм на Т15', 'Обычные карты → Бездна с Хильдой.'],
     sekhemas: ['Фарм Сехем', 'Акт 2 → Испытание Сехем → Алтарь реликвий', ['sek-altar','Реликвии'], ['sek-run','Маршрут'], ['t15','Фарм Т15']],
     'farm-expedition': ['Большие экспедиции', 'Дориани · биом «Пустыня» · один журнал на цепочку островов.'],
     'farm-plan': ['Бездна на Т15', 'Хильда · «Баланс сил» → Уламан. Комплект зависит от биома.', ['city-abyss','Городской биом · 4 плитки'], ['tablets','Обычные карты · 3 плитки']],
@@ -28,12 +28,10 @@
   function showTree(plan) {
     window.scrollTo(0,0)
     const bottom = plan.querySelector('.route-map').getBoundingClientRect().bottom
-    // В Дереве зарождения сначала нужны название дара и расположение утробы.
-    if (bottom <= innerHeight || $('.tree-tabs').hidden) return
+    if (bottom <= innerHeight) return
     const tabs = $('.tree-tabs')
     const room = innerHeight - $('header').offsetHeight
-    const branches = plan.parentElement.querySelector(':scope > .wombs')
-    const anchor = bottom - tabs.getBoundingClientRect().top < room ? tabs : branches || plan
+    const anchor = bottom - tabs.getBoundingClientRect().top < room ? tabs : plan.parentElement.querySelector('.atlas-jumps') || plan
     anchor.scrollIntoView({block:'start'})
   }
 
@@ -99,12 +97,12 @@
       window.scrollTo(0,0)
     } else if (inMasters) {
       masters.show(target)
-    } else if (sideTree && id.startsWith('atlas-breach-genesis')) {
-      $('#league-panel .currency-tree').scrollIntoView({block:'start'})
+    } else if (sideTree && sideTree.matches('.genesis-tree')) {
+      sideTree.scrollIntoView({block:'start'})
     } else if (sideTree && /-\d+$/.test(id)) {
-      $('#league-panel .wombs, #league-panel .atlas-jumps, #league-panel .route-plan').scrollIntoView({block:'start'})
+      $('#league-panel .atlas-jumps, #league-panel .route-plan').scrollIntoView({block:'start'})
     } else if (sideTree || id === 'atlas') {
-      showTree(sideTree ? $('#league-panel .route-plan') : $('#atlas-main'))
+      showTree(sideTree || $('#atlas-main'))
     } else if (target && target !== section && section.contains(target)) {
       target.setAttribute('data-jump','')
       target.scrollIntoView({block:'start'})

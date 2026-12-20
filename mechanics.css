@@ -48,7 +48,7 @@ body[data-page=atlas] .hero-links{margin-top:7px}
   body[data-page=atlas] .hero:after{background:linear-gradient(90deg,#090e0ff0, #090e0fab 55%,transparent 81%)}
 }
 #league-panel:not([hidden])~*{display:none}
-.route-plan,.currency-tree{scroll-margin-top:14px}
+.route-plan,.genesis-tree{scroll-margin-top:14px}
 .wombs{
   display:grid;grid-template-columns:auto repeat(4,1fr);align-items:center;gap:8px;
   margin-bottom:16px;font-size:15px;scroll-margin-top:8px
@@ -65,12 +65,11 @@ body[data-page=atlas] .hero-links{margin-top:7px}
 #farm-breach .wombs{margin-bottom:24px}
 #breach-tablets{scroll-margin-top:124px}
 #league-panel{--branch-offset:68px}
-#league-panel>.wombs{
+.genesis-tree>.wombs{
   position:sticky;top:var(--offset);z-index:2;background:var(--bg);
   padding-block:8px;margin-block:-8px 8px
 }
-#league-panel>.wombs~:is(.atlas-jumps,.route-plan,.currency-tree),
-#league-panel>.wombs~* .atlas-top{scroll-margin-top:var(--branch-offset)}
+.genesis-tree .atlas-top{scroll-margin-top:var(--branch-offset)}
 @media(max-width:1020px){
   .wombs{font-size:14px}
   .wombs strong{font-size:17px;margin-right:3px}
@@ -81,9 +80,8 @@ body[data-page=atlas] .hero-links{margin-top:7px}
   .wombs strong{grid-column:1/-1}
   #league-panel{--branch-offset:98px}
 }
-.route-plan+.currency-tree{border-top:1px solid var(--line);margin-top:28px;padding-top:26px}
-.currency-tree>h2{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.035em}
-.currency-tree>p{margin:8px 0 15px;color:#c5c9c9;font-size:15px}
+.route-plan+.genesis-tree{border-top:1px solid var(--line);margin-top:28px;padding-top:26px}
+.genesis-tree>p{margin:8px 0 15px;color:#c5c9c9;font-size:15px}
 .atlas-top{gap:14px;margin-bottom:14px;flex-wrap:wrap}
 .atlas-top h2{font-size:clamp(22px,2vw,29px)}
 .tree-progress{color:var(--teal);font-size:14px;font-weight:500;white-space:nowrap}
