@@ -43,3 +43,13 @@
   .sek-buy a > img {width:38px}
   .sek-combo {gap:5px}
 }
+
+.sek-chests {display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:12px; align-items:start}
+.sek-chests > div {--key:#f4ca82; background:#191c1e; border:1px solid #484337; border-radius:10px; padding:0 14px}
+.sek-chests > div:nth-child(2) {--key:#c2d6e4}
+.sek-chests > div:nth-child(3) {--key:#e5ad81}
+.sek-chests h3 {display:flex; align-items:center; gap:8px; font-size:18px; color:var(--key); margin:10px 0}
+.sek-chests img {width:32px; height:42px; object-fit:contain}
+.sek-chests ol {margin:0; padding:0 0 0 22px; font-size:16px; line-height:1.35}
+.sek-chests li {border-top:1px solid #393b39; padding:10px 0}
+.sek-chests li::marker, .sek-chests li:first-child {color:var(--key); font-weight:700}
