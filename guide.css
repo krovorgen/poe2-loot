@@ -34,17 +34,17 @@ body[data-page=uber-endgame] .hero:before{
 }
 #uber-endgame{--item:clamp(300px,29vw,370px);--gap:clamp(12px,1.5vw,22px)}
 #uber-endgame>.topic+.topic{margin-top:32px}
-.uber-heading,#uber-talents summary{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.uber-heading>span,#uber-talents summary span{color:var(--dim);font:400 14px/1.5 Golos,sans-serif;letter-spacing:0}
+.uber-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.uber-heading>span{color:var(--dim);font:400 14px/1.5 Golos,sans-serif;letter-spacing:0}
 .uber-heading strong{margin-left:8px;color:var(--teal);white-space:nowrap;font-size:18px}
-.uber-shop,.uber-gems{margin:18px 0 0;padding:0;counter-reset:purchase;border:1px solid #393d3d;border-radius:12px;background:var(--panel)}
-.uber-shop>li,.uber-gems summary{
+.uber-shop{margin:18px 0 0;padding:0;counter-reset:purchase;border:1px solid #393d3d;border-radius:12px;background:var(--panel)}
+.uber-shop>li{
   display:grid;grid-template-columns:24px var(--item) minmax(0,1fr) 124px;
   column-gap:var(--gap);align-items:center;counter-increment:purchase;
   font:400 15px/1.45 Golos,sans-serif;color:#c5c9c9;padding:12px 20px;
 }
-.uber-shop>li+li,.uber-gems details+details{border-top:1px solid var(--line)}
-.uber-shop>li:before,.uber-gems summary:before,.uber-steps li:before{
+.uber-shop>li+li{border-top:1px solid var(--line)}
+.uber-shop>li:before,.uber-steps li:before{
   content:counter(purchase,decimal-leading-zero);color:var(--teal);font-weight:550;font-variant-numeric:tabular-nums
 }
 .uber-item{display:flex;align-items:center;gap:16px;color:var(--ivory);font-size:16px;font-weight:550;line-height:1.35}
@@ -59,21 +59,9 @@ body[data-page=uber-endgame] .hero:before{
 .uber-item small{margin-bottom:3px}
 .uber-item a{display:block;width:fit-content}
 .uber-item a:after{content:' ↗';font-size:13px;white-space:nowrap}
-.uber-shop>li>strong,.uber-gems summary>strong{font-variant-numeric:tabular-nums;text-align:right;font-size:17px;white-space:nowrap}
-.uber-shop details,.uber-gems details{padding:0;border:0}
-.uber-shop summary{margin-top:5px;color:var(--gold);font-size:14px}
-.uber-shop details p{margin-top:6px}
+.uber-shop>li>strong{font-variant-numeric:tabular-nums;text-align:right;font-size:17px;white-space:nowrap}
 .uber-keep{margin-block:14px 0;font-size:15px}
 .uber-keep strong{color:var(--teal);margin-right:5px}
-.uber-gems summary{grid-template-columns:24px var(--item) minmax(0,1fr) 100px 20px;list-style:none}
-.uber-gems summary::-webkit-details-marker{display:none}
-.uber-gems summary:hover,.uber-gems details[open],.uber-shop>li:hover{background:#ffffff04}
-.uber-gems summary svg{color:var(--gold);width:17px}
-.uber-gems details[open] summary svg{transform:rotate(180deg)}
-.uber-gems .uber-item>img{width:51px;height:51px;background:radial-gradient(ellipse,#253c3e,#101619);border-color:#384b4e}
-.uber-gems details[open]{padding-bottom:18px}
-.uber-gems details>p,.uber-gems .uber-sockets{margin:0 18px 0 calc(44px + var(--gap));font-size:14px}
-.uber-gems details>p{margin-top:12px;max-width:none}
 .uber-sockets{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
 .uber-sockets :is(a,span){display:grid;align-items:center;grid-template-columns:36px 1fr;gap:0 8px;font-size:14px}
 .uber-sockets a{background:#101517;border:1px solid #343d3f;border-radius:7px;padding:8px 11px}
@@ -81,12 +69,6 @@ body[data-page=uber-endgame] .hero:before{
 .uber-sockets img{width:36px;height:36px;object-fit:contain;grid-row:1/3}
 .uber-sockets small{color:var(--dim);font-size:12px}
 .uber-sockets b{font-weight:500;color:var(--teal)}
-.uber-materials summary{font-size:15px;color:var(--gold)}
-.uber-materials ul{font-size:15px}
-#uber-talents{border:1px solid #3b4040;padding:18px 22px;border-radius:10px;background:var(--panel)}
-#uber-talents summary{justify-content:start;font:600 23px/1.3 Lora,serif;letter-spacing:-.025em}
-#uber-talents summary:before{content:'+';color:var(--gold)}
-#uber-talents[open] summary:before{content:'−'}
 .uber-steps{list-style:none;padding:0;counter-reset:purchase}
 .uber-steps li{position:relative;padding-left:40px;counter-increment:purchase}
 .uber-steps li:before{position:absolute;left:0}
@@ -99,15 +81,14 @@ body[data-page=uber-endgame] .hero:before{
 @media(max-width:1050px){
   #uber-refund{display:block}
   .uber-calc{margin-top:14px;flex-wrap:wrap}
-  .uber-shop>li,.uber-gems summary{padding-inline:14px;font-size:14px}
+  .uber-shop>li{padding-inline:14px;font-size:14px}
   .uber-item{gap:11px;font-size:15px}
-  .uber-shop>li>strong,.uber-gems summary>strong{font-size:15px}
+  .uber-shop>li>strong{font-size:15px}
 }
 @media(max-width:850px){
   #uber-endgame{--item:minmax(0,1fr)}
-  .uber-shop>li,.uber-gems summary{grid-template-columns:24px var(--item) auto}
-  .uber-shop>li>div+div,.uber-gems summary>span+span{grid-row:2;grid-column:2/-1;margin-top:8px}
-  .uber-gems summary{grid-template-columns:24px var(--item) auto 18px}
+  .uber-shop>li{grid-template-columns:24px var(--item) auto}
+  .uber-shop>li>div+div{grid-row:2;grid-column:2/-1;margin-top:8px}
 }
 
 /* Поиск по базе */
@@ -159,41 +140,24 @@ body[data-page=uber-endgame] .hero:before{
   .hero-links{font-size:12px;column-gap:9px}
 }
 
-/* Управление Снайпером */
-.uber-tabs{border-bottom:1px solid #3a3a36;scroll-margin-top:12px}
-#uber-endgame>.uber-tabs+.topic{margin-top:24px}
-#uber-play h3{font-size:22px;margin:24px 0 12px}
-#uber-play :is(ol,ul){margin:0;padding:0;list-style:none;counter-reset:move}
-#uber-play :is(.play-boss,ul){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}
-#uber-play li{display:flex;gap:14px;align-items:center;margin:0;padding:12px 0;border-bottom:1px solid #353d40;font-size:15px;line-height:1.4}
-#uber-play ol li{counter-increment:move;min-height:92px}
-#uber-play ol li:before{content:counter(move);color:var(--gold);font:20px Lora,serif}
-#uber-play img{width:48px;height:48px;border:1px solid #836a46;border-radius:6px}
-#uber-play b{color:var(--ivory);font-size:16px}
-#uber-play small{color:var(--teal);font-weight:600}
-#uber-play span{display:block;margin-top:3px}
-#uber-play kbd{margin-left:auto;min-width:46px;padding:5px;text-align:center;background:#202e30;color:var(--teal);border:1px solid #426061;border-bottom-width:3px;border-radius:6px;font:600 15px Golos,sans-serif}
-#uber-play .play-clear{margin-top:18px;padding:4px 18px;background:var(--panel);border-radius:10px}
-#uber-play .play-clear li{border:0}
-@media(max-width:880px){
-  #uber-play :is(.play-boss,ul){grid-template-columns:1fr}
-  #uber-play ol li{min-height:0}
-}
-
 /* Предметы и короткие последовательности действий */
 .game-icon{display:inline-block;vertical-align:middle;object-fit:contain;width:34px;height:34px;margin-right:8px;flex:none}
 .farm-tabs .game-icon{width:28px;height:28px}
 .tree-tabs .game-icon{width:27px;height:27px;margin:0}
 .branch-list label:has(.passive-icon){grid-template-columns:auto auto minmax(0,1fr) auto;column-gap:9px}
 .passive-icon{width:32px;height:32px;border-radius:50%;background:#101415}
-.item-strip,.blast-order{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:15px 0;font-size:15px}
+.item-strip{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:15px 0;font-size:15px}
 .item-strip>span{display:inline-flex;align-items:center;gap:8px}
 .item-strip img,.uber-keep img{margin:0}
 .item-strip strong{color:var(--teal)}
-#exp-runes .blast-order{list-style:none;padding:0;gap:8px;color:var(--ivory)}
-.blast-order li{margin:0}
-.blast-order li:first-child{color:var(--gold);border:1px solid #906634;background:#2c2216;padding:6px 10px;border-radius:5px}
-.blast-order li+li:before{content:"→";margin-right:8px;color:var(--teal)}
+#exp-runes .blast-order{list-style:none;padding:0;margin:16px 0}
+.blast-order li{display:flex;align-items:center;gap:12px;padding:12px 0;border-block-start:1px solid var(--line)}
+.blast-order li:last-child{border-bottom:1px solid var(--line)}
+.blast-order img{width:46px;height:46px;object-fit:contain;background:var(--panel);border-radius:6px}
+.blast-order li:first-child img{outline:2px solid var(--gold)}
+.blast-order li:not(:last-child) img{margin-right:58px}
+.blast-order strong{display:block;color:var(--ivory)}
+#uber-zarokh summary{color:var(--gold)}
 .extra-info summary{font-size:15px;color:var(--gold)}
 .extra-info p{font-size:14px}
 #loot-signals dd{display:flex;align-items:center;gap:6px}

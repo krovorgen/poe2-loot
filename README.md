@@ -12,13 +12,9 @@
 
 [План Снайпера](https://krovorgen.github.io/poe2-loot/#uber-endgame) открывается из шапки сайта по ссылке «Uber Endgame» и из оглавления. На главной второй кнопки нет. В основе — [Uber Endgame от Fubgun](https://mobalytics.gg/poe-2/builds/lightning-arrow-farmer-fubgun?weaponSet=set1&ws-ngf5-f7d82102-7e77-4a44-ad24-33b67e8ae7bf=activeVariantId%2C4). Версия с редким поясом рассчитана на два комплекта оружия.
 
-Во вкладке [«Как играть»](https://krovorgen.github.io/poe2-loot/#uber-play) показаны пример раскладки, порядок атак до и после перехода и условия вызова призраков. Иконки панели умений из [PoE2DB](https://poe2db.tw/ru/) лежат в `assets/uber/play/`.
+В [плане покупок](https://krovorgen.github.io/poe2-loot/#uber-gear) оставляй только будущие замены. Сверяй экипировку, оба комплекта и связки с профилем и гайдом. Порядок покупок зависит от свободных гнёзд и бюджета. Зачарование амулета считай отдельно. Цены датируй, ежедневная сборка фильтра их не меняет.
 
-[Покупки](https://krovorgen.github.io/poe2-loot/#uber-gear) и [дорогие улучшения](https://krovorgen.github.io/poe2-loot/#uber-late) расположены по порядку. В [камнях](https://krovorgen.github.io/poe2-loot/#uber-skills) каждая строка раскрывает итоговую связку. Иконки предметов и камней из [PoE2DB](https://poe2db.tw/ru/) хранятся в `assets/uber/`. Изображение шлема показывает пример базы.
-
-При обновлении сверяй выбранную вкладку, дерево, экспорт связок, требования вещей и цены в текущей лиге. В `uber.js` список `sockets` задаёт связку, а `buy` — только недостающие камни. Умение от лука и перенесённые поддержки повторно не оплачиваются. Сверяй количество и стоимость расходников с [poe.ninja](https://poe.ninja/poe2/economy/conquerorsofwraeclast/uncut-gems) и текстом в `index.html`. Гнёзда учитывай отдельно.
-
-В [калькуляторе](https://krovorgen.github.io/poe2-loot/#uber-refund) используй [стоимость возврата по уровням](https://poe2db.tw/ru/Gold) из таблицы Gold Respec. Цены вещей указаны на дату проверки. Ежедневная сборка лут-фильтра их не меняет.
+[Калькулятор возврата](https://krovorgen.github.io/poe2-loot/#uber-refund) доступен отдельно по ссылке и через поиск. Тарифы в `uber.js` взяты из [Gold Respec](https://poe2db.tw/ru/Gold).
 
 Публикуй только общую схему. Профили, экспорты персонажей, их экипировку и персональные расчёты храни вне этого репозитория.
 

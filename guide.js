@@ -3,7 +3,7 @@
 ;(() => {
   const pages = {
     home: ['Стрела молнии', 'База знаний по Path of Exile 2'],
-    'uber-endgame': ['Переход на Uber Endgame', 'Стрела молнии · два комплекта · редкий пояс без Headhunter.', ['uber-gear', 'Осталось купить'], ['uber-late', 'Проверка гнёзд'], ['uber-zarokh', 'Дар Зарока'], ['uber-charms', 'Обереги'], ['uber-rare', 'Самоцветы'], ['uber-equipment', 'Снаряжение'], ['uber-skills', 'Связки'], ['uber-talents', 'Дерево и золото']],
+    'uber-endgame': ['Переход на Uber Endgame', 'Два самоцвета → проверка амулета → шестой оберег.'],
     'loot-filter': ['Лут-фильтр для Т15', 'T15 Expedition · Большие экспедиции, Бездна, Разлом и верховные боссы.'],
     t15: ['Фарм на Т15', 'Обычные карты → Бездна с Хильдой.'],
     sekhemas: ['Фарм Сехем', 'Акт 2 → Испытание Сехем → Алтарь реликвий', ['sek-altar','Реликвии'], ['sek-run','Маршрут'], ['t15','Фарм Т15']],
@@ -36,6 +36,7 @@
   }
 
   const redirects = new Map([
+    ...['play','late','charms','rare','equipment','skills','talents'].map(name => ['uber-'+name,'uber-endgame']),
     ['points','atlas'], ['gates','atlas'], ['atlas-plan','t15'],
     ['stones','atlas-breach-genesis'], ['exp-kit','exp-tablets'], ['farm-build','t15'],
     ['stone-help','farm-plan'], ['tablet-craft','tablets'], ['abyss-sources','tablets'],
@@ -66,16 +67,7 @@
       if (link.hash === '#' + page) link.setAttribute('aria-current', 'page')
       else link.removeAttribute('aria-current')
     }
-    if (page === 'uber-endgame') {
-      const playing = id === 'uber-play'
-      for (const topic of section.querySelectorAll(':scope > .topic')) {
-        topic.hidden = playing !== (topic.id === 'uber-play')
-      }
-      for (const tab of section.querySelectorAll('.uber-tabs a')) {
-        if ((tab.hash === '#uber-play') === playing) tab.setAttribute('aria-current', 'page')
-        else tab.removeAttribute('aria-current')
-      }
-    }
+    $('#uber-refund').hidden = id !== 'uber-refund'
     const farmTab = page === 't15' && farm.show(target)
     const [heading, description, ...links] = pages[farmTab || page]
     document.title = heading + ' · База знаний PoE 2'
@@ -91,9 +83,7 @@
     const sideTree = page === 'atlas' && mechanics.show(id)
     if (page === 'atlas' && !sideTree) atlas.showNode(node && Number(id.slice(5)))
     if (target?.closest('details')) target.closest('details').open = true
-    if (id === 'uber-play') {
-      $('.uber-tabs').scrollIntoView({block:'start'})
-    } else if (id === farmTab) {
+    if (id === farmTab) {
       window.scrollTo(0,0)
     } else if (inMasters) {
       masters.show(target)

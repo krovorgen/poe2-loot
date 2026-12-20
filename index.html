@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/ranger.webp" as="image">
   <link rel="stylesheet" href="style.css?v=4">
-  <link rel="stylesheet" href="guide.css?v=11">
+  <link rel="stylesheet" href="guide.css?v=12">
   <link rel="stylesheet" href="mechanics.css?v=9">
   <link rel="stylesheet" href="farm.css?v=21">
   <link rel="stylesheet" href="handbook.css?v=10">
@@ -21,11 +21,11 @@
   <script src="routes.js?v=9" defer></script>
   <script src="mechanics.js?v=14" defer></script>
   <script src="farm.js?v=13" defer></script>
-  <script src="handbook.js?v=25" defer></script>
+  <script src="handbook.js?v=26" defer></script>
   <script src="masters.js?v=4" defer></script>
-  <script src="uber.js?v=7" defer></script>
+  <script src="uber.js?v=8" defer></script>
   <link rel="stylesheet" href="sekhemas.css?v=3">
-  <script src="guide.js?v=37" defer></script>
+  <script src="guide.js?v=38" defer></script>
   <script src="loot.js?v=2" defer></script>
 </head>
 <body data-page="home">
@@ -106,67 +106,40 @@
     <noscript>Для интерактивной схемы и поиска включи JavaScript. Ниже доступны текстовые главы справочника.</noscript>
 
     <section id="uber-endgame" class="wrap chapter" aria-label="Переход на Uber Endgame" data-category="Снайпер" data-terms="убер эндгейм билд lightning arrow deadeye fubgun">
-      <nav class="farm-tabs uber-tabs" aria-label="Uber Endgame">
-        <a href="#uber-endgame"><img class="game-icon" src="assets/uber/helmet.webp" alt="">План перехода</a>
-        <a href="#uber-play"><img class="game-icon" src="assets/uber/play/lightning-arrow.webp" alt="">Как играть</a>
-      </nav>
-      <article id="uber-play" class="topic" hidden data-terms="ротация кнопки босс раскладка умения до после">
-        <h2>Как играть на Т15</h2>
-        <p class="fine">ЛКМ · движение　 Пробел · кувырок　 Кнопки на схеме — пример.</p>
-        <div class="play-clear"></div>
-        <div class="play-boss"></div>
-        <p class="uber-keep">Босс переместился? Переставь стержни и вихрь. Вихрь исчез? Обнови его.</p>
-        <h3>Что работает само</h3>
-        <div class="play-auto"></div>
-        <p class="fine">Проверь постоянные эффекты в обоих комплектах. <a href="#uber-skills">Сверить связки →</a></p>
-      </article>
-
       <article id="uber-gear" class="topic" data-terms="самоцветы heart of the well pale sovereign demand обряд инициации">
         <div class="uber-heading">
-          <h2>Что осталось купить</h2>
-          <span>Эмоции и последний оберег <strong>≈ 130–131 div</strong></span>
+          <h2>В каком порядке покупать</h2>
+          <span>Первые два шага <strong>64–67 div</strong></span>
         </div>
-        <div class="item-strip"><strong>Оставь</strong><span><img class="game-icon" src="assets/uber/sapphire.webp" alt="">Мана за убийство</span><span><img class="game-icon" src="assets/uber/ruby.webp" alt="">Изнурение</span><span><img class="game-icon" src="assets/uber/emerald.webp" alt="">Ослепление</span><span><img class="game-icon" src="assets/uber/valako.webp" alt="">6-й оберег · Рёв Валако</span></div>
         <p class="fine">19.12.26 · Алматы · эмоции 23:21 · уникальные предметы 21:37–21:39 · <a href="https://mobalytics.gg/poe-2/builds/lightning-arrow-farmer-fubgun?weaponSet=set1&amp;ws-ngf5-f7d82102-7e77-4a44-ad24-33b67e8ae7bf=activeVariantId%2C4">Гайд Fubgun ↗</a> · <a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency">Курс poe.ninja ↗</a></p>
         <ol class="uber-shop">
           <li>
-            <div class="uber-item"><img src="assets/uber/melancholy.webp" alt=""><div><small>Амулет · три эмоции</small><a href="#uber-zarokh">Дар Зарока</a></div></div>
-            <div>Оставь «Точную очередь». После покупки <a href="#uber-late">«Сердца Колодца»</a> сравни её со старым сапфиром.</div>
-            <strong>≈ 2,09 div</strong>
-          </li>
-          <li>
-            <div class="uber-item"><img src="assets/uber/rite.webp" alt=""><div><small>Шестой оберег</small><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE1WOQQrDMBADvxJ09gv8itBrCGGbbspCaife9SEY_z24vbg6SWgEKlAjywpfEA-TGOChvOZEz51RHQJ9GB4PMR7iNoykSm-G-w4Vfiqw62gIhRccNtmNUyvmOnfxhy1d7myiJHb9nchBzsyoTTdZfKiBpgAAAA">Обряд инициации</a></div></div>
-            <div><img class="game-icon" src="assets/uber/valako.webp" alt="">Рёв Валако → Обряд. С «Прагматизмом» подойдёт любой дух.</div>
-            <strong>128–129 div</strong>
-          </li>
-        </ol>
-      </article>
-
-      <article id="uber-late" class="topic" data-terms="уникальные самоцветы сердце колодца heart of the well pale sovereign demand">
-        <div class="uber-heading">
-          <h2>Какие самоцветы менять дальше</h2>
-          <span>Если нужны оба <strong>ещё 64–67 div</strong></span>
-        </div>
-        <p class="uber-keep">Оставь три самоцвета с эффектами при ударе. Эти две замены для <a href="#uber-zarokh">«Дара Зарока»</a> необязательны.</p>
-        <ol class="uber-shop">
-          <li>
             <div class="uber-item"><img src="assets/uber/heart.webp" alt=""><div><small>Вместо старого сапфира</small><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE23MTQrCMBQE4KuEWQfR_tg26y68gQspEttXDKRJaV5BCbm7tOLO7XwzExFY8xqgIvzMxjsoBOrXRT8sIUk4PREULqQXFn4U_CRxJWshwe95o9boybsBcv8KULf4I73Ho7FMyxfMAAV6zdb0hg_b4J6Vx7Kui7KpkOTfRp5V9Sk_V02B1KUufQCV-V59tgAAAA">Сердце Колодца</a></div></div>
-            <div>Нужны оба вида дополнительного урона — <strong>холод + молния</strong>. Старый сапфир с критом и силой шока сохрани.</div>
+            <div>Ищи дополнительный урон <strong>холодом и молнией</strong>. Сохрани снятый сапфир с критом и силой шока. Сапфир с маной за убийство оставь.</div>
             <strong>19–20 div</strong>
           </li>
           <li>
             <div class="uber-item"><img src="assets/uber/rage.webp" alt=""><div><small>Вместо старого изумруда с критом</small><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAEzWMywrCMBQFf6WcjZsiYpW2WfcDBJdSJLZXuZAXSSpKzL9LLG7PzJyEEGVcAkSCdZGtgUCgafHypgi5hpGaIHCSiqqzfZInfphNqAbS0syoEd-uCANLbX9DeQwQl_RHq3dnFcmvgGcI0MspnjhuS3BtuuOu7duu338ODfKYx_wF_14k1p0AAAA">Pale Sovereign’s Demand</a></div></div>
-            <div><strong>Moderate Berserk Affinity</strong> · 33 свирепости за 4 вещи со свойством с тегом «Атака» в комплекте I. Старый изумруд сохрани.</div>
+            <div>Бери <strong>Moderate Berserk Affinity</strong>. Проверь в комплекте I четыре вещи со свойством с тегом «Атака». Сохрани снятый изумруд для шага 3.</div>
             <strong>45–47 div</strong>
           </li>
+          <li>
+            <div class="uber-item"><img src="assets/uber/melancholy.webp" alt=""><div><small>Амулет · три эмоции</small><a href="#uber-zarokh">Дар Зарока</a></div></div>
+            <div>Только если снятый самоцвет даст больше, чем «Точная очередь». До сравнения оставь амулет как есть.</div>
+            <strong>≈ 2,09 div</strong>
+          </li>
+          <li>
+            <div class="uber-item"><img src="assets/uber/rite.webp" alt=""><div><small>Шестой оберег</small><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE1WOQQrDMBADvxJ09gv8itBrCGGbbspCaife9SEY_z24vbg6SWgEKlAjywpfEA-TGOChvOZEz51RHQJ9GB4PMR7iNoykSm-G-w4Vfiqw62gIhRccNtmNUyvmOnfxhy1d7myiJHb9nchBzsyoTTdZfKiBpgAAAA">Обряд инициации</a></div></div>
+            <div>Замени золотой оберег последним. С «Прагматизмом» подойдёт любой дух. Оба самоцвета работают и без него.</div>
+            <strong>128–129 div</strong>
+          </li>
         </ol>
+        <p class="fine">Самоцветы и оберег вместе ≈ 192–196 div. С зачарованием амулета ≈ 194–198 div.</p>
       </article>
 
-      <article id="uber-zarokh" class="topic" data-terms="дар зарока зараока помазка зачарование амулет жидкие эмоции зловещее гнездо">
-        <div class="uber-heading">
-          <h2>Как получить «Дар Зарока»</h2>
-          <span>Шестое гнездо для самоцвета · <a href="https://poe2db.tw/ru/Zarokhs_Gift">Рецепт ↗</a></span>
-        </div>
+      <details id="uber-zarokh" class="topic" data-terms="помазка зачарование амулет жидкие эмоции зловещее гнездо">
+        <summary>Когда менять «Точную очередь» на «Дар Зарока»</summary>
+        <p>Сравни в Path of Building урон «Стрелы молнии» и шанс попадания в комплекте I с обоими вариантами. В шестое гнездо по очереди поставь снятые самоцветы. Если выигрыша нет, пропусти шаг. <a href="https://poe2db.tw/ru/Zarokhs_Gift">Рецепт ↗</a></p>
         <p class="uber-keep"><strong>Только на амулет.</strong> Густая эмоция удалит случайное свойство редкого самоцвета.</p>
         <ol class="uber-steps">
           <li>Смена <a href="https://poe2db.tw/ru/Precision_Salvo">«Точной очереди»</a> уберёт 6% скорости атаки, 12% меткости и 8% скорости снарядов. С <a href="https://poe2db.tw/ru/Feathered_Fletching">«Пушистым оперением»</a> потеряешь и 8% увеличения урона луком.</li>
@@ -181,124 +154,8 @@
           <li>Увядшая ива → Decanter of Madness → амулет + 3 эмоции. До подтверждения проверь замену «Точной очереди» на <strong>«Дар Зарока»</strong>.</li>
           <li>Надень амулет → найди «Дар Зарока» в дереве → вставь редкий самоцвет в <a href="https://poe2db.tw/ru/Sinister_Jewel_Sockets">зловещее гнездо ↗</a>. Уникальные не подходят.</li>
         </ol>
-      </article>
-
-      <details id="uber-charms" class="topic" data-terms="обереги прагматизм диколесье silver thawing dousing nascent hope fall of the axe">
-        <summary><img class="game-icon" src="assets/uber/prag.webp" alt="">Обереги · 5 куплено</summary>
-        <p class="fine">6 ячеек = пояс 2 + броня 3 + «Древние обеты» 1. До Обряда оставь «Рёв Валако». <a href="https://poe2db.tw/ru/Pragmatism">Усиления Диколесья ↗</a></p>
-        <ol class="uber-shop">
-          <li>
-            <div class="uber-item"><img src="assets/uber/silver.webp" alt=""><div><small>Обычный или волшебный</small><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VEqqSxIBYoFZ-aUpRYpOGckFuUq6SilZeaUpBaBtYEUxCPxkZhFiUWZJZUoZufl55XmZRaWAs0GAQCbG8uhgAAAAA">Серебряный</a></div></div>
-            <div>Эффект замедлений слабее на 75%.</div>
-            <strong>1 возв.</strong>
-          </li>
-          <li>
-            <div class="uber-item"><img src="assets/uber/thawing.webp" alt=""><div><small>Обычный или волшебный</small><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VEqqSxIBYqFZCSWZ-alKzhnJBblKukopWXmlKQWgfWBVMQj8ZGYRYlFmSWVKIbn5eeV5mUWlgINBwEAZOzFAYEAAAA">Тающий</a></div></div>
-            <div>Длительность заморозки −75%.</div>
-            <strong>7 возв.</strong>
-          </li>
-          <li>
-            <div class="uber-item"><img src="assets/uber/dousing.webp" alt=""><div><small>Обычный или волшебный</small><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1WMOw6AMAxDr4I89wRd4R6ooAKRIC1pMqCKu_OZwJNt2a-iaFAr8BUpKyWGR4mjSRjWiNNBjxzvrktWiOemXYJscJho1Sjv71n0n_yxEoT0-ME5sTHtdsMfXT57nL6BAAAA">Охлаждающий</a></div></div>
-            <div>Длительность поджога −75%. «Боль Бейры» не подходит.</div>
-            <strong>4 возв.</strong>
-          </li>
-          <li>
-            <div class="uber-item"><img src="assets/uber/hope.webp" alt=""><div><small>Уникальный</small><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE1WOQQrDMBADv1J09gv8gpz6gRLKJt2CIV073vUhGP-9OLk4OkmMBKpQIysKXxGThSjwUF5LpmVjNAehH8PjSbqy2GOKieHOlcK_KuxInZN84PANm3HuYG7zEK_ae8iDzZSDHbcHRcJeGK3rDxJUtD6jAAAA">Зарождающаяся надежда</a></div></div>
-            <div>10% шанса запустить перезарядку щита при убийстве.</div>
-            <strong>1–3 хаоса</strong>
-          </li>
-          <li>
-            <div class="uber-item"><img src="assets/uber/axe.webp" alt=""><div><small>Уникальный</small><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE1WOQQrDIBREryKz9gTusskJuiuh_LY_RLCa6BcSxLsHm42Z1QzzBqYgCUlOMAVhFRs8DBJ_cqS3Y1QNTz-GwWNhNZJzKsxKFlbDztD_cYJ5FsixNoz8FxqzdcKxFVOdunhhry53NlK0ctyOZG-3zKhNJ920WkmqAAAA">Падение топора</a></div></div>
-            <div>Вместо «Браслета отречения» · 20% шанса на Боевой раж на 4 с при убийстве.</div>
-            <strong>≈ 5 div</strong>
-          </li>
-        </ol>
       </details>
-
-      <details id="uber-rare" class="topic" data-terms="редкие самоцветы сапфир рубин изумруд">
-        <summary><img class="game-icon" src="assets/uber/emerald.webp" alt="">Самоцветы · 3 куплено</summary>
-        <p class="fine">Все три цвета оставь в дереве. Примеры с трейда · 23:09–23:11.</p>
-        <ol class="uber-shop">
-          <li>
-            <div class="uber-item"><img src="assets/uber/sapphire.webp" alt=""><div><small>Восприимчивость</small><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQUQ6CMAyG77JnYmSysXEVQ8iEkSyZQMYwErLEBy_iDXz0zSuMG1lEEwyxT-3f_2vaDqi1wnYtSgZUN1bVFUpQK_POiIOWyAXI9o0Ezd_83T_Hq3-MFxS8KYD2w7cvqgLkUmkrzdxQBci5EaWVxWbyZ5iTkFNCGIPBH4M8N1rlys6OkG6jeEcJZTDsJHQnp8WOCrbC7g-DI4YZwYTxFRNGfyGCY8pojMkK4s6lLl3cMt-YLepFaoRRtv95H0jwuSleHYzDM14BAAA">Сапфир</a></div></div>
-            <div><strong>Моровый узор</strong> · восприимчивость к стихиям при ударе · 2% маны за убийство · +15% щита · +10% силы шока.</div>
-            <strong>4 div</strong>
-          </li>
-          <li>
-            <div class="uber-item"><img src="assets/uber/ruby.webp" alt=""><div><small>Изнурение</small><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQTQ6CMBCF79I1MW1ty89VDCEVStIEgZRiJKQrL-IV3LnxDvVGDqIJhtDV9L35XmZmRJ2Vtu9QMqKmtbqpUYI6lfdGHiuFXIDs0CrQ_O119Xf_8E8UfBhADuPPlXUBcqkrq8xs6ALk3MjSqmI39WecEUwJEyGkfn11aSudazs37DkXEWUxiSHrLKteTVOdNIxEhNuCCMSGGEd8DZEtiEZC7AVhFK8h7Fzq0sUy85LZ4r8ojTTaDn_XAwkON703jv9eYl0BAAA">Рубин</a></div></div>
-            <div><strong>Тяжёлая страсть</strong> · изнурение при ударе · +17% к бонусу критического урона · +12% стихийного урона · +12% брони. Осквернён.</div>
-            <strong>2 div</strong>
-          </li>
-          <li>
-            <div class="uber-item"><img src="assets/uber/emerald.webp" alt=""><div><small>Ослепление</small><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQUQqDMAyG79JnGauttnqVIdJphUKnUuuYSGGwS-wgg73sEHqjxbmBQ8xDSf7-X0jSo8YK2zYo7lFVW1WVKEaNzFojjloi5yHb1RK04T48x9vwGq_wPpD34QA79D-HKHOQC6WtNPOHykHOjCiszHeTPyUBZ1FAMPWh9dcgL7VWmbKzI-SYEH9PGfQ6C93KabKTgrGI20Ao5pxHFLNwxURbDMecMc4CskJC5xKXLBaZF0wX9SI1wijb_V0PJDjcFG9LIDb1XQEAAA">Изумруд</a></div></div>
-            <div><strong>Драконье счастье</strong> · ослепление при ударе · +4% скорости атаки · +10% урона луками · 9% пробития молнии.</div>
-            <strong>15 хаосов</strong>
-          </li>
-        </ol>
-      </details>
-
-      <details id="uber-equipment" class="topic">
-        <summary><img class="game-icon" src="assets/uber/helmet.webp" alt="">Снаряжение и руны</summary>
-        <ol class="uber-shop">
-          <li>
-            <div class="uber-item"><img src="assets/uber/flame.webp" alt=""><div><small>Лук · комплект II</small><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOPQrDMAyFr2I05wQ5QOkBupVQVEemBsd2ZXkIwXePki7O0O39ffA2KIJSC4wbpCw-RRihkK2M70DQBoi4kGaPD5lbUG2SM_eUCYYTVfK5gaz5GGGcNXY-CPFRTG3q7G_26nwnGdnLerlRo_9W_dD0xeKL_UPaxFyz0HyBHYZysq3tzE4C_OQAAAA">Пламя надежды</a></div></div>
-            <div>Неосквернённый лук · Вихрь стрел → Пылающий вихрь.</div>
-            <strong>0,20–0,25 div</strong>
-          </li>
-          <li>
-            <div class="uber-item"><img src="assets/uber/helmet.webp" alt=""><div><small>Шлем</small><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VQ22rDMAz9Fz2HstxK018ZpXiJugns2JPlshL875NTKClb32wdnYvOAlGMpAjHBXwQ8jMcIeKY2HxYhFytuMLvC8gtoKJmnqCCC1lBvgM06Rh_gqWRZFcI52Zo2u6wb_pBd6_GJiwOjlS-7lV1olgMlHgxNmKu_lVpm0Pf1cNb_Uek7XI-5dMmxz3fefPfPEcj-On59nSmYecT777QOpRyKhsmed7RkbaQFcTvRMHhLC8sMD7CdUO_UhzF8VUgz5yClAI2bmsXxS7nX7mVO1OZAQAA">Редкий шлем на щит</a></div></div>
-            <div>Без осквернения · щит ≥495 · интеллект ≥34 · хаос ≥15%. После руны <strong>щит ≥450</strong>.</div>
-            <strong>10–20 div</strong>
-          </li>
-          <li>
-            <div class="uber-item"><img src="assets/uber/grey.webp" alt=""><div><small>Руна в шлем</small><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAEzXLsQ2AIBBG4VXMXzPBLWDjBobixNMYEQicBSHsbjSxft9rKMp6F1BDTHrEAEIRd2devKAbaE0CwiQ7uzrEbRiz1ItPgfneAprbrzisMNgOr5LfYLvtDzVIHkVjAAAA">Наследие Серого мрака</a></div></div>
-            <div><strong>+50 ко всем характеристикам.</strong> Набери интеллект для шлема без его бонусов.</div>
-            <strong>70–72 div</strong>
-          </li>
-          <li>
-            <div class="uber-item"><img src="assets/uber/prag.webp" alt=""><div><small>Нагрудник</small><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WP0QrCMAxF_yXPQ5w6tX6F7zJG3KoE2m62qSij_27qXibqW3LTwz0dITByDHAYoR-YegcHCLqNHs9GQyrAodWSHT1eLTIFC8WbEeQ0Aj-HfEXXSXwhw9pPB-ok1o_BUEu8yEBTVZu9Ulu1kqd3NFHnUkvSuE6p-Ims1LJU--2uWn4xZSVyHYXsKeAFTdCpTvVMY9JrZvts9OiJnx__jo5u0pDERjpC-4dse-_jwLl1Br8FMpvSCzqZCVNVAQAA">Прагматизм</a></div></div>
-            <div>Без осквернения · <strong>+3 ячейки</strong> · стихии ≥15% · хаос 17%. В обоих комплектах по 67 силы и ловкости.</div>
-            <strong>41–43 div</strong>
-          </li>
-          <li>
-            <div class="uber-item"><img src="assets/uber/blossom.webp" alt=""><div><small>Руна в нагрудник</small><a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/runes/rune-of-the-blossom">Руна цветения</a></div></div>
-            <div>Цель — <strong>145 духа</strong>. Гнездо открывает сфера астромантии. Бонус руны — 50 минус 1 за каждые 2 уровня. На 100-м нужен амулет +45 при базе 100.</div>
-            <strong>0,03 div</strong>
-          </li>
-        </ol>
-        <p class="uber-keep">До смены брони <a href="#uber-talents">перестрой дерево →</a> Остальное сохрани, включая пояс на 2 ячейки. В лук I поставь одну <a href="https://poe2db.tw/ru/Countess_Seskes_Rune_of_Archery">руну меткости графини Сеске</a> для дополнительной стрелы (≈ 0,11 div).</p>
-      </details>
-
-      <details id="uber-skills" class="topic" data-terms="камни дух ротация ghost dance frost bomb blazing vortex heavy projectiles hyrri’s draw">
-        <summary><img class="game-icon" src="assets/uber/lightning-arrow.webp" alt="">Камни и связки</summary>
-        <div class="uber-heading">
-          <span>Стоимость с нуля <strong id="uber-gem-total"></strong></span>
-        </div>
-        <div class="item-strip"><span><img class="game-icon" src="assets/uber/heavy-projectiles-ii.webp" alt="">4 × Тяжёлые снаряды II</span><span><img class="game-icon" src="assets/uber/hyrris-draw.webp" alt=""><a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/hyrris-draw">«Натяг Хайрри» за 2,38 div ↗</a></span><span><img class="game-icon" src="assets/uber/fork.webp" alt="">Стрела молнии · Разветвление → <img class="game-icon" src="assets/uber/dominus-grasp.webp" alt="">Хватка Владыки</span></div>
-        <div class="uber-gems"></div>
-        <details class="uber-materials">
-          <summary>Что купить для огранки и гнёзд</summary>
-          <ul>
-            <li><a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/uncut-gems">Неогранённые камни ↗</a> · поддержка V ×13 по 0,0175 div · умение 19 за 0,08 div · дух 19 за 0,12 div. В сумму включили <a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/dominus-grasp">«Хватку Владыки» за 0,17 div ↗</a> и «Натяг Хайрри» за 2,38 div.</li>
-            <li><img class="game-icon" src="assets/items/Gemcutters_Prism.webp" alt="">4 призмы → 20% качества «Призрачного танца» · ≈ 0,049 div учтены.</li>
-            <li><img class="game-icon" src="assets/items/Greater_Jewellers_Orb.webp" alt="">Бомба и метка до 4 гнёзд · по одной <a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency">большой сфере златокузнеца ↗</a> за 0,012 div.<br><img class="game-icon" src="assets/items/Perfect_Jewellers_Orb.webp" alt="">Вихрь до 5 гнёзд · совершенная сфера за 0,74 div на неосквернённый лук. Гнёзда оплачиваются отдельно.</li>
-          </ul>
-        </details>
-        <p class="uber-keep"><a href="#uber-play">На боссе →</a> I · 6+ × <img class="game-icon" src="assets/uber/play/lightning-rod.webp" alt="Громоотвод" title="Громоотвод"> → II · <img class="game-icon" src="assets/uber/play/frost-bomb.webp" alt="Морозная бомба" title="Морозная бомба"> → <img class="game-icon" src="assets/uber/play/voltaic-mark.webp" alt="Громовая метка" title="Громовая метка"> → <img class="game-icon" src="assets/uber/play/electrocuting-arrow.webp" alt="Стрела-проводник" title="Стрела-проводник"> → <img class="game-icon" src="assets/uber/play/blazing-vortex.webp" alt="Пылающий вихрь" title="Пылающий вихрь"> → I · <img class="game-icon" src="assets/uber/play/lightning-arrow.webp" alt="Стрела молнии" title="Стрела молнии"></p>
-      </details>
-
-      <details id="uber-talents" class="topic" data-terms="таланты дерево пассивные умения очки возврат золото смена билда">
-        <summary><img class="game-icon" src="assets/items/Gold.webp" alt="">Дерево и возврат <span>120 очков + 8 за восхождение</span></summary>
-        <p><a href="https://mobalytics.gg/poe-2/builds/lightning-arrow-farmer-fubgun?weaponSet=set1&amp;ws-ngf5-f7d82102-7e77-4a44-ad24-33b67e8ae7bf=activeVariantId%2C4">Passive Tree у Fubgun ↗</a> · 96 общих очков + по 24 на I и II. Восхождение Снайпера оставь.</p>
-        <ol class="uber-steps">
-          <li><strong>До сброса</strong> · шлем с руной, броня, лук II, три самоцвета. До снятия «Вытягивания» проверь 2% маны за убийство. Старые вещи храни до теста Т15.</li>
-          <li><strong>Дориани</strong> · вынь самоцветы → проложи новый путь → снимай старый с концов. 1 общее очко = по одному из I и II.</li>
-          <li><strong>Общие узлы</strong> — «Многократные атаки», «Маска уловки», «Призрачный барьер», «Нематериальность», «Сдержанное сотворение» и «Всклокоченный». Учти интеллект для шлема.</li>
-          <li><strong>I</strong> · Слепящий удар → Катализ → Быстрая последовательность.<br><strong>II</strong> · Сорванная защита → Сверхвосприимчивость → Электризация.</li>
-          <li><strong>118–120</strong> · критический урон → Разбивающая волна → 12% уклонения и щита на втором пути к «Мерцанию». <a href="https://pathofexile2.com/news/12548">Бонус лиги</a> в <a href="https://poe2db.tw/ru/Site_of_the_Chosen">Месте избранных</a> учти один раз.</li>
-        </ol>
-        <p><img class="game-icon" src="assets/uber/helmet.webp" alt="">Шлем → <img class="game-icon" src="assets/uber/prag.webp" alt="">броня. Проверь I и II · стихии 75% · 4 эффекта · мана на боссе. <a href="#uber-skills">Сверить связки →</a></p>
-      <article id="uber-refund" class="topic" data-terms="респек стоимость сброс пассивов золото">
+      <article id="uber-refund" hidden class="topic" data-terms="респек стоимость сброс пассивов золото">
         <div><h2><img class="game-icon" src="assets/items/Gold.webp" alt="">Золото на возврат</h2>
           <p class="fine">Общие узлы + I + II. Смены характеристик считай отдельно. Сверь у Дориани. <a href="https://poe2db.tw/ru/Gold">Расценки ↗</a></p>
         </div>
@@ -309,7 +166,6 @@
           <output id="uber-cost" for="uber-level uber-count uber-swap" aria-live="polite">Введи уровень</output>
         </div>
       </article>
-      </details>
     </section>
 
     <section id="t15" class="wrap chapter" aria-label="Фарм валюты на Т15">
@@ -414,10 +270,15 @@
         </article>
 
         <article class="topic" id="exp-runes" data-terms="экспедиция руны веризий фиолетовые рунический реликт роскошь изобилие">
-          <h2>В каком порядке взрывать реликты</h2>
-          <p><strong>Золотая рамка</strong> · руна перейдёт к следующим взрывам. Шаг 10 · 25% шанса перенести ещё одну. Повторы не складываются.</p>
-          <ol class="blast-order"><li>Золотая Opulent</li><li>Power</li><li>Death</li><li>Bond</li><li>Самый ценный реликт</li></ol>
-          <p>Opulent без золотой рамки оставь к концу.</p>
+          <h2>Сначала бонусы, в конце награда</h2>
+          <p>До выбора награды посмотри на руны каждого реликта. Сравнивай только <strong>значки в золотой рамке</strong>. Их эффекты получат монстры всех следующих взрывов.</p>
+          <ol class="blast-order">
+            <li><img src="assets/expedition/RuneOpulent.webp" alt=""><span><strong>Сначала найди руну богатства</strong>Если она в золотой рамке, начни с этого реликта. Без рамки оставь его ближе к концу.</span></li>
+            <li><img src="assets/expedition/RareRunePower.webp" alt=""><span><strong>Дальше — руна силы</strong>Она усиливает другие руны. Если богатства в рамке нет, начинай с силы.</span></li>
+            <li><img src="assets/expedition/RareRuneDeath.webp" alt=""><img src="assets/expedition/RareRuneBond.webp" alt=""><span><strong>Затем смерть → связь</strong>Смерть позволяет монстрам сливаться в более сильных. Связь повышает шанс появления редких монстров.</span></li>
+          </ol>
+          <p><strong>Последний взрыв → реликт с лучшей наградой.</strong> Пропускай отсутствующие руны. Повтор одного эффекта бонуса не даст.</p>
+          <details class="extra-info"><summary>Пример, если нет богатства в золотой рамке</summary><p>Сила → смерть → богатство без рамки → лучшая награда. Если лучшая награда у реликта с богатством, закончи на нём.</p><p><a href="#atlas-expedition-16">Шаг 10 · Пан или пропал</a> даёт 25% шанса передать ещё одно свойство.</p><p><a href="https://poe2db.tw/ru/Verisium_Remnant">Значки и свойства рун ↗</a> · <a href="https://conquestcapped.com/guides/path-of-exile-2/expedition-remnants-runes/">Как передаются бонусы ↗</a></p></details>
           <details class="extra-info"><summary><img class="game-icon" src="assets/items/Liquid_Verisium.webp" alt="">Когда тратить жидкий веризий</summary><p>Только на слабый реликт в начале длинной цепочки. Меняет руны и случайно заменяет награду. 10 попыток ≈ 1,06 div на 18 декабря.</p></details>
           <p class="links"><a href="https://mobalytics.gg/poe-2/atlas-trees/fubgun-atlas-tree-strats">Стратегия Fubgun</a><a href="https://www.youtube.com/watch?v=dhq32DLp5wM&amp;t=589s">Пример цепочки на видео</a></p>
         </article>
@@ -587,7 +448,7 @@
           <div><small>04 · Зарок</small><b>Песочные часы</b>Собери все часы до полного оборота стрелки.</div>
         </div>
         <p>На развилке смотри на две комнаты вперёд. Не бери замедление, потерю чести и отключение реликвий даже ради золотого ключа.</p>
-        <div class="sek-combo"><a href="#uber-play">На боссе</a>
+        <div class="sek-combo"><strong>На боссе</strong>
           <span><img src="assets/uber/play/lightning-rod.webp" alt="Громоотвод" title="Громоотвод">I · Q ×6+</span> → <span><img src="assets/uber/play/frost-bomb.webp" alt="Морозная бомба" title="Морозная бомба">II · F</span> → <span><img src="assets/uber/play/voltaic-mark.webp" alt="Громовая метка" title="Громовая метка">E</span> → <span><img src="assets/uber/play/electrocuting-arrow.webp" alt="Стрела-проводник" title="Стрела-проводник">R</span> → <span><img src="assets/uber/play/blazing-vortex.webp" alt="Пылающий вихрь" title="Пылающий вихрь">W</span> → <span><img src="assets/uber/play/lightning-arrow.webp" alt="Стрела молнии" title="Стрела молнии">I · ПКМ</span>
         </div>
         <h2>Что забирать</h2>
