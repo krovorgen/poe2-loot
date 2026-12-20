@@ -73,14 +73,14 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 #t15{padding-top:0}
 #t15 [data-farm]{scroll-margin-top:450px}
 #t15 [data-farm]>article:first-child{scroll-margin-top:124px}
-.farm-toolbar{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #3a3a36;margin-bottom:26px}
-.farm-tabs{height:auto;gap:clamp(18px,3vw,42px);align-items:stretch}
+.farm-toolbar{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:0 16px;border-bottom:1px solid #3a3a36;margin-bottom:26px}
+.farm-tabs{height:auto;gap:clamp(12px,2vw,32px);flex-wrap:wrap;align-items:stretch;border-bottom:1px solid var(--line);margin-bottom:18px}
 .farm-tabs a{height:auto;min-height:54px;color:#c7cccb;font-weight:500}
 .farm-tabs a:hover,.farm-tabs a[aria-current]{color:var(--gold)}
 #waystone{display:flex;align-items:center;gap:18px;padding-block:12px;scroll-margin-top:12px}
-#waystone-stats{display:grid;text-align:right;color:var(--dim);font-size:13px}
+#waystone-stats{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--dim);font-size:13px}
 #waystone-stats b{font-weight:550;color:var(--teal)}
-.waystone-trade{padding:6px 14px 6px 10px;gap:10px}
+.waystone-trade{order:-1;white-space:nowrap;padding:6px 14px 6px 10px;gap:10px}
 .waystone-trade img{object-fit:contain}
 #t15 [data-farm]>.topic+.topic{padding-top:26px;margin-top:26px;border-top:1px solid var(--line)}
 #t15 .farm-priorities{list-style:none;counter-reset:farm-step;padding:0;margin-top:12px}
@@ -104,8 +104,7 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
   .farm-priorities a{grid-template-columns:20px 44px 1fr auto;gap:10px}
 }
 @media(max-width:920px){
-  .farm-toolbar{flex-direction:column;gap:0}
-  .farm-tabs{border-bottom:1px solid #3a3a36}
+  .farm-toolbar{align-items:flex-start;gap:0}
   #waystone{justify-content:space-between;flex-wrap:wrap;gap:10px}
   #waystone-stats{text-align:left}
   #t15 [data-farm]>article:first-child{scroll-margin-top:180px}
@@ -136,21 +135,21 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 .journal-search h3{font:550 17px/1.35 Golos,sans-serif}
 .journal-search .gold-button{flex:none;margin-left:auto;min-height:44px}
 #t15 .journal-search p{font-size:15px;margin-top:6px}
-#farm-route>article{
-  display:grid;grid-template-columns:48px minmax(220px,1fr) 2fr auto;align-items:center;
-  gap:20px;padding:18px 4px;border-bottom:1px solid var(--line);font-size:15px
+#farm-route .strategy,.strategy-head{
+  display:grid;grid-template-columns:50px 1.15fr 1fr 1.25fr 22px;gap:18px;align-items:center;
+  padding:16px 12px;border-bottom:1px solid var(--line);color:#cbd0cf;font-size:15px
 }
-#farm-route>article img{width:100%;object-fit:contain}
-#farm-route h2{font-size:21px;letter-spacing:-.025em}
-#farm-route h2 a{display:block;margin-top:5px;font:500 14px/1.4 Golos,sans-serif;letter-spacing:0;color:var(--teal)}
-#farm-route>article span{color:#c1c8ca}
-#farm-route>article>a{padding:10px 0 10px 10px;white-space:nowrap}
-#farm-route a:hover{text-decoration:underline}
+.strategy-head{color:var(--dim);font-size:13px;padding-block:10px}
+.strategy-head span:first-child{grid-column:1/3}
+#farm-route .strategy:hover,#farm-route .strategy:focus-visible{background:#1b2425}
+.strategy img{width:48px;height:48px;object-fit:contain}
+.strategy strong{display:block;font:550 19px/1.4 Golos,sans-serif;color:var(--ivory)}
+.strategy small{display:block;color:var(--teal);font-size:14px;margin-top:3px}
+.strategy svg,.strategy:hover strong{color:var(--gold)}
 @media(max-width:940px){
-  #farm-route>article{grid-template-columns:40px 1fr auto;gap:5px 14px}
-  #farm-route>article span{grid-column:2}
-  #farm-route>article>a{grid-column:3;grid-row:1/3}
-  #farm-route>article img{grid-row:1/3}
+  #farm-route .strategy,.strategy-head{grid-template-columns:38px 1.15fr 1fr 1.2fr 18px;gap:10px;padding-inline:4px;font-size:14px}
+  .strategy img{width:38px;height:38px}
+  .strategy strong{font-size:16px}
 }
 @media(max-width:900px){
   .journal-search{display:grid;grid-template-columns:48px 1fr;padding:15px;gap:12px}
@@ -192,7 +191,8 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 .city-cost{text-align:center}
 
 /* Поиск путевых камней в тайнике */
-#stash-t15{margin:-10px 0 12px;font-size:14px;scroll-margin-top:18px;display:flex;align-items:baseline;flex-wrap:wrap;gap:10px 16px}
+#stash-t15{font-size:14px;scroll-margin-top:18px;border:0;padding:10px 0}
+#stash-t15[open]{width:100%}
 .stash-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
 .stash-actions strong{font-size:16px}
 .stash-actions button{padding:9px 12px;border:1px solid #49877d;border-radius:6px;color:var(--ivory);background:#192e2c;font-size:14px}
@@ -201,7 +201,6 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 .stash-actions button span{display:inline-block;min-width:82px;margin-left:8px;font-size:13px}
 #stash-t15 details{padding:0;border:0}
 #stash-t15 details[open]{width:100%}
-#stash-t15:has(+ [data-farm="t15"]:not([hidden])){margin-bottom:0;padding-bottom:14px;border-bottom:1px solid var(--line)}
 #stash-t15 summary{font-size:14px;color:var(--dim)}
 #stash-t15 summary:hover{color:var(--gold)}
 #stash-t15 label{display:block;color:var(--teal);margin-top:12px}

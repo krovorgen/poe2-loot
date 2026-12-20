@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101315">
-  <meta name="description" content="Фарм на Т15 в Path of Exile 2 для Снайпера со Стрелой молнии. Схемы Атласа и трёх мастеров, Большие экспедиции, Бездна, Разлом и редкие плитки на трейде.">
+  <meta name="description" content="Фарм на Т15 и Т16 в Path of Exile 2 для Снайпера со Стрелой молнии. Схемы Атласа и трёх мастеров, Большие экспедиции, Бездна, Разлом и редкие плитки на трейде.">
   <title>Стрела молнии · База знаний PoE 2</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/ranger.webp" as="image">
   <link rel="stylesheet" href="style.css?v=4">
   <link rel="stylesheet" href="guide.css?v=12">
   <link rel="stylesheet" href="mechanics.css?v=9">
-  <link rel="stylesheet" href="farm.css?v=21">
+  <link rel="stylesheet" href="farm.css?v=22">
   <link rel="stylesheet" href="handbook.css?v=10">
   <link rel="stylesheet" href="masters.css?v=4">
   <script src="app.js?v=6" defer></script>
@@ -20,12 +20,12 @@
   <script src="atlas.js?v=14" defer></script>
   <script src="routes.js?v=9" defer></script>
   <script src="mechanics.js?v=14" defer></script>
-  <script src="farm.js?v=14" defer></script>
-  <script src="handbook.js?v=26" defer></script>
+  <script src="farm.js?v=15" defer></script>
+  <script src="handbook.js?v=27" defer></script>
   <script src="masters.js?v=4" defer></script>
   <script src="uber.js?v=8" defer></script>
   <link rel="stylesheet" href="sekhemas.css?v=4">
-  <script src="guide.js?v=39" defer></script>
+  <script src="guide.js?v=40" defer></script>
   <script src="loot.js?v=2" defer></script>
 </head>
 <body data-page="home">
@@ -50,7 +50,7 @@
       <a class="brand" href="#home"><img src="assets/mark.svg" alt="" width="36" height="40">База знаний</a>
       <nav aria-label="Разделы">
         <a href="#home" aria-current="page">Главная</a>
-        <a href="#t15">Фарм Т15</a>
+        <a href="#t15">Фарм Т15/Т16</a>
         <a href="#sekhemas">Сехемы</a>
         <a href="#atlas">Атлас</a>
         <a href="#loot-filter">Лут-фильтр</a>
@@ -81,9 +81,9 @@
           <button id="all-sections" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#grid"/></svg>Все разделы</button>
         </div>
         <div class="shortcuts">
-          <a href="#t15"><img src="assets/portal.webp" alt=""><span>Фарм на Т15<small>Камни и плитки</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
+          <a href="#t15"><img src="assets/portal.webp" alt=""><span>Стратегии фарма<small>Т15 и Т16 · закупка и запуск</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
           <a href="#atlas"><img src="assets/compass.webp" alt=""><span>Атлас<small>Маршрут на 75 очков</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
-          <a href="#farm-plan"><img src="assets/chest.webp" alt=""><span>Бездна<small>Города и обычные карты</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
+          <a href="#farm-plan"><img src="assets/chest.webp" alt=""><span>Бездна<small>Обычные карты Т15</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
           <a href="#farm-breach"><img src="assets/TabletBreach.webp" alt=""><span>Разлом<small>Плитки и катализаторы</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
         </div>
         <div class="shelf-title"><h2>Под рукой</h2><a class="sek-link" href="#sekhemas"><img src="assets/sekhemas/Djinn_Barya.webp" alt="">Фарм Сехем ↗</a></div>
@@ -168,14 +168,61 @@
       </article>
     </section>
 
-    <section id="t15" class="wrap chapter" aria-label="Фарм валюты на Т15">
+    <section id="t15" class="wrap chapter" aria-label="Стратегии фарма">
+      <nav class="farm-tabs" aria-label="Стратегии фарма">
+        <a href="#t15">Все стратегии</a>
+        <a href="#t16"><img class="game-icon" src="assets/t16.png" alt="">Т16 Заражение</a>
+        <a href="#farm-plan"><img class="game-icon" src="assets/abyss/tablet.webp" alt="">Бездна</a>
+        <a href="#city-abyss"><img class="game-icon" src="assets/passives/CityBiome.webp" alt="">Города</a>
+        <a href="#farm-expedition"><img class="game-icon" src="assets/TabletExpedition.webp" alt="">Экспедиция</a>
+        <a href="#farm-breach"><img class="game-icon" src="assets/TabletBreach.webp" alt="">Разлом</a>
+      </nav>
+      <div data-farm="t15">
+        <article id="farm-route" data-title="Стратегии фарма Т15 и Т16" data-terms="план фарм валюты порядок прокачки">
+          <div class="strategy-head"><span>Стратегия</span><span>Цель</span><span>Что взять</span></div>
+          <a class="strategy" href="#t16">
+            <img src="assets/t16.png" alt="">
+            <span><strong>Т16 · Заражение</strong><small>Горы · Джадо</small></span>
+            <span>Плитки на продажу</span><span>3 заражённые плитки</span>
+            <svg aria-hidden="true"><use href="#east"/></svg>
+          </a>
+          <a class="strategy" href="#farm-plan">
+            <img src="assets/abyss/tablet.webp" alt="">
+            <span><strong>Т15 · Бездна</strong><small>Обычные карты · Хильда</small></span>
+            <span>Очерняющая валюта</span><span>2 на награды + 1 на Бездну</span>
+            <svg aria-hidden="true"><use href="#east"/></svg>
+          </a>
+          <a class="strategy" href="#city-abyss">
+            <img src="assets/passives/CityBiome.webp" alt="">
+            <span><strong>Т15 · Города</strong><small>Городская Бездна · Хильда</small></span>
+            <span>Изгнанники и глубины</span><span>4 разных типа плиток</span>
+            <svg aria-hidden="true"><use href="#east"/></svg>
+          </a>
+          <a class="strategy" href="#farm-expedition">
+            <img src="assets/TabletExpedition.webp" alt="">
+            <span><strong>Т15 · Экспедиция</strong><small>Острова · Дориани</small></span>
+            <span>Рунические реликты</span><span>Журнал + 3 заражённые плитки</span>
+            <svg aria-hidden="true"><use href="#east"/></svg>
+          </a>
+          <a class="strategy" href="#farm-breach">
+            <img src="assets/TabletBreach.webp" alt="">
+            <span><strong>Т15 · Разлом</strong><small>Обычные карты · Джадо</small></span>
+            <span>Катализаторы</span><span>3 плитки на кровь улья</span>
+            <svg aria-hidden="true"><use href="#east"/></svg>
+          </a>
+          <details>
+            <summary>Деревья Атласа и мастера</summary>
+              <ol class="farm-priorities">
+                <li><a href="#atlas"><img src="assets/compass.webp" alt=""><span><strong>Основной Атлас · 75 очков</strong>8 · +25% эффективности редких → 10 · +25% всем → 24–25 · пустыня</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
+                <li><a href="#masters"><img src="assets/DoryaniKeystone12.webp" alt=""><span><strong>Мастера Атласа · по 4 очка</strong>Дориани · острова и боссы / Хильда · Бездна / Джадо · Разлом и Заражение</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
+                <li><a href="#atlas-expedition"><span class="farm-art islands"></span><span><strong>Экспедиция · 24 очка</strong>6 · +1% предметов за руническое свойство → 12 · Пустыня</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
+                <li><a href="#atlas-abyss"><img src="assets/abyss/jaw.webp" alt=""><span><strong>Бездна · 35 очков</strong>Уламан → Гнев Бездны → Повелитель Ямы</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
+                <li><a href="#atlas-breach"><span class="farm-art breach-art"></span><span><strong>Разлом · 32 очка</strong>Обильные дары → шаг 15 · исключи панцирные катализаторы</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
+              </ol>
+          </details>
+        </article>
+      </div>
       <div class="farm-toolbar">
-        <nav class="farm-tabs" aria-label="Фарм на Т15">
-          <a href="#t15"><img class="game-icon" src="assets/abyss/t15.webp" alt="">План фарма</a>
-          <a href="#farm-expedition"><img class="game-icon" src="assets/TabletExpedition.webp" alt="">Экспедиция</a>
-          <a href="#farm-plan"><img class="game-icon" src="assets/abyss/tablet.webp" alt="">Бездна</a>
-          <a href="#farm-breach"><img class="game-icon" src="assets/TabletBreach.webp" alt="">Разлом</a>
-        </nav>
         <article id="waystone" data-title="Путевой камень Т15 · 8 свойств" data-terms="купить редкий карта карты 8 модов трейд мгновенный выкуп экспедиция бездна разлом">
           <div id="waystone-stats">
             <span>Эффективность монстров <b>от 25%</b></span>
@@ -188,72 +235,30 @@
             <svg aria-hidden="true"><use href="#out"/></svg>
           </a>
         </article>
+        <details id="stash-t15" data-title="Поиск Т15 в тайнике" data-terms="regex регулярки строки поиска осквернённые путевые камни города обычные карты">
+          <summary>Найти Т15 в тайнике</summary>
+          <div class="stash-actions">
+            <strong><img class="game-icon" src="assets/abyss/t15.webp" alt="">В тайнике</strong>
+            <button type="button" data-stash="stash-city" aria-live="polite">Города · 30%+ <span>Копировать</span></button>
+            <button type="button" data-stash="stash-normal" aria-live="polite">Обычные · 15%+ <span>Копировать</span></button>
+            <span role="status"></span>
+          </div>
+          <details>
+            <summary>Строки поиска</summary>
+            <p>Вставь строку в поиск вкладки Т15. Проверь 8 явных свойств вручную. Сначала отложи камни под города. Биом проверь отдельно в Атласе. Эффективность ≥25%, размер групп ≥20%.</p>
+            <label>Города · редкость монстров ≥30%
+              <input id="stash-city" readonly value='"групп.*([2-9]\d|\d{3})%" "дкость м.*([3-9]\d|\d{3})%" "вность.*(2[5-9]|[3-9]\d|\d{3})%"'>
+            </label>
+            <label>Обычные карты · редкость монстров ≥15%
+              <input id="stash-normal" readonly value='"групп.*([2-9]\d|\d{3})%" "дкость м.*(1[5-9]|[2-9]\d|\d{3})%" "вность.*(2[5-9]|[3-9]\d|\d{3})%"'>
+            </label>
+          </details>
+        </details>
       </div>
 
-      <article id="stash-t15" data-title="Поиск Т15 в тайнике" data-terms="regex регулярки строки поиска осквернённые путевые камни города обычные карты">
-        <div class="stash-actions">
-          <strong><img class="game-icon" src="assets/abyss/t15.webp" alt="">В тайнике</strong>
-          <button type="button" data-stash="stash-city" aria-live="polite">Города · 30%+ <span>Копировать</span></button>
-          <button type="button" data-stash="stash-normal" aria-live="polite">Обычные · 15%+ <span>Копировать</span></button>
-          <span role="status"></span>
-        </div>
-        <details>
-          <summary>Строки поиска</summary>
-          <p>Вставь строку в поиск вкладки Т15. Проверь 8 явных свойств вручную. Сначала отложи камни под города. Биом проверь отдельно в Атласе. Эффективность ≥25%, размер групп ≥20%.</p>
-          <label>Города · редкость монстров ≥30%
-            <input id="stash-city" readonly value='"групп.*([2-9]\d|\d{3})%" "дкость м.*([3-9]\d|\d{3})%" "вность.*(2[5-9]|[3-9]\d|\d{3})%"'>
-          </label>
-          <label>Обычные карты · редкость монстров ≥15%
-            <input id="stash-normal" readonly value='"групп.*([2-9]\d|\d{3})%" "дкость м.*(1[5-9]|[2-9]\d|\d{3})%" "вность.*(2[5-9]|[3-9]\d|\d{3})%"'>
-          </label>
-        </details>
-      </article>
-
-      <div data-farm="t15">
-        <article id="farm-route" data-title="План фарма Т15" data-terms="план фарм валюты порядок прокачки">
-          <article id="map-tablets" data-title="Обычные карты Т15 · Бездна" data-terms="провалы Уламан очерняющая валюта">
-            <img src="assets/abyss/tablet.webp" alt="">
-            <h2>Обычные карты<a href="#hilda">Бездна · Хильда</a></h2>
-            <span>2 плитки на награды + 1 на дополнительную Бездну</span>
-            <a href="#tablets">3 плитки →</a>
-          </article>
-          <article>
-            <img src="assets/passives/CityBiome.webp" alt="">
-            <h2>Городской биом<a href="#hilda">Бездна · Хильда</a></h2>
-            <span>4 разных типа плиток. Для 3 слотов бери обычный комплект.</span>
-            <a href="#city-abyss">4 плитки →</a>
-          </article>
-          <article>
-            <img src="assets/items/Expedition_Logbook.webp" alt="">
-            <h2>Большие экспедиции<a href="#doryani">Острова · Дориани</a></h2>
-            <span>Журнал с биржи → корабль с 3+ слухами → острова</span>
-            <a href="#exp-tablets">3 плитки →</a>
-          </article>
-          <article>
-            <img src="assets/TabletBreach.webp" alt="">
-            <h2>Разлом<a href="#jado">Катализаторы · Джадо</a></h2>
-            <span>Кровь улья → обильные дары → катализаторы</span>
-            <a href="#breach-tablets">3 плитки →</a>
-          </article>
-          <article>
-            <img src="assets/t16.png" alt="">
-            <h2>Т16 · Заражение<a href="#jado">Горы · Джадо</a></h2>
-            <span>Фарм плиток на продажу · пробная серия</span>
-            <a href="#t16">10 карт + 3 плитки →</a>
-          </article>
-          <details>
-            <summary>Деревья Атласа и мастера</summary>
-              <ol class="farm-priorities">
-                <li><a href="#atlas"><img src="assets/compass.webp" alt=""><span><strong>Основной Атлас · 75 очков</strong>8 · +25% эффективности редких → 10 · +25% всем → 24–25 · пустыня</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
-                <li><a href="#masters"><img src="assets/DoryaniKeystone12.webp" alt=""><span><strong>Мастера Атласа · по 4 очка</strong>Дориани · острова и боссы / Хильда · Бездна / Джадо · Разлом</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
-                <li><a href="#atlas-expedition"><span class="farm-art islands"></span><span><strong>Экспедиция · 24 очка</strong>6 · +1% предметов за руническое свойство → 12 · Пустыня</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
-                <li><a href="#atlas-abyss"><img src="assets/abyss/jaw.webp" alt=""><span><strong>Бездна · 35 очков</strong>Уламан → Гнев Бездны → Повелитель Ямы</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
-                <li><a href="#atlas-breach"><span class="farm-art breach-art"></span><span><strong>Разлом · 32 очка</strong>Обильные дары → шаг 15 · исключи панцирные катализаторы</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
-              </ol>
-          </details>
-        </article>
+      <div data-farm="t16">
         <article class="topic" id="t16" data-title="Т16 · Заражение · закупка на 10 карт" data-terms="t16 фарм плиток горы Джадо заражённые плитки путевые камни трейд">
-          <h2>Т16 · Заражение на 10 карт</h2>
+          <h2>Что купить на 10 карт</h2>
           <p><strong>45 хаосов + 3 экзальта</strong> за серию. Мгновенный выкуп 21 декабря, 02:56 по Алматы, без комиссии.</p>
           <div class="tablet-set">
             <div class="tablet-pair">
@@ -269,9 +274,14 @@
               <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QX2rDMAzGrzL8HEritcvaq4xi3EYdgsQJ_lNaQqD0AqVPvUaexlgpu4JyoykNg4zVerD1WT_5s2rhvPbBiUUtyspjacRCOFgHq1c5iCYSfl8Ba3ShtjtQSx_dmW4cbXd6om-60md3pC9qRXRvxZ3e6l9Im4zlDeYe7HCBGcuwq3Jco5_0gJLxy2wWxzKZc-1W5wF6MwWykyRumugxlKaplNNXmfyDnkdQ5SBk5WTYlAnFCqwqNyo4cMpCodGgeX_47rJZjqwPX1KjfHS02qLf_xkhSzy9fv0A4XrAGWIBAAA">Купить заражённые плитки<svg aria-hidden="true"><use href="#out"/></svg></a></div>
             </div>
           </div>
+          <div class="item-strip">
+            <span><img class="game-icon" src="assets/passives/MountainBiome.webp" alt="">«Знание гор» · +60% к количеству плиток</span>
+            <span><img class="game-icon" src="assets/JadoKeystone1.webp" alt=""><a href="#jado">Джадо</a></span>
+            <span><img class="game-icon" src="assets/TabletGeneric.webp" alt="">1 Т16 + 3 плитки → область 81</span>
+          </div>
           <details>
-            <summary>Как провести серию в горах с Джадо</summary>
-            <p>В Атласе выбери «Знание гор» → +60% к количеству находимых плиток. На горную карту поставь <a href="#jado">Джадо</a>, один Т16 и сразу три плитки. Одного комплекта хватит на 10 запусков.</p>
+            <summary>Как провести серию и оценить прибыль</summary>
+            <p>Выбирай карты горного биома. Одного комплекта плиток хватит на 10 запусков.</p>
             <p>Заражение поднимает уровень области с 80 до 81 один раз. Проходи случайные механики, собирай плитки на продажу. После серии вычти расходы из выручки и раздели на часы с учётом торговли.</p>
             <p>Смета по первым 10 камням и 3 плиткам. Цены меняются. <a href="https://www.poe2farm.com/strategy/tablet-farming/">Исходная стратегия</a> рассчитана на Т15. Окупаемость доплаты за Т16 пока не измерена.</p>
           </details>
@@ -314,35 +324,9 @@
         </article>
       </div>
 
-      <div id="farm-plan" data-farm="farm-plan">
+      <div data-farm="city-abyss">
         <article class="topic" id="city-abyss" data-title="Усиленная Бездна в городах" data-terms="город city цитадель ваал фаридун эзомит Уламан Хильда изгнанники Непредвиденные последствия 4 плитки Сердце колодца">
-          <div class="kit-head">
-            <h2>Усиленная Бездна в городах</h2>
-            <a href="#tablets">Обычные карты · 3 плитки ↓</a>
-          </div>
-          <div class="city-search">
-            <img src="assets/compass.webp" alt="">
-            <strong>Поиск в Атласе</strong>
-            <button type="button" data-search="город">город <small>RU · копировать</small></button>
-            <button type="button" data-search="city">city <small>EN · копировать</small></button>
-            <span role="status"></span>
-          </div>
-          <p>Поиск находит и названия карт. Смотри строку <strong>«Биом»</strong>. Приоритет — <strong>Ваал → Фаридун → Эзомиты</strong>.</p>
-          <div class="city-switch biome-check">
-            <a href="#tablets"><img src="assets/passives/GrassBiome.webp" alt=""><span>Vaal City · Биом «Трава»<small>◆ ◆ ◆　3 плитки Бездны</small></span></a>
-            <a href="#node-28"><img src="assets/passives/CityBiome.webp" alt=""><span>Биом города + шаг 31<small>◆ ◆ ◆ ◆　4 разных типа</small></span></a>
-          </div>
-          <div class="city-switch">
-            <a href="#node-28"><img src="assets/passives/CityBiome.webp" alt=""><span>31 · Промышленные улучшения<small>Вместо Вершины могущества · 4-я плитка</small></span></a>
-            <a href="#node-19"><img src="assets/passives/StreamOfConsciousnessKeystone.webp" alt=""><span>29 · Бродячие изгнанники<small>Вместо Алтарей · +300% к шансу</small></span></a>
-          </div>
-          <details>
-            <summary>Где искать города и какие узлы оставить</summary>
-            <p>Ищи «цитадель» и открывай башни рядом. Каменная → Ваал, Медная → Фаридун, Железная → Эзомиты.</p>
-            <p>Оставь шаги 26–27 и 51–55, включая <a href="#node-54">54 · Знаменитые местные</a>. Четвёртая плитка ослабляет добавленные свойства на 25%. <a href="#hilda">Хильда</a> даёт +32% за четыре разных типа.</p>
-            <p>Бездна · <a href="#atlas-abyss-10">10 · Предзнаменования</a> → <a href="#atlas-abyss-12">12 · Уламан</a> → <a href="#atlas-abyss-25">13 · Гнев Бездны</a> → <a href="#atlas-abyss-16">19 · Повелитель Ямы</a> → <a href="#atlas-abyss-29">29 · Тень несмертия</a> → <a href="#atlas-abyss-31">31 · Благословение источника</a>.</p>
-          </details>
-          <h3 id="city-shop">Закупка на 10 городов</h3>
+          <h2 id="city-shop">Закупка на 10 городов</h2>
           <p>Видишь 3 слота? <a href="#tablets">Бери обычный комплект</a>, пропусти дорогую уникальную плитку.</p>
           <p>Для города бери <strong>Т15 с 30% редкости монстров</strong>. На каждой редкой плитке — <strong>+1 изгнанник · 10 зарядов · 2 бонуса</strong>.</p>
           <table>
@@ -361,6 +345,28 @@
             <div>10 карт<strong>312 хаосов</strong></div>
           </div>
           <details>
+            <summary>Как найти город и настроить Атлас</summary>
+            <div class="city-search">
+              <img src="assets/compass.webp" alt="">
+              <strong>Поиск в Атласе</strong>
+              <button type="button" data-search="город">город <small>RU · копировать</small></button>
+              <button type="button" data-search="city">city <small>EN · копировать</small></button>
+              <span role="status"></span>
+            </div>
+            <p>Поиск находит и названия карт. Смотри строку <strong>«Биом»</strong>. Приоритет — <strong>Ваал → Фаридун → Эзомиты</strong>.</p>
+            <div class="city-switch biome-check">
+              <a href="#tablets"><img src="assets/passives/GrassBiome.webp" alt=""><span>Vaal City · Биом «Трава»<small>◆ ◆ ◆　3 плитки Бездны</small></span></a>
+              <a href="#node-28"><img src="assets/passives/CityBiome.webp" alt=""><span>Биом города + шаг 31<small>◆ ◆ ◆ ◆　4 разных типа</small></span></a>
+            </div>
+            <div class="city-switch">
+              <a href="#node-28"><img src="assets/passives/CityBiome.webp" alt=""><span>31 · Промышленные улучшения<small>Вместо Вершины могущества · 4-я плитка</small></span></a>
+              <a href="#node-19"><img src="assets/passives/StreamOfConsciousnessKeystone.webp" alt=""><span>29 · Бродячие изгнанники<small>Вместо Алтарей · +300% к шансу</small></span></a>
+            </div>
+            <p>Ищи «цитадель» и открывай башни рядом. Каменная → Ваал, Медная → Фаридун, Железная → Эзомиты.</p>
+            <p>Оставь шаги 26–27 и 51–55, включая <a href="#node-54">54 · Знаменитые местные</a>. Четвёртая плитка ослабляет добавленные свойства на 25%. <a href="#hilda">Хильда</a> даёт +32% за четыре разных типа.</p>
+            <p>Бездна · <a href="#atlas-abyss-10">10 · Предзнаменования</a> → <a href="#atlas-abyss-12">12 · Уламан</a> → <a href="#atlas-abyss-25">13 · Гнев Бездны</a> → <a href="#atlas-abyss-16">19 · Повелитель Ямы</a> → <a href="#atlas-abyss-29">29 · Тень несмертия</a> → <a href="#atlas-abyss-31">31 · Благословение источника</a>.</p>
+          </details>
+          <details>
             <summary>Какие бонусы брать и за что не переплачивать</summary>
             <p>Т15 · эффективность ≥25%, редкость монстров ≥30%, размер групп ≥20%.</p>
             <p>Экспедиция · дублирование рунических монстров или больше меток.</p>
@@ -378,7 +384,9 @@
           </div>
           <p>Вне города верни Алтари, Вершину могущества и <a href="#tablets">три плитки Бездны</a>.</p>
         </article>
+      </div>
 
+      <div id="farm-plan" data-farm="farm-plan">
         <article class="topic" id="tablets" data-title="Плитки Бездны · трейд" data-terms="комплект для запуска машина картоходца редкие плитки бездны статы свойства моды аффиксы суффикс окостенение в два раза выше шанс получения наград в провалах Бездны на карте увеличение шанса получения очерняющей валюты из Бездн на карте трейд купить дополнительная бездна">
           <h2>Обычная Бездна · три плитки</h2>
           <p>Т15 · 8 свойств. Три редкие плитки по 10 зарядов, каждая ≥25% к шансу очерняющей валюты. Узел 20 даёт 8% шанса сохранить заряд. При равной цене бери большую эффективность.</p>
@@ -402,6 +410,7 @@
               <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QS07DQAyGr4JmXVUz5ZGqV0HVyCUOsjSZRPOoqKJs2LLiBFyBBQgE6h3cG9VpBAqis_H4H_v3N-5UTJByVKtONW2ixquVgi2Qg41D1c9U2rUoGr_wN38eHvmLXy_4md_5g994f3hSs5OFONx2P8XgS5ErcgnD-EClyPjQOrqjNB8arNGFXpqbwhgZc76iMHqhdXF5JW5bcBkHzJqEcXEtaCXFgVIaK3ARf13aiLls5mOwPtcbDLapbI4YbcAayJO__-dpdN-v-_UEfPyQneSTa4BAafdncSLJzoZzBIfp899YAQAA">На +1 Бездну<svg aria-hidden="true"><use href="#out"/></svg></a></div>
             </div>
           </div>
+          <p>Поставь Хильду и все три плитки. Закрой провалы → спустись в Глубины → открой сундуки.</p>
           <p class="links"><a href="#atlas-abyss">Схема Бездны · 35 очков</a><a href="#hilda">Хильда</a><a href="https://poe2db.tw/ru/Abyss_Tablet">Свойства плитки</a></p>
         </article>
       </div>
@@ -423,7 +432,7 @@
             </div>
           </div>
           <div class="item-strip"><span><img class="game-icon" src="assets/TabletBreach.webp" alt="">1 · Зачисти край</span><span><img class="game-icon" src="assets/passives/BreachNotable1.webp" alt="">2 · После стабилизации добей редких в центре</span><span><img class="game-icon" src="assets/items/Breach_Splinter.webp" alt="">3 · Забери обильные дары и осколки</span></div>
-          <p><strong>Дерево зарождения</strong> · качай 4 ветки, общую кровь трать сначала на обильные дары. Валюта → 6 · только катализаторы → 11 · Дикий рост → 15 · исключи панцирные. Продавай партиями.</p>
+          <p><a href="#atlas-genesis">Дерево зарождения · валютная утроба</a> · качай 4 ветки, общую кровь трать сначала на обильные дары. Валюта → 6 · только катализаторы → 11 · Дикий рост → 15 · исключи панцирные. Продавай партиями.</p>
           <p class="links"><a href="#atlas-breach">Схема Разлома · 32 очка</a><a href="#jado">Джадо</a><a href="https://poe2db.tw/ru/Breach_Tablet">Свойства плитки</a></p>
         </article>
       </div>

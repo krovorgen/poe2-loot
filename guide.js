@@ -5,10 +5,12 @@
     home: ['Стрела молнии', 'База знаний по Path of Exile 2'],
     'uber-endgame': ['Переход на Uber Endgame', 'Два самоцвета → проверка амулета → шестой оберег.'],
     'loot-filter': ['Лут-фильтр для Т15', 'T15 Expedition · Большие экспедиции, Бездна, Разлом и верховные боссы.'],
-    t15: ['Фарм на Т15', 'Обычные карты → Бездна с Хильдой.'],
-    sekhemas: ['Фарм Сехем', 'Акт 2 → Испытание Сехем → Алтарь реликвий', ['sek-altar','Реликвии'], ['sek-run','Маршрут'], ['sek-chests','Сундуки'], ['t15','Фарм Т15']],
+    t15: ['Стратегии фарма', 'Т15 и Т16 · выбери стратегию, чтобы открыть закупку и порядок запуска.'],
+    t16: ['Заражение на Т16', 'Горы · Джадо · собирай плитки случайных механик на продажу.'],
+    'city-abyss': ['Бездна в городах на Т15', 'Хильда · четыре слота · Ваал → Фаридун → Эзомиты.'],
+    sekhemas: ['Фарм Сехем', 'Акт 2 → Испытание Сехем → Алтарь реликвий', ['sek-altar','Реликвии'], ['sek-run','Маршрут'], ['sek-chests','Сундуки'], ['t15','Стратегии фарма']],
     'farm-expedition': ['Большие экспедиции', 'Дориани · биом «Пустыня» · один журнал на цепочку островов.'],
-    'farm-plan': ['Бездна на Т15', 'Хильда · «Баланс сил» → Уламан. Комплект зависит от биома.', ['city-abyss','Городской биом · 4 плитки'], ['tablets','Обычные карты · 3 плитки']],
+    'farm-plan': ['Бездна на Т15', 'Обычные карты · Хильда → Уламан → провалы и глубины.', ['city-abyss','В городе с 4 слотами']],
     'farm-breach': ['Разлом на Т15', 'Джадо → кровь улья → обильные дары → катализаторы.'],
     atlas: [$('#title').textContent, $('#intro').textContent, ['masters', 'Мастера'], ['choices', 'Ключевые узлы'], ['t15', 'План фарма']]
   }
@@ -39,7 +41,7 @@
     ...['play','late','charms','rare','equipment','skills','talents'].map(name => ['uber-'+name,'uber-endgame']),
     ['points','atlas'], ['gates','atlas'], ['atlas-plan','t15'],
     ['stones','atlas-breach-genesis'], ['exp-kit','exp-tablets'], ['farm-build','t15'],
-    ['stone-help','farm-plan'], ['tablet-craft','tablets'], ['abyss-sources','tablets'],
+    ['map-tablets','farm-plan'], ['stone-help','farm-plan'], ['tablet-craft','tablets'], ['abyss-sources','tablets'],
     ['abyss-loot','farm-plan'], ['farm','farm-plan'], ['farm-abyss','farm-plan'], ['launch','farm-plan'],
     ['farm-bosses','t15'], ['farm-kulemak','farm-plan'], ['earn','t15'], ['farm-prices','t15']
   ])
@@ -168,7 +170,7 @@
       return terms.every(w => e.body.includes(w))
     })
       .sort((a,b) => rank(b) - rank(a))
-      : ['t15','exp-tablets','loot-filter','uber-endgame','farm-expedition','farm-plan','tablets','farm-breach','breach-tablets','masters','atlas-expedition','atlas-abyss','atlas-breach','atlas','choices']
+      : ['t15','t16','city-abyss','exp-tablets','loot-filter','uber-endgame','farm-expedition','farm-plan','tablets','farm-breach','breach-tablets','masters','atlas-expedition','atlas-abyss','atlas-breach','atlas','choices']
         .map(id => catalogue.find(e => e.id === id)).filter(Boolean)
     $('#matches').textContent = term ? 'Найдено · ' + found.length : 'Быстрые ссылки'
     results.replaceChildren()

@@ -39,6 +39,8 @@ const farm = (() => {
   }
   function show(target) {
     const active = target.closest('[data-farm]')?.dataset.farm || 't15'
+    document.querySelector('.farm-tabs').hidden = active === 't15'
+    document.querySelector('.farm-toolbar').hidden = active === 't16' || active === 'city-abyss'
     for (const panel of panels) panel.hidden = panel.dataset.farm !== active
     for (const tab of tabs) {
       if (tab.hash === '#' + active) tab.setAttribute('aria-current','page')

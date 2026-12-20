@@ -5,7 +5,7 @@
   const groups = [
     ['home', 'Главная', 'book', [['uber-endgame','Переход на Uber Endgame'], ['uber-gear','Осталось купить'], ['uber-zarokh','Дар Зарока'], ['freshness','Патч 1.0.0c']]],
     ['loot-filter', 'Лут-фильтр', 'down', [['loot-signals','Метки и звуки'], ['loot-install','Установка']]],
-    ['t15', 'Фарм на Т15', 'map', [['map-tablets','Обычные карты Т15'], ['sekhemas','Фарм Сехем'], ['farm-expedition','Большие экспедиции'], ['exp-tablets','Плитки для островов'], ['farm-plan','Бездна'], ['city-abyss','Усиленная Бездна в городах'], ['tablets','Обычная Бездна'], ['farm-breach','Фарм Разломов'], ['breach-tablets','Плитки Разлома']]],
+    ['t15', 'Стратегии фарма', 'map', [['t16','Т16 · Заражение'], ['farm-plan','Т15 · Бездна'], ['city-abyss','Т15 · Города'], ['farm-expedition','Т15 · Экспедиция'], ['farm-breach','Т15 · Разлом'], ['sekhemas','Фарм Сехем']]],
     ['atlas', 'Атлас', 'compass', [['atlas-expedition','Экспедиция'], ['atlas-abyss','Бездна'], ['atlas-delirium','Делириум'], ['atlas-ritual','Ритуал'], ['atlas-temple','Храм ваал']]],
     ['masters', 'Мастера Атласа', 'compass', [['doryani','Дориани'], ['hilda','Хильда'], ['jado','Джадо']]],
     ['atlas-breach', 'Разлом', 'bolt', [['atlas-genesis','Валюта'], ['atlas-rings','Кольца'], ['atlas-amulets','Амулеты'], ['atlas-belts','Пояса']]]
