@@ -20,7 +20,7 @@
   <script src="atlas.js?v=14" defer></script>
   <script src="routes.js?v=9" defer></script>
   <script src="mechanics.js?v=14" defer></script>
-  <script src="farm.js?v=13" defer></script>
+  <script src="farm.js?v=14" defer></script>
   <script src="handbook.js?v=26" defer></script>
   <script src="masters.js?v=4" defer></script>
   <script src="uber.js?v=8" defer></script>
@@ -293,8 +293,8 @@
           <div class="city-search">
             <img src="assets/compass.webp" alt="">
             <strong>Поиск в Атласе</strong>
-            <button type="button" data-city="город">город <small>RU · копировать</small></button>
-            <button type="button" data-city="city">city <small>EN · копировать</small></button>
+            <button type="button" data-search="город">город <small>RU · копировать</small></button>
+            <button type="button" data-search="city">city <small>EN · копировать</small></button>
             <span role="status"></span>
           </div>
           <p>Поиск находит и названия карт. Смотри строку <strong>«Биом»</strong>. Приоритет — <strong>Ваал → Фаридун → Эзомиты</strong>.</p>
@@ -411,6 +411,14 @@
       </details>
       <article id="sek-altar">
         <h2 id="sek-upgrade">Полный алтарь · 18 ячеек</h2>
+        <div class="city-search">
+          <img width="36" height="36" src="assets/compass.webp" alt="">
+          <strong>Тайник · Ctrl + F</strong>
+          <button type="button" data-search='"20%.*количества реликвий"'>"20%.*количества реликвий" <small>20% · копировать</small></button>
+          <button type="button" data-search="количества реликвий">количества реликвий <small>Любой % · копировать</small></button>
+          <span role="status"></span>
+        </div>
+        <p>Вставь строку в поиск. Из подсвеченных реликвий отложи 4 печати и 5 урн с 20%. Докупи только недостающие.</p>
         <div class="sek-kit">
           <div class="sek-grid" role="img" aria-label="Сверху две печати слева, посередине пять вертикальных урн, снизу две печати справа">
             <div class="seal" title="Печать"><img src="assets/sekhemas/Seal_Relic.webp" alt=""></div>

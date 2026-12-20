@@ -3,10 +3,10 @@
 const farm = (() => {
   const tabs = document.querySelectorAll('.farm-tabs a')
   const panels = document.querySelectorAll('[data-farm]')
-  for (const button of document.querySelectorAll('[data-city]')) {
+  for (const button of document.querySelectorAll('[data-search]')) {
     button.addEventListener('click', async () => {
-      const query = button.dataset.city
-      const status = document.querySelector('.city-search [role="status"]')
+      const query = button.dataset.search
+      const status = button.closest('.city-search').querySelector('[role="status"]')
       try {
         await navigator.clipboard.writeText(query)
         status.textContent = 'Скопировано «' + query + '»'
