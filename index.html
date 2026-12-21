@@ -11,22 +11,22 @@
   <link rel="stylesheet" href="style.css?v=4">
   <link rel="stylesheet" href="guide.css?v=12">
   <link rel="stylesheet" href="mechanics.css?v=10">
-  <link rel="stylesheet" href="farm.css?v=24">
+  <link rel="stylesheet" href="farm.css?v=25">
   <link rel="stylesheet" href="handbook.css?v=10">
   <link rel="stylesheet" href="masters.css?v=4">
   <script src="app.js?v=6" defer></script>
   <script src="passives.js?v=1" defer></script>
-  <script src="choices.js?v=2" defer></script>
+  <script src="choices.js?v=3" defer></script>
   <script src="tree.js?v=11" defer></script>
-  <script src="atlas.js?v=16" defer></script>
+  <script src="atlas.js?v=17" defer></script>
   <script src="routes.js?v=10" defer></script>
   <script src="mechanics.js?v=15" defer></script>
-  <script src="farm.js?v=16" defer></script>
-  <script src="handbook.js?v=28" defer></script>
+  <script src="farm.js?v=17" defer></script>
+  <script src="handbook.js?v=29" defer></script>
   <script src="masters.js?v=4" defer></script>
   <script src="uber.js?v=8" defer></script>
   <link rel="stylesheet" href="sekhemas.css?v=4">
-  <script src="guide.js?v=41" defer></script>
+  <script src="guide.js?v=42" defer></script>
   <script src="loot.js?v=2" defer></script>
 </head>
 <body data-page="home">
@@ -178,6 +178,7 @@
         <a href="#farm-expedition"><img class="game-icon" src="assets/TabletExpedition.webp" alt="">Экспедиция</a>
         <a href="#farm-breach"><img class="game-icon" src="assets/TabletBreach.webp" alt="">Разлом</a>
         <a href="#farm-ritual"><img class="game-icon" src="assets/items/Ritual_Tablet.webp" alt="">Ритуалы</a>
+        <a href="#farm-cleansed"><img class="game-icon" src="assets/items/Fracturing_Orb.webp" alt="">Очищенные</a>
       </nav>
       <div data-farm="t15">
         <article id="farm-route" data-title="Стратегии фарма Т15 и Т16" data-terms="план фарм валюты порядок прокачки">
@@ -216,6 +217,12 @@
             <img src="assets/items/Ritual_Tablet.webp" alt="">
             <span><strong>Т15 · Ритуалы</strong><small>Обычные карты · Джадо</small></span>
             <span>Предзнаменования</span><span>Свобода веры + 2 редкие плитки</span>
+            <svg aria-hidden="true"><use href="#east"/></svg>
+          </a>
+          <a class="strategy" href="#farm-cleansed">
+            <img src="assets/items/Fracturing_Orb.webp" alt="">
+            <span><strong>Т15 · Очищенные карты</strong><small>Белый кристалл · Джадо</small></span>
+            <span>Раскалывающие сферы</span><span>3 плитки Бездны на редких монстров</span>
             <svg aria-hidden="true"><use href="#east"/></svg>
           </a>
           <details>
@@ -481,6 +488,45 @@
           </details>
         </article>
       </div>
+      <div id="farm-cleansed" data-farm="farm-cleansed">
+        <article class="topic" id="cleansed-tablets" data-title="Очищенные карты · закупка и маршрут" data-terms="очищение очищенные карты белый кристалл средоточие порчи раскалывающая сфера cleansed corrupted nexus fracturing orb">
+          <h2>Как открыть очищенные карты</h2>
+          <p>Сначала возьми <a href="#node-14">14 · Исцеление земли</a>. После Горящего монолита в очищенных областях уровня 75+ оно добавляет 8 групп и даёт шанс получить раскалывающую сферу с очищенных монстров.</p>
+          <div class="item-strip">
+            <span><img class="game-icon" src="assets/compass.webp" alt="">1 · Найди Средоточие Порчи</span>
+            <span><img class="game-icon" src="assets/boss.webp" alt="">2 · Убей босса и заверши карту</span>
+            <span><img class="game-icon" src="assets/passives/ModifierTier.webp" alt="">3 · Ищи белый кристалл рядом</span>
+          </div>
+          <p>К Средоточию иди коротким путём. Оставь соседние карты с Порчей на потом. Для входа нужен камень с 4+ свойствами. После победы проверь у соседнего узла статус очищенной области (Cleansed). Если белый кристалл уже есть, начинай с него.</p>
+          <p><a href="#t16">Заражение</a> даёт +1 к уровню монстров. Оно не очищает карту. Для этой серии заражённые плитки не нужны.</p>
+          <h2>На 10 очищенных карт · 62 хаоса + 74 экзальта</h2>
+          <div class="tablet-set">
+            <div class="tablet-pair">
+              <h3><img class="game-icon" src="assets/abyss/t15.webp" alt="">Т15 · 8 свойств <span>× 10</span></h3>
+              <p>Редкость монстров от 30%, эффективность от 25%, размер групп от 20%. Проверь опасные свойства до выкупа.</p>
+              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VPW2rDMBC8itFXCyGkKYGSq5QgNrYcRCxL6FGSGEFpf3uHfvQCodCPliZnWN-oqzpNHEr0s9oZZnamYc6DD45NG6aNl7pmU-ZEHizMK8HigPm1EYTha_vcPuEHvuMePzP8wi1-07prX7IrfGsfh9nN5JoNfv3I7r75U0JdEFzKygvbEbIg2DgRCj3sBq-DmgvLdcmhLOWKK104Uj1AFUTKpiQFu4txFmc9r-4G7-29rwUr_fqsGEHUKVIrBeaCLDEKFjKnDLU7oun-eHJQJp__9O3oQBvIl05uTsHHo5jeD7nYq31tAQAA">Купить Т15 · 53 хаоса + 74 экзальта ↗</a></div>
+            </div>
+            <div class="tablet-pair">
+              <h3><img class="game-icon" src="assets/abyss/tablet.webp" alt="">Плитка Бездны <span>× 3</span></h3>
+              <p>Редкая · 10 зарядов · от 25% к количеству редких монстров на карте. При равной цене бери больше редкости монстров.</p>
+              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE2WQS0oEQQyGryL_uhjmQaPWVWQoaqbTEqiubuohDk1t3LqaE8wVXCiK4h0yN5K2FVrMJglJPj4yICabcoQe0PWJOw-NSPsc7M4RikI69AQNOcmHvJ0f5F2eLuQoL_Iqz_J5foT6RkTom-F32foaCg27RGEacA0Nuu8d7zktxgOzubzerKpqebWGwp11mUaJlj30uioKNcfRoYZurItU1A-lj5TrbjEl43O7o2C6xuRI0QRqLXv2t_-Yq2Up27KdaU26ZtbPymADp8OftwQbCGWMLz6ryTU2AQAA">Купить 3 плитки · 9 хаосов ↗</a></div>
+            </div>
+          </div>
+          <details>
+            <summary>Сравнение цен · 22 декабря 2026, Алматы</summary>
+            <p>Мгновенный выкуп. Первые 10 камней — 3 × 5, 4 × 6 и 2 × 7 хаосов плюс один за 74 экзальта. Средоточие и путь к нему в смету не входят.</p>
+            <p>Плитки по 10 зарядов — 3 + 3 + 3 хаоса. С <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_21QTcrCQAy9isy6iG2t-nkVkWG0UQLttMyPKGU2bl15Aq_gQlGU7w7xRt_0K2JFs0nykvd4ScW0EcZqNq5YURosJBszDXOrxCwD5gJmNiV4jA50p-tjSzc6dmhPZ7rQiX4fOxb8S3iFSfVcFjL18AIzA6oZYOphWJcZztF0awKPhz9xmCS9UeR3VyKzUJvI0TuIEueCr6R-2I8GSTyKP0lh9CKVGmxadJvEpc1noHix4FaD5gpygRLl8lOi59zUTVvWm5N4q2-VSig0m7fXech_rY4_-uXXo1oBAAA">дополнительной редкостью монстров от 12% ↗</a> — 33 + 35 + 35. Доплата 9,4 хаоса за карту без экономии зарядов. Начни с дешёвых.</p>
+          </details>
+          <h2>Что зачищать</h2>
+          <p>Убей очищенные группы → закрой круги призыва → открой сундуки Бездны. На <a href="#node-30">шаге 33 · №2</a> шанс 5% на сферу есть только у боссов круга с дополнительными свойствами. Оставь <a href="#node-70">70–72</a> для кругов и <a href="#jado">«Частичный перевод» Джадо</a> для усиления плиток.</p>
+          <p><a href="#atlas-abyss">Бездна</a> → <a href="#atlas-abyss-10">10 · Предзнаменования</a> → <a href="#atlas-abyss-12">12 · Уламан</a> → <a href="#atlas-abyss-25">13 · Гнев Бездны</a>. Если открылись Глубины, убей босса.</p>
+          <details>
+            <summary>Цена сферы и расчёт за серию</summary>
+            <p><img class="game-icon" src="assets/items/Fracturing_Orb.webp" alt=""> <a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency/fracturing-orb">Раскалывающая сфера</a> · около 1,69 div на 21 декабря. Из выручки вычти камни и потраченные заряды. Время считай с поиска Средоточия до продажи добычи.</p>
+            <p class="links"><a href="https://poe2db.tw/ru/Cleansed">Очищенные области</a><a href="https://www.youtube.com/watch?v=3UTMooWHPpM&amp;t=33s">Значки на Атласе</a><a href="https://exilesbase.com/ru/blog/poe2-abyss-farm-1-0">Фарм с Бездной</a></p>
+          </details>
+        </article>
+      </div>
     </section>
 
     <section id="sekhemas" class="wrap chapter" aria-label="Фарм Сехем" data-category="Испытания" data-terms="сихемы секемы сехема бария артефакты зарок sekhemas">
@@ -670,7 +716,7 @@
         <div id="jado" class="master-board" data-master="Джадо" data-terms="spycraft исключительные предметы базы осквернение разлом кровь улья">
           <div class="master-profile">
             <h3>Шпионаж Джадо</h3>
-            <p><a href="#farm-breach">Разлом</a> и <a href="#farm-ritual">Ритуалы</a> · «Частичный перевод» усиливает добавленные свойства плиток на 0–40%. Для исключительных баз — осквернённый Т15 с могучим боссом.</p>
+            <p><a href="#farm-breach">Разлом</a>, <a href="#farm-ritual">Ритуалы</a> и <a href="#farm-cleansed">очищенные карты</a> · «Частичный перевод» усиливает добавленные свойства плиток на 0–40%. Для исключительных баз — осквернённый Т15 с могучим боссом.</p>
             <div class="master-grid"></div>
           </div>
           <div class="master-order">
@@ -699,13 +745,13 @@
       <details id="choices" data-terms="путь впереди немезида бонус развилки фарм">
         <summary>Ключевые узлы для Т15</summary>
         <ul>
-          <li><a href="#node-16">8 · Явление немезиды.</a> +25% эффективности редких монстров. Для <a href="#farm-ritual">Ритуалов</a> → №3 · второй редкий монстр.</li>
+          <li><a href="#node-16">8 · Явление немезиды.</a> +25% эффективности редких монстров. Для <a href="#farm-ritual">Ритуалов</a> и <a href="#farm-cleansed">очищенных карт</a> → №3 · второй редкий монстр.</li>
           <li><a href="#node-18">10 · Путь впереди.</a> +25% эффективности всех монстров. Для Ритуалов → №1 · размер групп.</li>
           <li><a href="#node-11">11 · Эволюционирующие толпы.</a> +30% к размеру групп волшебных монстров.</li>
           <li><a href="#node-13">13 · Влияние Повелителя.</a> +1 алтарь на картах с могучим боссом.</li>
           <li><a href="#node-20">16 · Знание трав.</a> Трава · +20% эффективности монстров.</li>
           <li><a href="#node-44">24 · Знание пустыни.</a> +10% эффективности. От шага 7 → <a href="#node-45">25 · Адепт пустынь</a>. Острова · Пустыня на <a href="#atlas-expedition-18">шаге 12 Экспедиции</a>.</li>
-          <li><a href="#node-19">29 · Избранный путь.</a> +300% к шансу алтарей. Для <a href="#city-abyss">городской Бездны</a> выбери изгнанников. Для Ритуалов → №3 · духи азмири.</li>
+          <li><a href="#node-19">29 · Избранный путь.</a> +300% к шансу алтарей. Для <a href="#city-abyss">городской Бездны</a> выбери изгнанников. Для Ритуалов → №3 · духи азмири. Для очищенных карт → №6 · круги призыва.</li>
           <li><a href="#node-34">30 · Былинное столкновение.</a> Алтари до боя → 25% шанса передать усиление боссу ради награды.</li>
           <li><a href="#node-28">31 · История Предтеч.</a> <a href="#city-abyss">4 плитки только в городском биоме</a> → Промышленные улучшения. Обычно → Вершина могущества для полной силы плиток. 5 могучих боссов города усилят босса цитадели.</li>
         </ul>

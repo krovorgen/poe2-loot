@@ -235,3 +235,10 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
   .farm-choice button{grid-column:3}
   .farm-choice span{grid-column:1/-1}
 }
+
+#cleansed-tablets h2:not(:first-child){margin-top:26px}
+#cleansed-tablets .gold-button{white-space:normal;text-align:center}
+@media(max-width:1080px){
+  .farm-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 12px}
+  .farm-tabs a{font-size:14px;min-height:42px}
+}

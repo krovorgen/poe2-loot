@@ -42,6 +42,7 @@ const farm = (() => {
   // ID умений не меняются при перестановке шагов в схеме.
   const strategies = {
     t16: {master:'jado', extra:[39795]},
+    'farm-cleansed': {master:'jado', mode:'Очищенные карты', extra:[54341]},
     'farm-plan': {master:'hilda', extra:[36527,32649]},
     'city-abyss': {master:'hilda', mode:'Городская Бездна', extra:[1242,64253,32649]},
     'farm-expedition': {master:'doryani', extra:[54111]},
@@ -61,12 +62,14 @@ const farm = (() => {
     const rest = choices.filter(entry => !main.includes(entry))
     const pick = (skill,plan) => {
       const variants = atlasChoices[skill]
+      if (skill === 64838 && (plan === 'Ритуалы' || plan === 'Очищенные карты')) return variants[1]
       return variants.find(([, ,tag]) => tag === plan) || variants[0]
     }
     const sources = [
       [undefined, 'обычных карт'],
       [strategies['farm-ritual'].mode, 'Ритуалов'],
-      [strategies['city-abyss'].mode, 'городов']
+      [strategies['city-abyss'].mode, 'городов'],
+      [strategies['farm-cleansed'].mode, 'очищенных карт']
     ]
     const note = sources.filter(([plan]) => plan !== mode).map(([plan,label]) => {
       const steps = main.filter(({skill}) => pick(skill,plan) !== pick(skill,mode))
@@ -94,7 +97,7 @@ const farm = (() => {
     const active = target.closest('[data-farm]')?.dataset.farm || 't15'
     showSetup(active)
     document.querySelector('.farm-tabs').hidden = active === 't15'
-    document.querySelector('.farm-toolbar').hidden = active === 't16' || active === 'city-abyss'
+    document.querySelector('.farm-toolbar').hidden = ['t16','city-abyss','farm-cleansed'].includes(active)
     for (const panel of panels) panel.hidden = panel.dataset.farm !== active
     for (const tab of tabs) {
       if (tab.hash === '#' + active) tab.setAttribute('aria-current','page')

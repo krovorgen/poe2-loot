@@ -11,6 +11,7 @@
     sekhemas: ['Фарм Сехем', 'Акт 2 → Испытание Сехем → Алтарь реликвий', ['sek-altar','Реликвии'], ['sek-run','Маршрут'], ['sek-chests','Сундуки'], ['t15','Стратегии фарма']],
     'farm-expedition': ['Большие экспедиции', 'Дориани · биом «Пустыня» · один журнал на цепочку островов.'],
     'farm-plan': ['Бездна на Т15', 'Обычные карты · Хильда → Уламан → провалы и глубины.', ['city-abyss','В городе с 4 слотами']],
+    'farm-cleansed': ['Очищенные карты на Т15', 'Белый кристалл на Атласе · раскалывающие сферы и предзнаменования Бездны.', ['node-14','14 · Исцеление земли'], ['atlas-abyss','Дерево Бездны']],
     'farm-ritual': ['Ритуалы на Т15', 'Джадо · предзнаменования и Ритуал Безымянных.', ['atlas-ritual','Дерево Ритуала'], ['jado','Джадо']],
     'farm-breach': ['Разлом на Т15', 'Джадо → кровь улья → обильные дары → катализаторы.'],
     atlas: [$('#title').textContent, $('#intro').textContent, ['masters', 'Мастера'], ['choices', 'Ключевые узлы'], ['t15', 'План фарма']]
@@ -171,7 +172,7 @@
       return terms.every(w => e.body.includes(w))
     })
       .sort((a,b) => rank(b) - rank(a))
-      : ['t15','t16','city-abyss','exp-tablets','loot-filter','uber-endgame','farm-expedition','farm-plan','tablets','farm-breach','breach-tablets','farm-ritual','ritual-tablets','masters','atlas-expedition','atlas-abyss','atlas-breach','atlas','choices']
+      : ['t15','t16','city-abyss','exp-tablets','loot-filter','uber-endgame','farm-expedition','farm-plan','tablets','farm-breach','breach-tablets','farm-ritual','ritual-tablets','farm-cleansed','cleansed-tablets','masters','atlas-expedition','atlas-abyss','atlas-breach','atlas','choices']
         .map(id => catalogue.find(e => e.id === id)).filter(Boolean)
     $('#matches').textContent = term ? 'Найдено · ' + found.length : 'Быстрые ссылки'
     results.replaceChildren()
