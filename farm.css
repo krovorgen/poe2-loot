@@ -24,7 +24,8 @@
 .loot-legend dt:first-of-type{color:#ff8e81}
 .loot-legend dt:nth-of-type(2){color:#ffb76d}
 .loot-legend dt:nth-of-type(3){color:#74e2d9}
-.loot-legend dt:nth-of-type(4){color:#ffcf63}
+.loot-legend dt:nth-of-type(4){color:#9bcbea}
+.loot-legend dt:nth-of-type(5){color:#ffcf63}
 .loot-legend dt span{width:18px;text-align:center}
 @media(max-width:700px){
   .loot-legend{grid-template-columns:1fr}

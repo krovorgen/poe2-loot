@@ -117,6 +117,35 @@ class FilterTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Incorrect Expedition Logbook alert"):
             build.verify(start + end, [("Expedition", "Expedition Logbook", 1, book)])
 
+    def test_trade_tablets_alert_and_follow_price(self):
+        for name in build.TRADE:
+            for rarity in ("Normal", "Magic", "Rare"):
+                with self.subTest(name=name, rarity=rarity):
+                    tablet = dict(BASE, Class="Tablet", BaseType=name, Rarity=rarity)
+                    fx = probe(tablet, self.fixed)[1]
+                    self.assertTrue(SOUND.intersection(fx))
+                    self.assertEqual(fx["MinimapIcon"], "2 Blue Hexagon")
+                    self.assertEqual(probe(tablet, self.reprice((2.5, tablet)))[1]["MinimapIcon"], "0 Red Star")
+
+    def test_only_level_80_barya_is_visible(self):
+        barya = dict(BASE, Class="Trial Coins", BaseType="Djinn Barya")
+        for level, expected in ((60, "Hide"), (79, "Hide"), (80, "Show"), (83, "Show")):
+            with self.subTest(level=level):
+                self.assertEqual(probe(dict(barya, ItemLevel=level), self.fixed)[0], expected)
+
+    def test_verify_rejects_lost_sekhema_and_tablet_rules(self):
+        quote = [("UniqueAccessories", "Original Sin", 2.0,
+                  dict(BASE, Class="Rings", BaseType="Amethyst Ring", Rarity="Unique"))]
+        now = datetime(2026, 12, 18, 3, tzinfo=timezone.utc)
+        for old, new, error in (
+                ("Show # T15 - Djinn Barya", "Hide # T15 - Djinn Barya", "Hidden level 80 Djinn Barya"),
+                ("Show # T15 - Additional trade tablet bases", "Hide # T15 - Additional trade tablet bases",
+                 "Lost alert for")):
+            with self.subTest(error=error):
+                self.assertEqual(self.source.count(old), 1)
+                with self.assertRaisesRegex(ValueError, error):
+                    build.generate(self.source.replace(old, new), quote, now)
+
     def test_gem_levels_and_no_untrusted_filter_syntax(self):
         gem = dict(BASE, BaseType="Uncut Spirit Gem", Class="Uncut Gems", GemLevel=14)
         rules = self.reprice((0.65, gem))

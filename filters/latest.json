@@ -2,10 +2,10 @@
   "schema": 1,
   "file": "T15-Expedition.filter",
   "league": "Conquerors of Wraeclast",
-  "updated_at": "2026-12-21T06:00:19Z",
-  "bytes": 333667,
-  "sha256": "d56f95b141173a1d0f546009f4f0086e77b1f45a1d1aaf192dea8e7df89e5b41",
-  "checked": 1480,
-  "protected": 997,
+  "updated_at": "2026-12-21T21:36:33Z",
+  "bytes": 333919,
+  "sha256": "2d2b68ee2b0c95a44bd62fa8b1fee3048c23f1df548b974e6ff6e1b96cc4da81",
+  "checked": 1485,
+  "protected": 1011,
   "categories": 24
 }

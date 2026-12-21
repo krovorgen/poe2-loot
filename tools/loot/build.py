@@ -28,6 +28,7 @@ PREMIUM = Decimal("1")
 LOGBOOK = "Expedition Logbook"
 STACKABLE = {"Stackable Currency", "Omen"}
 FARM = {"Abyss Tablet", "Breach Tablet", "Irradiated Tablet", "Expedition Tablet"}
+TRADE = {"Delirium Tablet", "Overseer Tablet", "Ritual Tablet", "Temple Tablet"}
 # Verified against PoE2DB Unique_item and Runeforging, independent of NeverSink tiers.
 CATALOGUE = Path(__file__).with_name("unique-bases.tsv")
 UNIQUE_BASES = dict(line.split("\t") for line in CATALOGUE.read_text(encoding="utf-8").splitlines())
@@ -231,6 +232,13 @@ def verify(text, quotes):
         action, effects, _ = probe(dict(BASE, Class="Tablet", BaseType=name, Rarity="Rare"), rules)
         if action != "Show" or effects.get("MinimapIcon") != "0 Cyan Hexagon":
             raise ValueError(f"Lost tablet marker for {name}")
+    for name in TRADE:
+        for rarity in ("Normal", "Magic", "Rare"):
+            action, effects, _ = probe(dict(BASE, Class="Tablet", BaseType=name, Rarity=rarity), rules)
+            if action != "Show" or not SOUND.intersection(effects):
+                raise ValueError(f"Lost alert for {rarity} {name}")
+    if probe(dict(BASE, Class="Trial Coins", BaseType="Djinn Barya", ItemLevel=80), rules)[0] != "Show":
+        raise ValueError("Hidden level 80 Djinn Barya")
     for tier in (15, 16):
         action, effects, _ = probe(dict(BASE, Class="Waystones", BaseType="Waystone",
                                         WaystoneTier=tier), rules)
