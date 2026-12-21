@@ -16,9 +16,9 @@
   <link rel="stylesheet" href="masters.css?v=4">
   <script src="app.js?v=6" defer></script>
   <script src="passives.js?v=1" defer></script>
-  <script src="choices.js?v=1" defer></script>
+  <script src="choices.js?v=2" defer></script>
   <script src="tree.js?v=10" defer></script>
-  <script src="atlas.js?v=14" defer></script>
+  <script src="atlas.js?v=15" defer></script>
   <script src="routes.js?v=10" defer></script>
   <script src="mechanics.js?v=15" defer></script>
   <script src="farm.js?v=15" defer></script>
@@ -457,7 +457,17 @@
               <tr><td><img class="game-icon" src="assets/items/Ritual_Tablet.webp" alt="">Откладывание даров<small>Предзнаменования +50% и выше · отложить дешевле на 20–30%</small></td><td>1 × 10</td><td>45 хаосов</td><td><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQXarCMBCFtyLz3CvWWmi7FZEQ7SgDbVryc1FKX3QhuoQ-im4i7sipVahcbl4yc5Lv5GQaMFZaZyBroKotVQoyMLhxWq4LhDYAe6iRNX_2d399HP3NdxN_6cvHyXcsdhC8TNhj2XyuS5WzvKXCoh4OKGe5NujyajpsQrlyjVpUW-EMGqGxlKRI7Zj8lYXDPlRJnCictW3wtsB9XdCG7LR_UyzmYZrEUZjM_kDxv1AYLeIkitM0-YLkHrKfOVOrdjXKPvxJjPpRqaUme_iaHks8uH49AZSfz5pdAQAA">Купить 1 шт. ↗</a></td></tr>
             </tbody>
           </table>
-          <p class="links"><a href="#atlas-ritual">Схема Ритуала · 36 очков</a><a href="https://poe2db.tw/ru/Ritual">Свойства Ритуала</a></p>
+          <h2>Основной Атлас · поменяй три выбора</h2>
+          <p><a href="#node-16">8 · Явление немезиды</a> → <strong>№3</strong> · на 75% выше шанс второго редкого монстра в группе.<br>
+            <a href="#node-18">10 · Путь впереди</a> → <strong>№1</strong> · +10% к размеру групп монстров.<br>
+            <a href="#node-19">29 · Избранный путь</a> → <strong>№3</strong> · Духи азмири. «Алтари» здесь не добавляют Ритуалы.</p>
+          <p>Оставь <a href="#node-11">11 · №2</a> для крупных волшебных групп и <a href="#node-28">31 · №2</a> для трёх плиток полной силы. В <a href="#jado">Шпионаже Джадо</a> оставь «Частичный перевод» · случайное усиление свойств плиток на 0–40%.</p>
+          <p class="links"><a href="#atlas-ritual">Схема Ритуала · 36 очков</a><a href="#atlas">Основной Атлас · 75 очков</a><a href="https://poe2db.tw/ru/Ritual">Свойства Ритуала</a></p>
+          <details>
+            <summary>Как усилить плитки и получить больше дани</summary>
+            <p>С тремя плитками <a href="#node-23">19 · Сила Матриарха</a> усиливает их добавленные свойства на 15%, <a href="#node-24">20 · Божественная сила</a> даёт 8% шанса сохранить заряд, <a href="#node-25">21 · Сила Патриарха</a> усиливает свойства камня на 9%.</p>
+            <p>В дереве Ритуала <a href="#atlas-ritual-20">28 · Древняя вражда</a> даёт на 25% больше дани за одержимых монстров и монстров под влиянием духов. Духи предпочитают круги Ритуала.</p>
+          </details>
           <details>
             <summary>Цены 22 декабря 2026 · 6,5 хаоса за карту против ≈13</summary>
             <table>
@@ -668,7 +678,7 @@
         <div id="jado" class="master-board" data-master="Джадо" data-terms="spycraft исключительные предметы базы осквернение разлом кровь улья">
           <div class="master-profile">
             <h3>Шпионаж Джадо</h3>
-            <p><a href="#farm-breach">Разлом</a> · «Частичный перевод» усиливает бонус крови улья на 0–40%. Для исключительных баз — осквернённый Т15 с могучим боссом.</p>
+            <p><a href="#farm-breach">Разлом</a> и <a href="#farm-ritual">Ритуалы</a> · «Частичный перевод» усиливает добавленные свойства плиток на 0–40%. Для исключительных баз — осквернённый Т15 с могучим боссом.</p>
             <div class="master-grid"></div>
           </div>
           <div class="master-order">
@@ -697,13 +707,13 @@
       <details id="choices" data-terms="путь впереди немезида бонус развилки фарм">
         <summary>Ключевые узлы для Т15</summary>
         <ul>
-          <li><a href="#node-16">8 · Явление немезиды.</a> +25% эффективности редких монстров.</li>
-          <li><a href="#node-18">10 · Путь впереди.</a> +25% эффективности всех монстров.</li>
+          <li><a href="#node-16">8 · Явление немезиды.</a> +25% эффективности редких монстров. Для <a href="#farm-ritual">Ритуалов</a> → №3 · второй редкий монстр.</li>
+          <li><a href="#node-18">10 · Путь впереди.</a> +25% эффективности всех монстров. Для Ритуалов → №1 · размер групп.</li>
           <li><a href="#node-11">11 · Эволюционирующие толпы.</a> +30% к размеру групп волшебных монстров.</li>
           <li><a href="#node-13">13 · Влияние Повелителя.</a> +1 алтарь на картах с могучим боссом.</li>
           <li><a href="#node-20">16 · Знание трав.</a> Трава · +20% эффективности монстров.</li>
           <li><a href="#node-44">24 · Знание пустыни.</a> +10% эффективности. От шага 7 → <a href="#node-45">25 · Адепт пустынь</a>. Острова · Пустыня на <a href="#atlas-expedition-18">шаге 12 Экспедиции</a>.</li>
-          <li><a href="#node-19">29 · Избранный путь.</a> +300% к шансу алтарей. Для <a href="#city-abyss">городской Бездны</a> выбери изгнанников.</li>
+          <li><a href="#node-19">29 · Избранный путь.</a> +300% к шансу алтарей. Для <a href="#city-abyss">городской Бездны</a> выбери изгнанников. Для Ритуалов → №3 · духи азмири.</li>
           <li><a href="#node-34">30 · Былинное столкновение.</a> Алтари до боя → 25% шанса передать усиление боссу ради награды.</li>
           <li><a href="#node-28">31 · История Предтеч.</a> <a href="#city-abyss">4 плитки только в городском биоме</a> → Промышленные улучшения. Обычно → Вершина могущества для полной силы плиток. 5 могучих боссов города усилят босса цитадели.</li>
         </ul>
