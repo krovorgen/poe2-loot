@@ -3,7 +3,7 @@
 ;(() => {
   const contents = $('#contents')
   const groups = [
-    ['home', 'Главная', 'book', [['uber-endgame','Переход на Uber Endgame'], ['uber-gear','Осталось купить'], ['uber-zarokh','Дар Зарока'], ['freshness','Патч 1.0.0c']]],
+    ['home', 'Главная', 'book', [['uber-endgame','Переход на Uber Endgame'], ['uber-gear','Осталось купить'], ['freshness','Патч 1.0.0c']]],
     ['loot-filter', 'Лут-фильтр', 'down', [['loot-signals','Метки и звуки'], ['loot-install','Установка']]],
     ['t15', 'Стратегии фарма', 'map', [['t16','Т16 · Заражение'], ['farm-plan','Т15 · Бездна'], ['city-abyss','Т15 · Города'], ['farm-expedition','Т15 · Экспедиция'], ['farm-breach','Т15 · Разлом'], ['farm-ritual','Т15 · Ритуалы'], ['farm-cleansed','Т15 · Очищенные карты'], ['sekhemas','Фарм Сехем']]],
     ['atlas', 'Атлас', 'compass', [['atlas-expedition','Экспедиция'], ['atlas-abyss','Бездна'], ['atlas-delirium','Делириум'], ['atlas-ritual','Ритуал'], ['atlas-temple','Храм ваал']]],

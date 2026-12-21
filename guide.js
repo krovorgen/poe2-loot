@@ -3,7 +3,7 @@
 ;(() => {
   const pages = {
     home: ['Стрела молнии', 'База знаний по Path of Exile 2'],
-    'uber-endgame': ['Переход на Uber Endgame', 'Два самоцвета → проверка амулета → шестой оберег.'],
+    'uber-endgame': ['Переход на Uber Endgame', 'Камень поддержки → лук → шестой оберег → жезл.'],
     'loot-filter': ['Лут-фильтр для Т15', 'T15 Expedition · Большие экспедиции, Бездна, Разлом и верховные боссы.'],
     t15: ['Стратегии фарма', 'Т15 и Т16 · выбери стратегию, чтобы открыть закупку и порядок запуска.'],
     t16: ['Заражение на Т16', 'Горы · Джадо · собирай плитки случайных механик на продажу.'],
@@ -40,7 +40,7 @@
   }
 
   const redirects = new Map([
-    ...['play','late','charms','rare','equipment','skills','talents'].map(name => ['uber-'+name,'uber-endgame']),
+    ...['play','late','charms','rare','equipment','skills','talents','zarokh'].map(name => ['uber-'+name,'uber-endgame']),
     ['points','atlas'], ['gates','atlas'], ['atlas-plan','t15'],
     ['stones','atlas-breach-genesis'], ['exp-kit','exp-tablets'], ['farm-build','t15'],
     ['map-tablets','farm-plan'], ['stone-help','farm-plan'], ['tablet-craft','tablets'], ['abyss-sources','tablets'],

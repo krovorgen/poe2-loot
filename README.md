@@ -1,10 +1,20 @@
-# База знаний PoE 2 · Фарм на Т15
+# База знаний PoE 2 · Фарм на Т15 и Т16
 
-[План фарма](https://krovorgen.github.io/poe2-loot/#t15) · [Атлас и мастера](https://krovorgen.github.io/poe2-loot/#atlas) · [Лут-фильтр](https://krovorgen.github.io/poe2-loot/#loot-filter)
+[Стратегии фарма](https://krovorgen.github.io/poe2-loot/#t15) · [Сехемы](https://krovorgen.github.io/poe2-loot/#sekhemas) · [Атлас и мастера](https://krovorgen.github.io/poe2-loot/#atlas) · [Лут-фильтр](https://krovorgen.github.io/poe2-loot/#loot-filter)
 
-## Фарм на Т15
+## Стратегии фарма
 
-На обычных картах ставим [Бездну с Хильдой](https://krovorgen.github.io/poe2-loot/#farm-plan). Для [Больших экспедиций с Дориани](https://krovorgen.github.io/poe2-loot/#farm-expedition) покупаем журналы на бирже. [Разломы с Джадо](https://krovorgen.github.io/poe2-loot/#farm-breach) проходим отдельно ради катализаторов.
+| Стратегия | Мастер | Цель |
+|---|---|---|
+| [Т16 · Заражение](https://krovorgen.github.io/poe2-loot/#t16) | Джадо | Плитки случайных механик на продажу |
+| [Т15 · Бездна](https://krovorgen.github.io/poe2-loot/#farm-plan) | Хильда | Обычные карты |
+| [Т15 · Города](https://krovorgen.github.io/poe2-loot/#city-abyss) | Хильда | Бездна на картах с четырьмя слотами |
+| [Т15 · Экспедиция](https://krovorgen.github.io/poe2-loot/#farm-expedition) | Дориани | Острова, журналы с биржи |
+| [Т15 · Разлом](https://krovorgen.github.io/poe2-loot/#farm-breach) | Джадо | Катализаторы |
+| [Т15 · Ритуалы](https://krovorgen.github.io/poe2-loot/#farm-ritual) | Джадо | Предзнаменования |
+| [Т15 · Очищенные карты](https://krovorgen.github.io/poe2-loot/#farm-cleansed) | Джадо | Раскалывающие сферы |
+
+[Фарм Сехем](https://krovorgen.github.io/poe2-loot/#sekhemas) вынесен в отдельный раздел. Мастера, варианты основного Атласа и кнопки копирования для каждой вкладки заданы в [farm.js](farm.js), сами варианты — в [choices.js](choices.js).
 
 При изменении порогов проверяй первые три подходящих лота с одинаковым способом выкупа и десятью зарядами. Сверяй текст, ссылку трейда, мастера и выбор узлов. Датируй сравнение цен. Окупаемость оценивай по расходу зарядов и выручке за серию с учётом времени торговли.
 
@@ -12,7 +22,7 @@
 
 [План Снайпера](https://krovorgen.github.io/poe2-loot/#uber-endgame) открывается из шапки сайта по ссылке «Uber Endgame» и из оглавления. На главной второй кнопки нет. В основе — [Uber Endgame от Fubgun](https://mobalytics.gg/poe-2/builds/lightning-arrow-farmer-fubgun?weaponSet=set1&ws-ngf5-f7d82102-7e77-4a44-ad24-33b67e8ae7bf=activeVariantId%2C4). Версия с редким поясом рассчитана на два комплекта оружия.
 
-В [плане покупок](https://krovorgen.github.io/poe2-loot/#uber-gear) оставляй только будущие замены. Сверяй экипировку, оба комплекта и связки с профилем и гайдом. Порядок покупок зависит от свободных гнёзд и бюджета. Зачарование амулета считай отдельно. Цены датируй, ежедневная сборка фильтра их не меняет.
+В [плане покупок](https://krovorgen.github.io/poe2-loot/#uber-gear) оставляй только будущие замены. Сверяй экипировку, оба комплекта и связки с профилем и гайдом. Порядок покупок зависит от бюджета. Цены датируй, ежедневная сборка фильтра их не меняет.
 
 [Калькулятор возврата](https://krovorgen.github.io/poe2-loot/#uber-refund) доступен отдельно по ссылке и через поиск. Тарифы в `uber.js` взяты из [Gold Respec](https://poe2db.tw/ru/Gold).
 
