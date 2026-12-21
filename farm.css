@@ -205,3 +205,12 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 #stash-t15 summary:hover{color:var(--gold)}
 #stash-t15 label{display:block;color:var(--teal);margin-top:12px}
 #stash-t15 input{display:block;width:100%;font:14px/1.5 monospace;color:var(--ivory);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px;margin-top:5px}
+
+#ritual-tablets table{width:100%;border-collapse:collapse;margin:16px 0}
+#ritual-tablets :is(th,td){padding:12px 8px;text-align:left;border-bottom:1px solid var(--line)}
+#ritual-tablets :is(th,td):nth-child(n+2){text-align:right;white-space:nowrap}
+#ritual-tablets small{display:block;color:var(--dim);font-size:14px;margin-top:4px}
+#ritual-tablets th{font-size:14px;color:var(--dim)}
+#ritual-tablets td:nth-child(3){color:var(--teal)}
+#ritual-tablets .gold-button{min-height:40px;font-size:14px}
+#ritual-tablets details+h2{margin-top:26px}

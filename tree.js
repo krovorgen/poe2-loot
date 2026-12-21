@@ -41,10 +41,11 @@ function treeDiagram(id, title, rows) {
       if ([60,67,59,66].includes(+key)) coords[i][1] += 11
     })
   }
-  // В Ритуале узел 15 вплотную примыкает к соседней ветке 10 → 11.
+  // Сохраняем зазор у правой ветки при перестановке шагов.
   if (id === 'atlas-ritual') {
-    coords[15][0] -= 8
-    coords[15][1] -= 8
+    const index = rows.findIndex(([skill]) => skill === 18492)
+    coords[index][0] -= 8
+    coords[index][1] -= 8
   }
   // Раздвигаем только близкие пары, чтобы двузначные номера не сливались.
   for (let pass=0; pass<6; pass++) {
@@ -113,9 +114,15 @@ function drawTree(root, {id,title,heading,rows,focus,genesis=false,progressKeys=
     const via = !index || from[0] !== index ? `<span class="via">${source(i)} → ${i}</span>` : ''
     const image = passiveIcons.get(skill)
     const badge = image ? `<img class="passive-icon" src="assets/passives/${image}.webp" alt="">` : ''
+    const choices = (atlasChoices[skill] || []).map(([number,text,mode]) => `
+      <div class="atlas-choice">
+        <strong>${mode ? mode + ' · ' : ''}Вариант №${number}</strong>
+        <button type="button" aria-label="Копировать свойство · ${name} · вариант №${number}">Копировать</button>
+        <span>${text}</span>
+      </div>`).join('')
     return `<li><label data-step="${i}"><span class="number">${i}</span>${badge}
       <span>${via}${name}<small>${hint}</small></span>
-      <input type="checkbox" aria-label="${i}. ${name}" value="${i}"></label></li>`
+      <input type="checkbox" aria-label="${i}. ${name}" value="${i}"></label>${choices}</li>`
   })
   root.innerHTML = `<div class="atlas-top">
       <h2>${heading || (main ? title : 'Порядок прокачки')}</h2>
@@ -136,6 +143,7 @@ function drawTree(root, {id,title,heading,rows,focus,genesis=false,progressKeys=
     </div>
     <div class="atlas-foot">
       <button class="clear-tree" type="button" hidden>Снять отметки</button>
+      ${rows.some(([skill]) => atlasChoices[skill]) ? '<span>Номера вариантов по PoE2DB · 1.0</span>' : ''}
       <a ${main ? 'id="atlas-external"' : ''} href="${mechanics.treeLink(skills,genesis)}" target="_blank" rel="noopener">Узлы 1–${total} на PoE2DB ${icon('out')}</a>
     </div>`
 
@@ -182,7 +190,7 @@ function drawTree(root, {id,title,heading,rows,focus,genesis=false,progressKeys=
   // Двигаем только список справа. Страница и схема остаются на месте.
   function reveal(i) {
     if (!i) return
-    const row = steps[i-1].label.getBoundingClientRect()
+    const row = steps[i-1].label.parentElement.getBoundingClientRect()
     const frame = path.getBoundingClientRect()
     if (row.top < frame.top || row.bottom > frame.bottom) {
       path.scrollTop += row.top - frame.top - frame.height*.24
@@ -218,6 +226,19 @@ function drawTree(root, {id,title,heading,rows,focus,genesis=false,progressKeys=
     path.scrollTop = 0
     refresh()
     root.querySelector('.atlas-top').scrollIntoView({block:'start'})
+  }
+  path.onclick = async e => {
+    const button = e.target.closest('.atlas-choice button')
+    if (!button) return
+    const property = button.nextElementSibling
+    try {
+      await navigator.clipboard.writeText(property.textContent)
+      button.textContent = 'Скопировано'
+    } catch {
+      window.getSelection().selectAllChildren(property)
+      button.textContent = 'Скопируй вручную'
+    }
+    setTimeout(() => { button.textContent = 'Копировать' }, 1800)
   }
   path.onchange = e => {
     const box = e.target

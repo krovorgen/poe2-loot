@@ -224,3 +224,9 @@ body[data-page=atlas] .hero-links{margin-top:7px}
   .atlas-jumps{display:grid;grid-template-columns:auto auto;gap:3px 8px;font-size:clamp(11px,3.35vw,14px)}
   .atlas-jumps a{min-height:32px}
 }
+
+.atlas-choice{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;margin:0 0 14px 4px;padding-left:12px;border-left:2px solid var(--gold);font-size:14px;line-height:1.45}
+.atlas-choice strong{color:var(--gold);font-weight:550}
+.atlas-choice button{margin-left:auto;color:var(--teal);font-size:13px;padding:4px 6px;border:1px solid #385356;border-radius:5px}
+.atlas-choice button:hover,.atlas-choice button:focus-visible{color:var(--ivory);background:#204343}
+.atlas-choice span{width:100%;white-space:pre-line;user-select:all;color:var(--ivory)}

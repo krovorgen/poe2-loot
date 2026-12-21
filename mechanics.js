@@ -35,7 +35,8 @@ const mechanics = (() => {
     },
     ritual: {
       title:'Ритуал', terms:'ritual красная рога череп отложить дары дань алтарь',
-      goal:'Дополнительное обновление даров и снижение стоимости отсрочки наград.'
+      goal:'Джадо · предзнаменования. Шаги 22, 24 и 34 требуют победы над верховным боссом Ритуала.',
+      stages:[[1,'Дары и дань'], [11,'Аудиенция и цепочка'], [21,'Обновления и награды'], [25,'Духи и уникальные вещи']]
     },
     abyss: {
       title:'Бездна', heading:'Сундуки и боссы Бездны', terms:'abyss зелёное кольцо провалы древняя челюсть кости',
@@ -141,6 +142,7 @@ const mechanics = (() => {
     $('#title').textContent = title
     $('#intro').textContent = goal
     $('.hero-links').innerHTML = '<a href="#t15">План фарма '+icon('arrow')+'</a>' +
+      (key === 'ritual' ? '<a href="#farm-ritual">Плитки Ритуала '+icon('arrow')+'</a>' : '') +
       (key === 'breach' ? '<a href="#farm-breach">Плитки Разлома '+icon('arrow')+'</a>' : '') +
       (key === 'expedition' ? '<a href="#farm-expedition">Большие экспедиции '+icon('arrow')+'</a>' : '') +
       (key === 'abyss' ? '<a href="#farm-plan">Комплект Бездны '+icon('arrow')+'</a>' : '')

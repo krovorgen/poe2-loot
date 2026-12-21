@@ -10,22 +10,23 @@
   <link rel="preload" href="assets/ranger.webp" as="image">
   <link rel="stylesheet" href="style.css?v=4">
   <link rel="stylesheet" href="guide.css?v=12">
-  <link rel="stylesheet" href="mechanics.css?v=9">
-  <link rel="stylesheet" href="farm.css?v=22">
+  <link rel="stylesheet" href="mechanics.css?v=10">
+  <link rel="stylesheet" href="farm.css?v=23">
   <link rel="stylesheet" href="handbook.css?v=10">
   <link rel="stylesheet" href="masters.css?v=4">
   <script src="app.js?v=6" defer></script>
   <script src="passives.js?v=1" defer></script>
-  <script src="tree.js?v=9" defer></script>
+  <script src="choices.js?v=1" defer></script>
+  <script src="tree.js?v=10" defer></script>
   <script src="atlas.js?v=14" defer></script>
-  <script src="routes.js?v=9" defer></script>
-  <script src="mechanics.js?v=14" defer></script>
+  <script src="routes.js?v=10" defer></script>
+  <script src="mechanics.js?v=15" defer></script>
   <script src="farm.js?v=15" defer></script>
-  <script src="handbook.js?v=27" defer></script>
+  <script src="handbook.js?v=28" defer></script>
   <script src="masters.js?v=4" defer></script>
   <script src="uber.js?v=8" defer></script>
   <link rel="stylesheet" href="sekhemas.css?v=4">
-  <script src="guide.js?v=40" defer></script>
+  <script src="guide.js?v=41" defer></script>
   <script src="loot.js?v=2" defer></script>
 </head>
 <body data-page="home">
@@ -176,6 +177,7 @@
         <a href="#city-abyss"><img class="game-icon" src="assets/passives/CityBiome.webp" alt="">Города</a>
         <a href="#farm-expedition"><img class="game-icon" src="assets/TabletExpedition.webp" alt="">Экспедиция</a>
         <a href="#farm-breach"><img class="game-icon" src="assets/TabletBreach.webp" alt="">Разлом</a>
+        <a href="#farm-ritual"><img class="game-icon" src="assets/items/Ritual_Tablet.webp" alt="">Ритуалы</a>
       </nav>
       <div data-farm="t15">
         <article id="farm-route" data-title="Стратегии фарма Т15 и Т16" data-terms="план фарм валюты порядок прокачки">
@@ -210,6 +212,12 @@
             <span>Катализаторы</span><span>3 плитки на кровь улья</span>
             <svg aria-hidden="true"><use href="#east"/></svg>
           </a>
+          <a class="strategy" href="#farm-ritual">
+            <img src="assets/items/Ritual_Tablet.webp" alt="">
+            <span><strong>Т15 · Ритуалы</strong><small>Обычные карты · Джадо</small></span>
+            <span>Предзнаменования</span><span>Свобода веры + 2 редкие плитки</span>
+            <svg aria-hidden="true"><use href="#east"/></svg>
+          </a>
           <details>
             <summary>Деревья Атласа и мастера</summary>
               <ol class="farm-priorities">
@@ -218,12 +226,13 @@
                 <li><a href="#atlas-expedition"><span class="farm-art islands"></span><span><strong>Экспедиция · 24 очка</strong>6 · +1% предметов за руническое свойство → 12 · Пустыня</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
                 <li><a href="#atlas-abyss"><img src="assets/abyss/jaw.webp" alt=""><span><strong>Бездна · 35 очков</strong>Уламан → Гнев Бездны → Повелитель Ямы</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
                 <li><a href="#atlas-breach"><span class="farm-art breach-art"></span><span><strong>Разлом · 32 очка</strong>Обильные дары → шаг 15 · исключи панцирные катализаторы</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
+                <li><a href="#atlas-ritual"><img src="assets/items/Ritual_Tablet.webp" alt=""><span><strong>Ритуал · 36 очков</strong>Обновление даров → отсрочка → дополнительный босс</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
               </ol>
           </details>
         </article>
       </div>
       <div class="farm-toolbar">
-        <article id="waystone" data-title="Путевой камень Т15 · 8 свойств" data-terms="купить редкий карта карты 8 модов трейд мгновенный выкуп экспедиция бездна разлом">
+        <article id="waystone" data-title="Путевой камень Т15 · 8 свойств" data-terms="купить редкий карта карты 8 модов трейд мгновенный выкуп экспедиция бездна разлом ритуал">
           <div id="waystone-stats">
             <span>Эффективность монстров <b>от 25%</b></span>
             <span>Редкость монстров <b>от 15%</b></span>
@@ -434,6 +443,40 @@
           <div class="item-strip"><span><img class="game-icon" src="assets/TabletBreach.webp" alt="">1 · Зачисти край</span><span><img class="game-icon" src="assets/passives/BreachNotable1.webp" alt="">2 · После стабилизации добей редких в центре</span><span><img class="game-icon" src="assets/items/Breach_Splinter.webp" alt="">3 · Забери обильные дары и осколки</span></div>
           <p><a href="#atlas-genesis">Дерево зарождения · валютная утроба</a> · качай 4 ветки, общую кровь трать сначала на обильные дары. Валюта → 6 · только катализаторы → 11 · Дикий рост → 15 · исключи панцирные. Продавай партиями.</p>
           <p class="links"><a href="#atlas-breach">Схема Разлома · 32 очка</a><a href="#jado">Джадо</a><a href="https://poe2db.tw/ru/Breach_Tablet">Свойства плитки</a></p>
+        </article>
+      </div>
+      <div id="farm-ritual" data-farm="farm-ritual">
+        <article class="topic" id="ritual-tablets" data-title="Плитки Ритуала · выкуп на 10 карт" data-terms="ритуалы ritual купить трейд предзнаменования обновление откладывание дары дань Свобода веры">
+          <h2>Плитки на 10 карт · <img class="game-icon" src="assets/items/Chaos_Orb.webp" alt="">65 хаосов</h2>
+          <p>Выбери <a href="#jado">Джадо</a> и поставь три плитки. После пятой карты замени только «Свободу веры». При равной цене бери больше шанса предзнаменований.</p>
+          <table>
+            <thead><tr><th>Плитка и свойства</th><th>Заряды</th><th>За штуку</th><th>Мгновенный выкуп</th></tr></thead>
+            <tbody>
+              <tr><td><img class="game-icon" src="assets/items/Ritual_Tablet.webp" alt="">Свобода веры<small>Вдвое больше обновлений. Ищи надбавку ближе к 10%.</small></td><td>2 × 5</td><td>3 хаоса</td><td><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE1WQTUrEQBCFryJv3bhz01eRoemxK1KQdGL_CENoGHTpIWa8QRwUxIE5Q-VG0hOEWJt6xXvwPWpETDblCD2iHxL3HhqRHnKw25ZQFLztCBryLie5yIdc5FOmGznJ17yf36CQdsM1cJCzfM8v8lPtY5Xzq0xylgnqSonQ9-Nf3HoHhYbbRGEx2EFjiJRdf7ss43O3pWD6xuRI0QTqLHv2j1B4tm2m2rpjD31XFBzH2tlBN7aNVDZlswIsYLO6VzLYwGn37wfZ81MmlDq_HNQFYiUBAAA">Купить 2 шт. ↗</a></td></tr>
+              <tr><td><img class="game-icon" src="assets/items/Ritual_Tablet.webp" alt="">Обновление даров<small>Предзнаменования +50% и выше · обновление дешевле на 20–30%</small></td><td>1 × 10</td><td>14 хаосов</td><td><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQTW6DMBCFr1LNmiJwQ0u5ShRZJkyikcAg_0SJEJvkIO0RWFbtJZwbZSitRFTVG888-3t-nh6sU85bKHpoO0ethgIsbr1RZY0wROBOHbIW3sJX-Liew2cYH8L7VF4vYWRxhOjbhD3W_e91pSuWd1Q7NPMBVSx3Fn3VxvMmtW9KNLLdSW_RSoONIk16z-RB1R6nUA1xojQZhujHAo9dTVty8fSmXIn0Nc-e0jz5A2X_QkLkIsnEy-r5DlJHKB4FU5ths8g-_0ku-kVplCF3upseSzy4ad0AtQausl0BAAA">Купить 1 шт. ↗</a></td></tr>
+              <tr><td><img class="game-icon" src="assets/items/Ritual_Tablet.webp" alt="">Откладывание даров<small>Предзнаменования +50% и выше · отложить дешевле на 20–30%</small></td><td>1 × 10</td><td>45 хаосов</td><td><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQXarCMBCFtyLz3CvWWmi7FZEQ7SgDbVryc1FKX3QhuoQ-im4i7sipVahcbl4yc5Lv5GQaMFZaZyBroKotVQoyMLhxWq4LhDYAe6iRNX_2d399HP3NdxN_6cvHyXcsdhC8TNhj2XyuS5WzvKXCoh4OKGe5NujyajpsQrlyjVpUW-EMGqGxlKRI7Zj8lYXDPlRJnCictW3wtsB9XdCG7LR_UyzmYZrEUZjM_kDxv1AYLeIkitM0-YLkHrKfOVOrdjXKPvxJjPpRqaUme_iaHks8uH49AZSfz5pdAQAA">Купить 1 шт. ↗</a></td></tr>
+            </tbody>
+          </table>
+          <p class="links"><a href="#atlas-ritual">Схема Ритуала · 36 очков</a><a href="https://poe2db.tw/ru/Ritual">Свойства Ритуала</a></p>
+          <details>
+            <summary>Цены 22 декабря 2026 · 6,5 хаоса за карту против ≈13</summary>
+            <table>
+              <thead><tr><th>Первые три лота · выкуп</th><th>Шанс от 50% · скидка от 20%</th><th>Шанс от 60% · скидка от 25%</th></tr></thead>
+              <tbody>
+                <tr><td>Обновление</td><td>14 / 20 хаосов / 1 div</td><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQTWrDMBCFr1Jm7QZbjVPXVwlBKPGkDNiy0U9JMNq0B2mO4GVILqHcqOO6BYdSbTTzSe_paXqwTjlvoeyh7Ry1GkqwuPNGbWuEkIA7dsgsfsZrPN_e4yUOD_E0lrePODAcIPk2YY91_3td6YrxnmqHZjqginFn0VftYtqk9s0WjWz30lu00mCjSJN-ZeWbqj2OoRriRFkaQvJjgYeuph25xfimXIrspcifsiL9I1r9KxKiEGkunperO5E6QPko8hA2YTPLPv1JzvpZaZQhd7ybHiMe3Li-ADojrUNdAQAA">2 div / 50 / 50 хаосов ↗</a></td></tr>
+                <tr><td>Откладывание</td><td>45 / 50 / 64 хаоса</td><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQTW7CMBCFr1LNOiBCSJXkKghZhgzVSIkT-QeBIm_ag8ARsqzKJcyNmBAqBVX1xjOf_Z6fpwNjpXUGig6a1lKjoACDO6fltkLwEdhTi8zCOVzD9-0z_IT-LVyG8vYVeoY9RA8T9lh3v9elKhnvqbKoxwMqGbcGXdnMx00oV29Ri2YvnEEjNNaSFKkPVh5k5XAIVRMnihfeR08LPLYV7cjOhzfFahnnWZrE2eKP6P1fUZys0ixJ8zx7EckjFLNl6v3GbybZxz-JST8ptdRkTy_TY8SDG9YdG7rMa10BAAA">75 / 83 / 93 хаоса ↗</a></td></tr>
+                <tr><td>На 10 карт</td><td>65 хаосов</td><td>81 хаос + 2 div</td></tr>
+              </tbody>
+            </table>
+            <p>«Свобода веры» — 3 / 3 / 3 хаоса. В обоих комплектах две по 5 зарядов и две редкие по 10. Сумма по первым лотам без камней, золота и экономии зарядов. Курс poe.ninja на 21 декабря — 24,68 хаоса за 1 div.</p>
+          </details>
+          <h2>Как проходить карту</h2>
+          <div class="item-strip"><span><img class="game-icon" src="assets/passives/RitualNotable3.webp" alt="">1 · Начни с плотной группы или босса</span><span><img class="game-icon" src="assets/passives/RitualNode1.webp" alt="">2 · Закрой все алтари</span><span><img class="game-icon" src="assets/passives/RitualReduceRerollCost.webp" alt="">3 · Отложи ценное → обнови дары</span></div>
+          <p>Оставляй дань на отсрочку дорогих предзнаменований. На последней странице выкупи доступные награды, остаток дани предложи Хозяину.</p>
+          <details>
+            <summary>Ритуал Безымянных · цепочка на 6 карт</summary>
+            <p>После <a href="#atlas-ritual-14">шага 18 · Несмолкающие напевы</a> купи <a href="https://poe2db.tw/ru/Head_of_the_King">Голову Хозяина</a> на бирже. Выбирай путь с дополнительной данью и дешёвыми обновлениями. На шестую карту оставь запасную «Свободу веры».</p>
+          </details>
         </article>
       </div>
     </section>
