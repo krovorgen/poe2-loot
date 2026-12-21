@@ -11,17 +11,17 @@
   <link rel="stylesheet" href="style.css?v=4">
   <link rel="stylesheet" href="guide.css?v=12">
   <link rel="stylesheet" href="mechanics.css?v=10">
-  <link rel="stylesheet" href="farm.css?v=23">
+  <link rel="stylesheet" href="farm.css?v=24">
   <link rel="stylesheet" href="handbook.css?v=10">
   <link rel="stylesheet" href="masters.css?v=4">
   <script src="app.js?v=6" defer></script>
   <script src="passives.js?v=1" defer></script>
   <script src="choices.js?v=2" defer></script>
-  <script src="tree.js?v=10" defer></script>
-  <script src="atlas.js?v=15" defer></script>
+  <script src="tree.js?v=11" defer></script>
+  <script src="atlas.js?v=16" defer></script>
   <script src="routes.js?v=10" defer></script>
   <script src="mechanics.js?v=15" defer></script>
-  <script src="farm.js?v=15" defer></script>
+  <script src="farm.js?v=16" defer></script>
   <script src="handbook.js?v=28" defer></script>
   <script src="masters.js?v=4" defer></script>
   <script src="uber.js?v=8" defer></script>
@@ -231,6 +231,7 @@
           </details>
         </article>
       </div>
+      <div class="farm-atlas" hidden></div>
       <div class="farm-toolbar">
         <article id="waystone" data-title="Путевой камень Т15 · 8 свойств" data-terms="купить редкий карта карты 8 модов трейд мгновенный выкуп экспедиция бездна разлом ритуал">
           <div id="waystone-stats">
@@ -367,10 +368,6 @@
               <a href="#tablets"><img src="assets/passives/GrassBiome.webp" alt=""><span>Vaal City · Биом «Трава»<small>◆ ◆ ◆　3 плитки Бездны</small></span></a>
               <a href="#node-28"><img src="assets/passives/CityBiome.webp" alt=""><span>Биом города + шаг 31<small>◆ ◆ ◆ ◆　4 разных типа</small></span></a>
             </div>
-            <div class="city-switch">
-              <a href="#node-28"><img src="assets/passives/CityBiome.webp" alt=""><span>31 · Промышленные улучшения<small>Вместо Вершины могущества · 4-я плитка</small></span></a>
-              <a href="#node-19"><img src="assets/passives/StreamOfConsciousnessKeystone.webp" alt=""><span>29 · Бродячие изгнанники<small>Вместо Алтарей · +300% к шансу</small></span></a>
-            </div>
             <p>Ищи «цитадель» и открывай башни рядом. Каменная → Ваал, Медная → Фаридун, Железная → Эзомиты.</p>
             <p>Оставь шаги 26–27 и 51–55, включая <a href="#node-54">54 · Знаменитые местные</a>. Четвёртая плитка ослабляет добавленные свойства на 25%. <a href="#hilda">Хильда</a> даёт +32% за четыре разных типа.</p>
             <p>Бездна · <a href="#atlas-abyss-10">10 · Предзнаменования</a> → <a href="#atlas-abyss-12">12 · Уламан</a> → <a href="#atlas-abyss-25">13 · Гнев Бездны</a> → <a href="#atlas-abyss-16">19 · Повелитель Ямы</a> → <a href="#atlas-abyss-29">29 · Тень несмертия</a> → <a href="#atlas-abyss-31">31 · Благословение источника</a>.</p>
@@ -448,7 +445,7 @@
       <div id="farm-ritual" data-farm="farm-ritual">
         <article class="topic" id="ritual-tablets" data-title="Плитки Ритуала · выкуп на 10 карт" data-terms="ритуалы ritual купить трейд предзнаменования обновление откладывание дары дань Свобода веры">
           <h2>Плитки на 10 карт · <img class="game-icon" src="assets/items/Chaos_Orb.webp" alt="">65 хаосов</h2>
-          <p>Выбери <a href="#jado">Джадо</a> и поставь три плитки. После пятой карты замени только «Свободу веры». При равной цене бери больше шанса предзнаменований.</p>
+          <p>Поставь три плитки. Когда закончатся пять зарядов, замени «Свободу веры». При равной цене бери больше шанса предзнаменований.</p>
           <table>
             <thead><tr><th>Плитка и свойства</th><th>Заряды</th><th>За штуку</th><th>Мгновенный выкуп</th></tr></thead>
             <tbody>
@@ -457,11 +454,6 @@
               <tr><td><img class="game-icon" src="assets/items/Ritual_Tablet.webp" alt="">Откладывание даров<small>Предзнаменования +50% и выше · отложить дешевле на 20–30%</small></td><td>1 × 10</td><td>45 хаосов</td><td><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQXarCMBCFtyLz3CvWWmi7FZEQ7SgDbVryc1FKX3QhuoQ-im4i7sipVahcbl4yc5Lv5GQaMFZaZyBroKotVQoyMLhxWq4LhDYAe6iRNX_2d399HP3NdxN_6cvHyXcsdhC8TNhj2XyuS5WzvKXCoh4OKGe5NujyajpsQrlyjVpUW-EMGqGxlKRI7Zj8lYXDPlRJnCictW3wtsB9XdCG7LR_UyzmYZrEUZjM_kDxv1AYLeIkitM0-YLkHrKfOVOrdjXKPvxJjPpRqaUme_iaHks8uH49AZSfz5pdAQAA">Купить 1 шт. ↗</a></td></tr>
             </tbody>
           </table>
-          <h2>Основной Атлас · поменяй три выбора</h2>
-          <p><a href="#node-16">8 · Явление немезиды</a> → <strong>№3</strong> · на 75% выше шанс второго редкого монстра в группе.<br>
-            <a href="#node-18">10 · Путь впереди</a> → <strong>№1</strong> · +10% к размеру групп монстров.<br>
-            <a href="#node-19">29 · Избранный путь</a> → <strong>№3</strong> · Духи азмири. «Алтари» здесь не добавляют Ритуалы.</p>
-          <p>Оставь <a href="#node-11">11 · №2</a> для крупных волшебных групп и <a href="#node-28">31 · №2</a> для трёх плиток полной силы. В <a href="#jado">Шпионаже Джадо</a> оставь «Частичный перевод» · случайное усиление свойств плиток на 0–40%.</p>
           <p class="links"><a href="#atlas-ritual">Схема Ритуала · 36 очков</a><a href="#atlas">Основной Атлас · 75 очков</a><a href="https://poe2db.tw/ru/Ritual">Свойства Ритуала</a></p>
           <details>
             <summary>Как усилить плитки и получить больше дани</summary>

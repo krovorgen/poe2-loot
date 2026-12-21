@@ -214,3 +214,24 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 #ritual-tablets td:nth-child(3){color:var(--teal)}
 #ritual-tablets .gold-button{min-height:40px;font-size:14px}
 #ritual-tablets details+h2{margin-top:26px}
+
+.farm-atlas{margin:0 0 16px;border-bottom:1px solid var(--line)}
+.farm-atlas-head,.farm-atlas-head a,.farm-choice a{display:flex;align-items:center;gap:8px}
+.farm-atlas-head{flex-wrap:wrap;gap:8px 24px;padding-bottom:10px}
+.farm-atlas-head a,.farm-choice a{text-decoration:none;font-weight:500}
+.farm-atlas-head img{width:36px;height:36px}
+.farm-atlas-head svg{width:15px;height:15px}
+.farm-atlas-head span{color:var(--dim);font-size:14px}
+.farm-choice{display:grid;grid-template-columns: minmax(230px,26%) 46px 1fr 118px;gap:8px 12px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
+.farm-choice img{width:28px;height:28px}
+.farm-choice strong{color:var(--gold);text-align:center;background:#30291d;padding:4px;border-radius:5px}
+.farm-choice span{color:var(--ivory);white-space:pre-line;user-select:all}
+.farm-choice button{grid-column:4;grid-row:1;color:var(--teal);border:1px solid #385356;border-radius:5px;padding:6px 4px;font-size:13px}
+.farm-choice button:hover,.farm-choice button:focus-visible{color:var(--ivory);background:#204343}
+#t15 .farm-atlas details{margin:0;border:0;background:none;padding:0}
+#t15 .farm-atlas summary{font-size:14px;padding:10px 0}
+@media(max-width:800px){
+  .farm-choice{grid-template-columns:1fr 46px 118px}
+  .farm-choice button{grid-column:3}
+  .farm-choice span{grid-column:1/-1}
+}

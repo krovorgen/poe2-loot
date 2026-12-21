@@ -37,8 +37,62 @@ const farm = (() => {
       }
     })
   }
+  const setup = $('.farm-atlas')
+  bindChoiceCopy(setup)
+  // ID умений не меняются при перестановке шагов в схеме.
+  const strategies = {
+    t16: {master:'jado', extra:[39795]},
+    'farm-plan': {master:'hilda', extra:[36527,32649]},
+    'city-abyss': {master:'hilda', mode:'Городская Бездна', extra:[1242,64253,32649]},
+    'farm-expedition': {master:'doryani', extra:[54111]},
+    'farm-breach': {master:'jado', extra:[52474]},
+    'farm-ritual': {master:'jado', mode:'Ритуалы', extra:[52474]}
+  }
+
+  function showSetup(active) {
+    const strategy = strategies[active]
+    setup.hidden = !strategy
+    if (!strategy) return
+    const {master,mode,extra} = strategy
+    const board = $('#' + master)
+    const title = board.querySelector('h3').textContent
+    const choices = atlas.entries.filter(entry => atlasChoices[entry.skill])
+    const main = choices.filter(({skill}) => atlasChoices[skill].length > 1 || extra.includes(skill))
+    const rest = choices.filter(entry => !main.includes(entry))
+    const pick = (skill,plan) => {
+      const variants = atlasChoices[skill]
+      return variants.find(([, ,tag]) => tag === plan) || variants[0]
+    }
+    const sources = [
+      [undefined, 'обычных карт'],
+      [strategies['farm-ritual'].mode, 'Ритуалов'],
+      [strategies['city-abyss'].mode, 'городов']
+    ]
+    const note = sources.filter(([plan]) => plan !== mode).map(([plan,label]) => {
+      const steps = main.filter(({skill}) => pick(skill,plan) !== pick(skill,mode))
+      return 'После ' + label + ' смени ' + steps.map(entry => entry.step).join(', ')
+    }).join(' · ')
+    const row = ({skill,id,name}) => {
+      const [number,text] = pick(skill,mode)
+      return `<div class="farm-choice">
+        <a href="#${id}"><img src="assets/passives/${passiveIcons.get(skill)}.webp" alt="">${name}</a>
+        <strong>№${number}</strong>
+        <button type="button" data-copy-choice aria-label="Копировать свойство · ${name} · вариант №${number}">Копировать</button>
+        <span>${text}</span>
+      </div>`
+    }
+    setup.innerHTML = `<div class="farm-atlas-head">
+      <a href="#${master}">${board.querySelector('.master-grid a img').outerHTML}${title} ${icon('arrow')}</a>
+      <a href="#atlas">Основной Атлас ${icon('arrow')}</a>
+      <span>${note}</span>
+    </div>
+    ${main.map(row).join('')}
+    <details><summary>Остальные варианты · оставить как в основном Атласе</summary>${rest.map(row).join('')}</details>`
+  }
+
   function show(target) {
     const active = target.closest('[data-farm]')?.dataset.farm || 't15'
+    showSetup(active)
     document.querySelector('.farm-tabs').hidden = active === 't15'
     document.querySelector('.farm-toolbar').hidden = active === 't16' || active === 'city-abyss'
     for (const panel of panels) panel.hidden = panel.dataset.farm !== active

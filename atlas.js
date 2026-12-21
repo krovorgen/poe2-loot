@@ -108,7 +108,7 @@ const atlas = (() => {
       drawTree($('#atlas-main'), {id:'atlas', title:'Основное дерево', rows, focus:Math.max(0,step)})
     },
     entries: rows.slice(1).map((row,i) => ({
-      key: row.key, id: 'node-' + row.key, name: (i+1) + '. ' + row[4], alias: 'узел ' + (i+1),
+      skill: row[0], step: i+1, key: row.key, id: 'node-' + row.key, name: (i+1) + '. ' + row[4], alias: 'узел ' + (i+1),
       text: row[5], category: 'Атлас'
     }))
   }

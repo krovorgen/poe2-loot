@@ -104,6 +104,22 @@ function treeDiagram(id, title, rows) {
     ${guides.join('')}${edges.join('')}${dots.join('')}</svg>`
 }
 
+function bindChoiceCopy(root) {
+  root.addEventListener('click', async e => {
+    const button = e.target.closest('[data-copy-choice]')
+    if (!button) return
+    const property = button.nextElementSibling
+    try {
+      await navigator.clipboard.writeText(property.textContent)
+      button.textContent = 'Скопировано'
+    } catch {
+      window.getSelection().selectAllChildren(property)
+      button.textContent = 'Скопируй вручную'
+    }
+    setTimeout(() => { button.textContent = 'Копировать' }, 1800)
+  })
+}
+
 function drawTree(root, {id,title,heading,rows,focus,genesis=false,progressKeys={}}) {
   const main = id === 'atlas'
   const total = rows.length-1
@@ -117,7 +133,7 @@ function drawTree(root, {id,title,heading,rows,focus,genesis=false,progressKeys=
     const choices = (atlasChoices[skill] || []).map(([number,text,mode]) => `
       <div class="atlas-choice">
         <strong>${mode ? mode + ' · ' : ''}Вариант №${number}</strong>
-        <button type="button" aria-label="Копировать свойство · ${name} · вариант №${number}">Копировать</button>
+        <button type="button" data-copy-choice aria-label="Копировать свойство · ${name} · вариант №${number}">Копировать</button>
         <span>${text}</span>
       </div>`).join('')
     return `<li><label data-step="${i}"><span class="number">${i}</span>${badge}
@@ -227,19 +243,7 @@ function drawTree(root, {id,title,heading,rows,focus,genesis=false,progressKeys=
     refresh()
     root.querySelector('.atlas-top').scrollIntoView({block:'start'})
   }
-  path.onclick = async e => {
-    const button = e.target.closest('.atlas-choice button')
-    if (!button) return
-    const property = button.nextElementSibling
-    try {
-      await navigator.clipboard.writeText(property.textContent)
-      button.textContent = 'Скопировано'
-    } catch {
-      window.getSelection().selectAllChildren(property)
-      button.textContent = 'Скопируй вручную'
-    }
-    setTimeout(() => { button.textContent = 'Копировать' }, 1800)
-  }
+  bindChoiceCopy(path)
   path.onchange = e => {
     const box = e.target
     const key = storageKey(box)
