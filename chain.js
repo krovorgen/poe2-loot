@@ -11,7 +11,7 @@ const runeWeight = {
 // Дешевле этого, около 2 хаосов, награда сама по себе боя не стоит.
 const cheapest = .07
 
-// relics — [{options:[{value,runes,pass}], fixed}], waveCost — сколько div стоит время одной волны.
+// relics — [{options:[{value,runes,passes}], fixed}], passes — руны из всех золотых ячеек, waveCost — сколько div стоит время одной волны.
 // Возвращает шаги по порядку и номера реликтов, которые лучше не трогать.
 function planChain(relics, waveCost) {
   const runes = Object.keys(runeWeight)
@@ -24,7 +24,7 @@ function planChain(relics, waveCost) {
       const waves = option.runes.length - 1
       const worth = option.value < cheapest ? option.value / 100 : option.value
       return {option, waves, gain:worth - waves * waveCost + (fixed ? 1000 : 0),
-        own:mask(option.runes), bit:mask([option.pass])}
+        own:mask(option.runes), bit:mask(option.passes)}
     })
   })
 
@@ -52,7 +52,7 @@ function planChain(relics, waveCost) {
   for (let node = solve(0, 0, 0); node.choice; node = node.next) {
     const {option} = node.choice
     steps.push({index:node.index, option, carried:[...carried]})
-    if (option.pass && !carried.includes(option.pass)) carried.push(option.pass)
+    for (const rune of option.passes) if (!carried.includes(rune)) carried.push(rune)
   }
   return {steps, skipped:relics.map((_,i) => i).filter(i => !steps.some(({index}) => index === i))}
 }
