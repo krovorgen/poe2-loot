@@ -229,4 +229,6 @@ body[data-page=atlas] .hero-links{margin-top:7px}
 .atlas-choice strong{color:var(--gold);font-weight:550}
 .atlas-choice button{margin-left:auto;color:var(--teal);font-size:13px;padding:4px 6px;border:1px solid #385356;border-radius:5px}
 .atlas-choice button:hover,.atlas-choice button:focus-visible{color:var(--ivory);background:#204343}
-.atlas-choice span{width:100%;white-space:pre-line;user-select:all;color:var(--ivory)}
+.atlas-choice span{width:100%;white-space:pre-line;color:var(--ivory)}
+.atlas-choice span+strong{margin-top:8px}
+.branch-list b{font-weight:inherit}

@@ -38,8 +38,7 @@ const farm = (() => {
     })
   }
   const setup = $('.farm-atlas')
-  // В игре умение ищут по названию, вариант выбирают по номеру.
-  bindChoiceCopy(setup, button => button.parentElement.querySelector('b'))
+  bindChoiceCopy(setup)
   // ID умений не меняются при перестановке шагов в схеме.
   const strategies = {
     t16: {master:'jado', extra:[39795]},

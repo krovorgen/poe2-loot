@@ -104,19 +104,21 @@ function treeDiagram(id, title, rows) {
     ${guides.join('')}${edges.join('')}${dots.join('')}</svg>`
 }
 
-function bindChoiceCopy(root, textFor = button => button.nextElementSibling) {
+// В игре умение ищут по названию, вариант выбирают по номеру.
+function bindChoiceCopy(root) {
   root.addEventListener('click', async e => {
     const button = e.target.closest('[data-copy-choice]')
     if (!button) return
-    const text = textFor(button)
+    const name = button.closest('li,.farm-choice').querySelector('b')
+    button.dataset.caption ??= button.textContent
     try {
-      await navigator.clipboard.writeText(text.textContent)
+      await navigator.clipboard.writeText(name.textContent)
       button.textContent = 'Скопировано'
     } catch {
-      window.getSelection().selectAllChildren(text)
+      window.getSelection().selectAllChildren(name)
       button.textContent = 'Скопируй вручную'
     }
-    setTimeout(() => { button.textContent = 'Копировать' }, 1800)
+    setTimeout(() => { button.textContent = button.dataset.caption }, 1800)
   })
 }
 
@@ -130,14 +132,13 @@ function drawTree(root, {id,title,heading,rows,focus,genesis=false,progressKeys=
     const via = !index || from[0] !== index ? `<span class="via">${source(i)} → ${i}</span>` : ''
     const image = passiveIcons.get(skill)
     const badge = image ? `<img class="passive-icon" src="assets/passives/${image}.webp" alt="">` : ''
-    const choices = (atlasChoices[skill] || []).map(([number,text,mode]) => `
-      <div class="atlas-choice">
-        <strong>${mode ? mode + ' · ' : ''}Вариант №${number}</strong>
-        <button type="button" data-copy-choice aria-label="Копировать свойство · ${name} · вариант №${number}">Копировать</button>
-        <span>${text}</span>
-      </div>`).join('')
+    const copy = `<button type="button" data-copy-choice aria-label="Копировать название · ${name}">Копировать название</button>`
+    const variants = (atlasChoices[skill] || []).map(([number,text,mode],n) => `
+        <strong>${mode ? mode + ' · ' : ''}Вариант №${number}</strong>${n ? '' : copy}
+        <span>${text}</span>`).join('')
+    const choices = variants && `<div class="atlas-choice">${variants}</div>`
     return `<li><label data-step="${i}"><span class="number">${i}</span>${badge}
-      <span>${via}${name}<small>${hint}</small></span>
+      <span>${via}<b>${name}</b><small>${hint}</small></span>
       <input type="checkbox" aria-label="${i}. ${name}" value="${i}"></label>${choices}</li>`
   })
   root.innerHTML = `<div class="atlas-top">
