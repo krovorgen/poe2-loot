@@ -45,7 +45,7 @@ const farm = (() => {
     'farm-cleansed': {master:'jado', mode:'Очищенные карты', extra:[54341]},
     'farm-plan': {master:'hilda', extra:[36527,32649]},
     'city-abyss': {master:'hilda', mode:'Городская Бездна', extra:[1242,64253,32649]},
-    'farm-expedition': {master:'doryani', extra:[54111]},
+    'farm-expedition': {master:'doryani', extra:[5401]},
     'farm-breach': {master:'jado', extra:[52474]},
     'farm-ritual': {master:'jado', mode:'Ритуалы', extra:[52474]}
   }
