@@ -26,8 +26,8 @@
   <script src="masters.js?v=5" defer></script>
   <script src="uber.js?v=8" defer></script>
   <link rel="stylesheet" href="expedition.css?v=1">
-  <script src="rewards.js?v=1" defer></script>
-  <script src="expedition.js?v=1" defer></script>
+  <script src="rewards.js?v=2" defer></script>
+  <script src="expedition.js?v=2" defer></script>
   <link rel="stylesheet" href="sekhemas.css?v=4">
   <script src="guide.js?v=49" defer></script>
   <script src="loot.js?v=2" defer></script>
@@ -342,9 +342,9 @@
           <p>Пройди карту у края открытого океана, рядом появится корабль. Плыви туда, где <strong>3 слуха и больше</strong>. Журнал держи в инвентаре.</p>
           <div class="tablet-set">
             <div class="tablet-pair">
-              <h3><img class="game-icon" src="assets/compass.webp" alt="">«Упавшие звёзды...» <span>24,6 div</span></h3>
+              <h3><img class="game-icon" src="assets/compass.webp" alt="">«Упавшие звёзды...» <span id="flux-price">24,6 div</span></h3>
               <p>Причал Падших небес → <a href="https://poe2db.tw/ru/Perfect_Flux">Совершенный расплав</a>. Сначала взорви малые круги рун, они добавят ячейки особому реликту. Затем выбери расплав.</p>
-              <p><strong>Продай сразу.</strong> За неделю цена выросла в 4 раза и может упасть.</p>
+              <p><strong>Продай сразу.</strong> К 23 декабря цена за неделю выросла в 4 раза и может упасть.</p>
             </div>
             <div class="tablet-pair">
               <h3><img class="game-icon" src="assets/boss.webp" alt="">«Пьющий звёзды...» <span>1 раз</span></h3>
@@ -373,7 +373,7 @@
           <p>«Упавшие звёзды...» бери всегда, даже в регионе с одним или двумя слухами. Журнал стоит 0,1 div.</p>
           <p class="links"><a href="https://poe2db.tw/ru/Island_Rumours">Все слухи</a><a href="https://raidrelay.com/poe-2-grand-expedition-farming">Разбор стратегии Fubgun</a></p>
           <details class="extra-info"><summary>Хорошие свойства острова</summary><p>Прочитай их до того, как тратить камень и плитки. Лучшие — у всех реликтов не меньше 5, 6 или 7 ячеек, гарантированная руна силы, ещё один реликт на 7–9 ячеек. Дальше — больше реликтов, взрывчатки, радиуса взрыва и рунических монстров.</p></details>
-          <details class="extra-info"><summary>Насколько это надёжно</summary><p>Гарантию расплава называет Fubgun, в базе её нет. Как часто попадается слух, в 1.0 никто не посчитал. Цена poe.ninja на 23 декабря, 00:00 по Алматы.</p></details>
+          <details class="extra-info"><summary>Насколько это надёжно</summary><p>Гарантию расплава называет Fubgun, в базе её нет. Как часто попадается слух, в 1.0 никто не посчитал. Цена poe.ninja обновляется вместе с <a href="#exp-rewards">ценами наград</a>.</p></details>
         </article>
 
         <article class="topic" id="exp-runes" data-title="Порядок взрывов на острове" data-terms="экспедиция руны веризий фиолетовые рунический реликт роскошь изобилие цепочка схема острова детонатор взрывчатка порядок">
@@ -454,6 +454,7 @@
         <article class="topic" id="exp-rewards" data-title="Какую награду выбрать у реликта" data-terms="награда реликт рецепт руны комбинации божественная сфера зеркало каландры прядь хинекоры наследие альдура совершенный расплав дары remnant reward runeshape">
           <h2>Какую награду выбрать</h2>
           <p>На реликте уже горит одна руна, от неё зависят награды. Отметь её — список покажет, что стоит взять. <strong>От 1 div бери всегда.</strong></p>
+          <p class="fine">Цены poe.ninja на <span id="reward-date">…</span> по Алматы, пересчёт каждый день после 11:00.</p>
           <div class="reward-picker">
             <div>
               <h3>Сколько ячеек</h3><div class="reward-options" data-options="slots"></div>
@@ -479,7 +480,7 @@
             <li><img src="assets/expedition/rune-power.webp" alt=""><span><strong>Зеркало Каландры</strong>Сила · от 9 ячеек</span></li>
             <li><img src="assets/expedition/rune-cyclonic.webp" alt=""><span><strong>Сферы отмены</strong>Вихрь · от 6 ячеек</span></li>
           </ul>
-          <details class="extra-info"><summary>Награда «не открыта» и откуда цены</summary><p>Недостающие рецепты лежат в пещерах на островах. Ищи значок входа на миникарте и взрывай его.</p><p>Цены poe.ninja, <span id="reward-date"></span>. В подборе награды от 2 хаосов. Самые дорогие за неделю подорожали в 2–4 раза, перед продажей сверь биржу. Доход в час на островах мы не замеряли.</p><p><a href="https://poe2db.tw/ru/Runeshape_Combinations">Все комбинации рун ↗</a> · <a href="https://raidrelay.com/poe-2-grand-expedition-farming">Разбор наград и режимов ↗</a></p></details>
+          <details class="extra-info"><summary>Награда «не открыта» и что есть в списке</summary><p>Недостающие рецепты лежат в пещерах на островах. Ищи значок входа на миникарте и взрывай его.</p><p>В подборе награды от 0,07 div, это около 2 хаосов. Самые дорогие к 23 декабря за неделю подорожали в 2,5–4 раза, перед продажей сверь биржу. Доход в час на островах мы не замеряли.</p><p><a href="https://poe2db.tw/ru/Runeshape_Combinations">Все комбинации рун ↗</a> · <a href="https://raidrelay.com/poe-2-grand-expedition-farming">Разбор наград и режимов ↗</a></p></details>
         </article>
       </div>
 

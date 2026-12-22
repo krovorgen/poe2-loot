@@ -243,6 +243,7 @@ class FilterTest(unittest.TestCase):
                     (folder / bases.SNAPSHOT).write_text(content)
                 warning = StringIO()
                 with (patch("build.market.read_snapshot"), patch("build.cases", return_value=[("U", "Original Sin", 2.0, ring)]),
+                      patch("build.reward_names", return_value=["Original Sin"]),
                       redirect_stderr(warning), redirect_stdout(StringIO())):
                     build.update(folder, folder, now)
                 section = [(folder / build.FILE).read_text(encoding="utf-8").split(bases.BEGIN)[1].split(bases.END)[0],
@@ -251,6 +252,18 @@ class FilterTest(unittest.TestCase):
                 self.assertEqual("WARNING" in warning.getvalue(), not updated)
                 self.assertEqual(json.loads((folder / build.MANIFEST).read_text())["bases_day"],
                                  "2026-12-22" if updated else "2026-12-20")
+
+    def test_reward_prices_follow_the_list_of_the_site(self):
+        names = build.reward_names()
+        self.assertGreater(len(names), 40)
+        for name in ("Mirror of Kalandra", "Divine Orb", "Uhtred's Saga"):
+            self.assertIn(name, names)
+        self.assertNotIn("Uhtred's Boon", names)
+        warning = StringIO()
+        with patch("build.reward_names", return_value=["Chaos Orb", "Perfect Flux"]), redirect_stderr(warning):
+            prices = build.reward_prices([("Currency", "Chaos Orb", 0.0353612, {}), ("Currency", "Other", 1.0, {})])
+        self.assertEqual(prices, {"Chaos Orb": 0.03536})
+        self.assertIn("Perfect Flux", warning.getvalue())
 
     def test_any_failure_of_the_second_source_leaves_the_main_prices(self):
         for error in (ValueError("page"), OSError("net"), HTTPException("header"), RecursionError("x" * 9999)):

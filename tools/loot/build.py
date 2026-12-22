@@ -19,6 +19,7 @@ from probe import BASE, RARITIES, SOUND, narrow, parse, probe
 FOLDER = Path(__file__).resolve().parents[2] / "filters"
 FILE = "T15-Expedition.filter"
 MANIFEST = "latest.json"
+REWARDS = FOLDER.parent / "rewards.js"
 BEGIN = "# BEGIN DAILY PRICES\n"
 END = "# END DAILY PRICES\n"
 LOCAL = ZoneInfo("Asia/Almaty")
@@ -411,6 +412,22 @@ def generate(source, quotes, now, whites=None, bases_day=None):
     return payload, info
 
 
+def reward_names():
+    """Rewards of the site picker, one JSON row per line. The permanent ones have a sixth field and no price."""
+    rows = [json.loads(line.strip().removesuffix(",")) for line in REWARDS.read_text(encoding="utf-8").splitlines()
+            if line.startswith('  ["')]
+    return sorted({row[0] for row in rows if len(row) == 5})
+
+
+def reward_prices(quotes):
+    prices = {name: price for _, name, price, _ in quotes}
+    names = reward_names()
+    missing = [name for name in names if name not in prices]
+    if missing:
+        print("WARNING: no price for Expedition rewards: " + ", ".join(missing), file=sys.stderr)
+    return {name: float(f"{prices[name]:.4g}") for name in names if name in prices}
+
+
 def warn(text, error):
     print(f"WARNING: {text}: {type(error).__name__}: {str(error)[:300]}", file=sys.stderr)
 
@@ -429,6 +446,7 @@ def update(folder, snapshot, now):
         # If the main prices are at fault, the next line fails with the same error.
         warn("white bases were not updated", error)
         payload, info = generate(source, quotes, now, bases_day=previous.get("bases_day"))
+    info["rewards"] = reward_prices(quotes)
     metadata = json.dumps(info, indent=2) + "\n"
     # Finish both writes before replacing either file.
     with tempfile.TemporaryDirectory(dir=folder) as staging:
