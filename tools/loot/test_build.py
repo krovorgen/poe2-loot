@@ -221,12 +221,13 @@ class FilterTest(unittest.TestCase):
                 build.verify_gear(parse(text.replace(bases.BEGIN, mute + bases.BEGIN)), prices)
 
     def test_verify_rejects_lost_hide_layer_and_unknown_items(self):
+        text = "".join(build.split_base(self.source))
         for old, new, error in (
                 ("Hide # $type->hidelayer $tier->normalmagicendgame\n", "Show\n", "Visible junk"),
                 ("# END DAILY PRICES\n", "# END DAILY PRICES\n\nHide\n\tClass == \"New class\"\n", "does not know")):
-            self.assertEqual(self.source.count(old), 1)
+            self.assertEqual(text.count(old), 1)
             with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
-                build.verify_landmarks(parse(self.source.replace(old, new)), [])
+                build.verify_landmarks(parse(text.replace(old, new)), [])
 
     def test_missing_white_prices_do_not_hold_back_the_build(self):
         ring = dict(BASE, Class="Rings", BaseType="Amethyst Ring", Rarity="Unique")
@@ -294,6 +295,22 @@ class FilterTest(unittest.TestCase):
                     self.assertEqual(fx["MinimapIcon"], "2 Blue Hexagon")
                     self.assertEqual(probe(tablet, self.reprice((2.5, tablet)))[1]["MinimapIcon"], "0 Red Star")
 
+    def test_cheap_temple_and_overseer_tablets_are_silent(self):
+        for name in build.TRADE:
+            tablet = dict(BASE, Class="Tablet", BaseType=name, Rarity="Magic")
+            for price, loud in ((0.0999, name not in build.MUTED), (0.1, True)):
+                with self.subTest(name=name, price=price):
+                    rules = self.reprice((price, tablet))
+                    action, fx, _ = probe(tablet, rules)
+                    self.assertEqual((action, bool(SOUND.intersection(fx)), fx["MinimapIcon"]), ("Show", loud, "2 Blue Hexagon"))
+                    # Another rarity without a price keeps its sound.
+                    self.assertTrue(self.loud(tablet, rules, Rarity="Normal"))
+                    quote = [("sample", name, price, tablet)]
+                    build.verify_landmarks(rules, quote)
+                    if not loud:
+                        with self.assertRaisesRegex(ValueError, f"Incorrect alert for Magic {name}"):
+                            build.verify_landmarks(self.fixed, quote)
+
     def test_only_level_80_barya_is_visible(self):
         barya = dict(BASE, Class="Trial Coins", BaseType="Djinn Barya")
         for level, expected in ((60, "Hide"), (79, "Hide"), (80, "Show"), (83, "Show")):
@@ -307,7 +324,7 @@ class FilterTest(unittest.TestCase):
         for old, new, error in (
                 ("Show # T15 - Djinn Barya", "Hide # T15 - Djinn Barya", "Hidden level 80 Djinn Barya"),
                 ("Show # T15 - Additional trade tablet bases", "Hide # T15 - Additional trade tablet bases",
-                 "Lost alert for")):
+                 "Incorrect alert for")):
             with self.subTest(error=error):
                 self.assertEqual(self.source.count(old), 1)
                 with self.assertRaisesRegex(ValueError, error):

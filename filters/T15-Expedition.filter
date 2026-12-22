@@ -153,7 +153,7 @@
 # !! Waypoint c0.start : "Start - Override ALL rules" : "Gold"
 
 # BEGIN DAILY PRICES
-# poe.ninja 2026-12-22T10:51:47Z / 1483 prices
+# poe.ninja 2026-12-22T10:56:51Z / 1483 prices
 
 Show # Daily - premium
 	BaseType == "Amanamu's Gaze" "Architect's Orb" "Auric Gold" "Carved Tenacity" "Concentrated Liquid Suffering" "Emergent Protection" "Emergent Vigour" "Eternal Gold" "Fracturing Orb" "Greater Rune of Alacrity" "Head of the King" "Hyrri's Draw" "Idol of Sirrius" "Jiquani's Soul Core of Quaking" "Jiquani's Soul Core of Radiance" "Khatal's Rejuvenation" "Medved's Felling" "Mórrigan's Insight" "Omen of Abyssal Echoes" "Omen of Chaotic Effectiveness" "Omen of Chaotic Quantity" "Omen of Chaotic Rarity" "Omen of Secret Compartments" "Omen of the Hunt"
@@ -952,6 +952,39 @@ Show # Daily - visible
 	SetBorderColor 249 192 133 186
 	SetBackgroundColor 14 18 23 228
 	DisableDropSound True
+
+Show # Daily - quiet tablet
+	Rarity Magic
+	BaseType == "Overseer Tablet" "Temple Tablet"
+	SetFontSize 40
+	SetTextColor 212 239 255 255
+	SetBorderColor 155 203 234 255
+	SetBackgroundColor 18 34 50 240
+	DisableDropSound True
+	PlayEffect Blue Temp
+	MinimapIcon 2 Blue Hexagon
+
+Show # Daily - quiet tablet
+	Rarity Normal
+	BaseType == "Temple Tablet"
+	SetFontSize 40
+	SetTextColor 212 239 255 255
+	SetBorderColor 155 203 234 255
+	SetBackgroundColor 18 34 50 240
+	DisableDropSound True
+	PlayEffect Blue Temp
+	MinimapIcon 2 Blue Hexagon
+
+Show # Daily - quiet tablet
+	Rarity Rare
+	BaseType == "Overseer Tablet" "Temple Tablet"
+	SetFontSize 40
+	SetTextColor 212 239 255 255
+	SetBorderColor 155 203 234 255
+	SetBackgroundColor 18 34 50 240
+	DisableDropSound True
+	PlayEffect Blue Temp
+	MinimapIcon 2 Blue Hexagon
 
 Show # Daily - quiet unique
 	Rarity Unique

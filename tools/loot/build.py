@@ -33,6 +33,7 @@ LOGBOOK = "Expedition Logbook"
 STACKABLE = {"Stackable Currency", "Omen"}
 FARM = {"Abyss Tablet", "Breach Tablet", "Irradiated Tablet", "Expedition Tablet"}
 TRADE = {"Delirium Tablet", "Overseer Tablet", "Ritual Tablet", "Temple Tablet"}
+MUTED = {"Overseer Tablet", "Temple Tablet"}  # Trade tablets without sound below ALERT.
 # Verified against PoE2DB Unique_item and Runeforging, independent of NeverSink tiers.
 CATALOGUE = Path(__file__).with_name("unique-bases.tsv")
 UNIQUE_BASES = dict(line.split("\t") for line in CATALOGUE.read_text(encoding="utf-8").splitlines())
@@ -60,6 +61,13 @@ SetTextColor 249 192 133 255
 SetBorderColor 249 192 133 186
 SetBackgroundColor 14 18 23 228
 DisableDropSound True""",
+    "quiet tablet": """SetFontSize 40
+SetTextColor 212 239 255 255
+SetBorderColor 155 203 234 255
+SetBackgroundColor 18 34 50 240
+DisableDropSound True
+PlayEffect Blue Temp
+MinimapIcon 2 Blue Hexagon""",
     "quiet unique": """SetFontSize 37
 SetTextColor 233 150 81 255
 SetBorderColor 233 150 81 186
@@ -211,6 +219,9 @@ def price_rules(quotes, fixed):
         if tablet and rarity == "Rare" and base in FARM:
             continue
         tests = [f"Rarity {rarity}"] if tablet else []
+        if tablet and base in MUTED and price < ALERT:
+            groups["quiet tablet", 1, 0, tuple(tests)].add(base)
+            continue
         item = dict(item, Corrupted=False, AreaLevel=83, ItemLevel=83)
         for style, first, last in stack_ranges(item, price, peak, fixed):
             # A second corruption can make a cheap gem valuable.
@@ -310,11 +321,14 @@ def verify_landmarks(rules, quotes):
         action, effects, _ = probe(dict(BASE, Class="Tablet", BaseType=name, Rarity="Rare"), rules)
         if action != "Show" or effects.get("MinimapIcon") != "0 Cyan Hexagon":
             raise ValueError(f"Lost tablet marker for {name}")
+    prices = market_prices(quotes)
     for name in TRADE:
         for rarity in ("Normal", "Magic", "Rare"):
             action, effects, _ = probe(dict(BASE, Class="Tablet", BaseType=name, Rarity=rarity), rules)
-            if action != "Show" or not SOUND.intersection(effects):
-                raise ValueError(f"Lost alert for {rarity} {name}")
+            # Without a price the sound stays.
+            muted = name in MUTED and (name, rarity) in prices and prices[name, rarity][0] < ALERT
+            if action != "Show" or "MinimapIcon" not in effects or bool(SOUND.intersection(effects)) == muted:
+                raise ValueError(f"Incorrect alert for {rarity} {name}")
     if probe(dict(BASE, Class="Trial Coins", BaseType="Djinn Barya", ItemLevel=80), rules)[0] != "Show":
         raise ValueError("Hidden level 80 Djinn Barya")
     for rarity in ("Normal", "Magic"):
