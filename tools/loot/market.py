@@ -114,13 +114,12 @@ def read_snapshot(directory: Path) -> dict[str, dict]:
     return snapshot
 
 
-def _request(url, headers):
+def _request(url, headers, delays=(0.4, 2, 5), timeout=30):
     # Retry only a broken connection. HTTP responses, including 429, are final.
-    delays = (0.4, 2, 5)
     for attempt, delay in enumerate(delays, 1):
         time.sleep(delay)
         try:
-            with urlopen(Request(url, headers=headers), timeout=30) as reply:
+            with urlopen(Request(url, headers=headers), timeout=timeout) as reply:
                 if reply.status != 200:
                     raise ValueError(f"Unexpected HTTP {reply.status} from {url}")
                 return reply.read(), reply.headers

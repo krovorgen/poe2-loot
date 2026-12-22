@@ -1,11 +1,15 @@
 import json
 import tempfile
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
 from datetime import datetime, timezone
 from hashlib import sha256
+from http.client import HTTPException
+from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
 
+import bases
 import build
 from probe import BASE, SOUND, parse, probe
 
@@ -99,6 +103,169 @@ class FilterTest(unittest.TestCase):
         self.assertEqual(probe(dict(item, StackSize=10), rules)[0], "Show")
         self.assertTrue(SOUND.intersection(probe(dict(item, StackSize=150), rules)[1]))
 
+    def loud(self, item, rules, **changes):
+        return bool(SOUND.intersection(probe(dict(item, **changes), rules)[1]))
+
+    def test_cheap_drop_is_silenced_only_after_a_cheap_week(self):
+        gem = dict(BASE, Class="Support Gems", BaseType="Arjun's Medal")
+        self.assertTrue(self.loud(gem, self.fixed))
+        for price, peak, expected in ((0.04, 0.04, False), (0.04, 0.0999, False), (0.04, 0.1, True), (0.04, None, True),
+                                      (0.03, 5, True), (0.0299, 5, False), (0.0299, None, False)):
+            with self.subTest(price=price, peak=peak):
+                rules = self.reprice((price, gem if peak is None else dict(gem, Peak=peak)))
+                self.assertEqual(self.loud(gem, rules), expected)
+                self.assertEqual(probe(gem, rules)[0], "Show")
+        rules = self.reprice((0.004, dict(gem, Peak=0.004)))
+        self.assertTrue(self.loud(gem, rules, Corrupted=True, TwiceCorrupted=True))
+
+    def test_red_star_needs_one_div_this_week(self):
+        orb = dict(BASE, Class="Stackable Currency", BaseType="Perfect Jeweller's Orb")
+        for peak, icon in ((0.99, "1 Orange Star"), (1, "0 Red Star")):
+            self.assertEqual(probe(orb, self.reprice((0.4, dict(orb, Peak=peak))))[1]["MinimapIcon"], icon)
+
+    def test_stack_rings_only_when_the_whole_stack_is_worth_it(self):
+        orb = dict(BASE, Class="Stackable Currency", BaseType="Exalted Orb")
+        self.assertEqual(build.STACKS["Exalted Orb"], 20)
+        cheap = self.reprice((0.0033, dict(orb, Peak=0.0034)))
+        self.assertFalse(any(self.loud(orb, cheap, StackSize=size) for size in range(1, 21)))
+        rich = self.reprice((0.01, dict(orb, Peak=0.01)))
+        self.assertEqual([size for size in range(1, 21) if self.loud(orb, rich, StackSize=size)], list(range(10, 21)))
+
+    def test_silence_leaves_small_piles_hidden(self):
+        pile = dict(BASE, Class="Stackable Currency", BaseType="Verisium")
+        rules = self.reprice((0.00008, dict(pile, Peak=0.00008)))
+        self.assertEqual(probe(dict(pile, StackSize=10), rules)[0], "Hide")
+        self.assertEqual(probe(dict(pile, StackSize=150), rules)[0], "Show")
+        self.assertFalse(self.loud(pile, rules, StackSize=1000))
+
+    def test_verify_rejects_sound_for_a_cheap_drop(self):
+        gem = dict(BASE, Class="Support Gems", BaseType="Arjun's Medal", Peak=0.004)
+        with self.assertRaisesRegex(ValueError, "Sound for a cheap drop"):
+            build.verify_market(self.fixed, [("sample", "Arjun's Medal", 0.004, gem)])
+
+    def white(self, **kinds):
+        """Real filter with invented prices of white bases."""
+        prices = {"day": "2026-12-22", "plain": {}, "socketed": {}} | kinds
+        return parse(bases.replace(self.source, prices)), prices
+
+    def test_white_equipment_rings_by_price_only(self):
+        rules, prices = self.white(
+            plain={"Ruby Ring": {"75-79": [0.003, 90, 0.003, 200], "82": [0.2, 90, 0.2, 200]},
+                   "Distorted Amulet": {"80": [0.035, 90, 0.035, 200]}},
+            socketed={"Desert Buckler": {"75-79": [0.003, 30, 0.003, 90]}, "Vile Robe": {"75-79": [2, 30, 2, 90]}})
+        build.verify_gear(rules, prices)
+        ring = dict(BASE, Class="Rings", BaseType="Ruby Ring")
+        amulet = dict(BASE, Class="Amulets", BaseType="Distorted Amulet")
+        buckler = dict(BASE, Class="Bucklers", BaseType="Desert Buckler", Sockets=2)
+        robe = dict(BASE, Class="Body Armours", BaseType="Vile Robe")
+        self.assertEqual([probe(dict(ring, ItemLevel=level), rules)[0] for level in (79, 81, 82)], ["Hide", "Hide", "Show"])
+        self.assertTrue(self.loud(ring, rules, ItemLevel=82))
+        self.assertEqual([probe(dict(amulet, ItemLevel=level), rules)[0] for level in (79, 80)], ["Hide", "Show"])
+        self.assertFalse(self.loud(amulet, rules, ItemLevel=80))
+        self.assertFalse(self.loud(amulet, rules, Rarity="Magic"))
+        self.assertTrue(self.loud(amulet, rules, Rarity="Rare"))
+        self.assertEqual(probe(buckler, rules)[0], "Hide")
+        self.assertEqual([self.loud(robe, rules, Sockets=sockets) for sockets in (0, 2, 3)], [False, False, True])
+
+    def test_unpriced_extra_socket_and_quality_are_quiet(self):
+        rules, _ = self.white()
+        junk = dict(BASE, Class="Body Armours", BaseType="Rusted Cuirass")
+        for item in (dict(junk, Sockets=3), dict(junk, BaseType="Vile Robe", Quality=21),
+                     dict(BASE, Class="One Hand Maces", BaseType="Morning Star", Sockets=2)):
+            action, effects, _ = probe(item, rules)
+            self.assertEqual((action, bool(SOUND.intersection(effects))), ("Show", False), item)
+        self.assertEqual(probe(dict(junk, Quality=25), rules)[0], "Hide")
+
+    def test_high_quality_rings_on_top_bases_from_level_82_whatever_they_cost(self):
+        rules, _ = self.white(plain={"Akoyan Spear": {"82": [0.04, 90, 0.04, 200]}},
+                              socketed={"Akoyan Spear": {"75-79": [0.003, 90, 0.003, 200]}})
+        spear = dict(BASE, Class="Spears", BaseType="Akoyan Spear", Quality=28)
+        for sockets in (0, 2):
+            self.assertEqual([self.loud(spear, rules, ItemLevel=level, Sockets=sockets) for level in (79, 81, 82, 83)],
+                             [False, False, True, True])
+            self.assertEqual(probe(dict(spear, ItemLevel=79, Sockets=sockets), rules)[0], "Show")
+
+    def test_quality_of_white_charms_is_quiet(self):
+        rules, _ = self.white()
+        charm = dict(BASE, Class="Charms", BaseType="Silver Charm", ItemLevel=82)
+        self.assertEqual([self.loud(charm, rules, Quality=quality) for quality in (18, 20, 21)], [False] * 3)
+        self.assertEqual(probe(dict(charm, Quality=21), rules)[0], "Show")
+        self.assertTrue(self.loud(charm, rules, Quality=18, Rarity="Magic"))
+
+    def test_uncut_gem_follows_its_price(self):
+        gem = dict(BASE, Class="Uncut Skill Gems", BaseType="Uncut Skill Gem (Level 19)", GemLevel=19)
+        self.assertTrue(self.loud(gem, self.fixed))
+        rules = self.reprice((0.042, dict(gem, Peak=0.06)))
+        self.assertEqual((probe(gem, rules)[0], self.loud(gem, rules)), ("Show", False))
+        self.assertTrue(self.loud(dict(gem, BaseType="Uncut Skill Gem (Level 20)", GemLevel=20), rules))
+
+    def test_bases_with_more_sockets_by_design_are_ordinary(self):
+        rules, _ = self.white()
+        for item_class, base in (("One Hand Swords", "Kalguuran Shortsword"), ("One Hand Swords", "Runic Shortsword"),
+                                 ("One Hand Maces", "Kalguuran Forgehammer")):
+            for rarity in ("Normal", "Magic"):
+                item = dict(BASE, Class=item_class, BaseType=base, Rarity=rarity, Sockets=2)
+                self.assertEqual(probe(item, rules)[0], "Hide", (base, rarity))
+
+    def test_verify_rejects_broken_white_rules(self):
+        plain = {"Ruby Ring": {"75-79": [0.003, 90, 0.003, 200]}, "Gold Ring": {"82": [1, 90, 1, 200]}}
+        _, prices = self.white(plain=plain)
+        text = bases.replace(self.source, prices)
+        noisy = "Show\n\tRarity Normal\n\tBaseType == \"Ruby Ring\"\n\tPlayAlertSound 1 300\n\n"
+        with self.assertRaisesRegex(ValueError, "Ruby Ring"):
+            build.verify_gear(parse(text.replace(bases.END, noisy + bases.END)), prices)
+        for mute, error in (("Hide\n\tRarity Normal\n\tSockets 0\n\n", "Gold Ring"),
+                            ("Hide\n\tRarity Normal\n\tBaseType \"Morning Star\"\n\n", "Hidden extra socket"),
+                            ("Hide\n\tRarity Magic\n\tBaseType \"Morning Star\"\n\n", "Hidden extra socket")):
+            with self.assertRaisesRegex(ValueError, error):
+                build.verify_gear(parse(text.replace(bases.BEGIN, mute + bases.BEGIN)), prices)
+
+    def test_verify_rejects_lost_hide_layer_and_unknown_items(self):
+        for old, new, error in (
+                ("Hide # $type->hidelayer $tier->normalmagicendgame\n", "Show\n", "Visible junk"),
+                ("# END DAILY PRICES\n", "# END DAILY PRICES\n\nHide\n\tClass == \"New class\"\n", "does not know")):
+            self.assertEqual(self.source.count(old), 1)
+            with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
+                build.verify_landmarks(parse(self.source.replace(old, new)), [])
+
+    def test_missing_white_prices_do_not_hold_back_the_build(self):
+        ring = dict(BASE, Class="Rings", BaseType="Amethyst Ring", Rarity="Unique")
+        now = datetime(2026, 12, 22, 7, tzinfo=timezone.utc)
+        white = {"day": "2026-12-22", "plain": {"Gold Ring": {"82": [1, 90, 1, 200]}}, "socketed": {}}
+        for content, updated in ((None, False), ("{", False), (json.dumps(white | {"day": "2026-12-01"}), False),
+                                 (json.dumps(white), True)):
+            with self.subTest(content=content), tempfile.TemporaryDirectory() as temp:
+                folder = Path(temp)
+                (folder / build.FILE).write_text(self.source, encoding="utf-8")
+                (folder / build.MANIFEST).write_text('{"bases_day": "2026-12-20"}')
+                if content:
+                    (folder / bases.SNAPSHOT).write_text(content)
+                warning = StringIO()
+                with (patch("build.market.read_snapshot"), patch("build.cases", return_value=[("U", "Original Sin", 2.0, ring)]),
+                      redirect_stderr(warning), redirect_stdout(StringIO())):
+                    build.update(folder, folder, now)
+                section = [(folder / build.FILE).read_text(encoding="utf-8").split(bases.BEGIN)[1].split(bases.END)[0],
+                           self.source.split(bases.BEGIN)[1].split(bases.END)[0]]
+                self.assertEqual(section[0] != section[1], updated)
+                self.assertEqual("WARNING" in warning.getvalue(), not updated)
+                self.assertEqual(json.loads((folder / build.MANIFEST).read_text())["bases_day"],
+                                 "2026-12-22" if updated else "2026-12-20")
+
+    def test_any_failure_of_the_second_source_leaves_the_main_prices(self):
+        for error in (ValueError("page"), OSError("net"), HTTPException("header"), RecursionError("x" * 9999)):
+            with self.subTest(error=error), tempfile.TemporaryDirectory() as temp:
+                with (patch("sys.argv", ["build.py", "--cache", temp]), patch("build.market.download"),
+                      patch("build.bases.download", side_effect=error), patch("build.update") as update,
+                      redirect_stderr(StringIO()) as warning):
+                    build.main()
+                update.assert_called_once()
+                self.assertIn("WARNING", warning.getvalue())
+                self.assertLess(len(warning.getvalue()), 500)
+
+    def test_simulator_rejects_an_operator_it_does_not_know(self):
+        with self.assertRaisesRegex(ValueError, "Unsupported operator"):
+            parse('Show\n\tBaseType ! "Gold Ring"\n')
+
     def test_logbook_follows_price_by_class_and_keeps_audible_fallback(self):
         book = dict(BASE, Class="Expedition Logbook", BaseType="Expedition Logbook")
         drop = dict(book, BaseType="Different base", Rarity="Rare")
@@ -147,10 +314,10 @@ class FilterTest(unittest.TestCase):
                     build.generate(self.source.replace(old, new), quote, now)
 
     def test_gem_levels_and_no_untrusted_filter_syntax(self):
-        gem = dict(BASE, BaseType="Uncut Spirit Gem", Class="Uncut Gems", GemLevel=14)
+        gem = dict(BASE, BaseType="Uncut Spirit Gem (Level 14)", Class="Uncut Spirit Gems", GemLevel=14)
         rules = self.reprice((0.65, gem))
-        self.assertTrue(SOUND.intersection(probe(gem, rules)[1]))
-        self.assertFalse(SOUND.intersection(probe(dict(gem, GemLevel=13), rules)[1]))
+        self.assertTrue(self.loud(gem, rules))
+        self.assertFalse(self.loud(dict(gem, BaseType="Uncut Spirit Gem (Level 13)", GemLevel=13), rules))
         bad = dict(gem, BaseType='unknown"\nHide\n')
         self.assertEqual(self.reprice((10, bad)), self.fixed)
 
@@ -198,7 +365,7 @@ class FilterTest(unittest.TestCase):
             (folder / build.FILE).write_bytes(b"working")
             (folder / build.MANIFEST).write_text(json.dumps({"state": "previous"}))
             with patch("build.market.read_snapshot", return_value={}):
-                with self.assertRaises(ValueError):
+                with self.assertRaises(ValueError), redirect_stderr(StringIO()):
                     build.update(folder, folder, datetime.now(timezone.utc))
             self.assertEqual((folder / build.FILE).read_bytes(), b"working")
             self.assertEqual(json.loads((folder / build.MANIFEST).read_bytes()), {"state": "previous"})

@@ -63,16 +63,15 @@ class CatalogTests(unittest.TestCase):
             "Ancient Rune of Splinters": "Augment",
         })
 
-    def test_gem_levels_are_separate_only_for_uncut_gems(self):
+    def test_uncut_gems_use_the_names_of_the_game(self):
         sample = {
             "UncutGems": exchange("Uncut Spirit Gem (Level 9)", "Uncut Spirit Gem (Level 20)"),
             "Expedition": exchange("Thaumaturgic Flux (Level 20)"),
         }
-        actual = {n: (i["BaseType"], i["GemLevel"]) for _, n, _, i in cases(sample)}
-        self.assertEqual(actual, {
-            "Uncut Spirit Gem (Level 9)": ("Uncut Spirit Gem", 9),
-            "Uncut Spirit Gem (Level 20)": ("Uncut Spirit Gem", 20),
-            "Thaumaturgic Flux (Level 20)": ("Thaumaturgic Flux (Level 20)", 0),
+        self.assertEqual({(i["BaseType"], i["Class"], i["GemLevel"]) for *_, i in cases(sample)}, {
+            ("Uncut Spirit Gem (Level 9)", "Uncut Spirit Gems", 9),
+            ("Uncut Spirit Gem (Level 20)", "Uncut Spirit Gems", 20),
+            ("Thaumaturgic Flux (Level 20)", "Stackable Currency", 0),
         })
 
     def test_shared_bases_and_corruption_do_not_merge(self):
@@ -92,7 +91,7 @@ class CatalogTests(unittest.TestCase):
             self.assertEqual(item["Class"], "Rings")
 
     def test_tablet_rarities_and_stash_categories(self):
-        tablet = dict(category="Tablet", baseType="Breach Tablet", name="Breach Tablet")
+        tablet = dict(category="Tablet", baseType="Breach Tablet", name="Breach Tablet", listingCount=100)
         sample = {
             "PrecursorTablets": stash(*(dict(tablet, variant=r) for r in ("Normal", "Magic", "Rare"))),
             "UniqueTablets": stash(dict(tablet, name="Example")),
@@ -107,6 +106,36 @@ class CatalogTests(unittest.TestCase):
             [item["Rarity"] for _, _, _, item in rows if item["Class"] == "Tablet"],
             ["Normal", "Magic", "Rare", "Unique"],
         )
+
+    def test_tablet_price_needs_listings(self):
+        tablet = dict(category="Tablet", baseType="Overseer Tablet", name="Overseer Tablet")
+        rows = cases({"PrecursorTablets": stash(dict(tablet, variant="Normal", listingCount=5),
+                                                dict(tablet, variant="Rare", listingCount=50))})
+        self.assertEqual([item["Rarity"] for *_, item in rows], ["Rare"])
+
+    def test_weekly_peak_comes_from_the_price_history(self):
+        lines = ([0, 100, None, -50, -50], [0, 10, 20, 30], [0, 10], [0, 1, 2, -100], None,
+                 ["0", 1, 2, 3], 5, [0, float("nan"), 1, 2])
+        sample = exchange(*map(str, lines))
+        for row, line in zip(sample["lines"], lines):
+            row |= {"primaryValue": 1, "maxVolumeCurrency": "divine", "sparkline": line and {"data": line}}
+        self.assertEqual([item.get("Peak") for *_, item in cases({"Runes": sample})], [4, 1] + [None] * 6)
+
+    def test_weekly_peak_uses_the_exchange_rate_of_that_day(self):
+        currency = exchange("Divine Orb", "Exalted Orb", "Chaos Orb", "Loop A", "Loop B")
+        for row, name, quoted, line in zip(
+                currency["lines"], ("divine", "exalted", "chaos", "a", "b"), ("exalted", "divine", "divine", "b", "a"),
+                ([0, 0, 100, 100], [0, 0, -50, -50], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0])):
+            row |= {"id": name, "primaryValue": 1, "maxVolumeCurrency": quoted, "sparkline": {"data": line}}
+        for item, row in zip(currency["items"][::-1], currency["lines"]):
+            item["id"] = row["id"]
+        runes = exchange("A", "B", "C", "D")
+        for row, quoted in zip(runes["lines"], ("exalted", "chaos", "a", "unknown")):
+            row |= {"primaryValue": 1, "maxVolumeCurrency": quoted, "sparkline": {"data": [0, 0, 0, 0]}}
+        peaks = {name: item.get("Peak") for _, name, _, item in cases({"Currency": currency, "Runes": runes})}
+        # The exalted price of A stood still while the exalted orb lost half of its value.
+        self.assertEqual([peaks[name] for name in "ABCD"], [2, 1, None, None])
+        self.assertEqual((peaks["Divine Orb"], peaks["Exalted Orb"]), (1, 2))
 
     def test_invalid_data_raises_instead_of_losing_a_quote(self):
         for price in (None, "1", True, 0, -1, float("nan"), float("inf")):
