@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="style.css?v=4">
   <link rel="stylesheet" href="guide.css?v=13">
   <link rel="stylesheet" href="mechanics.css?v=12">
-  <link rel="stylesheet" href="farm.css?v=29">
+  <link rel="stylesheet" href="farm.css?v=30">
   <link rel="stylesheet" href="handbook.css?v=10">
   <link rel="stylesheet" href="masters.css?v=5">
   <script src="app.js?v=6" defer></script>
@@ -21,12 +21,12 @@
   <script src="atlas.js?v=21" defer></script>
   <script src="routes.js?v=12" defer></script>
   <script src="mechanics.js?v=17" defer></script>
-  <script src="farm.js?v=22" defer></script>
-  <script src="handbook.js?v=32" defer></script>
+  <script src="farm.js?v=23" defer></script>
+  <script src="handbook.js?v=33" defer></script>
   <script src="masters.js?v=5" defer></script>
   <script src="uber.js?v=8" defer></script>
   <link rel="stylesheet" href="sekhemas.css?v=4">
-  <script src="guide.js?v=47" defer></script>
+  <script src="guide.js?v=48" defer></script>
   <script src="loot.js?v=2" defer></script>
 </head>
 <body data-page="home">
@@ -162,6 +162,7 @@
         <a href="#farm-breach"><img class="game-icon" src="assets/TabletBreach.webp" alt="">Разлом</a>
         <a href="#farm-ritual"><img class="game-icon" src="assets/items/Ritual_Tablet.webp" alt="">Ритуалы</a>
         <a href="#farm-cleansed"><img class="game-icon" src="assets/items/Fracturing_Orb.webp" alt="">Очищенные</a>
+        <a href="#farm-bosses"><img class="game-icon" src="assets/passives/BossNotableDropMoreItems.webp" alt="">Боссы</a>
       </nav>
       <div data-farm="t15">
         <article id="farm-route" data-title="Стратегии фарма Т15 и Т16" data-terms="план фарм валюты порядок прокачки">
@@ -206,6 +207,12 @@
             <img src="assets/items/Fracturing_Orb.webp" alt="">
             <span><strong>Т16 · Очищенные карты</strong><small>Белый кристалл · Джадо</small></span>
             <span>Раскалывающие сферы и основы 82 уровня</span><span>1 заражённая + 2 плитки Бездны</span>
+            <svg aria-hidden="true"><use href="#east"/></svg>
+          </a>
+          <a class="strategy" href="#farm-bosses">
+            <img src="assets/passives/BossNotableDropMoreItems.webp" alt="">
+            <span><strong>Т15 · Боссы</strong><small>По пути между картами · Дориани</small></span>
+            <span>Фрагменты цитаделей и Голова Хозяина</span><span>1 плитка Смотрителя + 2 Бездны</span>
             <svg aria-hidden="true"><use href="#east"/></svg>
           </a>
           <details id="t15-or-t16" data-title="Т15 или Т16" data-terms="какой камень т15 т16 уровень области 79 80 81 82 основы заражение сравнение">
@@ -511,11 +518,11 @@
           </details>
           <h2 id="ritual-chain">Веди цепочкой · Голова Хозяина на 6 карт</h2>
           <div class="item-strip">
-            <span><img class="game-icon" src="assets/passives/RitualNotable4.webp" alt="">1 · Вставь <a href="https://poe2db.tw/ru/Head_of_the_King">Голову Хозяина</a> · 1,7 div</span>
+            <span><img class="game-icon" src="assets/passives/RitualNotable4.webp" alt="">1 · Вставь <a href="https://poe2db.tw/ru/Head_of_the_King">Голову Хозяина</a> · 1,9 div</span>
             <span><img class="game-icon" src="assets/passives/RitualReduceRerollCost.webp" alt="">2 · Начни с карт на дань и обновления</span>
             <span><img class="game-icon" src="assets/passives/Ritual.webp" alt="">3 · Их бонус перейдёт на остальные карты</span>
           </div>
-          <p>Голова добавляет около 8 хаосов к цене карты. Шестую карту открывает <a href="#atlas-ritual-14">18 · Несмолкающие напевы</a>. На <a href="#atlas-ritual-28">шаге 30 · Напасти путника</a> выбери «Порочная» — пояса, обереги и флаконы, там «Волшебная кровь» и «Охотник за головами».</p>
+          <p>Голова добавляет около 9 хаосов к цене карты. Её можно <a href="#boss-pinnacle">выбить у Хозяина</a>. Шестую карту открывает <a href="#atlas-ritual-14">18 · Несмолкающие напевы</a>. На <a href="#atlas-ritual-28">шаге 30 · Напасти путника</a> выбери «Порочная» — пояса, обереги и флаконы, там «Волшебная кровь» и «Охотник за головами».</p>
           <details>
             <summary>Как выбрать путь и сколько это приносит</summary>
             <p>Ищи путь с дополнительной данью, наградами и дешёвыми обновлениями. По гайду Голову можно вставить заново, чтобы сменить путь. Награды валютой и предметами на другие карты не переходят. На шестую карту оставь запасную «Свободу веры».</p>
@@ -591,6 +598,91 @@
             <summary>Цена сферы и расчёт за серию</summary>
             <p><img class="game-icon" src="assets/items/Fracturing_Orb.webp" alt=""> <a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency/fracturing-orb">Раскалывающая сфера</a> · около 2,42 div на 22 декабря. Из выручки вычти камни и потраченные заряды. Время считай с поиска Средоточия до продажи добычи.</p>
             <p class="links"><a href="https://poe2db.tw/ru/Cleansed">Очищенные области</a><a href="https://www.youtube.com/watch?v=3UTMooWHPpM&amp;t=33s">Значки на Атласе</a><a href="https://exilesbase.com/ru/blog/poe2-abyss-farm-1-0">Фарм с Бездной</a></p>
+          </details>
+        </article>
+      </div>
+      <div id="farm-bosses" data-farm="farm-bosses">
+        <article class="topic" id="boss-tablets" data-title="Цитадель · плитка Смотрителя и камень" data-terms="босс боссы цитадель залы патриарха матриарха вершина могущества могучий босс переломные фрагменты overseer tablet citadel">
+          <h2>Цитадель · вдвое больше фрагментов</h2>
+          <div class="item-strip">
+            <span><img class="game-icon" src="assets/passives/KiracNotable4.webp" alt="">1 · Цитадель раскрылась</span>
+            <span><img class="game-icon" src="assets/passives/BossNotableDropMoreItems.webp" alt="">2 · 5 карт с могучим боссом</span>
+            <span><img class="game-icon" src="assets/passives/BossMapDrops.webp" alt="">3 · Цитадель → <strong>≈ 5,1 div</strong> вместо 2,5</span>
+          </div>
+          <div class="tablet-set">
+            <div class="tablet-pair">
+              <h3><img class="game-icon" src="assets/TabletGeneric.webp" alt="">Плитка Смотрителя <span>× 1</span></h3>
+              <p>Делает босса карты могучим. Ставь её с двумя <a href="#tablets">плитками Бездны</a> вместо Делириума.</p>
+              <p>Редкая · 10 зарядов · от 10% к эффективности монстров.</p>
+              <p><strong>≈ 1 хаос</strong> · хватит на две цитадели</p>
+              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QXQqCQBSFtxLzLGKCQW0lZBjzGhd0lPmJRIRoAy0h2kEvQVS0huuOGrPAoPsyd76ZczichmkjjNVs0bCyMlhKtmAaVlaJJAfWeszUFThGR7rTtdvTjc4TOtGDnt2-273Rhe7dgXlvK-e0bL4iIVOHM8wNqOEBU4dhW-W4QuP3Ah4GsygKgnA6d383IrfQhynQJZkGbet9RJUGm5b-cHBpiwQULzNuNWiuoBAoUa7_WsRtPEoxpOOj-2hVQqGpf9pwyBXRzwusKS_ZLQEAAA">Купить плитку<svg aria-hidden="true"><use href="#out"/></svg></a></div>
+            </div>
+            <div class="tablet-pair">
+              <h3><img class="game-icon" src="assets/t16.png" alt="">Камень в цитадель и Залы <span>× 1</span></h3>
+              <p>Т16 · 6 свойств · шанс выпадения путевого камня от 100%. Чем он выше, тем больше фрагментов.</p>
+              <p>Такой же шанс на плитках фрагментов не добавляет.</p>
+              <p><strong>5 хаосов</strong> · выкуп 22 декабря</p>
+              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VQSwrCMBC9SslKQcS6cOFVREJqUwk0SclHlBIQ3XoHF15ABBeKeobpjZxalbowm2TezHvzXkpiHXPeknFJdOGEVmRMLJ95w5Kck9AjblVwxGBfbasNnOEED7hEcIUj3LC8V7uoA4dq3Y_iUZf0XnooNyk_TKZShDORO26ahkgRLiz3qe43F1VeJtxQnVGWZWJJpU4tshYs97z2JgUaG4UwDdOWVrODturW0zAj3OonGEKYKWAqyYo_tLqTaNV8yWttPBi8GZLNxQy9KfudrgeGaAzPE1SjV9ZMAQAA">Купить Т16<svg aria-hidden="true"><use href="#out"/></svg></a></div>
+            </div>
+          </div>
+          <details>
+            <summary>Сколько стоят фрагменты и что ещё падает</summary>
+            <p>Железная цитадель — древний фрагмент, 2,66 div. Медная — истёртый, 2,54. Каменная — выцветший, 2,39.</p>
+            <p>Залы патриарха дают Искру истока за 1,31 div, Залы матриарха — Колыбель истока за 0,56. Попытка одна.</p>
+            <p>После пяти могучих боссов цитадель даёт ещё один династический камень. Из 18 возможных дороже 1 div только «Желание Диаллы».</p>
+            <p class="links"><a href="https://poe2db.tw/ru/Citadel">Цитадели</a><a href="https://poe2db.tw/ru/Overseer_Tablet">Плитка Смотрителя</a><a href="https://poe2db.tw/us/Version_1.0.0">Изменения 1.0</a><a href="https://rankedboost.com/path-of-exile-2/lineage-support-gems/">Династические камни</a></p>
+          </details>
+        </article>
+
+        <article class="topic" id="boss-pinnacle" data-title="Верховные боссы · бить или продать вход" data-terms="хозяин в туманах кулемак ксешт севира отродье бодах арбитр пепла божественный ворон симулякр цена входа окупаемость pinnacle xesht arbiter king in the mists">
+          <h2>Верховные боссы · бить или продать вход</h2>
+          <table>
+            <thead><tr><th>Босс и вход</th><th>Вход, div</th><th>Итог, div</th><th>Что делать</th></tr></thead>
+            <tbody>
+              <tr><td><img class="game-icon" src="assets/passives/RitualNotable3.webp" alt="">Хозяин в Туманах<small>Встреча с Хозяином</small></td><td>0,99</td><td><strong>+0,9</strong></td><td><strong>Бить</strong>, когда его значок рядом</td></tr>
+              <tr><td><img class="game-icon" src="assets/abyss/jaw.webp" alt="">Сосуд Кулемака<small>Приглашение Кулемака</small></td><td>2,76</td><td><strong>+0,65</strong></td><td><strong>Бить</strong> партиями по 10</td></tr>
+              <tr><td><img class="game-icon" src="assets/passives/BreachBossClaspedHands.webp" alt="">Ксешт<small>Мешок Повелителя Разлома</small></td><td>5,26</td><td>+2,4</td><td>Лотерея · без камня с шансом 3% будет −4</td></tr>
+              <tr><td><img class="game-icon" src="assets/passives/Blood2.webp" alt="">Севира<small>Три печатки</small></td><td>5,83</td><td>?</td><td>3–5 боёв на пробу</td></tr>
+              <tr><td><img class="game-icon" src="assets/passives/ExpeditionNotable1.webp" alt="">Отродье · Бодах<small>Трискелион Перекованный · 5 Зовов теней</small></td><td>0,17 · 0,09</td><td>+0,3</td><td>Если вход уже лежит</td></tr>
+              <tr><td><img class="game-icon" src="assets/passives/StreamOfConsciousnessKeystone.webp" alt="">Божественный арбитр<small>Искра истока + Колыбель истока</small></td><td>1,87</td><td>+0,2</td><td>Продать вход · 98% боёв в минус</td></tr>
+              <tr><td><img class="game-icon" src="assets/passives/KeepersUniqueNotable.webp" alt="">Арбитр пепла<small>Три переломных фрагмента</small></td><td>7,59</td><td>−1,0</td><td>Продать вход</td></tr>
+              <tr><td><img class="game-icon" src="assets/passives/DeliriumNotable7.webp" alt="">Ворон-Плут<small>Отражение Ворона</small></td><td>3,25</td><td>≈ 0</td><td>Продать вход</td></tr>
+              <tr><td><img class="game-icon" src="assets/passives/DeliriumNode1.webp" alt="">Симулякр</td><td>9,78</td><td>минус</td><td>Продать вход</td></tr>
+            </tbody>
+          </table>
+          <p>Итог — средняя добыча минус вход, без комиссии и времени. Цены poe.ninja на 22 декабря 2026, 22:21 по Алматы. 1 div = 27,74 хаоса.</p>
+          <details>
+            <summary>Как идти к Хозяину и Кулемаку</summary>
+            <p><img class="game-icon" src="assets/passives/RitualNotable3.webp" alt=""> Носи с собой 5–10 «Встреч с Хозяином». Пройди карту рядом с его значком на Атласе и потрать одну. Откроется Суть небытия, камень нужен от Т14. Голова Хозяина падает всегда и стоит 1,92 div. Продай её или пусти на <a href="#ritual-chain">цепочку Ритуалов</a>.</p>
+            <p><img class="game-icon" src="assets/abyss/jaw.webp" alt=""> У Кулемака трижды забери силу лича, затем верни палец и добей босса. В 64 боях из 100 кость дешевле входа, прибыль держится на челюстях за 4,82 div.</p>
+          </details>
+          <details>
+            <summary>Откуда цифры</summary>
+            <p>Кулемак — запись 100 боёв на 1.0. У остальных шансы редких вещей собраны до 1.0. У Хозяина посчитана только Голова, «Прагматизм» за 29 div с шансом 6% идёт сверху. Для Севиры шансов уникальных предметов нет.</p>
+            <p>По чужим оценкам на 22 декабря Ритуалы и Бездна в городах приносят 21–27 div в час, Кулемак — 10,7, Отродье — 6,1, Бодах — 5. Поэтому боссов бей по пути, а основой оставляй карты.</p>
+            <p class="links"><a href="https://farmofexile.com/poe2/strategies/boss">Оценки за час</a><a href="https://farmofexile.com/poe2/article/vessel-of-kulemak-empowered">Кулемак</a><a href="https://maxroll.gg/poe2/resources/boss-loot-table-cheat-sheet">Добыча боссов</a><a href="https://pathofkalandra.com/poe2/boss/xesht-we-that-are-one">Ксешт</a><a href="https://pathofkalandra.com/poe2/boss/the-arbiter-of-divinity">Божественный арбитр</a><a href="https://farmofexile.com/poe2/article/the-arbiter-of-ash">Арбитр пепла</a><a href="https://farmofexile.com/poe2/article/the-raven-trickster">Ворон-Плут</a></p>
+          </details>
+        </article>
+
+        <article class="topic" id="boss-anomaly" data-title="Карты аномалий и сага Медведя" data-terms="аномальные карты смертоносный босс династические камни поддержки заброшенное поместье скрытое убежище священный водоём нефритовые острова медведь олрот сага anomaly lineage">
+          <h2>Карты аномалий и острова</h2>
+          <table>
+            <thead><tr><th>Где</th><th>Лучший камень</th><th>Цена, div</th><th>Как открыть</th></tr></thead>
+            <tbody>
+              <tr><td>Заброшенное поместье</td><td>Свирепость Ригвальда</td><td>35,6</td><td>Пройди карты с огоньками Дриохт</td></tr>
+              <tr><td>Скрытое убежище</td><td>Кровопускание Аталуи</td><td>33,6</td><td>Сосуд Эстазунти на связанной карте</td></tr>
+              <tr><td>Священный водоём</td><td>Оживление Хаталя</td><td>27,2</td><td>Временные привязи на картах рядом</td></tr>
+              <tr><td>Нефритовые острова</td><td>Поток Ракиаты</td><td>19,0</td><td>Маяк каруи на карте рядом</td></tr>
+              <tr><td>Остров с Медведем</td><td>Осада Вораны</td><td>33,1</td><td>Сага Медведя · 0,13 div</td></tr>
+              <tr><td>Остров с Олротом</td><td>Исход Утреда</td><td>37,3</td><td>Сага Олрота · 0,20 div</td></tr>
+            </tbody>
+          </table>
+          <p>На карту аномалии даётся одна попытка. Возьми Т15 с 6+ свойствами и Джадо, набор под раскрытием выше.</p>
+          <p>Сагу включай перед журналом, который и так проходишь. Со слухом <a href="#exp-rumours">«Упавшие звёзды»</a> не включай, она может заменить этот остров.</p>
+          <details>
+            <summary>Какой шанс на камень</summary>
+            <p>До 1.0 игроки оценивали лучший камень с карты аномалии примерно в 5%, это 1–1,8 div за босса. Для Медведя шанса нет, но сага окупится уже при одном камне на 250 боёв. Олрот всегда даёт Расколовшийся Трискелион за 0,14 div.</p>
+            <p class="links"><a href="https://poe2db.tw/ru/Anomaly_Map">Карты аномалий</a><a href="https://poe2db.tw/ru/Medveds_Saga">Сага Медведя</a><a href="https://note.com/poe2_sat/n/nbec6a6fa8d5c">Когда сага мешает</a></p>
           </details>
         </article>
       </div>

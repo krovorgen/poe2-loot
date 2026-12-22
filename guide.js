@@ -13,6 +13,7 @@
     'farm-plan': ['Бездна на Т15', 'Обычные карты · Хильда → Уламан → Глубины.', ['city-abyss','В городе с 4 слотами']],
     'farm-cleansed': ['Очищенные карты на Т16', 'Белый кристалл на Атласе · раскалывающие сферы и основы 82 уровня.'],
     'farm-ritual': ['Ритуалы на Т16', 'Джадо · цепочка на 6 карт за предзнаменованиями.', ['atlas-ritual','Дерево Ритуала'], ['jado','Джадо']],
+    'farm-bosses': ['Боссы', 'Дориани · цитадели и верховные боссы по пути между картами.'],
     'farm-breach': ['Разлом на Т15', 'Джадо → кровь улья → обильные дары → катализаторы.'],
     atlas: [$('#title').textContent, $('#intro').textContent, ['masters', 'Мастера'], ['t15', 'План фарма']]
   }
@@ -45,7 +46,7 @@
     ['stones','atlas-genesis'], ['choices','t15'], ['exp-kit','exp-tablets'], ['farm-build','t15'],
     ['map-tablets','farm-plan'], ['stone-help','farm-plan'], ['tablet-craft','tablets'], ['abyss-sources','tablets'],
     ['abyss-loot','farm-plan'], ['farm','farm-plan'], ['farm-abyss','farm-plan'], ['launch','farm-plan'],
-    ['farm-bosses','t15'], ['farm-kulemak','farm-plan'], ['earn','t15'], ['farm-prices','t15']
+    ['farm-kulemak','boss-pinnacle'], ['earn','t15'], ['farm-prices','t15']
   ])
 
   // Деревья, которых больше нет в Атласе, открывают вкладку своего фарма.
@@ -176,7 +177,7 @@
       return terms.every(w => e.body.includes(w))
     })
       .sort((a,b) => rank(b) - rank(a))
-      : ['t15','t16','city-abyss','exp-tablets','loot-filter','uber-endgame','farm-expedition','farm-plan','tablets','farm-breach','breach-tablets','farm-ritual','ritual-tablets','farm-cleansed','cleansed-tablets','masters','atlas-ritual','atlas-delirium','atlas-temple','atlas-genesis']
+      : ['t15','t16','city-abyss','exp-tablets','loot-filter','uber-endgame','farm-expedition','farm-plan','tablets','farm-breach','breach-tablets','farm-ritual','ritual-tablets','farm-cleansed','cleansed-tablets','farm-bosses','masters','atlas-ritual','atlas-delirium','atlas-temple','atlas-genesis']
         .map(id => catalogue.find(e => e.id === id)).filter(Boolean)
     $('#matches').textContent = term ? 'Найдено · ' + found.length : 'Быстрые ссылки'
     results.replaceChildren()

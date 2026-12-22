@@ -72,10 +72,11 @@
 body[data-page=t15] .hero-links{display:none}
 body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 #t15{padding-top:0}
-#t15 [data-farm]{scroll-margin-top:450px}
+/* Прямая ссылка на вкладку открывает её с начала, вместе с мастером и Атласом. */
+#t15 :is([data-farm],#t16,#city-abyss){scroll-margin-top:3000px}
 #t15 [data-farm]>article:first-child{scroll-margin-top:124px}
 .farm-toolbar{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:0 16px;border-bottom:1px solid #3a3a36;margin-bottom:26px}
-.farm-tabs{height:auto;gap:clamp(12px,2vw,32px);flex-wrap:wrap;align-items:stretch;border-bottom:1px solid var(--line);margin-bottom:18px}
+.farm-tabs{height:auto;gap:clamp(10px,1.2vw,20px);flex-wrap:wrap;align-items:stretch;border-bottom:1px solid var(--line);margin-bottom:18px}
 .farm-tabs a{height:auto;min-height:54px;color:#c7cccb;font-weight:500}
 .farm-tabs a:hover,.farm-tabs a[aria-current]{color:var(--gold)}
 #waystone{display:flex;align-items:center;gap:18px;padding-block:12px;scroll-margin-top:12px}
@@ -208,11 +209,11 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 #stash-t15 input{display:block;width:100%;font:14px/1.5 monospace;color:var(--ivory);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px;margin-top:5px}
 
 /* Таблицы Ритуалов, очищенных карт и выбора камня */
-:is(#ritual-tablets,#cleansed-tablets,#t15-or-t16) table{width:100%;border-collapse:collapse;margin:16px 0}
-:is(#ritual-tablets,#cleansed-tablets,#t15-or-t16) :is(th,td){padding:12px 8px;text-align:left;border-bottom:1px solid var(--line)}
+:is(#ritual-tablets,#cleansed-tablets,#t15-or-t16,#farm-bosses) table{width:100%;border-collapse:collapse;margin:16px 0}
+:is(#ritual-tablets,#cleansed-tablets,#t15-or-t16,#farm-bosses) :is(th,td){padding:12px 8px;text-align:left;border-bottom:1px solid var(--line)}
 #ritual-tablets :is(th,td):nth-child(n+2){text-align:right;white-space:nowrap}
 #ritual-tablets small{display:block;color:var(--dim);font-size:14px;margin-top:4px}
-:is(#ritual-tablets,#cleansed-tablets,#t15-or-t16) th{font-size:14px;color:var(--dim)}
+:is(#ritual-tablets,#cleansed-tablets,#t15-or-t16,#farm-bosses) th{font-size:14px;color:var(--dim)}
 #t15-or-t16 td:nth-child(2){color:var(--teal);white-space:nowrap}
 #ritual-tablets td:nth-child(3){color:var(--teal)}
 #ritual-tablets .gold-button{min-height:40px;font-size:14px}
@@ -240,9 +241,15 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
   .farm-choice span{grid-column:1/-1}
 }
 
+#farm-bosses td small{display:block;color:var(--dim);font-size:14px;margin-top:4px}
+#boss-pinnacle :is(th,td):is(:nth-child(2),:nth-child(3)),#boss-anomaly :is(th,td):nth-child(3){text-align:right;white-space:nowrap}
+#boss-pinnacle :is(th,td):last-child,#boss-anomaly :is(th,td):last-child{padding-left:32px}
+#farm-bosses td strong{color:var(--teal);font-weight:600}
+#farm-bosses .topic>details:last-child{border-bottom:0}
+
 #cleansed-tablets h2:not(:first-child){margin-top:26px}
 #cleansed-tablets .gold-button{white-space:normal;text-align:center}
 @media(max-width:1080px){
-  .farm-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 12px}
+  .farm-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px 12px}
   .farm-tabs a{font-size:14px;min-height:42px}
 }

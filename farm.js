@@ -76,6 +76,14 @@ const farm = (() => {
       master:'jado', mode:'Ритуалы', extra:[52474],
       picks:['Частичный перевод', 'Неожиданные задания', 'Долгие дни', 'Внимательная оценка'],
       tip:'Последнее по желанию. Замена — «Загадочные дары», скрытый ключ 22 декабря стоил около 6 хаосов.'
+    },
+    'farm-bosses': {
+      master:'doryani', extra:[36527,32649],
+      picks:['Голова змеи', 'Эволюционное давление', 'Улучшенная калибровка', 'Неустойчивое соединение'],
+      tip:'С «Головой змеи» у верховных боссов нет возрождений. Если часто умираешь → сними её перед входом.',
+      swapTitle:'Для карт аномалий · Джадо',
+      swap:['Нерасказанные истории', 'Непредвиденные угрозы', 'Частичный перевод', 'Не в тех руках'],
+      swapTip:'Первые два главные — чаще падают династические камни и раскрываются новые карты аномалий.'
     }
   }
 
@@ -83,7 +91,7 @@ const farm = (() => {
     const strategy = strategies[active]
     setup.hidden = !strategy
     if (!strategy) return
-    const {master,mode,extra,picks,tip,swap,swapTip} = strategy
+    const {master,mode,extra,picks,tip,swap,swapTip,swapTitle = 'Если идёшь с Джадо'} = strategy
     const board = $('#' + master)
     const title = board.querySelector('h3').textContent
     const choices = atlas.entries.filter(entry => atlasChoices[entry.skill])
@@ -116,7 +124,7 @@ const farm = (() => {
     setup.innerHTML = `<h2><a href="#${master}">${title}</a> <small>4 очка</small></h2>
     ${masters.plan(master,picks)}
     ${tip ? `<p>${tip}</p>` : ''}
-    ${swap ? `<details><summary>Если идёшь с Джадо</summary>${masters.plan('jado',swap)}${swapTip ? `<p>${swapTip}</p>` : ''}</details>` : ''}
+    ${swap ? `<details><summary>${swapTitle}</summary>${masters.plan('jado',swap)}${swapTip ? `<p>${swapTip}</p>` : ''}</details>` : ''}
     <h2>Основной Атлас <small>какие варианты выбрать</small></h2>
     ${main.map(row).join('')}
     <details><summary>Что сменить после другой стратегии</summary><ul>${note}</ul></details>
