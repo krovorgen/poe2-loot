@@ -22,15 +22,15 @@
   <script src="routes.js?v=12" defer></script>
   <script src="mechanics.js?v=17" defer></script>
   <script src="farm.js?v=25" defer></script>
-  <script src="handbook.js?v=34" defer></script>
+  <script src="handbook.js?v=35" defer></script>
   <script src="masters.js?v=5" defer></script>
   <script src="uber.js?v=8" defer></script>
-  <link rel="stylesheet" href="expedition.css?v=4">
+  <link rel="stylesheet" href="expedition.css?v=5">
   <script src="rewards.js?v=3" defer></script>
   <script src="chain.js?v=2" defer></script>
   <script src="expedition.js?v=5" defer></script>
   <link rel="stylesheet" href="sekhemas.css?v=4">
-  <script src="guide.js?v=52" defer></script>
+  <script src="guide.js?v=53" defer></script>
   <script src="loot.js?v=2" defer></script>
 </head>
 <body data-page="home">
@@ -338,8 +338,8 @@
 
       <div id="farm-expedition" data-farm="farm-expedition">
         <article class="topic" id="exp-tablets" data-title="Плитки Экспедиции · трейд" data-terms="купить трейд торговля три заражённые заряды острова корабль журнал Экспедиции эффективность монстров количество редких монстров">
-          <h2>Купить плитки для Экспедиции</h2>
-          <p>Бери 3 редкие плитки по 10 зарядов. При равной цене выбирай большую эффективность.</p>
+          <h2>Купить плитки для островов</h2>
+          <p>Бери 3 редкие плитки по 10 зарядов. При равной цене выбирай большую эффективность. Другие плитки острова не принимают, для одних сундуков плитки не нужны.</p>
           <div class="tablet-set exp-set">
             <div class="mod-preview">
               <div><img src="assets/TabletGeneric.webp" alt="">Заражённая плитка</div>
@@ -349,12 +349,43 @@
             </div>
             <div class="tablet-pair">
               <h3><span>× 3</span> На остров с Т15</h3>
-              <p><strong>≈ 4,8 div</strong> за три. С обязательным +1 случайным свойством — 56 div. Выкуп 18 декабря.</p>
+              <p><strong>94 хаоса, ≈ 3,3 div</strong> за три. Выкуп 23 декабря. С обязательным +1 случайным свойством 18 декабря было 56 div.</p>
               <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QX2rCQBDGryL7HCSJRKtXEVlWM5aBZBP2jyghIL1A8anXyFMRpfQKkxs5MZSmNDsPu_Pt_Ga_nUpYp5y3YlWJonRYaLESFnbeqG0Gog6EO5XAGn1Q056poc_2Ql8cTfs-oW-607V9oxs1Ini24k7r6gdSOmV5j5kD019gyjIcywx36KYdIONwniRhGEdLrj2ozENnJkd2EoV1HYxCs8VyFjH2Ev-D4uQXKi34tJj2m9Q-34KRxV56C1YayBVq1K-j727qzcB6_yU5yAdHowy6058RssTT69YDx0sPt2IBAAA">Найти на трейде<svg aria-hidden="true"><use href="#out"/></svg></a></div>
             </div>
           </div>
           <div class="item-strip"><span><img class="game-icon" src="assets/items/Expedition_Logbook.webp" alt="">Журнал с биржи → в инвентарь</span><span><img class="game-icon" src="assets/compass.webp" alt="">Корабль · 3+ слуха</span><span><img class="game-icon" src="assets/TabletGeneric.webp" alt="">Плитки → «Большая экспедиция»</span></div>
           <p class="links"><a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/expedition/expedition-logbook">Цена журнала</a><a href="#doryani">Дориани</a><a href="https://poe2db.tw/ru/Irradiated_Tablet">Заражённая плитка</a></p>
+        </article>
+
+        <article class="topic" id="exp-maps" data-title="Экспедиция на обычных Т15" data-terms="обычные карты т15 попутная экспедиция плитки экспедиции журналы рунические монстры красные флаги сундуки бездна стоит ли фармить">
+          <h2>Экспедиция на обычных Т15</h2>
+          <p><strong>Бери попутно, специально не собирай.</strong> На обычных картах ставь <a href="#farm-plan">Бездну</a>, журналы для островов покупай на бирже.</p>
+          <table>
+            <thead><tr><th>Встретил на карте</th><th>Что делать</th></tr></thead>
+            <tbody>
+              <tr><td><img class="game-icon" src="assets/items/Expedition_Logbook.webp" alt="">Двойные красные флаги</td><td>Взорви → рунические монстры, с них падают журналы</td></tr>
+              <tr><td><img class="game-icon" src="assets/chest.webp" alt="">Сундуки с валютой</td><td>Задень по пути</td></tr>
+              <tr><td><img class="game-icon" src="assets/expedition/rune-opulent.webp" alt="">Веризиевый реликт</td><td>Собери его в <a href="#exp-order">калькуляторе</a>, слабый пропусти</td></tr>
+            </tbody>
+          </table>
+          <details class="extra-info"><summary>Почему не фармить специально</summary><p>Журнал 23 декабря стоит 2,65 хаоса. <a href="https://docs.google.com/spreadsheets/d/11dOJBdIyx-sEVDESv0Wv_42yuePpZP8Q">Лог на 71 карту с Бездной</a> даёт около 2,5 div чистыми с карты, это цена примерно 27 журналов.</p><p>Замеров дохода с Экспедиций на обычных картах в 1.0 мы не нашли, вывод наш. <a href="https://raidrelay.com/poe-2-grand-expedition-farming">Raid Relay</a> советует их только как прибавку журналов между островами.</p></details>
+          <details class="extra-info"><summary>Проверить самому · 10 карт за 10 сфер возвышения</summary>
+            <p>Три плитки Экспедиции, камень Т15 и мастер те же. Запиши выручку и время, затем сравни с 10 картами Бездны.</p>
+            <div class="tablet-set exp-set">
+              <div class="mod-preview">
+                <div><img src="assets/TabletExpedition.webp" alt="">Плитка Экспедиции</div>
+                <p><b>+30–40%</b> к шансу ещё одного реликта</p>
+                <p><b>+30–40%</b> к шансу удвоить рунических монстров</p>
+                <p><b>15–25%</b> к количеству журналов</p>
+              </div>
+              <div class="tablet-pair">
+                <h3><span>× 3</span> Любые два свойства из трёх</h3>
+                <p><strong>2 + 3 + 5 сфер возвышения</strong> за три по 10 зарядов. Выкуп 23 декабря.</p>
+                <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_5VRS2rDMBS8StHahMSyrDhXKUEotlIEtmT0KQlGi3TRa_QEhS5aMOmiV3i5UeWaFhdnE20kzXszb4bXIeu48xZtOqRbJ7VCG2RF6Q3f1QKFBLljKyIGL_AJ_eUJzvB2B69wvpzgCz7gPYLP0EOPkh-pqHTf_ZK4qiK8l7UTZizIKsKtFb7Si_Fiyjc7YZjeM2-FZUY0XCqpHiLzkddeDNYaGX2tliFsQ_KnXmqv3KwrDVcmikNby1K6xWCR4ZxgWmQpITM2jjOSqyRKiyLPSJbfwFkt1xivKU7pPAwZwmwnXsdcbPKfPA030h3_bSlCcUHD-QZWaUPRxQEAAA">Найти на трейде<svg aria-hidden="true"><use href="#out"/></svg></a></div>
+              </div>
+            </div>
+          </details>
+          <p class="links"><a href="https://poe2db.tw/ru/Expedition_Tablet">Плитка Экспедиции</a><a href="https://poe2db.tw/ru/Expedition">Свойства Экспедиции</a></p>
         </article>
 
         <article class="topic" id="exp-rumours" data-title="Слухи островов · Упавшие звёзды" data-terms="слухи острова корабль упавшие звёзды пьющий звёзды неизвестные руины причал падших небес совершенный расплав perfect flux утред опустевшая руна маны клич искателя рун fallen stars stardrinker куда плыть">
@@ -575,6 +606,7 @@
           </div>
           <p>Поставь Хильду и все три плитки. Закрой провалы → спустись в Глубины → дождись копий → открой сундуки.</p>
           <div class="item-strip" id="ulaman-copies"><span><img class="game-icon" src="assets/passives/AbyssNotable3.webp" alt=""><span><strong>Последний редкий монстр Уламана</strong> · дай ему создать копии, потом убей всех. У каждой копии своя добыча. За 10 секунд не разделился — не жди.</span></span></div>
+          <div class="item-strip"><span><img class="game-icon" src="assets/TabletExpedition.webp" alt=""><span><strong>Попалась Экспедиция</strong> · <a href="#exp-maps">флаги и сундуки бери по пути</a></span></span></div>
           <details>
             <summary>Почему Глубины, а не очерняющая валюта</summary>
             <p>По словам авторов, дорогие предзнаменования падают в основном в Глубинах. Обычные очерняющие кости подешевели. <a href="https://docs.google.com/spreadsheets/d/11dOJBdIyx-sEVDESv0Wv_42yuePpZP8Q">Лог одного автора на 71 карту</a> с таким комплектом даёт около 2,5 div чистыми с карты по ценам 22 декабря. Четверть выручки — четыре Предзнаменования света. Автор играл с Дориани.</p>
@@ -845,13 +877,13 @@
             <div class="tablet-pair">
               <h3><img class="game-icon" src="assets/TabletGeneric.webp" alt="">Начни с этих <span>× 3</span></h3>
               <p>Редкие · 10 зарядов · от 10% к эффективности монстров и от 30% к количеству путевых камней.</p>
-              <p><strong>12 хаосов</strong> за три · выкуп 22 декабря</p>
+              <p><strong>6 хаосов</strong> за три · выкуп 23 декабря</p>
               <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QX2rDMAzGrzL8HEritcvaq4xi3EYdgsQJ_lNaQqD0AqVPvUaexlgpu4JyoykNg4zVerD1WT_5s2rhvPbBiUUtyspjacRCOFgHq1c5iCYSfl8Ba3ShtjtQSx_dmW4cbXd6om-60md3pC9qRXRvxZ3e6l9Im4zlDeYe7HCBGcuwq3Jco5_0gJLxy2wWxzKZc-1W5wF6MwWykyRumugxlKaplNNXmfyDnkdQ5SBk5WTYlAnFCqwqNyo4cMpCodGgeX_47rJZjqwPX1KjfHS02qLf_xkhSzy9fv0A4XrAGWIBAAA">Купить плитки<svg aria-hidden="true"><use href="#out"/></svg></a></div>
             </div>
             <div class="tablet-pair">
               <h3><img class="game-icon" src="assets/TabletGeneric.webp" alt="">Если серия окупилась <span>× 3</span></h3>
               <p>Редкие · 10 зарядов · от 10% к эффективности монстров и от 25% к количеству редких монстров.</p>
-              <p><strong>≈ 4,8 div</strong> за три · выкуп 18 декабря</p>
+              <p><strong>94 хаоса, ≈ 3,3 div</strong> за три · выкуп 23 декабря</p>
               <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QX2rCQBDGryL7HCSJRKtXEVlWM5aBZBP2jyghIL1A8anXyFMRpfQKkxs5MZSmNDsPu_Pt_Ga_nUpYp5y3YlWJonRYaLESFnbeqG0Gog6EO5XAGn1Q056poc_2Ql8cTfs-oW-607V9oxs1Ini24k7r6gdSOmV5j5kD019gyjIcywx36KYdIONwniRhGEdLrj2ozENnJkd2EoV1HYxCs8VyFjH2Ev-D4uQXKi34tJj2m9Q-34KRxV56C1YayBVq1K-j727qzcB6_yU5yAdHowy6058RssTT69YDx0sPt2IBAAA">Купить дорогие<svg aria-hidden="true"><use href="#out"/></svg></a></div>
             </div>
           </div>

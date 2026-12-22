@@ -5,9 +5,9 @@
 .exp-columns li{padding:10px 0;border-top:1px solid var(--line);font-size:15px}
 .runes li{display:flex;align-items:center;gap:12px;padding:6px 0}
 .runes img,.first-runes img{width:38px;height:38px;flex:none}
-#exp-chests table{width:100%;border-collapse:collapse;margin:14px 0}
-#exp-chests :is(th,td){text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);font-size:14px}
-#exp-chests th{color:var(--dim)}
+:is(#exp-chests,#exp-maps) table{width:100%;border-collapse:collapse;margin:14px 0}
+:is(#exp-chests,#exp-maps) :is(th,td){text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);font-size:14px}
+:is(#exp-chests,#exp-maps) th{color:var(--dim)}
 
 .island{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:32px;align-items:center;margin-top:16px}
 .island>svg{width:100%;height:auto;stroke:none}
