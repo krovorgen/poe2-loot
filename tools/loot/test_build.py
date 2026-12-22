@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from datetime import datetime, timezone
+from decimal import Decimal
 from hashlib import sha256
 from http.client import HTTPException
 from io import StringIO
@@ -14,6 +15,11 @@ import build
 from probe import BASE, SOUND, parse, probe
 
 
+LEAST = Decimal("0.03")
+# Uniques are worth picking up from 0.072 div.
+CHAOS = ("Currency", "Chaos Orb", 0.036, dict(BASE, Class="Stackable Currency", BaseType="Chaos Orb"))
+
+
 class FilterTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -22,7 +28,8 @@ class FilterTest(unittest.TestCase):
         cls.fixed = parse(start + end)
 
     def reprice(self, *items):
-        quotes = [("sample", obj["BaseType"], price, obj) for price, obj in items]
+        quotes = [CHAOS] + [("sample", name, price, obj) for price, obj in items for name in (
+            build.UNIQUE_NAMES.get(obj["BaseType"]) if obj["Rarity"] == "Unique" else None) or [obj["BaseType"]]]
         return parse(build.price_rules(quotes, self.fixed)) + self.fixed
 
     def test_shared_unique_base_can_rise_and_fall(self):
@@ -30,7 +37,7 @@ class FilterTest(unittest.TestCase):
         cheap = self.reprice((0.001, vest))
         expensive = self.reprice((1.2, vest), (0.001, vest))
         action, fx, _ = probe(vest, cheap)
-        self.assertEqual(action, "Show")
+        self.assertEqual(action, "Hide")
         self.assertFalse(SOUND.intersection(fx))
         self.assertEqual(probe(vest, expensive)[1]["MinimapIcon"], "0 Red Star")
         self.assertNotEqual(probe(dict(vest, Rarity="Rare"), expensive)[1].get("MinimapIcon"), "0 Red Star")
@@ -39,13 +46,13 @@ class FilterTest(unittest.TestCase):
         bow = dict(BASE, Class="Bows", BaseType="Greatbow", Rarity="Unique", Width=2, Height=4)
         for price, icon, beam in [
             (0.09424, "1 Orange Star", "Orange"), (1, "0 Red Star", "Red"),
-            (0.05, "1 Orange Star", "Orange"), (0.04999, None, None),
+            (0.072, "1 Orange Star", "Orange"), (0.07199, None, None),
             (None, "0 Yellow Diamond", "Yellow"),
         ]:
             with self.subTest(price=price):
                 rules = self.fixed if price is None else self.reprice((price, bow))
                 action, fx, _ = probe(bow, rules)
-                self.assertEqual(action, "Show")
+                self.assertEqual(action, "Show" if icon else "Hide")
                 self.assertEqual(fx.get("MinimapIcon"), icon)
                 self.assertEqual(fx.get("PlayEffect"), beam)
                 self.assertEqual(bool(SOUND.intersection(fx)), bool(icon))
@@ -65,9 +72,48 @@ class FilterTest(unittest.TestCase):
         rules = self.reprice((0.001, bow), (0.003, ring))
         for item in (dict(bow, TwiceCorrupted=True), dict(bow, HasVaalUniqueMod=True),
                      dict(bow, Corrupted=True, AnyEnchantment=True), dict(ring, Sockets=1)):
+            self.assertEqual(probe(item, rules)[0], "Show")
             self.assertTrue(SOUND.intersection(probe(item, rules)[1]))
         for item in (dict(bow, Corrupted=True), dict(bow, AnyEnchantment=True), ring):
-            self.assertFalse(SOUND.intersection(probe(item, rules)[1]))
+            self.assertEqual(probe(item, rules)[0], "Hide")
+
+    def test_gear_is_hidden_below_two_chaos_of_the_day(self):
+        bow = dict(BASE, Class="Bows", BaseType="Greatbow", Rarity="Unique")
+        for chaos, price, style in ((0.036, 0.0719, "hidden unique"), (0.036, 0.072, "alert"), (0.05, 0.0999, "hidden unique"),
+                                    (0.02, 0.0399, "hidden unique"), (0.02, 0.04, "quiet unique"), (0.6, 1.1, "hidden unique")):
+            quotes = [("Currency", "Chaos Orb", chaos, CHAOS[3])]
+            quotes += [("UniqueWeapons", name, price, bow) for name in build.UNIQUE_NAMES["Greatbow"]]
+            self.assertEqual(build.unique_styles(quotes), {"Greatbow": style}, (chaos, price))
+        with self.assertRaisesRegex(ValueError, "No price of the Chaos Orb"):
+            build.unique_styles(quotes[1:])
+
+    def test_cheap_base_stays_visible_while_one_of_its_uniques_has_no_price(self):
+        crown = dict(BASE, Class="Helmets", BaseType="Spiritbone Crown", Rarity="Unique")
+        self.assertEqual(build.UNIQUE_NAMES["Spiritbone Crown"], {"Keeper of the Arc", "The Deepest Tower"})
+        quotes = [CHAOS, ("UniqueArmours", "Keeper of the Arc", 0.006, crown)]
+        for extra, action in (([], "Show"), ([("UniqueArmours", "The Deepest Tower", 0.006, crown)], "Hide")):
+            rules = parse(build.price_rules(quotes + extra, self.fixed)) + self.fixed
+            self.assertEqual(probe(crown, rules)[0], action)
+            self.assertFalse(self.loud(crown, rules))
+
+    def test_verify_rejects_hidden_uniques_without_a_cheap_price(self):
+        start, end = build.split_base(self.source)
+        bow = dict(BASE, Class="Bows", BaseType="Greatbow", Rarity="Unique")
+        for price in (0.001, 2):
+            quotes = [CHAOS] + [("UniqueWeapons", name, price, bow) for name in build.UNIQUE_NAMES["Greatbow"]]
+            rules = build.price_rules(quotes, self.fixed)
+            build.verify_uniques(parse(start + rules + end), quotes)
+            for names in ('"Greatbow" "Silk Robe"', '"Silk Robe"'):
+                wide = f'Hide\n\tRarity Unique\n\tBaseType == {names}\n\n'
+                with self.assertRaisesRegex(ValueError, "Unexpected hidden uniques"):
+                    build.verify_uniques(parse(start + wide + rules + end), quotes)
+            for wide in ("Hide\n\tRarity Unique\n\n", 'Hide\n\tRarity Unique\n\tBaseType "Greatbow"\n\n'):
+                with self.assertRaisesRegex(ValueError, "Unexpected hidden uniques"):
+                    build.verify_uniques(parse(start + wide + rules + end), quotes)
+        shown = build.price_rules([CHAOS] + [("UniqueWeapons", name, 2, bow) for name in build.UNIQUE_NAMES["Greatbow"]], self.fixed)
+        cheap = [CHAOS] + [("UniqueWeapons", name, 0.001, bow) for name in build.UNIQUE_NAMES["Greatbow"]]
+        with self.assertRaisesRegex(ValueError, "expected hidden unique"):
+            build.verify_uniques(parse(start + shown + end), cheap)
 
     def test_unique_tablets_do_not_reprice_farming_tablets(self):
         tablet = dict(BASE, Class="Tablet", BaseType="Abyss Tablet", Rarity="Unique")
@@ -83,7 +129,7 @@ class FilterTest(unittest.TestCase):
     def test_sound_alone_does_not_pass_unique_verification(self):
         bow = dict(BASE, Class="Bows", BaseType="Greatbow", Rarity="Unique")
         start, end = build.split_base(self.source)
-        quote = [("UniqueWeapons", "Windripper", 0.09424, bow)]
+        quote = [CHAOS, ("UniqueWeapons", "Windripper", 0.09424, bow)]
         wrong = build.price_rules(quote, self.fixed).replace("PlayEffect Orange", "PlayEffect Pink")
         for rules in ("", wrong):
             with self.assertRaisesRegex(ValueError, "Incorrect unique signal"):
@@ -146,14 +192,14 @@ class FilterTest(unittest.TestCase):
     def white(self, **kinds):
         """Real filter with invented prices of white bases."""
         prices = {"day": "2026-12-22", "plain": {}, "socketed": {}} | kinds
-        return parse(bases.replace(self.source, prices)), prices
+        return parse(bases.replace(self.source, prices, LEAST)), prices
 
     def test_white_equipment_rings_by_price_only(self):
         rules, prices = self.white(
             plain={"Ruby Ring": {"75-79": [0.003, 90, 0.003, 200], "82": [0.2, 90, 0.2, 200]},
                    "Distorted Amulet": {"80": [0.035, 90, 0.035, 200]}},
             socketed={"Desert Buckler": {"75-79": [0.003, 30, 0.003, 90]}, "Vile Robe": {"75-79": [2, 30, 2, 90]}})
-        build.verify_gear(rules, prices)
+        build.verify_gear(rules, prices, LEAST)
         ring = dict(BASE, Class="Rings", BaseType="Ruby Ring")
         amulet = dict(BASE, Class="Amulets", BaseType="Distorted Amulet")
         buckler = dict(BASE, Class="Bucklers", BaseType="Desert Buckler", Sockets=2)
@@ -210,15 +256,15 @@ class FilterTest(unittest.TestCase):
     def test_verify_rejects_broken_white_rules(self):
         plain = {"Ruby Ring": {"75-79": [0.003, 90, 0.003, 200]}, "Gold Ring": {"82": [1, 90, 1, 200]}}
         _, prices = self.white(plain=plain)
-        text = bases.replace(self.source, prices)
+        text = bases.replace(self.source, prices, LEAST)
         noisy = "Show\n\tRarity Normal\n\tBaseType == \"Ruby Ring\"\n\tPlayAlertSound 1 300\n\n"
         with self.assertRaisesRegex(ValueError, "Ruby Ring"):
-            build.verify_gear(parse(text.replace(bases.END, noisy + bases.END)), prices)
+            build.verify_gear(parse(text.replace(bases.END, noisy + bases.END)), prices, LEAST)
         for mute, error in (("Hide\n\tRarity Normal\n\tSockets 0\n\n", "Gold Ring"),
                             ("Hide\n\tRarity Normal\n\tBaseType \"Morning Star\"\n\n", "Hidden extra socket"),
                             ("Hide\n\tRarity Magic\n\tBaseType \"Morning Star\"\n\n", "Hidden extra socket")):
             with self.assertRaisesRegex(ValueError, error):
-                build.verify_gear(parse(text.replace(bases.BEGIN, mute + bases.BEGIN)), prices)
+                build.verify_gear(parse(text.replace(bases.BEGIN, mute + bases.BEGIN)), prices, LEAST)
 
     def test_verify_rejects_lost_hide_layer_and_unknown_items(self):
         text = "".join(build.split_base(self.source))
@@ -242,7 +288,7 @@ class FilterTest(unittest.TestCase):
                 if content:
                     (folder / bases.SNAPSHOT).write_text(content)
                 warning = StringIO()
-                with (patch("build.market.read_snapshot"), patch("build.cases", return_value=[("U", "Original Sin", 2.0, ring)]),
+                with (patch("build.market.read_snapshot"), patch("build.cases", return_value=[CHAOS, ("U", "Original Sin", 2.0, ring)]),
                       patch("build.reward_names", return_value=["Original Sin"]),
                       redirect_stderr(warning), redirect_stdout(StringIO())):
                     build.update(folder, folder, now)
@@ -296,7 +342,7 @@ class FilterTest(unittest.TestCase):
         book = dict(BASE, Class="Expedition Logbook", BaseType="Expedition Logbook")
         start, end = build.split_base(self.source)
         with self.assertRaisesRegex(ValueError, "Incorrect Expedition Logbook alert"):
-            build.verify(start + end, [("Expedition", "Expedition Logbook", 1, book)])
+            build.verify(start + end, [CHAOS, ("Expedition", "Expedition Logbook", 1, book)])
 
     def test_trade_tablets_alert_and_follow_price(self):
         for name in build.TRADE:
@@ -331,8 +377,8 @@ class FilterTest(unittest.TestCase):
                 self.assertEqual(probe(dict(barya, ItemLevel=level), self.fixed)[0], expected)
 
     def test_verify_rejects_lost_sekhema_and_tablet_rules(self):
-        quote = [("UniqueAccessories", "Original Sin", 2.0,
-                  dict(BASE, Class="Rings", BaseType="Amethyst Ring", Rarity="Unique"))]
+        quote = [CHAOS, ("UniqueAccessories", "Original Sin", 2.0,
+                         dict(BASE, Class="Rings", BaseType="Amethyst Ring", Rarity="Unique"))]
         now = datetime(2026, 12, 18, 3, tzinfo=timezone.utc)
         for old, new, error in (
                 ("Show # T15 - Djinn Barya", "Hide # T15 - Djinn Barya", "Hidden level 80 Djinn Barya"),
@@ -353,12 +399,18 @@ class FilterTest(unittest.TestCase):
 
     def test_regeneration_is_idempotent(self):
         one = dict(BASE, Class="Rings", BaseType="Amethyst Ring", Rarity="Unique")
-        quote = [("UniqueAccessories", "Original Sin", 2.0, one)]
+        quote = [CHAOS, ("UniqueAccessories", "Original Sin", 2.0, one)]
         now = datetime(2026, 12, 18, 3, tzinfo=timezone.utc)
         first, info = build.generate(self.source, quote, now)
         second, next_info = build.generate(first.decode(), quote, now)
         self.assertEqual((first, info), (second, next_info))
         self.assertEqual(info["bytes"], len(first))
+
+    def test_manifest_does_not_count_hidden_uniques(self):
+        bow = dict(BASE, Class="Bows", BaseType="Greatbow", Rarity="Unique")
+        for price, count in ((0.05, 1), (0.08, 1 + len(build.UNIQUE_NAMES["Greatbow"]))):
+            quotes = [CHAOS] + [("UniqueWeapons", name, price, bow) for name in build.UNIQUE_NAMES["Greatbow"]]
+            self.assertEqual(build.generate(self.source, quotes, datetime.now(timezone.utc))[1]["protected"], count)
 
     def test_daily_retry_requires_verified_build_since_11_almaty(self):
         now = datetime(2026, 12, 19, 11, 25, tzinfo=build.LOCAL)

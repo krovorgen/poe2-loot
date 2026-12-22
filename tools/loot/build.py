@@ -28,6 +28,7 @@ VISIBLE = Decimal("0.01")
 ALERT = Decimal("0.10")
 UNIQUE_ALERT = Decimal("0.05")
 PREMIUM = Decimal("1")
+GEAR_CHAOS = 2  # Uniques and white bases cheaper than this many Chaos Orbs are hidden.
 KEEP = Decimal("0.03")  # Below it even a good price last week is no reason for a sound.
 AREAS = range(79, 85)
 LOGBOOK = "Expedition Logbook"
@@ -37,7 +38,10 @@ TRADE = {"Delirium Tablet", "Overseer Tablet", "Ritual Tablet", "Temple Tablet"}
 MUTED = {"Overseer Tablet", "Temple Tablet"}  # Trade tablets without sound below ALERT.
 # Verified against PoE2DB Unique_item and Runeforging, independent of NeverSink tiers.
 CATALOGUE = Path(__file__).with_name("unique-bases.tsv")
-UNIQUE_BASES = dict(line.split("\t") for line in CATALOGUE.read_text(encoding="utf-8").splitlines())
+UNIQUE_BASES, UNIQUE_NAMES = {}, {}  # Class of every base and the uniques that drop on it.
+for _line in CATALOGUE.read_text(encoding="utf-8").splitlines():
+    _base, UNIQUE_BASES[_base], _names = _line.split("\t")
+    UNIQUE_NAMES[_base] = set(filter(None, _names.split("|")))
 # Largest stack of every stackable drop, from game data.
 STACKS = {name: int(size) for name, size in (
     line.split("\t") for line in Path(__file__).with_name("stack-sizes.tsv")
@@ -74,6 +78,11 @@ SetTextColor 233 150 81 255
 SetBorderColor 233 150 81 186
 SetBackgroundColor 14 18 23 228
 DisableDropSound True""",
+    "hidden unique": """SetFontSize 32
+SetTextColor 233 150 81 200
+SetBorderColor 0 0 0 0
+SetBackgroundColor 14 18 23 180
+DisableDropSound True""",
 }
 
 
@@ -93,7 +102,8 @@ def quantity(target, price):
 
 def daily_rule(style, conditions):
     commands = [*conditions, *STYLES[style].splitlines()]
-    return f"Show # Daily - {style}\n\t" + "\n\t".join(commands) + "\n\n"
+    action = "Hide" if style == "hidden unique" else "Show"
+    return f"{action} # Daily - {style}\n\t" + "\n\t".join(commands) + "\n\n"
 
 
 def unique_prices(quotes):
@@ -110,10 +120,29 @@ def unique_prices(quotes):
     return prices
 
 
-def unique_style(price):
-    if price >= PREMIUM:
-        return "premium"
-    return "alert" if price >= UNIQUE_ALERT else "quiet unique"
+def gear_floor(quotes):
+    """Price in divines below which uniques and white bases are hidden."""
+    for _, name, value, _ in quotes:
+        if name == "Chaos Orb":
+            return GEAR_CHAOS * Decimal(str(value))
+    raise ValueError("No price of the Chaos Orb")
+
+
+def unique_styles(quotes):
+    """Signal of every priced base. It is hidden only if all uniques known to drop on it have a price."""
+    floor, quoted = gear_floor(quotes), defaultdict(set)
+    for _, name, _, item in quotes:
+        if item["Rarity"] == "Unique":
+            quoted[item["BaseType"]].add(name)
+    result = {}
+    for base, price in unique_prices(quotes).items():
+        if price < floor:
+            result[base] = "hidden unique" if UNIQUE_NAMES[base] <= quoted[base] else "quiet unique"
+        elif price >= PREMIUM:
+            result[base] = "premium"
+        else:
+            result[base] = "alert" if price >= UNIQUE_ALERT else "quiet unique"
+    return result
 
 
 def base_names(rules):
@@ -195,15 +224,14 @@ def price_rules(quotes, fixed):
     # Never emit free-form API text. Uniques have a separate game catalogue.
     known = base_names(fixed) | set(STACKS)
     groups = defaultdict(set)
-    for base, price in unique_prices(quotes).items():
-        style = unique_style(price)
+    for base, style in unique_styles(quotes).items():
         tests = ["Rarity Unique"]
         if style != "premium":
             # Let the fixed filter give these exceptional drops a stronger signal.
             tests += ["TwiceCorrupted False", "HasVaalUniqueMod False"]
             if base == "Ring":
                 tests.append("Sockets 0")
-        if style == "quiet unique":
+        if style in ("quiet unique", "hidden unique"):
             # Only the combination of corruption AND enchantment needs an alert.
             for condition in ("Corrupted False", "AnyEnchantment False"):
                 groups[style, 1, 0, (*tests, condition)].add(base)
@@ -251,32 +279,37 @@ def price_rules(quotes, fixed):
 
 def verify(text, quotes, whites=None):
     rules = parse(text)
-    if len(rules) < 280 or any(action == "Hide" and ("Rarity", ["Unique"]) in tests
-                                for _, action, tests, _ in rules):
+    if len(rules) < 280:
         raise ValueError("Unexpected changes to the base filter")
     verify_uniques(rules, quotes)
     verify_market(rules, quotes)
     verify_landmarks(rules, quotes)
-    verify_gear(rules, whites)
+    verify_gear(rules, whites, gear_floor(quotes))
 
 
 def verify_uniques(rules, quotes):
-    prices = unique_prices(quotes)
+    signals = unique_styles(quotes)
+    cheap = {base for base, style in signals.items() if style == "hidden unique"}
+    for line, action, tests, _ in rules:
+        # A hide rule without exact names could swallow uniques nobody has priced.
+        names = [set(args[1:]) for key, args in tests if key == "BaseType" and args[0] == "=="]
+        if action == "Hide" and ("Rarity", ["Unique"]) in tests and not any(group <= cheap for group in names):
+            raise ValueError(f"Unexpected hidden uniques at line {line}")
     unique_effects = {style: dict(command.split(" ", 1) for command in body.splitlines())
                       for style, body in STYLES.items()}
     for _, name, _, item in quotes:
         if item["Rarity"] != "Unique":
             continue
-        expected = unique_style(prices[item["BaseType"]])
+        expected = signals[item["BaseType"]]
         near = narrow(item, rules, free=("AreaLevel", "ItemLevel"))
         for area in AREAS:
             action, effects, line = probe(dict(item, AreaLevel=area, ItemLevel=area), near)
-            if action == "Hide":
-                raise ValueError(f"Hidden drop {name!r} at line {line}, area {area}")
+            if (action == "Hide") != (expected == "hidden unique"):
+                raise ValueError(f"{action} {name!r} at line {line}, area {area}, expected {expected}")
             if effects != unique_effects[expected]:
                 raise ValueError(f"Incorrect unique signal for {name!r} at line {line}, expected {expected}")
     for base, item_class in UNIQUE_BASES.items():
-        if base in prices:
+        if base in signals:
             continue
         item = dict(BASE, Class=item_class, BaseType=base, Rarity="Unique")
         action, effects, line = probe(item, rules)
@@ -346,7 +379,7 @@ def verify_landmarks(rules, quotes):
             raise ValueError(f"Incorrect waystone style at tier {tier}")
 
 
-def verify_gear(rules, whites):
+def verify_gear(rules, whites, least):
     """White and blue equipment: sound only for a price or an exotic base, no extra socket is hidden for free.
 
     Without fresh white prices only the last part can be checked.
@@ -366,12 +399,12 @@ def verify_gear(rules, whites):
             for kind, sockets in (("plain", 0), ("socketed", extra)):
                 if kind == "socketed" and not extra:
                     continue
-                expected = bases.styles(kind, whites[kind].get(base, {})) if whites and rarity == "Normal" else {}
+                expected = bases.styles(kind, whites[kind].get(base, {}), least) if whites and rarity == "Normal" else {}
                 if kind == "socketed" and expected:
-                    # An extra socket never makes the same base worse.
-                    plain = bases.styles("plain", whites["plain"].get(base, {}))
+                    # An extra socket never makes the same base worse, and a cheap plain copy says nothing about it.
+                    plain = bases.styles("plain", whites["plain"].get(base, {}), least)
                     expected = {level: max((style, plain[level]), key=bases.RANK.get)
-                                for level, style in expected.items()}
+                                if plain[level] != "cheap" else style for level, style in expected.items()}
                 for level in (75, *AREAS):
                     action, effects, line = probe(dict(item, ItemLevel=level, AreaLevel=min(level, 82),
                                                        Sockets=sockets), near)
@@ -385,15 +418,15 @@ def verify_gear(rules, whites):
                         continue
                     if style and loud != (style == "loud"):
                         raise ValueError(f"Incorrect {style} signal for {label}")
-                    if style == "quiet" and action == "Hide":
-                        raise ValueError(f"Hidden {label}")
+                    if style and (action == "Hide") != (style == "cheap"):
+                        raise ValueError(f"{action} instead of {style} for {label}")
                     if loud and not style and whites:
                         raise ValueError(f"Sound without a price for {label}")
 
 
 def generate(source, quotes, now, whites=None, bases_day=None):
     if whites:
-        source = bases.replace(source, whites)
+        source = bases.replace(source, whites, gear_floor(quotes))
     before, after = split_base(source)
     stamp = now.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     daily = price_rules(quotes, parse(before + after))
@@ -402,10 +435,13 @@ def generate(source, quotes, now, whites=None, bases_day=None):
     text = before + f"# poe.ninja {stamp} / {len(quotes)} prices\n\n" + daily + after
     verify(text, quotes, whites)
     payload = text.encode("utf-8")
+    hidden = {base for base, style in unique_styles(quotes).items() if style == "hidden unique"}
     info = {
         "schema": 1, "file": FILE, "league": market.LEAGUE, "updated_at": stamp,
         "bytes": len(payload), "sha256": sha256(payload).hexdigest(),
-        "checked": len(quotes), "protected": sum(value >= VISIBLE for _, _, value, _ in quotes),
+        "checked": len(quotes), "protected": sum(
+            value >= VISIBLE and not (item["Rarity"] == "Unique" and item["BaseType"] in hidden)
+            for _, _, value, item in quotes),
         "categories": len({category for category, *_ in quotes}),
         "bases_day": whites["day"] if whites else bases_day,
     }

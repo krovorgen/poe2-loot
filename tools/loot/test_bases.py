@@ -2,11 +2,15 @@ import json
 import os
 import tempfile
 import unittest
+from decimal import Decimal
 from pathlib import Path
 from unittest.mock import patch
 
 import bases
 from probe import BASE, SOUND, parse, probe
+
+
+LEAST = Decimal("0.03")  # Nine exalted at the rate of these pages.
 
 
 def stats(price, recent=20, wide=None, total=50, sockets=0):
@@ -30,12 +34,12 @@ class WhiteBaseTest(unittest.TestCase):
         minimum.start()
         self.addCleanup(minimum.stop)
 
-    def rules(self, plain=None, socketed=None):
+    def rules(self, plain=None, socketed=None, least=LEAST):
         snapshot = {"day": "2026-12-22"}
         for kind, rows in (("plain", plain or {}), ("socketed", socketed or {})):
             snapshot[kind] = bases.read_page(page(kind, rows), kind, 300)[1] if rows else {}
         # The last rule stands in for the hide layer.
-        return parse(bases.section(snapshot) + "Hide\n\tRarity Normal Magic\nShow\n")
+        return parse(bases.section(snapshot, least) + "Hide\n\tRarity Normal Magic\nShow\n")
 
     def signal(self, rules, base, level, sockets=0, **changes):
         item = dict(BASE, Class=bases.GEAR[base][0], BaseType=base, ItemLevel=level, Sockets=sockets)
@@ -46,6 +50,20 @@ class WhiteBaseTest(unittest.TestCase):
         rules = self.rules({"Gold Ring": {"75-79": stats(5), "80": stats(17), "81": stats(30), "82": stats(340)}})
         self.assertEqual([self.signal(rules, "Gold Ring", level) for level in (74, 75, 79, 80, 81, 82, 83, 84)],
                          ["hidden", "hidden", "hidden", "quiet", "loud", "loud", "loud", "loud"])
+
+    def test_lowest_price_moves_with_the_rate_of_chaos(self):
+        prices = {"Gold Ring": {"80": stats(21), "81": stats(45), "82": stats(340)}}
+        for least, expected in (("0.069", ["quiet", "loud", "loud"]), ("0.071", ["hidden", "loud", "loud"]),
+                                ("0.2", ["hidden", "hidden", "loud"])):
+            rules = self.rules(prices, least=Decimal(least))
+            self.assertEqual([self.signal(rules, "Gold Ring", level) for level in (80, 81, 82)], expected, least)
+
+    def test_cheap_jewellery_is_hidden_before_any_other_rule(self):
+        section = bases.section({"plain": {"Amethyst Ring": {"82": [0.02, 90, 0.02, 200]}}, "socketed": {}}, LEAST)
+        self.assertEqual(self.signal(parse(section + "Show\n"), "Amethyst Ring", 82), "hidden")
+        section = bases.section({"plain": {"Dark Blade": {"82": [0.02, 90, 0.02, 200]}}, "socketed": {}}, LEAST)
+        # The hide layer takes the plain copy. Its extra socket has no price and must stay.
+        self.assertEqual(self.signal(parse(section + "Show\n"), "Dark Blade", 82, 2), "quiet")
 
     def test_better_copy_on_sale_limits_the_price_of_a_worse_one(self):
         rules = self.rules({"Vile Robe": {"80": stats(60), "81": stats(1), "82": stats(60)}})
@@ -95,7 +113,7 @@ class WhiteBaseTest(unittest.TestCase):
         self.assertEqual(self.signal(rules, "Golden Targe", 80, 2), "hidden")
 
     def test_cheap_level_says_nothing_about_a_better_one_without_a_price(self):
-        section = bases.section({"plain": {}, "socketed": {"Golden Targe": {"80": [0.003, 30, 0.003, 90]}}})
+        section = bases.section({"plain": {}, "socketed": {"Golden Targe": {"80": [0.003, 30, 0.003, 90]}}}, LEAST)
         rules = parse(section + "Show\n")
         self.assertEqual([self.signal(rules, "Golden Targe", level, 2) for level in (79, 80, 81)], ["hidden", "hidden", "quiet"])
 
@@ -104,7 +122,7 @@ class WhiteBaseTest(unittest.TestCase):
         self.assertEqual(self.signal(rules, "Greatsword", 82, 3), "loud")
 
     def test_cheap_extra_socket_does_not_hide_exceptional_quality(self):
-        rules = parse(bases.section({"plain": {}, "socketed": {"Dark Blade": {"80": [0.003, 30, 0.003, 90]}}})
+        rules = parse(bases.section({"plain": {}, "socketed": {"Dark Blade": {"80": [0.003, 30, 0.003, 90]}}}, LEAST)
                       + "Show\n")
         for quality, action in ((0, "Hide"), (20, "Hide"), (21, "Show")):
             item = dict(BASE, Class="One Hand Swords", BaseType="Dark Blade", ItemLevel=80, Sockets=2, Quality=quality)
@@ -185,10 +203,10 @@ class WhiteBaseTest(unittest.TestCase):
         snapshot = {"day": "2026-12-22", "plain": {}, "socketed": {}}
         for text in ("", bases.BEGIN, bases.END + bases.BEGIN, bases.BEGIN * 2 + bases.END):
             with self.assertRaises(ValueError):
-                bases.replace(text, snapshot)
-        text = bases.replace("a\n" + bases.BEGIN + "old\n" + bases.END + "b\n", snapshot)
+                bases.replace(text, snapshot, LEAST)
+        text = bases.replace("a\n" + bases.BEGIN + "old\n" + bases.END + "b\n", snapshot, LEAST)
         self.assertNotIn("old", text)
-        self.assertEqual(bases.replace(text, snapshot), text)
+        self.assertEqual(bases.replace(text, snapshot, LEAST), text)
 
 
 if __name__ == "__main__":

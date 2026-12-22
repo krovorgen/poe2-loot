@@ -52,8 +52,8 @@
       download.hidden = false
       version.toggleAttribute('data-warning', stale)
       version.textContent = instant.format(time) + ' по Алматы · Проверено ' +
-        current.checked.toLocaleString('ru-RU') + ' позиций · Видны все от 0,01 div (' +
-        current.protected.toLocaleString('ru-RU') + ')' +
+        current.checked.toLocaleString('ru-RU') + ' позиций · Видны ' +
+        current.protected.toLocaleString('ru-RU') + ', дешёвые скрыты' +
         (stale ? ' · Новая сборка задерживается' : '')
       copy.disabled = false
       checkAt = Date.now() + 5 * 60000

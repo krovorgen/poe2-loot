@@ -31,7 +31,7 @@
   <script src="expedition.js?v=5" defer></script>
   <link rel="stylesheet" href="sekhemas.css?v=4">
   <script src="guide.js?v=53" defer></script>
-  <script src="loot.js?v=2" defer></script>
+  <script src="loot.js?v=3" defer></script>
 </head>
 <body data-page="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1097,12 +1097,12 @@
             <button type="button" id="loot-copy" disabled>Скопировать и открыть PoE</button>
           </div>
         </div>
-        <p><strong>Все уники видны.</strong> Сигнал по самому дорогому на базе. Рунные версии считаются отдельно.</p>
+        <p><strong>Уники и белые основы видны от 2 сфер хаоса</strong> по курсу дня. Уник оцениваем по самому дорогому на базе. Рунные версии считаются отдельно.</p>
         <dl class="loot-legend" id="loot-signals">
           <dt><span aria-hidden="true">★</span>Красная звезда</dt>
           <dd><img class="game-icon" src="assets/items/Divine_Orb.webp" alt=""><span>Уники от 1 div · божественные сферы · древние кости · приглашение Кулемака · фрагменты кризиса</span></dd>
           <dt><span aria-hidden="true">★</span>Оранжевая звезда</dt>
-          <dd><img class="game-icon" src="assets/items/Expedition_Logbook.webp" alt=""><span>Уники от 0,05 до 1 div · стопки от 0,1 div · журнал всегда со звуком, от 1 div — красная звезда</span></dd>
+          <dd><img class="game-icon" src="assets/items/Expedition_Logbook.webp" alt=""><span>Уники от 2 хаосов до 1 div · стопки от 0,1 div · журнал всегда со звуком, от 1 div — красная звезда</span></dd>
           <dt><span aria-hidden="true">⬢</span>Бирюзовая метка</dt>
           <dd><img class="game-icon" src="assets/TabletExpedition.webp" alt=""><span>Редкие плитки · заражённые, Экспедиция, Бездна, Разлом. Проверь заряды и свойства.</span></dd>
           <dt><span aria-hidden="true">⬢</span>Синяя метка</dt>
@@ -1110,14 +1110,14 @@
           <dt><span aria-hidden="true">◆</span>Жёлтый ромб</dt>
           <dd><img class="game-icon" src="assets/uber/heart.webp" alt=""><span>Нет цены базы на poe.ninja → проверь на трейде.</span></dd>
           <dt><span aria-hidden="true">⬟</span>Белый пятиугольник</dt>
-          <dd><img class="game-icon" src="assets/uber/thawing.webp" alt=""><span>Белые основы по цене и уровню предмета · от 0,1 div со звуком, от 0,03 div без звука. Лишняя ячейка считается отдельно.</span></dd>
+          <dd><img class="game-icon" src="assets/uber/thawing.webp" alt=""><span>Белые основы по цене и уровню предмета · от 0,1 div со звуком, от 2 хаосов без звука. Лишняя ячейка считается отдельно.</span></dd>
           <dt>Обычно без звука</dt>
-          <dd><img class="game-icon" src="assets/items/Exalted_Orb.webp" alt=""><span>Уники &lt; 0,05 div · Т15 · стопки дешевле 0,1 div · Бария Джинна с 80-го уровня</span></dd>
+          <dd><img class="game-icon" src="assets/items/Exalted_Orb.webp" alt=""><span>Т15 · стопки дешевле 0,1 div · Бария Джинна с 80-го уровня</span></dd>
           <dt>Обычно скрыто</dt>
-          <dd><img class="game-icon" src="assets/items/Breach_Splinter.webp" alt=""><span>Белые вещи дешевле 0,03 div · обычные Т13–Т14 · до 29 веризия · до 3 осколков Разлома · Бария Джинна ниже 80-го уровня</span></dd>
+          <dd><img class="game-icon" src="assets/items/Breach_Splinter.webp" alt=""><span>Уники и белые вещи дешевле 2 хаосов · обычные Т13–Т14 · до 29 веризия · до 3 осколков Разлома · Бария Джинна ниже 80-го уровня</span></dd>
         </dl>
         <p><img class="game-icon" src="assets/items/Vaal_Orb.webp" alt=""><strong>Со звуком</strong> · уники с двойным осквернением или свойством ваал, Т16, Барии Испытаний времени, хитрости, воли и силы.</p>
-        <details class="extra-info"><summary>Ограничения фильтра</summary><p><a href="https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases/tag/1.0.1a">NeverSink 6 Uber Plus Strict, версия 1.0.1a</a> · учитывает размер стопки. Редкие вещи рангов 4–5 видны, цену их свойств проверяй вручную.</p></details>
+        <details class="extra-info"><summary>Ограничения фильтра</summary><p><a href="https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases/tag/1.0.1a">NeverSink 6 Uber Plus Strict, версия 1.0.1a</a> · учитывает размер стопки. Редкие вещи рангов 4–5 и часть синих видны при любой цене: она зависит от свойств, проверяй вручную.</p></details>
       </div>
     </section>
   </main>

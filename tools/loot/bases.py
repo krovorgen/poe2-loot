@@ -27,7 +27,6 @@ SNAPSHOT = "WhiteBases.json"
 BEGIN = "# BEGIN WHITE BASES\n"
 END = "# END WHITE BASES\n"
 LOUD = Decimal("0.10")
-QUIET = Decimal("0.03")
 ENOUGH = 10  # Listings that make a price.
 FEW = {"plain": 5, "socketed": 3}  # Fewer than ENOUGH: a hint, usually without sound.
 # Page band and the item level where it starts. Drops in T15 and T16 are 79-83.
@@ -163,15 +162,18 @@ def trusted(kind, level, values, value):
     return count >= ENOUGH if level < 82 else total >= (ENOUGH if level < 83 else 5)
 
 
-def styles(kind, bands):
-    """Style by first item level. A better copy never gets a weaker signal than a worse one with a real price."""
+def styles(kind, bands, least):
+    """Style by first item level. A better copy never gets a weaker signal than a worse one with a real price.
+
+    A base cheaper than least divines is not worth picking up.
+    """
     values = {band: value for band in BANDS if band in bands
               if (value := price(kind, bands[band])) is not None}
     # A level that is on sale in numbers limits the prices of worse copies from above, of better ones from below.
     solid = {band for band in values if bands[band][1] >= ENOUGH}
     ceiling, floor = Decimal("inf"), Decimal(0)
     for band in reversed(BANDS):
-        if band in values or ceiling < QUIET:
+        if band in values or ceiling < least:
             values[band] = min(values.get(band, ceiling), ceiling)
         if band in solid:
             ceiling = values[band]
@@ -184,7 +186,7 @@ def styles(kind, bands):
     for band, level in BANDS.items():
         if band in values:
             below = current
-            current = "loud" if values[band] >= LOUD else "quiet" if values[band] >= QUIET else "cheap"
+            current = "cheap" if values[band] < least else "loud" if values[band] >= LOUD else "quiet"
             if current == "loud" and below != "loud" and not trusted(kind, level, bands[band], values[band]):
                 current = "quiet"
         elif current == "cheap":
@@ -205,14 +207,14 @@ def _ranges(levels):
     return [part for part in merged if part[0]]
 
 
-def section(snapshot):
+def section(snapshot, least):
     groups = defaultdict(set)
     for kind in _KINDS:
         for name, bands in snapshot[kind].items():
             sockets = GEAR[name][1] if kind == "socketed" else 0
-            for style, first, last in _ranges(styles(kind, bands)):
-                # Plain junk already falls through to the hide layer below.
-                if style != "cheap" or sockets:
+            for style, first, last in _ranges(styles(kind, bands, least)):
+                # Plain junk falls through to the hide layer below. Only good jewellery has a rule on the way there.
+                if style != "cheap" or sockets or not GEAR[name][1]:
                     groups[style, sockets, first, last or 0].add(name)
     order = list(STYLES)
     result = ["# Prices of poe2way.com, their date is in latest.json.\n\n"]
@@ -230,8 +232,8 @@ def section(snapshot):
     return "".join(result)
 
 
-def replace(text, snapshot):
+def replace(text, snapshot, least):
     if text.count(BEGIN) != 1 or text.count(END) != 1 or text.index(BEGIN) > text.index(END):
         raise ValueError("Expected one marked section of white bases")
     before, rest = text.split(BEGIN)
-    return before + BEGIN + section(snapshot) + END + rest.split(END)[1]
+    return before + BEGIN + section(snapshot, least) + END + rest.split(END)[1]
