@@ -33,10 +33,11 @@
 .reward-options button{min-width:42px;height:42px;border:1px solid #3d4649;border-radius:6px;background:var(--panel)}
 .reward-options button:hover{border-color:var(--gold)}
 .reward-options button[aria-pressed=true]{background:#3b2f1e;border-color:var(--gold);color:#ffe5ac}
-.rune-options{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));margin-bottom:0}
-.rune-options img{display:block;width:34px;height:34px;margin:auto}
-.rune-options .empty{opacity:.35}
-#t15 .rune-name{margin-top:8px;font-size:14px;color:var(--dim)}
+.rune-options{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));margin-bottom:0}
+.rune-options button{height:48px}
+.rune-options img{display:block;width:42px;height:42px;margin:auto}
+.reward-options .empty{opacity:.35}
+#t15 .rune-name{margin:8px 0 18px;font-size:14px;color:var(--dim)}
 .reward-picker label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font-size:15px}
 .reward-picker input{width:84px;height:40px;padding:0 10px;background:var(--panel);border:1px solid #4d5255;border-radius:6px}
 #t15 .reward-picker .fine{margin-top:4px;font-size:13px;color:var(--dim)}
@@ -45,6 +46,8 @@
 .carry{--mark:#5b431c}
 .harm{--mark:#5e2b22}
 .rune-key .lit:before{outline:2px solid var(--ivory);outline-offset:-2px}
+.rune-key .gold:before{box-shadow:inset 0 3px #ffcf4a}
+#relic-add:disabled{opacity:.45;cursor:default}
 .reward{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
 .reward:last-child{border-bottom:1px solid var(--line)}
 .reward>img{width:42px;height:42px;object-fit:contain}
@@ -56,6 +59,23 @@
 .rune-strip{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:4px}
 .rune-strip img{width:30px;height:30px;padding:2px;border-radius:5px;background:var(--mark,#22292d)}
 .rune-strip .lit{outline:2px solid var(--ivory)}
+.rune-strip .gold{box-shadow:0 -5px 0 -1px #ffcf4a}
+.reward-list summary{padding:14px 0;color:var(--gold);cursor:pointer}
+#relic-plan :is(ol,ul){list-style:none;padding:0;margin:12px 0 0;counter-reset:step}
+#relic-plan li{display:grid;grid-template-columns:minmax(0,1fr) 190px 36px;gap:8px 20px;padding:16px 0;border-top:1px solid var(--line)}
+#relic-plan ol>li{position:relative;padding-left:58px;counter-increment:step}
+#relic-plan ol>li:before{content:counter(step);position:absolute;left:0;top:16px;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#3b2f1e;color:#ffe5ac;font-weight:600}
+#relic-plan small{display:block;color:var(--dim);font-size:13px}
+#relic-plan li strong{display:block;margin:3px 0 10px;color:var(--ivory);font-size:18px;font-weight:550}
+#relic-plan li p{margin:8px 0;font-size:14px}
+#relic-plan li>div:nth-child(2){text-align:right}
+#relic-plan li>div:nth-child(2) .rune-strip{justify-content:flex-end;margin-top:6px}
+#relic-plan b{display:block;margin-bottom:6px;color:var(--gold);font-size:18px;font-weight:600}
+#relic-plan select{max-width:100%;height:36px;padding:0 8px;background:var(--panel);border:1px solid #4d5255;border-radius:6px;font-size:14px}
+#relic-plan button{min-width:36px;height:36px;padding:0 10px;border:1px solid #3d4649;border-radius:6px;background:var(--panel)}
+#relic-plan button:hover{border-color:var(--gold)}
+#relic-plan h3{margin-top:20px}
+.plan-total{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;border-top:1px solid var(--line)}
 .first-runes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 28px}
 .first-runes li{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
 .first-runes strong{display:block;color:var(--ivory);font-size:15px;font-weight:550}

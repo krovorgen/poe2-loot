@@ -25,11 +25,12 @@
   <script src="handbook.js?v=33" defer></script>
   <script src="masters.js?v=5" defer></script>
   <script src="uber.js?v=8" defer></script>
-  <link rel="stylesheet" href="expedition.css?v=1">
-  <script src="rewards.js?v=2" defer></script>
-  <script src="expedition.js?v=2" defer></script>
+  <link rel="stylesheet" href="expedition.css?v=2">
+  <script src="rewards.js?v=3" defer></script>
+  <script src="chain.js?v=1" defer></script>
+  <script src="expedition.js?v=3" defer></script>
   <link rel="stylesheet" href="sekhemas.css?v=4">
-  <script src="guide.js?v=49" defer></script>
+  <script src="guide.js?v=50" defer></script>
   <script src="loot.js?v=2" defer></script>
 </head>
 <body data-page="home">
@@ -403,7 +404,7 @@
             <ol>
               <li><strong>Осмотри миникарту.</strong> Синие звёзды — реликты, яркие золотые значки — лучшие сундуки с валютой.</li>
               <li><strong>Выбери награды до закладки взрывчатки.</strong> Потом проверь, какая руна стоит в золотой рамке. Она достанется всем следующим монстрам.</li>
-              <li><strong>Проложи цепь.</strong> Богатство → сила → смерть → связь. Каких рун нет, пропускай. Повтор руны бонуса не даст.</li>
+              <li><strong>Проложи цепь.</strong> Богатство → сила → смерть → связь. Каких рун нет, пропускай. Повтор руны бонуса не даст. <a href="#exp-order">Посчитать порядок</a></li>
               <li><strong>Реликты от 7 ячеек оставь на конец.</strong> Сундуки бери по пути, группу вместо одиночного.</li>
               <li><strong>Последний взрыв → самая дорогая награда.</strong> Передавать руну уже некому.</li>
             </ol>
@@ -461,26 +462,37 @@
               <h3>В какой горит руна</h3><div class="reward-options" data-options="place"></div>
               <h3>Какая руна горит</h3><div class="reward-options rune-options" data-options="rune"></div>
               <p class="rune-name" role="status"></p>
+              <h3>Над какой ячейкой золотые искры</h3><div class="reward-options" data-options="gold"></div>
+              <button type="button" class="gold-button" id="relic-add" disabled>Добавить в цепочку</button>
+              <p class="fine" id="relic-hint" role="status">Отметь золотую ячейку, от неё зависит порядок.</p>
               <label>Доход без реликтов, div в час<input id="reward-income" type="number" min="1" max="100" value="5"></label>
               <p class="fine">По нему видно, дольше какого времени бой не окупится.</p>
             </div>
             <div>
-              <p class="rune-key"><span class="carry">нести вперёд</span><span class="harm">мешает Стреле молнии</span><span class="lit">горит</span></p>
+              <p class="rune-key"><span class="carry">нести вперёд</span><span class="harm">мешает Стреле молнии</span><span class="lit">горит</span><span class="gold">перейдёт дальше</span></p>
               <div class="reward-list" aria-live="polite"></div>
             </div>
           </div>
-          <h3>Запомни эти руны в первой ячейке</h3>
+          <details class="extra-info"><summary>Шпаргалка по горящей руне</summary>
+          <p>Дорогие награды, если руна горит в первой ячейке.</p>
           <ul class="first-runes">
             <li><img src="assets/expedition/rune-death.webp" alt=""><span><strong>1, 2, 3 или 10 div</strong>Смерть · от 4, 5, 6 и 9 ячеек</span></li>
             <li><img src="assets/expedition/rune-wisdom.webp" alt=""><span><strong>Совершенный расплав</strong>Мудрость · от 8 ячеек</span></li>
             <li><img src="assets/expedition/rune-adaptive.webp" alt=""><span><strong>Совершенный хаос или возвышение</strong>Адаптация · от 6 ячеек, с 9 — по 3</span></li>
             <li><img src="assets/expedition/rune-momentum.webp" alt=""><span><strong>Камень 20 уровня</strong>Импульс · от 6 ячеек</span></li>
-            <li><img src="assets/expedition/rune-celestial.webp" alt=""><span><strong>Наследие Альдура</strong>Небеса · 10 ячеек</span></li>
+            <li><img src="assets/expedition/rune-power.webp" alt=""><span><strong>Наследие Альдура или Дар</strong>Сила в третьей · 10 ячеек</span></li>
             <li><img src="assets/expedition/rune-opulent.webp" alt=""><span><strong>Прядь Хинекоры</strong>Богатство · от 9 ячеек</span></li>
             <li><img src="assets/expedition/rune-power.webp" alt=""><span><strong>Зеркало Каландры</strong>Сила · от 9 ячеек</span></li>
             <li><img src="assets/expedition/rune-cyclonic.webp" alt=""><span><strong>Сферы отмены</strong>Вихрь · от 6 ячеек</span></li>
           </ul>
-          <details class="extra-info"><summary>Награда «не открыта» и что есть в списке</summary><p>Недостающие рецепты лежат в пещерах на островах. Ищи значок входа на миникарте и взрывай его.</p><p>В подборе награды от 0,07 div, это около 2 хаосов. Самые дорогие к 23 декабря за неделю подорожали в 2,5–4 раза, перед продажей сверь биржу. Доход в час на островах мы не замеряли.</p><p><a href="https://poe2db.tw/ru/Runeshape_Combinations">Все комбинации рун ↗</a> · <a href="https://raidrelay.com/poe-2-grand-expedition-farming">Разбор наград и режимов ↗</a></p></details>
+          </details>
+          <details class="extra-info"><summary>Награда «не открыта» и что есть в списке</summary><p>Недостающие рецепты лежат в пещерах на островах. Ищи значок входа на миникарте и взрывай его.</p><p>Награды дешевле 0,07 div, это около 2 хаосов, и вещи без биржевой цены свёрнуты под списком. Реликты на 3 ячейки по данным PoE2DB бывают только до 77-го уровня области, это Т13. Самые дорогие к 23 декабря за неделю подорожали в 2,5–4 раза, перед продажей сверь биржу. Доход в час на островах мы не замеряли.</p><p><a href="https://poe2db.tw/ru/Runeshape_Combinations">Все комбинации рун ↗</a> · <a href="https://raidrelay.com/poe-2-grand-expedition-farming">Разбор наград и режимов ↗</a></p></details>
+        </article>
+
+        <article class="topic" id="exp-order" data-title="Калькулятор порядка взрывов" data-terms="калькулятор порядок взрывать реликты цепочка золотая рамка искры передаётся руна взрывчатка очередь">
+          <h2>В каком порядке взрывать</h2>
+          <div id="relic-plan"><p>Отметь каждый реликт острова <a href="#exp-rewards">в форме выше</a> и нажми «Добавить в цепочку». Здесь появятся порядок и награда для каждого.</p></div>
+          <details class="extra-info"><summary>Как считается порядок</summary><p>Руна из золотой ячейки переходит на всех монстров после взрыва. Калькулятор ставит полезные руны раньше, мешающие — позже и пропускает реликты, которые не окупают бой. Награду от 1 div берёт всегда.</p><p>Польза рун расставлена по <a href="https://mobalytics.gg/poe-2/atlas-trees/fubgun-atlas-tree-strats">оценкам Fubgun</a>, в div её никто не замерял. Волну считаем за 15 секунд. Место реликтов на острове калькулятор не знает. Если порядок не ложится на карту, взрывай раньше те, что несут полезную руну, а дорогие и длинные оставляй ближе к концу.</p></details>
         </article>
       </div>
 

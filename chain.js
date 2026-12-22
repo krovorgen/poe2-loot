@@ -1,0 +1,58 @@
+'use strict'
+
+// Порядок взрывов на острове.
+// Вес руны — условная польза в div за каждую следующую волну. Порядок весов взят из оценок Fubgun
+// от 19 декабря 2026, сами числа — наше допущение: сколько приносит руна, никто не замерял.
+const runeWeight = {
+  Opulent:.1, Power:.08, Death:.07, Bond:.06, Time:.04, Rebirth:.02, Oath:.02,
+  Celestial:-.02, Arcane:-.02, Ward:-.03, Bloodletting:-.03, Vision:-.04, Protective:-.05, Prismatic:-.05, Tempest:-.05, Adaptive:-.06
+}
+
+// Дешевле этого, около 2 хаосов, награда сама по себе боя не стоит.
+const cheapest = .07
+
+// relics — [{options:[{value,runes,pass}], fixed}], waveCost — сколько div стоит время одной волны.
+// Возвращает шаги по порядку и номера реликтов, которые лучше не трогать.
+function planChain(relics, waveCost) {
+  const runes = Object.keys(runeWeight)
+  const mask = list => runes.reduce((sum,rune,i) => list.includes(rune) ? sum | 1 << i : sum, 0)
+
+  const choices = relics.map(({options,fixed}) => {
+    const top = Math.max(...options.map(({value}) => value))
+    // Награду от 1 div берём всегда, какую бы руну она ни передавала.
+    return options.filter(({value}) => top < 1 || value === top).map(option => {
+      const waves = option.runes.length - 1
+      const worth = option.value < cheapest ? option.value / 100 : option.value
+      return {option, waves, gain:worth - waves * waveCost + (fixed ? 1000 : 0),
+        own:mask(option.runes), bit:mask([option.pass])}
+    })
+  })
+
+  const known = new Map()
+  function solve(used, carried, step) {
+    const key = used * 65536 + carried
+    if (known.has(key)) return known.get(key)
+    let result = {score:0}
+    const active = runes.map((rune,i) => ({bit:1 << i, weight:runeWeight[rune]})).filter(({bit}) => carried & bit)
+    choices.forEach((list,index) => {
+      if (used & 1 << index) return
+      for (const choice of list) {
+        let score = choice.gain + step * choice.waves * 1e-6 // При равной пользе длинный бой ставим позже.
+        for (const {bit,weight} of active) if (!(choice.own & bit)) score += weight * choice.waves
+        const next = solve(used | 1 << index, carried | choice.bit, step + 1)
+        if (score + next.score > result.score) result = {score:score + next.score, index, choice, next}
+      }
+    })
+    known.set(key, result)
+    return result
+  }
+
+  const steps = []
+  const carried = []
+  for (let node = solve(0, 0, 0); node.choice; node = node.next) {
+    const {option} = node.choice
+    steps.push({index:node.index, option, carried:[...carried]})
+    if (option.pass && !carried.includes(option.pass)) carried.push(option.pass)
+  }
+  return {steps, skipped:relics.map((_,i) => i).filter(i => !steps.some(({index}) => index === i))}
+}

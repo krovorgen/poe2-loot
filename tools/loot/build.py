@@ -413,7 +413,7 @@ def generate(source, quotes, now, whites=None, bases_day=None):
 
 
 def reward_names():
-    """Rewards of the site picker, one JSON row per line. The permanent ones have a sixth field and no price."""
+    """Rewards of the site picker, one JSON row per line. Rows with a sixth field have no market price."""
     rows = [json.loads(line.strip().removesuffix(",")) for line in REWARDS.read_text(encoding="utf-8").splitlines()
             if line.startswith('  ["')]
     return sorted({row[0] for row in rows if len(row) == 5})
