@@ -104,16 +104,16 @@ function treeDiagram(id, title, rows) {
     ${guides.join('')}${edges.join('')}${dots.join('')}</svg>`
 }
 
-function bindChoiceCopy(root) {
+function bindChoiceCopy(root, textFor = button => button.nextElementSibling) {
   root.addEventListener('click', async e => {
     const button = e.target.closest('[data-copy-choice]')
     if (!button) return
-    const property = button.nextElementSibling
+    const text = textFor(button)
     try {
-      await navigator.clipboard.writeText(property.textContent)
+      await navigator.clipboard.writeText(text.textContent)
       button.textContent = 'Скопировано'
     } catch {
-      window.getSelection().selectAllChildren(property)
+      window.getSelection().selectAllChildren(text)
       button.textContent = 'Скопируй вручную'
     }
     setTimeout(() => { button.textContent = 'Копировать' }, 1800)

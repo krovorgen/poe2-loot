@@ -38,7 +38,8 @@ const farm = (() => {
     })
   }
   const setup = $('.farm-atlas')
-  bindChoiceCopy(setup)
+  // В игре умение ищут по названию, вариант выбирают по номеру.
+  bindChoiceCopy(setup, button => button.parentElement.querySelector('b'))
   // ID умений не меняются при перестановке шагов в схеме.
   const strategies = {
     t16: {master:'jado', extra:[39795]},
@@ -75,12 +76,12 @@ const farm = (() => {
       const steps = main.filter(({skill}) => pick(skill,plan) !== pick(skill,mode))
       return 'После ' + label + ' смени ' + steps.map(entry => entry.step).join(', ')
     }).join(' · ')
-    const row = ({skill,id,name}) => {
+    const row = ({skill,id,step,title}) => {
       const [number,text] = pick(skill,mode)
       return `<div class="farm-choice">
-        <a href="#${id}"><img src="assets/passives/${passiveIcons.get(skill)}.webp" alt="">${name}</a>
+        <a href="#${id}"><img src="assets/passives/${passiveIcons.get(skill)}.webp" alt="">${step}. <b>${title}</b></a>
+        <button type="button" data-copy-choice aria-label="Копировать название · ${title}">Копировать</button>
         <strong>№${number}</strong>
-        <button type="button" data-copy-choice aria-label="Копировать свойство · ${name} · вариант №${number}">Копировать</button>
         <span>${text}</span>
       </div>`
     }
