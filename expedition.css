@@ -1,0 +1,63 @@
+/* Экспедиция · слухи, схема острова и подбор награды */
+#farm-expedition h3{font:550 17px/1.35 Golos,sans-serif}
+.exp-columns{display:grid;grid-template-columns:1fr 1fr;gap:8px 40px;margin-top:22px}
+.exp-columns ul,.first-runes{list-style:none;padding:0;margin-top:8px}
+.exp-columns li{padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.runes li{display:flex;align-items:center;gap:12px;padding:6px 0}
+.runes img,.first-runes img{width:38px;height:38px;flex:none}
+#exp-chests table{width:100%;border-collapse:collapse;margin:14px 0}
+#exp-chests :is(th,td){text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);font-size:14px}
+#exp-chests th{color:var(--dim)}
+
+.island{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:32px;align-items:center;margin-top:16px}
+.island>svg{width:100%;height:auto;stroke:none}
+.island .sea{fill:#123238}
+.island .land{fill:#29362c}
+.island .fuse{stroke:var(--gold);stroke-width:3;stroke-dasharray:3 9}
+.island .blast{fill:#ecc17e22;stroke:#ecc17e88}
+.island .detonator{fill:#b7452f}
+.island .handle{stroke:var(--text);stroke-width:4}
+.island .relic{fill:var(--bg);stroke:var(--gold);stroke-width:3}
+.island .last{stroke:var(--ivory)}
+.island text{fill:var(--text);font:500 15px Golos,sans-serif}
+.island .mark{fill:var(--gold)}
+.island .note{fill:#b5c9c9;font-size:14px}
+.island ol{padding-left:22px;margin:0}
+.island li{padding:9px 0 9px 4px;font-size:15px}
+.island li::marker{color:var(--gold);font-weight:600}
+.island li+li{border-top:1px solid var(--line)}
+.island strong{color:var(--ivory)}
+
+.reward-picker{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;margin:18px 0 28px}
+.reward-options{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 18px}
+.reward-options button{min-width:42px;height:42px;border:1px solid #3d4649;border-radius:6px;background:var(--panel)}
+.reward-options button:hover{border-color:var(--gold)}
+.reward-options button[aria-pressed=true]{background:#3b2f1e;border-color:var(--gold);color:#ffe5ac}
+.rune-options{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));margin-bottom:0}
+.rune-options img{display:block;width:34px;height:34px;margin:auto}
+.rune-options .empty{opacity:.35}
+#t15 .rune-name{margin-top:8px;font-size:14px;color:var(--dim)}
+.reward-picker label{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font-size:15px}
+.reward-picker input{width:84px;height:40px;padding:0 10px;background:var(--panel);border:1px solid #4d5255;border-radius:6px}
+#t15 .reward-picker .fine{margin-top:4px;font-size:13px;color:var(--dim)}
+#t15 .rune-key{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 10px;font-size:13px;color:var(--dim)}
+.rune-key span:before{content:'';display:inline-block;width:13px;height:13px;margin-right:6px;border-radius:3px;vertical-align:-2px;background:var(--mark)}
+.carry{--mark:#5b431c}
+.harm{--mark:#5e2b22}
+.rune-key .lit:before{outline:2px solid var(--ivory);outline-offset:-2px}
+.reward{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.reward:last-child{border-bottom:1px solid var(--line)}
+.reward>img{width:42px;height:42px;object-fit:contain}
+.reward strong{color:var(--ivory);font-weight:550}
+.reward small{display:block;color:var(--dim);font-size:13px}
+.reward>div:nth-child(3){text-align:right;white-space:nowrap}
+.reward b{font-size:18px;font-weight:600;color:var(--dim)}
+.take b{color:var(--gold)}
+.rune-strip{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:4px}
+.rune-strip img{width:30px;height:30px;padding:2px;border-radius:5px;background:var(--mark,#22292d)}
+.rune-strip .lit{outline:2px solid var(--ivory)}
+.first-runes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 28px}
+.first-runes li{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
+.first-runes strong{display:block;color:var(--ivory);font-size:15px;font-weight:550}
+@media(max-width:900px){.island,.reward-picker{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.exp-columns{grid-template-columns:minmax(0,1fr)}}

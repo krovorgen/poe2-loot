@@ -37,6 +37,9 @@ const farm = (() => {
       }
     })
   }
+  // Для островов размер групп не нужен, поэтому у общей кнопки свой поиск.
+  const waystone = $('.waystone-trade')
+  const waystoneSearch = waystone.href
   const setup = $('.farm-atlas')
   bindChoiceCopy(setup)
   // Умения мастеров — по названиям из masterSkills, первыми самые важные для стратегии.
@@ -63,8 +66,8 @@ const farm = (() => {
     },
     'farm-expedition': {
       master:'doryani', extra:[5401], swap:jado,
-      picks:['Эволюционное давление', 'Улучшенная калибровка', 'Неустойчивое соединение', 'Голова змеи'],
-      tip:'Часто умираешь → вместо «Головы змеи» возьми «Сшивание плоти» или переходи на Джадо.',
+      picks:['Эволюционное давление', 'Улучшенная калибровка', 'Неустойчивое соединение', 'Сшивание плоти'],
+      tip:'Всё равно часто умираешь → переходи на Джадо. «Голова змеи» здесь не нужна, она работает только с боссами.',
       swapTip:'Монстры слабее, чем с Дориани, добычи тоже меньше.'
     },
     'farm-breach': {
@@ -136,6 +139,9 @@ const farm = (() => {
     showSetup(active)
     document.querySelector('.farm-tabs').hidden = active === 't15'
     document.querySelector('.farm-toolbar').hidden = ['t16','city-abyss','farm-ritual','farm-cleansed'].includes(active)
+    const islands = active === 'farm-expedition'
+    waystone.href = islands ? waystone.dataset.islands : waystoneSearch
+    $('#waystone-packs').hidden = islands
     for (const panel of panels) panel.hidden = panel.dataset.farm !== active
     for (const tab of tabs) {
       if (tab.hash === '#' + active) tab.setAttribute('aria-current','page')

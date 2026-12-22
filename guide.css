@@ -138,13 +138,6 @@ body[data-page=uber-endgame] .hero:before{
 .item-strip>span{display:inline-flex;align-items:center;gap:8px}
 .item-strip img{margin:0}
 .item-strip strong{color:var(--teal)}
-#exp-runes .blast-order{list-style:none;padding:0;margin:16px 0}
-.blast-order li{display:flex;align-items:center;gap:12px;padding:12px 0;border-block-start:1px solid var(--line)}
-.blast-order li:last-child{border-bottom:1px solid var(--line)}
-.blast-order img{width:46px;height:46px;object-fit:contain;background:var(--panel);border-radius:6px}
-.blast-order li:first-child img{outline:2px solid var(--gold)}
-.blast-order li:not(:last-child) img{margin-right:58px}
-.blast-order strong{display:block;color:var(--ivory)}
 #uber-zarokh summary{color:var(--gold)}
 .extra-info summary{font-size:15px;color:var(--gold)}
 .extra-info p{font-size:14px}

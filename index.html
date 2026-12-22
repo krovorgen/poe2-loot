@@ -9,7 +9,7 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/ranger.webp" as="image">
   <link rel="stylesheet" href="style.css?v=4">
-  <link rel="stylesheet" href="guide.css?v=13">
+  <link rel="stylesheet" href="guide.css?v=14">
   <link rel="stylesheet" href="mechanics.css?v=12">
   <link rel="stylesheet" href="farm.css?v=30">
   <link rel="stylesheet" href="handbook.css?v=10">
@@ -21,12 +21,15 @@
   <script src="atlas.js?v=21" defer></script>
   <script src="routes.js?v=12" defer></script>
   <script src="mechanics.js?v=17" defer></script>
-  <script src="farm.js?v=23" defer></script>
+  <script src="farm.js?v=24" defer></script>
   <script src="handbook.js?v=33" defer></script>
   <script src="masters.js?v=5" defer></script>
   <script src="uber.js?v=8" defer></script>
+  <link rel="stylesheet" href="expedition.css?v=1">
+  <script src="rewards.js?v=1" defer></script>
+  <script src="expedition.js?v=1" defer></script>
   <link rel="stylesheet" href="sekhemas.css?v=4">
-  <script src="guide.js?v=48" defer></script>
+  <script src="guide.js?v=49" defer></script>
   <script src="loot.js?v=2" defer></script>
 </head>
 <body data-page="home">
@@ -248,9 +251,9 @@
           <div id="waystone-stats">
             <span>Эффективность монстров <b>от 25%</b></span>
             <span>Редкость монстров <b>от 15%</b></span>
-            <span>Размер групп монстров <b>от 20%</b></span>
+            <span id="waystone-packs">Размер групп монстров <b>от 20%</b></span>
           </div>
-          <a class="gold-button waystone-trade" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE3VPS0oDQRC9ylArA00wgYD0VSQ0lZkeaZz-0B8xGRpEt97BhRcQIQtFPUPNjaQdoxPE2tTn8T7VQ4gYUwDeg3VRWQMcgqyTx00nITOIWyeBAz0Md8Mt7emZPuilold6ojfa0_twX53Q43AzrxarGbAvvQD8vD8w0TTAoFVdlH4EVAMcXJCpsfOxCZP0RnphW4Ftq66Ftk0ABlfYJVmyaWWAn-W8zuuJ1ughJvtk9OhV3B495tFLyDkz0Oj-oRVE44WqhbYm_FyL_3L1zSw6f-HFAXZYXwa1-w2-PM2lPgHf5h6QbQEAAA" aria-describedby="waystone-stats" title="Редкий путевой камень Т15 · Мгновенный выкуп">
+          <a class="gold-button waystone-trade" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE3VPS0oDQRC9ylArA00wgYD0VSQ0lZkeaZz-0B8xGRpEt97BhRcQIQtFPUPNjaQdoxPE2tTn8T7VQ4gYUwDeg3VRWQMcgqyTx00nITOIWyeBAz0Md8Mt7emZPuilold6ojfa0_twX53Q43AzrxarGbAvvQD8vD8w0TTAoFVdlH4EVAMcXJCpsfOxCZP0RnphW4Ftq66Ftk0ABlfYJVmyaWWAn-W8zuuJ1ughJvtk9OhV3B495tFLyDkz0Oj-oRVE44WqhbYm_FyL_3L1zSw6f-HFAXZYXwa1-w2-PM2lPgHf5h6QbQEAAA" data-islands="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VPSwrCMBS8SslKQQSFgngVkRBtKoGmKfmIUgKiW-_gwguI4EJRz_B6I1-sSkXM5uXNMPNmSmIss86QYUlUYYXKyZAYPnWaTTJOfIfYZcERg121qdZwgiPc4RzBBQ5wxfVWbaMW7KtVN-rFbdJ5-qHdqHwrWZ4gnIrMcl0TIkG4MNwlqlsPmjs54ZqqlLI0FQsqVWJQNWeZ4yGbFBhs4P3Yjxte9Q3a2BtfzbSwy69iCGEnj60kK_7IAiPZTEwxQ24-aLjfj1_K4PNL92If3gMUXQOFUwEAAA" aria-describedby="waystone-stats" title="Редкий путевой камень Т15 · Мгновенный выкуп">
             <img src="assets/abyss/t15.webp" alt="" width="32" height="32">
             Купить Т15 с 8 свойствами
             <svg aria-hidden="true"><use href="#out"/></svg>
@@ -262,16 +265,20 @@
             <strong><img class="game-icon" src="assets/abyss/t15.webp" alt="">В тайнике</strong>
             <button type="button" data-stash="stash-city" aria-live="polite">Т16 · 30%+ <span>Копировать</span></button>
             <button type="button" data-stash="stash-normal" aria-live="polite">Т15 · 15%+ <span>Копировать</span></button>
+            <button type="button" data-stash="stash-islands" aria-live="polite">Т15 · острова <span>Копировать</span></button>
             <span role="status"></span>
           </div>
           <details>
             <summary>Строки поиска</summary>
-            <p>Вставь строку в поиск вкладки Т15 или Т16. Число свойств проверь вручную — 8 на Т15, 6 на Т16. Размер групп ≥20%. Эффективность ≥25% на Т15 и ≥15% на Т16.</p>
+            <p>Вставь строку в поиск вкладки Т15 или Т16. Число свойств проверь вручную — 8 на Т15, 6 на Т16. Размер групп ≥20%, для островов не важен. Эффективность ≥25% на Т15 и ≥15% на Т16.</p>
             <label>Т16 · города, Ритуалы, очищенные · редкость монстров ≥30%
               <input id="stash-city" readonly value='"групп.*([2-9]\d|\d{3})%" "дкость м.*([3-9]\d|\d{3})%" "вность.*(1[5-9]|[2-9]\d|\d{3})%"'>
             </label>
             <label>Т15 · обычные карты · редкость монстров ≥15%
               <input id="stash-normal" readonly value='"групп.*([2-9]\d|\d{3})%" "дкость м.*(1[5-9]|[2-9]\d|\d{3})%" "вность.*(2[5-9]|[3-9]\d|\d{3})%"'>
+            </label>
+            <label>Т15 · острова · редкость монстров ≥15%
+              <input id="stash-islands" readonly value='"дкость м.*(1[5-9]|[2-9]\d|\d{3})%" "вность.*(2[5-9]|[3-9]\d|\d{3})%"'>
             </label>
           </details>
         </details>
@@ -326,17 +333,18 @@
               <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QX2rCQBDGryL7HCSJRKtXEVlWM5aBZBP2jyghIL1A8anXyFMRpfQKkxs5MZSmNDsPu_Pt_Ga_nUpYp5y3YlWJonRYaLESFnbeqG0Gog6EO5XAGn1Q056poc_2Ql8cTfs-oW-607V9oxs1Ini24k7r6gdSOmV5j5kD019gyjIcywx36KYdIONwniRhGEdLrj2ozENnJkd2EoV1HYxCs8VyFjH2Ev-D4uQXKi34tJj2m9Q-34KRxV56C1YayBVq1K-j727qzcB6_yU5yAdHowy6058RssTT69YDx0sPt2IBAAA">Найти на трейде<svg aria-hidden="true"><use href="#out"/></svg></a></div>
             </div>
           </div>
-          <div class="item-strip"><span><img class="game-icon" src="assets/items/Expedition_Logbook.webp" alt="">Журнал с биржи</span><span><img class="game-icon" src="assets/compass.webp" alt="">Корабль · 3+ слуха</span><span><img class="game-icon" src="assets/TabletGeneric.webp" alt="">Плитки → «Большая экспедиция»</span></div>
+          <div class="item-strip"><span><img class="game-icon" src="assets/items/Expedition_Logbook.webp" alt="">Журнал с биржи → в инвентарь</span><span><img class="game-icon" src="assets/compass.webp" alt="">Корабль · 3+ слуха</span><span><img class="game-icon" src="assets/TabletGeneric.webp" alt="">Плитки → «Большая экспедиция»</span></div>
           <p class="links"><a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/expedition/expedition-logbook">Цена журнала</a><a href="#doryani">Дориани</a><a href="https://poe2db.tw/ru/Irradiated_Tablet">Заражённая плитка</a></p>
         </article>
 
-        <article class="topic" id="exp-rumours" data-title="Слухи островов · Упавшие звёзды" data-terms="слухи острова корабль упавшие звёзды пьющий звёзды причал падших небес совершенный расплав perfect flux утред опустевшая руна маны клич искателя рун fallen stars stardrinker">
-          <h2>Два слуха, ради которых стоит плыть</h2>
+        <article class="topic" id="exp-rumours" data-title="Слухи островов · Упавшие звёзды" data-terms="слухи острова корабль упавшие звёзды пьющий звёзды неизвестные руины причал падших небес совершенный расплав perfect flux утред опустевшая руна маны клич искателя рун fallen stars stardrinker куда плыть">
+          <h2>Куда плыть</h2>
+          <p>Пройди карту у края открытого океана, рядом появится корабль. Плыви туда, где <strong>3 слуха и больше</strong>. Журнал держи в инвентаре.</p>
           <div class="tablet-set">
             <div class="tablet-pair">
-              <h3><img class="game-icon" src="assets/compass.webp" alt="">«Упавшие звёзды...» <span>23 div</span></h3>
+              <h3><img class="game-icon" src="assets/compass.webp" alt="">«Упавшие звёзды...» <span>24,6 div</span></h3>
               <p>Причал Падших небес → <a href="https://poe2db.tw/ru/Perfect_Flux">Совершенный расплав</a>. Сначала взорви малые круги рун, они добавят ячейки особому реликту. Затем выбери расплав.</p>
-              <p><strong>Продай сразу.</strong> За неделю цена выросла в 3,4 раза и может упасть.</p>
+              <p><strong>Продай сразу.</strong> За неделю цена выросла в 4 раза и может упасть.</p>
             </div>
             <div class="tablet-pair">
               <h3><img class="game-icon" src="assets/boss.webp" alt="">«Пьющий звёзды...» <span>1 раз</span></h3>
@@ -344,23 +352,134 @@
               <p>Руна падает один раз на персонажа.</p>
             </div>
           </div>
+          <div class="exp-columns">
+            <div>
+              <h3>Ещё бери</h3>
+              <ul>
+                <li><strong>«Неизвестные руины...»</strong> → бесплатно откроет соседний регион. Задень взрывами все три силовые линии</li>
+                <li><strong>«Славный малый...»</strong> → торговец со случайной уникальной вещью</li>
+                <li><strong>«Отражающие воды...»</strong> → много редких монстров и отражений, только для сильного персонажа</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Пропускай</h3>
+              <ul>
+                <li><strong>«Всё что блестит...»</strong> → вся добыча превращается в золото</li>
+                <li><strong>«Почти рай.»</strong> → только опыт, предметы не падают</li>
+                <li><strong>«Исток падения...»</strong>, <strong>«Последняя из павших...»</strong>, <strong>«Конец круга...»</strong> → один босс без сундуков, <a href="#farm-bosses">решение по боссам</a></li>
+              </ul>
+            </div>
+          </div>
           <p>«Упавшие звёзды...» бери всегда, даже в регионе с одним или двумя слухами. Журнал стоит 0,1 div.</p>
           <p class="links"><a href="https://poe2db.tw/ru/Island_Rumours">Все слухи</a><a href="https://raidrelay.com/poe-2-grand-expedition-farming">Разбор стратегии Fubgun</a></p>
-          <details class="extra-info"><summary>Насколько это надёжно</summary><p>Гарантию расплава называет Fubgun, в базе её нет. Как часто попадается слух, в 1.0 никто не посчитал. Цена poe.ninja на 22 декабря, 14:29 по Алматы.</p></details>
+          <details class="extra-info"><summary>Хорошие свойства острова</summary><p>Прочитай их до того, как тратить камень и плитки. Лучшие — у всех реликтов не меньше 5, 6 или 7 ячеек, гарантированная руна силы, ещё один реликт на 7–9 ячеек. Дальше — больше реликтов, взрывчатки, радиуса взрыва и рунических монстров.</p></details>
+          <details class="extra-info"><summary>Насколько это надёжно</summary><p>Гарантию расплава называет Fubgun, в базе её нет. Как часто попадается слух, в 1.0 никто не посчитал. Цена poe.ninja на 23 декабря, 00:00 по Алматы.</p></details>
         </article>
 
-        <article class="topic" id="exp-runes" data-terms="экспедиция руны веризий фиолетовые рунический реликт роскошь изобилие">
+        <article class="topic" id="exp-runes" data-title="Порядок взрывов на острове" data-terms="экспедиция руны веризий фиолетовые рунический реликт роскошь изобилие цепочка схема острова детонатор взрывчатка порядок">
           <h2>Сначала бонусы, в конце награда</h2>
-          <p>До выбора награды посмотри на руны каждого реликта. Сравнивай только <strong>значки в золотой рамке</strong>. Их эффекты получат монстры всех следующих взрывов.</p>
-          <ol class="blast-order">
-            <li><img src="assets/expedition/RuneOpulent.webp" alt=""><span><strong>Сначала найди руну богатства</strong>Если она в золотой рамке, начни с этого реликта. Без рамки оставь его ближе к концу.</span></li>
-            <li><img src="assets/expedition/RareRunePower.webp" alt=""><span><strong>Дальше — руна силы</strong>Она усиливает другие руны. Если богатства в рамке нет, начинай с силы.</span></li>
-            <li><img src="assets/expedition/RareRuneDeath.webp" alt=""><img src="assets/expedition/RareRuneBond.webp" alt=""><span><strong>Затем смерть → связь</strong>Смерть позволяет монстрам сливаться в более сильных. Связь повышает шанс появления редких монстров.</span></li>
-          </ol>
-          <p><strong>Последний взрыв → реликт с лучшей наградой.</strong> Пропускай отсутствующие руны. Повтор одного эффекта бонуса не даст.</p>
+          <div class="island">
+            <svg viewBox="0 0 620 440" role="img" aria-label="Схема острова. Цепочка идёт от детонатора через реликты с рунами богатства и силы, сундуки, реликт с руной смерти и заканчивается самым длинным реликтом с лучшей наградой.">
+              <path class="sea" d="M42 232C20 130 120 30 242 22S454-8 546 62s76 190 30 278-170 104-286 100S64 336 42 232Z"/>
+              <path class="land" d="M64 232C46 142 134 52 248 44s196-26 280 36 66 166 24 240-152 92-262 88S82 320 64 232Z"/>
+              <path class="fuse" d="M98 342C130 300 130 260 152 216S230 120 296 116s92 74 128 112 60 72 40 118"/>
+              <g class="blast"><circle cx="152" cy="216" r="46"/><circle cx="296" cy="116" r="46"/><circle cx="384" cy="176" r="40"/><circle cx="442" cy="256" r="42"/><circle cx="464" cy="346" r="50"/></g>
+              <rect class="detonator" x="84" y="328" width="28" height="28" rx="4"/><path class="handle" d="M98 328v-13M86 315h24"/>
+              <g class="relic"><rect x="125" y="189" width="54" height="54" rx="8"/><rect x="269" y="89" width="54" height="54" rx="8"/><rect x="415" y="229" width="54" height="54" rx="8"/><rect class="last" x="432" y="314" width="64" height="64" rx="8"/></g>
+              <image href="assets/expedition/rune-opulent.webp" x="130" y="194" width="44" height="44"/>
+              <image href="assets/expedition/rune-power.webp" x="274" y="94" width="44" height="44"/>
+              <image href="assets/expedition/rune-death.webp" x="420" y="234" width="44" height="44"/>
+              <image href="assets/items/Divine_Orb.webp" x="438" y="320" width="52" height="52"/>
+              <image href="assets/items/Chaos_Orb.webp" x="368" y="160" width="32" height="32"/>
+              <image href="assets/items/Chaos_Orb.webp" x="216" y="236" width="32" height="32" opacity=".55"/>
+              <text x="122" y="348">Детонатор</text>
+              <text class="mark" x="92" y="156">1 · Богатство</text>
+              <text class="mark" x="270" y="62">2 · Сила</text>
+              <text class="mark" x="432" y="172">3 · Сундуки</text><text class="note" x="432" y="191">по пути</text>
+              <text class="mark" x="306" y="252">4 · Смерть</text>
+              <text class="mark" x="256" y="366">5 · Самый длинный</text><text class="note" x="256" y="385">с лучшей наградой</text>
+              <text class="note" x="172" y="288">Далёкий сундук</text><text class="note" x="172" y="306">мимо</text>
+            </svg>
+            <ol>
+              <li><strong>Осмотри миникарту.</strong> Синие звёзды — реликты, яркие золотые значки — лучшие сундуки с валютой.</li>
+              <li><strong>Выбери награды до закладки взрывчатки.</strong> Потом проверь, какая руна стоит в золотой рамке. Она достанется всем следующим монстрам.</li>
+              <li><strong>Проложи цепь.</strong> Богатство → сила → смерть → связь. Каких рун нет, пропускай. Повтор руны бонуса не даст.</li>
+              <li><strong>Реликты от 7 ячеек оставь на конец.</strong> Сундуки бери по пути, группу вместо одиночного.</li>
+              <li><strong>Последний взрыв → самая дорогая награда.</strong> Передавать руну уже некому.</li>
+            </ol>
+          </div>
+          <div class="exp-columns runes">
+            <div>
+              <h3>Неси вперёд</h3>
+              <ul>
+                <li><img src="assets/expedition/rune-opulent.webp" alt=""><span><strong>Богатство</strong> · монстры чаще редкие</span></li>
+                <li><img src="assets/expedition/rune-power.webp" alt=""><span><strong>Сила</strong> · усиливает другие руны реликта</span></li>
+                <li><img src="assets/expedition/rune-death.webp" alt=""><span><strong>Смерть</strong> · убитые сливаются в более сильных</span></li>
+                <li><img src="assets/expedition/rune-bond.webp" alt=""><span><strong>Связь</strong> · больше редких, у них больше свойств</span></li>
+                <li><img src="assets/expedition/rune-time.webp" alt=""><span><strong>Время</strong> · возрождаются с более высокой редкостью</span></li>
+                <li><img src="assets/expedition/rune-oath.webp" alt=""><span><strong>Клятва</strong> · призыватель союзников</span></li>
+                <li><img src="assets/expedition/rune-rebirth.webp" alt=""><span><strong>Перерождение</strong> · монстры возрождаются, бой дольше</span></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Мешают Стреле молнии</h3>
+              <ul>
+                <li><img src="assets/expedition/rune-adaptive.webp" alt=""><span><strong>Адаптация</strong> · −30% урона той же стихии, с силой −60%</span></li>
+                <li><img src="assets/expedition/rune-prismatic.webp" alt=""><span><strong>Радуга</strong> · +15% к сопротивлениям, с силой +30%</span></li>
+                <li><img src="assets/expedition/rune-tempest.webp" alt=""><span><strong>Буря</strong> · 60% избежать шока, с силой — всегда</span></li>
+                <li><img src="assets/expedition/rune-protective.webp" alt=""><span><strong>Защита</strong> · купол, придётся подойти вплотную</span></li>
+                <li><img src="assets/expedition/rune-vision.webp" alt=""><span><strong>Видение</strong> · отражает проклятия и часть шока</span></li>
+              </ul>
+            </div>
+          </div>
+          <details class="extra-info"><summary>Ещё опасные руны</summary><p><strong>Небеса</strong> — монстры взрываются после смерти, не беги сразу за наградой. <strong>Колдовство</strong> — энергощит, при его пробитии волна оглушает. <strong>Барьер</strong> — под ним монстры быстрее и бьют сильнее. <strong>Кровопускание</strong> — осквернённая кровь, здоровье с монстров не похитить. <strong>Душа</strong> — каждое убийство усиливает оставшихся.</p></details>
           <details class="extra-info"><summary>Пример, если нет богатства в золотой рамке</summary><p>Сила → смерть → богатство без рамки → лучшая награда. Если лучшая награда у реликта с богатством, закончи на нём.</p><p>«Пан или пропал» в дереве Экспедиции даёт 25% шанса передать ещё одно свойство.</p><p><a href="https://poe2db.tw/ru/Verisium_Remnant">Значки и свойства рун ↗</a> · <a href="https://conquestcapped.com/guides/path-of-exile-2/expedition-remnants-runes/">Как передаются бонусы ↗</a></p></details>
-          <details class="extra-info"><summary><img class="game-icon" src="assets/items/Liquid_Verisium.webp" alt="">Когда тратить жидкий веризий</summary><p>Только на слабый реликт в начале длинной цепочки. Меняет руны и случайно заменяет награду. 10 попыток ≈ 0,62 div на 22 декабря.</p></details>
+          <details class="extra-info"><summary><img class="game-icon" src="assets/items/Liquid_Verisium.webp" alt="">Когда тратить жидкий веризий</summary><p>Только на слабый реликт до 5 ячеек в начале длинной цепочки, до закладки взрывчатки. Меняет руны и случайно заменяет награду, одна попытка на реликт. На острове, где у реликтов не меньше 5–7 ячеек, меняй смелее: ниже этого числа не опустится. 10 попыток ≈ 0,6 div на 23 декабря.</p></details>
+          <details class="extra-info" id="exp-chests" data-title="Экспедиция без реликтов · только сундуки" data-terms="умираю сундуки валюта простой режим дерево экспедиции">
+            <summary>Умираешь на длинных реликтах → только сундуки</summary>
+            <p>Цепочка выгоднее, пока последний реликт умирает почти так же быстро, как первый. Иначе веди взрывы по сундукам, реликты бери только с окупаемой наградой, плитки не ставь. В дереве Экспедиции смени варианты.</p>
+            <table>
+              <thead><tr><th>Узел</th><th>Цепочка</th><th>Сундуки</th></tr></thead>
+              <tbody>
+                <tr><td>Пан или пропал</td><td>25% шанс передать ещё одну руну</td><td>Руны не передаются</td></tr>
+                <tr><td>Возделывание моря</td><td>Лес</td><td>Вода, если открыт бонус к валюте из сундуков</td></tr>
+                <tr><td>Устойчивое развитие</td><td>Реликт</td><td>Взрывчатка</td></tr>
+                <tr><td>Расширение территории</td><td>Шанс на ещё один реликт</td><td>Шанс встретить Экспедицию</td></tr>
+              </tbody>
+            </table>
+          </details>
           <p class="links"><a href="https://mobalytics.gg/poe-2/atlas-trees/fubgun-atlas-tree-strats">Стратегия Fubgun</a><a href="https://www.youtube.com/watch?v=dhq32DLp5wM&amp;t=589s">Пример цепочки на видео</a></p>
+        </article>
+
+        <article class="topic" id="exp-rewards" data-title="Какую награду выбрать у реликта" data-terms="награда реликт рецепт руны комбинации божественная сфера зеркало каландры прядь хинекоры наследие альдура совершенный расплав дары remnant reward runeshape">
+          <h2>Какую награду выбрать</h2>
+          <p>На реликте уже горит одна руна, от неё зависят награды. Отметь её — список покажет, что стоит взять. <strong>От 1 div бери всегда.</strong></p>
+          <div class="reward-picker">
+            <div>
+              <h3>Сколько ячеек</h3><div class="reward-options" data-options="slots"></div>
+              <h3>В какой горит руна</h3><div class="reward-options" data-options="place"></div>
+              <h3>Какая руна горит</h3><div class="reward-options rune-options" data-options="rune"></div>
+              <p class="rune-name" role="status"></p>
+              <label>Доход без реликтов, div в час<input id="reward-income" type="number" min="1" max="100" value="5"></label>
+              <p class="fine">По нему видно, дольше какого времени бой не окупится.</p>
+            </div>
+            <div>
+              <p class="rune-key"><span class="carry">нести вперёд</span><span class="harm">мешает Стреле молнии</span><span class="lit">горит</span></p>
+              <div class="reward-list" aria-live="polite"></div>
+            </div>
+          </div>
+          <h3>Запомни эти руны в первой ячейке</h3>
+          <ul class="first-runes">
+            <li><img src="assets/expedition/rune-death.webp" alt=""><span><strong>1, 2, 3 или 10 div</strong>Смерть · от 4, 5, 6 и 9 ячеек</span></li>
+            <li><img src="assets/expedition/rune-wisdom.webp" alt=""><span><strong>Совершенный расплав</strong>Мудрость · от 8 ячеек</span></li>
+            <li><img src="assets/expedition/rune-adaptive.webp" alt=""><span><strong>Совершенный хаос или возвышение</strong>Адаптация · от 6 ячеек, с 9 — по 3</span></li>
+            <li><img src="assets/expedition/rune-momentum.webp" alt=""><span><strong>Камень 20 уровня</strong>Импульс · от 6 ячеек</span></li>
+            <li><img src="assets/expedition/rune-celestial.webp" alt=""><span><strong>Наследие Альдура</strong>Небеса · 10 ячеек</span></li>
+            <li><img src="assets/expedition/rune-opulent.webp" alt=""><span><strong>Прядь Хинекоры</strong>Богатство · от 9 ячеек</span></li>
+            <li><img src="assets/expedition/rune-power.webp" alt=""><span><strong>Зеркало Каландры</strong>Сила · от 9 ячеек</span></li>
+            <li><img src="assets/expedition/rune-cyclonic.webp" alt=""><span><strong>Сферы отмены</strong>Вихрь · от 6 ячеек</span></li>
+          </ul>
+          <details class="extra-info"><summary>Награда «не открыта» и откуда цены</summary><p>Недостающие рецепты лежат в пещерах на островах. Ищи значок входа на миникарте и взрывай его.</p><p>Цены poe.ninja, <span id="reward-date"></span>. В подборе награды от 2 хаосов. Самые дорогие за неделю подорожали в 2–4 раза, перед продажей сверь биржу. Доход в час на островах мы не замеряли.</p><p><a href="https://poe2db.tw/ru/Runeshape_Combinations">Все комбинации рун ↗</a> · <a href="https://raidrelay.com/poe-2-grand-expedition-farming">Разбор наград и режимов ↗</a></p></details>
         </article>
       </div>
 
