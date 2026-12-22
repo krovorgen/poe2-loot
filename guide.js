@@ -11,10 +11,10 @@
     sekhemas: ['Фарм Сехем', 'Акт 2 → Испытание Сехем → Алтарь реликвий', ['sek-altar','Реликвии'], ['sek-run','Маршрут'], ['sek-chests','Сундуки'], ['t15','Стратегии фарма']],
     'farm-expedition': ['Большие экспедиции', 'Дориани · биом «Лес» · один журнал на цепочку островов.'],
     'farm-plan': ['Бездна на Т15', 'Обычные карты · Хильда → Уламан → Глубины.', ['city-abyss','В городе с 4 слотами']],
-    'farm-cleansed': ['Очищенные карты на Т16', 'Белый кристалл на Атласе · раскалывающие сферы и основы 82 уровня.', ['node-14','14 · Исцеление земли'], ['atlas-abyss','Дерево Бездны']],
+    'farm-cleansed': ['Очищенные карты на Т16', 'Белый кристалл на Атласе · раскалывающие сферы и основы 82 уровня.'],
     'farm-ritual': ['Ритуалы на Т16', 'Джадо · цепочка на 6 карт за предзнаменованиями.', ['atlas-ritual','Дерево Ритуала'], ['jado','Джадо']],
     'farm-breach': ['Разлом на Т15', 'Джадо → кровь улья → обильные дары → катализаторы.'],
-    atlas: [$('#title').textContent, $('#intro').textContent, ['masters', 'Мастера'], ['choices', 'Ключевые узлы'], ['t15', 'План фарма']]
+    atlas: [$('#title').textContent, $('#intro').textContent, ['masters', 'Мастера'], ['t15', 'План фарма']]
   }
   const sections = [...document.querySelectorAll('main > section')]
   const nav = [...document.querySelectorAll('header nav a')]
@@ -42,23 +42,31 @@
   const redirects = new Map([
     ...['play','late','charms','rare','equipment','skills','talents','zarokh'].map(name => ['uber-'+name,'uber-endgame']),
     ['points','atlas'], ['gates','atlas'], ['atlas-plan','t15'],
-    ['stones','atlas-breach-genesis'], ['exp-kit','exp-tablets'], ['farm-build','t15'],
+    ['stones','atlas-genesis'], ['choices','t15'], ['exp-kit','exp-tablets'], ['farm-build','t15'],
     ['map-tablets','farm-plan'], ['stone-help','farm-plan'], ['tablet-craft','tablets'], ['abyss-sources','tablets'],
     ['abyss-loot','farm-plan'], ['farm','farm-plan'], ['farm-abyss','farm-plan'], ['launch','farm-plan'],
     ['farm-bosses','t15'], ['farm-kulemak','farm-plan'], ['earn','t15'], ['farm-prices','t15']
   ])
 
+  // Деревья, которых больше нет в Атласе, открывают вкладку своего фарма.
+  const retired = [
+    [/^atlas-breach-genesis(-\d+)?$/, 'atlas-genesis$1'],
+    [/^atlas-breach(-.*)?$/, 'farm-breach'],
+    [/^atlas-abyss(-.*)?$/, 'farm-plan'],
+    [/^atlas-expedition(-.*)?$/, 'farm-expedition'],
+    [/^node-\d+$/, 't15']
+  ]
+
   function navigate() {
     const hash = location.hash.slice(1) || 'home'
     // Ссылки на прежние настройки и карточки ведут к актуальной схеме.
-    const redirect = redirects.get(hash) || (hash.startsWith('step-abyss-') && 'farm-plan')
+    const old = retired.find(([pattern]) => pattern.test(hash))
+    const redirect = redirects.get(hash) || (old && hash.replace(...old)) || (hash.startsWith('step-abyss-') && 'farm-plan')
     if (redirect) history.replaceState(null, '', '#' + redirect)
     const sectionId = redirect || hash.replace(/^(atlas-\w+|genesis(?:-\w+)?)-points$/, '$1')
     const oldMaster = /^(hilda|jado|doryani)(-|$)/.test(hash) && !document.getElementById(hash)
     const id = oldMaster ? hash.split('-')[0] : sectionId.replace(/^genesis(-\d+)?(?:-quantity)?$/, 'atlas-genesis$1')
-    const node = atlas.entries.find(e => e.id === id)
-    const target = node ? $('#atlas-main') : document.getElementById(id)
-    const inMasters = target?.closest('#masters')
+    const target = document.getElementById(id)
     const section = target?.closest('main > section') || (id.startsWith('atlas-') ? $('#atlas') : $('#home'))
     const page = section.id
     document.querySelector('.tree-dialog[open]')?.close()
@@ -85,18 +93,15 @@
     $('.hero-links').innerHTML = links.map(([to, text]) =>
       `<a href="#${to}">${text} ${icon(section.contains(document.getElementById(to)) ? 'down' : 'arrow')}</a>`).join('')
     const sideTree = page === 'atlas' && mechanics.show(id)
-    if (page === 'atlas' && !sideTree) atlas.showNode(node && Number(id.slice(5)))
     if (target?.closest('details')) target.closest('details').open = true
     if (id === farmTab) {
       window.scrollTo(0,0)
-    } else if (inMasters) {
-      masters.show(target)
     } else if (sideTree && sideTree.matches('.genesis-tree')) {
       sideTree.scrollIntoView({block:'start'})
     } else if (sideTree && /-\d+$/.test(id)) {
       $('#league-panel .atlas-jumps, #league-panel .route-plan').scrollIntoView({block:'start'})
     } else if (sideTree || id === 'atlas') {
-      showTree(sideTree || $('#atlas-main'))
+      showTree(sideTree || $('#league-panel .route-plan'))
     } else if (target && target !== section && section.contains(target)) {
       target.setAttribute('data-jump','')
       target.scrollIntoView({block:'start'})
@@ -147,7 +152,6 @@
         category, text:[t.dataset.terms, t.id === 'masters' ? '' : t.textContent].join(' ')})
     }
   }
-  atlas.entries.forEach(entry => add({...entry, text: 'узел ' + entry.text}))
   mechanics.entries.forEach(add)
   masters.entries.forEach(add)
 
@@ -172,7 +176,7 @@
       return terms.every(w => e.body.includes(w))
     })
       .sort((a,b) => rank(b) - rank(a))
-      : ['t15','t16','city-abyss','exp-tablets','loot-filter','uber-endgame','farm-expedition','farm-plan','tablets','farm-breach','breach-tablets','farm-ritual','ritual-tablets','farm-cleansed','cleansed-tablets','masters','atlas-expedition','atlas-abyss','atlas-breach','atlas','choices']
+      : ['t15','t16','city-abyss','exp-tablets','loot-filter','uber-endgame','farm-expedition','farm-plan','tablets','farm-breach','breach-tablets','farm-ritual','ritual-tablets','farm-cleansed','cleansed-tablets','masters','atlas-ritual','atlas-delirium','atlas-temple','atlas-genesis']
         .map(id => catalogue.find(e => e.id === id)).filter(Boolean)
     $('#matches').textContent = term ? 'Найдено · ' + found.length : 'Быстрые ссылки'
     results.replaceChildren()

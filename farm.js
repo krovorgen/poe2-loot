@@ -39,22 +39,51 @@ const farm = (() => {
   }
   const setup = $('.farm-atlas')
   bindChoiceCopy(setup)
-  // ID умений не меняются при перестановке шагов в схеме.
+  // Умения мастеров — по названиям из masterSkills, первыми самые важные для стратегии.
+  // swap — тот же фарм с Джадо, если он удобнее основного мастера.
+  const jado = ['Частичный перевод', 'Неожиданные задания', 'Непредвиденные угрозы', 'Внимательная оценка']
   const strategies = {
-    t16: {master:'jado', extra:[39795]},
-    'farm-cleansed': {master:'jado', mode:'Очищенные карты', extra:[54341]},
-    'farm-plan': {master:'hilda', extra:[36527,32649]},
-    'city-abyss': {master:'hilda', mode:'Городская Бездна', extra:[1242,64253,32649]},
-    'farm-expedition': {master:'doryani', extra:[5401]},
-    'farm-breach': {master:'jado', extra:[52474]},
-    'farm-ritual': {master:'jado', mode:'Ритуалы', extra:[52474]}
+    t16: {
+      master:'jado', picks:jado, extra:[39795],
+      tip:'Главные — первые два. Остальные добирают карту.'
+    },
+    'farm-cleansed': {
+      master:'jado', mode:'Очищенные карты', extra:[54341],
+      picks:['Частичный перевод', 'Долгие дни', 'Внимательная оценка', 'Нерасказанные истории'],
+      tip:'«Неожиданные задания» не бери. Они открывают случайную область, и мы не проверяли, останется ли она очищенной.'
+    },
+    'farm-plan': {
+      master:'hilda', extra:[36527,32649], swap:jado,
+      picks:['Сезон размножения', 'Древние письмена', 'Могучая добыча', 'Основательная облава']
+    },
+    'city-abyss': {
+      master:'hilda', mode:'Городская Бездна', extra:[1242,64253,32649], swap:jado,
+      picks:['Древние письмена', 'Сезон размножения', 'Смертоносная адаптация', 'Опасная игра'],
+      swapTip:'С четырьмя типами плиток Хильда надёжнее. Она всегда даёт +32%, Джадо — случайно от 0 до 40%.'
+    },
+    'farm-expedition': {
+      master:'doryani', extra:[5401], swap:jado,
+      picks:['Эволюционное давление', 'Улучшенная калибровка', 'Неустойчивое соединение', 'Голова змеи'],
+      tip:'Часто умираешь → вместо «Головы змеи» возьми «Сшивание плоти» или переходи на Джадо.',
+      swapTip:'Монстры слабее, чем с Дориани, добычи тоже меньше.'
+    },
+    'farm-breach': {
+      master:'jado', extra:[52474],
+      picks:['Частичный перевод', 'Неожиданные задания', 'Искатели кладов', 'Древняя активность'],
+      tip:'Каждое свойство карты даёт 5% шанса на дар уровнем выше, поэтому ещё одно от «Неожиданных заданий» полезно.'
+    },
+    'farm-ritual': {
+      master:'jado', mode:'Ритуалы', extra:[52474],
+      picks:['Частичный перевод', 'Неожиданные задания', 'Долгие дни', 'Внимательная оценка'],
+      tip:'Последнее по желанию. Замена — «Загадочные дары», скрытый ключ 22 декабря стоил около 6 хаосов.'
+    }
   }
 
   function showSetup(active) {
     const strategy = strategies[active]
     setup.hidden = !strategy
     if (!strategy) return
-    const {master,mode,extra} = strategy
+    const {master,mode,extra,picks,tip,swap,swapTip} = strategy
     const board = $('#' + master)
     const title = board.querySelector('h3').textContent
     const choices = atlas.entries.filter(entry => atlasChoices[entry.skill])
@@ -73,24 +102,25 @@ const farm = (() => {
     ]
     const note = sources.filter(([plan]) => plan !== mode).map(([plan,label]) => {
       const steps = main.filter(({skill}) => pick(skill,plan) !== pick(skill,mode))
-      return 'После ' + label + ' смени ' + steps.map(entry => entry.step).join(', ')
-    }).join(' · ')
-    const row = ({skill,id,step,title}) => {
+      return `<li>После ${label} → ${steps.map(entry => entry.title).join(', ')}</li>`
+    }).join('')
+    const row = ({skill,title}) => {
       const [number,text] = pick(skill,mode)
       return `<div class="farm-choice">
-        <a href="#${id}"><img src="assets/passives/${passiveIcons.get(skill)}.webp" alt="">${step}. <b>${title}</b></a>
+        <div><img src="assets/passives/${passiveIcons.get(skill)}.webp" alt=""><b>${title}</b></div>
         <button type="button" data-copy-choice aria-label="Копировать название · ${title}">Копировать</button>
         <strong>№${number}</strong>
         <span>${text}</span>
       </div>`
     }
-    setup.innerHTML = `<div class="farm-atlas-head">
-      <a href="#${master}">${board.querySelector('.master-grid a img').outerHTML}${title} ${icon('arrow')}</a>
-      <a href="#atlas">Основной Атлас ${icon('arrow')}</a>
-      <span>${note}</span>
-    </div>
+    setup.innerHTML = `<h2><a href="#${master}">${title}</a> <small>4 очка</small></h2>
+    ${masters.plan(master,picks)}
+    ${tip ? `<p>${tip}</p>` : ''}
+    ${swap ? `<details><summary>Если идёшь с Джадо</summary>${masters.plan('jado',swap)}${swapTip ? `<p>${swapTip}</p>` : ''}</details>` : ''}
+    <h2>Основной Атлас <small>какие варианты выбрать</small></h2>
     ${main.map(row).join('')}
-    <details><summary>Остальные варианты · оставить как в основном Атласе</summary>${rest.map(row).join('')}</details>`
+    <details><summary>Что сменить после другой стратегии</summary><ul>${note}</ul></details>
+    <details><summary>Остальные варианты · везде одинаковые</summary>${rest.map(row).join('')}</details>`
   }
 
   function show(target) {
@@ -105,5 +135,5 @@ const farm = (() => {
     }
     return active
   }
-  return {show}
+  return {show, strategies}
 })()

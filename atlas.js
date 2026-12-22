@@ -1,8 +1,8 @@
 'use strict'
 
 const atlas = (() => {
-  // Индексы исходных строк нужны старым ссылкам и отметкам.
-  // Порядок прокачки задан после списка, номера в подсказках относятся к схеме.
+  // Само дерево на странице не рисуем. Названия и варианты нужны вкладкам фарма,
+  // а описания узлов читает LootLens. Порядок прокачки задан после списка.
   const rows = farmRoute([
     [25703,2,-467,[],'Старт',''],
 
@@ -103,13 +103,6 @@ const atlas = (() => {
   ])
 
   return {
-    showNode(focus) {
-      const step = rows.findIndex(row => row.key === String(focus))
-      drawTree($('#atlas-main'), {id:'atlas', title:'Основное дерево', rows, focus:Math.max(0,step)})
-    },
-    entries: rows.slice(1).map((row,i) => ({
-      skill: row[0], step: i+1, key: row.key, id: 'node-' + row.key, title: row[4], name: (i+1) + '. ' + row[4], alias: 'узел ' + (i+1),
-      text: row[5], category: 'Атлас'
-    }))
+    entries: rows.slice(1).map(([skill,,,,title]) => ({skill, title}))
   }
 })()

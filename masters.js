@@ -3,44 +3,46 @@
 const masters = (() => {
   const root = $('#masters')
   const entries = []
-  // Порядок иконок в игре, по рядам слева направо. В ссылках сохранены номера ячеек.
-  const icons = {
-    doryani: [3,1,2, 5,4,6, 8,9,7, 12,10,11],
-    hilda:   [1,2,3, 5,4,6, 9,7,8, 11,12,10],
-    jado:    [3,2,1, 5,6,4, 7,9,8, 12,10,11]
+
+  // Доска 4 × 3 повторяет расположение умений в игре. Номера показывают, какие четыре взять.
+  function plan(key, picks, brief) {
+    const asset = key[0].toUpperCase() + key.slice(1)
+    const cells = masterSkills[key].map(([image,name,effect]) => {
+      const step = picks.indexOf(name) + 1
+      return `<span title="${name} · ${effect}"${step ? ` data-step="${step}"` : ''}><img src="assets/${asset}Keystone${image}.webp" alt=""></span>`
+    })
+    const list = picks.map(pick => {
+      const [,name,effect] = masterSkills[key].find(([,name]) => name === pick)
+      return `<li><b>${name}</b>${brief ? '' : `<small>${effect}</small>`}</li>`
+    })
+    return `<div class="master-plan">
+      <div class="master-grid" aria-hidden="true">${cells.join('')}</div>
+      <ol>${list.join('')}</ol>
+    </div>`
   }
 
   for (const board of root.querySelectorAll('.master-board')) {
     const key = board.id
-    const asset = key[0].toUpperCase() + key.slice(1)
-    const title = board.querySelector('h3').textContent
-    const role = board.querySelector('.master-profile p').textContent
     const alias = board.dataset.master
-    entries.push({id:key, alias:key, category:'Мастера Атласа', name:title, alias, text:[key, board.dataset.terms, role].join(' ')})
-    const skills = [...board.querySelectorAll('li')].map(row => ({
-      id:row.id, category:title, name:row.querySelector('strong').textContent,
-      text:[key, alias, row.querySelector('p').textContent].join(' ')
-    }))
-    entries.push(...skills)
-
-    const grid = board.querySelector('.master-grid')
-    grid.setAttribute('role','group')
-    grid.setAttribute('aria-label',title)
-    grid.innerHTML = icons[key].map((icon,i) => {
-      const step = skills.findIndex(skill => skill.id === key + '-' + (i+1))
-      const image = `<img src="assets/${asset}Keystone${icon}.webp" alt="">`
-      if (step < 0) return `<span>${image}</span>`
-      const {id,name} = skills[step]
-      return `<a href="#${id}" data-step="${step+1}" aria-label="${step+1}. ${name}">${image}</a>`
-    }).join('')
+    const title = board.querySelector('h3').textContent
+    const role = board.querySelector('p').textContent
+    entries.push({id:key, category:'Мастера Атласа', name:title, alias, text:[key, board.dataset.terms, role].join(' ')})
+    for (const [,name,effect] of masterSkills[key]) {
+      entries.push({id:key, category:title, name, text:[key, alias, effect].join(' ')})
+    }
+    // Одинаковые наборы показываем одной схемой.
+    const sets = new Map()
+    for (const [id,{master,picks,swap}] of Object.entries(farm.strategies)) {
+      const own = master === key ? picks : key === 'jado' && swap
+      if (!own) continue
+      const same = own.join()
+      if (!sets.has(same)) sets.set(same, {picks:own, links:[]})
+      const name = document.querySelector(`.farm-tabs a[href="#${id}"]`).textContent
+      sets.get(same).links.push(`<a href="#${id}">${name}</a>`)
+    }
+    board.insertAdjacentHTML('beforeend', `<div class="master-sets">${[...sets.values()].map(({picks,links}) =>
+      `<div class="master-set"><p>${links.join(' · ')}</p>${plan(key,picks,true)}</div>`).join('')}</div>`)
   }
 
-  function show(target) {
-    for (const row of root.querySelectorAll('li')) row.classList.toggle('picked',row === target)
-    for (const link of root.querySelectorAll('.master-grid a')) link.classList.toggle('picked',link.hash === '#' + target.id)
-    const board = target.closest('.master-board') || root
-    board.scrollIntoView({block:'start'})
-    if (target !== board) target.scrollIntoView({block:'nearest'})
-  }
-  return {entries, show}
+  return {entries, plan}
 })()

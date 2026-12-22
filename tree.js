@@ -18,12 +18,11 @@ function farmRoute(rows, order) {
 // В каждом дереве индекс строки совпадает с номером шага. Ноль — старт.
 // Первая связь ведёт по маршруту, остальные нужны только для ориентира.
 function treeDiagram(id, title, rows) {
-  const main = id === 'atlas'
   const greedParent = id === 'atlas-genesis' ? rows.findIndex(([skill]) => skill === 61017) : -1
   const points = rows.map(([,x,y]) => [x,y])
   if (greedParent > 0) points.push([-66,-1446])
-  const width = main ? 446 : id === 'atlas-belts' ? 280 : 436
-  const height = main ? 558 : 420
+  const width = id === 'atlas-belts' ? 280 : 436
+  const height = 420
   const radius = i => i ? 15 : 22
   const coords = points.map(() => [])
   for (const [axis,span] of [width,height].entries()) {
@@ -33,14 +32,6 @@ function treeDiagram(id, title, rows) {
     values.forEach((v,i) => coords[i][axis] = (v-min)*scale)
   }
 
-  // Оставляем просветы между лучами старта и под связями залов загадок.
-  if (main) {
-    rows.forEach(({key},i) => {
-      if ([4,46].includes(+key)) coords[i][1] += 12
-      if ([1,70].includes(+key)) coords[i][1] -= 7
-      if ([60,67,59,66].includes(+key)) coords[i][1] += 11
-    })
-  }
   // Сохраняем зазор у правой ветки при перестановке шагов.
   if (id === 'atlas-ritual') {
     const index = rows.findIndex(([skill]) => skill === 18492)
@@ -99,7 +90,7 @@ function treeDiagram(id, title, rows) {
   const [x,y] = [0,1].map(axis => coords.map(c => c[axis]))
   const left = Math.min(...x)-25, top = Math.min(...y)-25
   const box = [left,top,Math.max(...x)-left+25,Math.max(...y)-top+25]
-  return `<svg class="route-map" id="${main ? 'tree' : id + '-map'}" viewBox="${box.join(' ')}"
+  return `<svg class="route-map" id="${id}-map" viewBox="${box.join(' ')}"
       role="group" aria-label="${title}. Порядок прокачки от старта до узла ${rows.length-1}">
     ${guides.join('')}${edges.join('')}${dots.join('')}</svg>`
 }
@@ -123,7 +114,6 @@ function bindChoiceCopy(root) {
 }
 
 function drawTree(root, {id,title,heading,rows,focus,genesis=false,progressKeys={}}) {
-  const main = id === 'atlas'
   const total = rows.length-1
   const skills = rows.slice(1).map(r => r[0])
   const source = i => rows[i][3][0] ? 'От узла ' + rows[i][3][0] : 'От старта'
@@ -142,8 +132,8 @@ function drawTree(root, {id,title,heading,rows,focus,genesis=false,progressKeys=
       <input type="checkbox" aria-label="${i}. ${name}" value="${i}"></label>${choices}</li>`
   })
   root.innerHTML = `<div class="atlas-top">
-      <h2>${heading || (main ? title : 'Порядок прокачки')}</h2>
-      <span class="tree-progress" aria-label="Отмечено узлов" id="${main ? 'progress' : id + '-progress'}" role="status"></span>
+      <h2>${heading || 'Порядок прокачки'}</h2>
+      <span class="tree-progress" aria-label="Отмечено узлов" id="${id}-progress" role="status"></span>
       <button class="expand-tree" type="button" aria-haspopup="dialog">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>Развернуть
       </button>
@@ -155,13 +145,13 @@ function drawTree(root, {id,title,heading,rows,focus,genesis=false,progressKeys=
       </div>
       <div class="node-panel">
         <div class="tree-legend"><span>Следующий</span><span>Впереди</span><span>Взято</span></div>
-        <ol class="branch-list" ${main ? 'id="path"' : ''} aria-label="Пассивные умения по порядку">${list.join('')}</ol>
+        <ol class="branch-list" aria-label="Пассивные умения по порядку">${list.join('')}</ol>
       </div>
     </div>
     <div class="atlas-foot">
       <button class="clear-tree" type="button" hidden>Снять отметки</button>
       ${rows.some(([skill]) => atlasChoices[skill]) ? '<span>Номера вариантов по PoE2DB · 1.0</span>' : ''}
-      <a ${main ? 'id="atlas-external"' : ''} href="${mechanics.treeLink(skills,genesis)}" target="_blank" rel="noopener">Узлы 1–${total} на PoE2DB ${icon('out')}</a>
+      <a href="${mechanics.treeLink(skills,genesis)}" target="_blank" rel="noopener">Узлы 1–${total} на PoE2DB ${icon('out')}</a>
     </div>`
 
   const chart = root.querySelector('.chart')

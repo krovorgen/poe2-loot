@@ -3,11 +3,6 @@
 const mechanics = (() => {
   const wombs = {genesis:'Валюта', rings:'Кольца', amulets:'Амулеты', belts:'Пояса'}
   const info = {
-    breach: {
-      title:'Разлом', terms:'рука ладонь breach обильные дары утробы кровь дерево зарождения',
-      goal:'4 ветки · очки раздельные, кровь общая. Сначала обильные дары.',
-      stages:[[1,'Дары и очки'], [7,'Редкие монстры'], [11,'Руун'], [17,'Ульи'], [25,'Крепости']]
-    },
     genesis: {
       title:'Дерево зарождения · Валюта', heading:'Катализаторы', terms:'дерево разлома за кровь улья генезис катализаторы панцирный genesis tree hiveblood lavish wombgift',
       goal:'Слева вверху · катализаторы → 11 · Дикий рост → 15 · исключи панцирные.'
@@ -24,11 +19,6 @@ const mechanics = (() => {
       title:'Утроба для поясов', heading:'Пояса для приспешников', terms:'дерево зарождения обмотанный дар ремень приспешники деспота',
       goal:'Справа внизу · дары 64+. Ищи +2 к уровню всех умений приспешников и урон по площади.'
     },
-    expedition: {
-      title:'Экспедиция', heading:'Большие экспедиции', terms:'экспедиции expedition голубая синяя спираль журнал реликт остров океан',
-      goal:'Острова · Лес. +1% предметов с монстров за руническое свойство.',
-      stages:[[1,'Реликты'], [7,'Острова'], [13,'Веризий'], [19,'Журналы']]
-    },
     delirium: {
       title:'Делириум', terms:'delirium фиолетовая туман жидкие эмоции симулякр',
       goal:'Жидкие эмоции и дополнительные демоны в редких монстрах.'
@@ -37,11 +27,6 @@ const mechanics = (() => {
       title:'Ритуал', terms:'ritual красная рога череп отложить дары дань алтарь',
       goal:'Джадо · предзнаменования. Шаги 22, 24 и 34 требуют победы над верховным боссом Ритуала.',
       stages:[[1,'Дары и дань'], [11,'Аудиенция и цепочка'], [21,'Обновления и награды'], [25,'Духи и уникальные вещи']]
-    },
-    abyss: {
-      title:'Бездна', heading:'Сундуки и боссы Бездны', terms:'abyss зелёное кольцо провалы древняя челюсть кости',
-      goal:'Сундуки Уламана · предзнаменования · боссы Глубин. Провалы дают до +100% эффективности монстров Бездны.',
-      stages:[[1,'Сундуки'], [13,'Боссы Глубин'], [16,'Провалы'], [22,'Раны Бездны']]
     },
     temple: {
       title:'Храм ваал', terms:'атзири храм ваал треугольник храм атзири atziri temple incursion 0/36',
@@ -56,7 +41,7 @@ const mechanics = (() => {
   for (const key of keys) {
     const {title,terms,goal} = info[key]
     const id = prefix(key)
-    entries.push({id, name:title, category:Object.hasOwn(wombs,key) ? 'Разлом' : 'Атлас', text:terms + ' ' + goal})
+    entries.push({id, name:title, category:Object.hasOwn(wombs,key) ? 'Дерево зарождения' : 'Атлас', text:terms + ' ' + goal})
     routes[key].forEach((row,i) => {
       if (!i) return
       const name = row.key ? i + '. ' + row[4] : row[4]
@@ -103,55 +88,38 @@ const mechanics = (() => {
 
   $('#farm-breach').insertAdjacentHTML('afterbegin',wombNav())
 
-  function display(key, number, branch, branchStep) {
-    const {title,stages} = info[key]
+  // Показывает дерево из ссылки, а без неё — Ритуал. Возвращает блок, к которому перейти.
+  function show(id) {
+    const asked = keys.find(k => id === prefix(k) || id.startsWith(prefix(k)+'-'))
+    const key = asked || 'ritual'
+    const branch = Object.hasOwn(wombs,key)
+    const tabId = '#' + prefix(branch ? 'genesis' : key)
+    for (const tab of document.querySelectorAll('.tree-tabs a')) {
+      if (tab.hash === tabId) tab.setAttribute('aria-current','page')
+      else tab.removeAttribute('aria-current')
+    }
+    const {title,goal,stages} = info[key]
     const rows = routes[key]
     const jumps = stages ? `<nav class="atlas-jumps" aria-label="Этапы прокачки · ${title}">
       ${stages.map(([start,label],i) => {
         const end = (stages[i+1]?.[0] || rows.length) - 1
         return `<a href="#${prefix(key)}-${rows[start].key}">${start}–${end} · ${label}</a>`
       }).join('')}
-      ${key === 'breach' ? '<a href="#atlas-genesis">Дерево зарождения ↓</a>' : ''}
     </nav>` : ''
-    panel.innerHTML = jumps + '<div class="route-plan"></div>'
-    drawPlan(panel.lastElementChild,key,number)
-    if (key === 'breach') {
-      const section = document.createElement('section')
-      section.className = 'genesis-tree'
-      section.innerHTML = `${wombNav(branch)}<p>${info[branch].goal}</p><div class="route-plan"></div>`
-      panel.append(section)
-      drawPlan(section.lastElementChild,branch,branchStep)
-    }
-  }
-
-  function show(id) {
-    const route = keys.find(k => id === prefix(k) || id.startsWith(prefix(k)+'-'))
-    const branch = Object.hasOwn(wombs,route)
-    const key = branch ? 'breach' : route
-    for (const tab of document.querySelectorAll('.tree-tabs a')) {
-      if (tab.hash === (key ? '#'+prefix(key) : '#atlas')) tab.setAttribute('aria-current','page')
-      else tab.removeAttribute('aria-current')
-    }
-    panel.hidden = !key
-    if (!key) return false
-    const {title,goal} = info[key]
-    const target = id.slice(prefix(route).length+1)
-    const number = routes[route].findIndex((row,i) => (row.key || String(i)) === target)
-    document.title = info[route].title + (branch ? ' · Разлом' : ' · Атлас') + ' · База знаний PoE 2'
+    const plan = '<div class="route-plan"></div>'
+    panel.innerHTML = branch ? `<div class="genesis-tree">${wombNav(key)}<p>${goal}</p>${plan}</div>` : jumps + plan
+    const target = id.slice(prefix(key).length+1)
+    const number = rows.findIndex((row,i) => (row.key || String(i)) === target)
+    drawPlan(panel.querySelector('.route-plan'),key,Math.max(0,number))
+    if (!asked) return false
+    document.title = title + ' · Атлас · База знаний PoE 2'
     $('#to-top').href = '#' + prefix(key)
-    $('#title').textContent = title
-    $('#intro').textContent = goal
+    $('#title').textContent = branch ? 'Дерево зарождения' : title
+    $('#intro').textContent = branch ? '4 ветки · очки раздельные, кровь улья общая. Сначала обильные дары.' : goal
     $('.hero-links').innerHTML = '<a href="#t15">План фарма '+icon('arrow')+'</a>' +
       (key === 'ritual' ? '<a href="#farm-ritual">Плитки Ритуала '+icon('arrow')+'</a>' : '') +
-      (key === 'breach' ? '<a href="#farm-breach">Плитки Разлома '+icon('arrow')+'</a>' : '') +
-      (key === 'expedition' ? '<a href="#farm-expedition">Большие экспедиции '+icon('arrow')+'</a>' : '') +
-      (key === 'abyss' ? '<a href="#farm-plan">Комплект Бездны '+icon('arrow')+'</a>' : '')
-    // Поддерживаем старые ссылки atlas-breach-genesis и номера шагов.
-    const legacy = key === 'breach' && target.startsWith('genesis')
-    display(key,branch ? 0 : Math.max(0,number),branch ? route : 'genesis',
-      legacy ? Number(target.split('-')[1] || 0) : branch ? Math.max(0,number) : 0)
-    if (branch || legacy) return panel.querySelector('.genesis-tree')
-    return panel.querySelector('.route-plan')
+      (branch ? '<a href="#farm-breach">Плитки Разлома '+icon('arrow')+'</a>' : '')
+    return panel.querySelector('.genesis-tree,.route-plan')
   }
   return {show, entries, treeLink}
 })()

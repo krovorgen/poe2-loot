@@ -1,6 +1,6 @@
 /* Деревья механик идут в том же порядке, что и вкладки в игре. */
 #atlas{padding-top:20px}
-.tree-tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-bottom:16px}
+.tree-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:16px}
 .tree-tabs a{
   background:#14191b;border:1px solid #31383a;border-radius:7px;
   display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;
@@ -9,11 +9,8 @@
 .tree-tabs a[aria-current]{background:#282219;color:#f4d69e;border-color:#9d7944}
 @media(hover:hover){.tree-tabs a:hover{color:var(--ivory);border-color:#9d7944}}
 .tree-tabs a svg{width:22px;height:22px;stroke-width:1.7;filter:drop-shadow(0 0 6px currentColor)}
-.tree-tabs [href="#atlas-breach"] svg{color:#f29cce}
-.tree-tabs [href="#atlas-expedition"] svg{color:#a4d5f4}
 .tree-tabs [href="#atlas-delirium"] svg{color:#c7b8ed}
 .tree-tabs [href="#atlas-ritual"] svg{color:#ec988c}
-.tree-tabs [href="#atlas-abyss"] svg{color:#bcde8a}
 .tree-tabs [href="#atlas-temple"] svg{color:#ecda98}
 @media(max-width:1100px){
   .tree-tabs a{font-size:14px;gap:6px}
@@ -25,9 +22,8 @@
 }
 @media(max-width:710px){
   #atlas{padding-top:14px}
-  .tree-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:18px}
+  .tree-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:18px}
   .tree-tabs a{min-height:42px;flex-direction:row;gap:6px;font-size:13px}
-  .tree-tabs a:first-child{grid-column:1/-1;min-height:37px}
   .tree-tabs a svg{filter:none}
 }
 @media(max-width:379px){
@@ -47,7 +43,6 @@ body[data-page=atlas] .hero-links{margin-top:7px}
   body[data-page=atlas] .hero p{order:1;width:100%;max-width:815px}
   body[data-page=atlas] .hero:after{background:linear-gradient(90deg,#090e0ff0, #090e0fab 55%,transparent 81%)}
 }
-#league-panel:not([hidden])~*{display:none}
 .route-plan,.genesis-tree{scroll-margin-top:14px}
 .wombs{
   display:grid;grid-template-columns:auto repeat(4,1fr);align-items:center;gap:8px;
@@ -80,7 +75,6 @@ body[data-page=atlas] .hero-links{margin-top:7px}
   .wombs strong{grid-column:1/-1}
   #league-panel{--branch-offset:98px}
 }
-.route-plan+.genesis-tree{border-top:1px solid var(--line);margin-top:28px;padding-top:26px}
 .genesis-tree>p{margin:8px 0 15px;color:#c5c9c9;font-size:15px}
 .atlas-top{gap:14px;margin-bottom:14px;flex-wrap:wrap}
 .atlas-top h2{font-size:clamp(22px,2vw,29px)}

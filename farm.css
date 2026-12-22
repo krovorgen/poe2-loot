@@ -219,12 +219,13 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 #ritual-tablets details+h2{margin-top:26px}
 
 .farm-atlas{margin:0 0 16px;border-bottom:1px solid var(--line)}
-.farm-atlas-head,.farm-atlas-head a,.farm-choice a{display:flex;align-items:center;gap:8px}
-.farm-atlas-head{flex-wrap:wrap;gap:8px 24px;padding-bottom:10px}
-.farm-atlas-head a,.farm-choice a{text-decoration:none;font-weight:500}
-.farm-atlas-head img{width:36px;height:36px}
-.farm-atlas-head svg{width:15px;height:15px}
-.farm-atlas-head span{color:var(--dim);font-size:14px}
+.farm-atlas h2{font-size:20px;margin:0 0 12px}
+.farm-atlas h2 small{margin-left:8px;color:var(--dim);font:400 14px/1.4 Golos,sans-serif;letter-spacing:0}
+#t15 .farm-atlas p{margin:12px 0 0;font-size:14px;color:#b9c0c1}
+#t15 .farm-atlas p+h2,.farm-atlas details+h2{margin-top:22px}
+#t15 .farm-atlas ul{margin:0 0 12px;padding-left:18px;font-size:14px}
+@media(min-width:1000px){#t15 .farm-atlas .master-plan ol{grid-template-columns:1fr 1fr;gap:12px 32px}}
+.farm-choice div{display:flex;align-items:center;gap:8px}
 .farm-choice{display:grid;grid-template-columns:minmax(230px,26%) 118px 46px 1fr;gap:8px 12px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
 .farm-choice img{width:28px;height:28px}
 .farm-choice b{font-weight:inherit}
