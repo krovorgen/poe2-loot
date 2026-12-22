@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="style.css?v=4">
   <link rel="stylesheet" href="guide.css?v=14">
   <link rel="stylesheet" href="mechanics.css?v=12">
-  <link rel="stylesheet" href="farm.css?v=30">
+  <link rel="stylesheet" href="farm.css?v=31">
   <link rel="stylesheet" href="handbook.css?v=10">
   <link rel="stylesheet" href="masters.css?v=5">
   <script src="app.js?v=6" defer></script>
@@ -21,8 +21,8 @@
   <script src="atlas.js?v=21" defer></script>
   <script src="routes.js?v=12" defer></script>
   <script src="mechanics.js?v=17" defer></script>
-  <script src="farm.js?v=24" defer></script>
-  <script src="handbook.js?v=33" defer></script>
+  <script src="farm.js?v=25" defer></script>
+  <script src="handbook.js?v=34" defer></script>
   <script src="masters.js?v=5" defer></script>
   <script src="uber.js?v=8" defer></script>
   <link rel="stylesheet" href="expedition.css?v=3">
@@ -30,7 +30,7 @@
   <script src="chain.js?v=1" defer></script>
   <script src="expedition.js?v=4" defer></script>
   <link rel="stylesheet" href="sekhemas.css?v=4">
-  <script src="guide.js?v=51" defer></script>
+  <script src="guide.js?v=52" defer></script>
   <script src="loot.js?v=2" defer></script>
 </head>
 <body data-page="home">
@@ -167,6 +167,7 @@
         <a href="#farm-ritual"><img class="game-icon" src="assets/items/Ritual_Tablet.webp" alt="">Ритуалы</a>
         <a href="#farm-cleansed"><img class="game-icon" src="assets/items/Fracturing_Orb.webp" alt="">Очищенные</a>
         <a href="#farm-bosses"><img class="game-icon" src="assets/passives/BossNotableDropMoreItems.webp" alt="">Боссы</a>
+        <a href="#farm-sieges"><img class="game-icon" src="assets/siege/castle.webp" alt="">Осады</a>
       </nav>
       <div data-farm="farm-expedition">
         <article class="topic" id="exp-order" data-title="Калькулятор острова · порядок взрывов и награды" data-terms="калькулятор порядок взрывать реликты цепочка золотая рамка искры передаётся руна взрывчатка очередь какую награду выбрать рецепт руны комбинации божественная сфера зеркало каландры прядь хинекоры наследие альдура совершенный расплав дары remnant reward runeshape">
@@ -230,6 +231,12 @@
             <span>Фрагменты цитаделей и Голова Хозяина</span><span>1 плитка Смотрителя + 2 Бездны</span>
             <svg aria-hidden="true"><use href="#east"/></svg>
           </a>
+          <a class="strategy" href="#farm-sieges">
+            <img src="assets/siege/castle.webp" alt="">
+            <span><strong>Т15 · Осады замков</strong><small>Замок → угодья вокруг · Джадо</small></span>
+            <span>Царское железо, Бессмертная шкура, Вечное золото</span><span>Войско + 3 заражённые плитки</span>
+            <svg aria-hidden="true"><use href="#east"/></svg>
+          </a>
           <details id="t15-or-t16" data-title="Т15 или Т16" data-terms="какой камень т15 т16 уровень области 79 80 81 82 основы заражение сравнение">
             <summary>Где Т15, а где Т16</summary>
             <p>Т16 поднимает область с 79 до 80, заражённая плитка — ещё на 1. <strong>В области 81 вещи с редких монстров падают 82-го уровня.</strong> На Т16 бывает до 6 свойств, на Т15 — до 8. За ту же цену у Т15 выше эффективность или редкость монстров.</p>
@@ -243,6 +250,7 @@
                 <tr><td><a href="#farm-expedition">Экспедиция</a></td><td>Т15</td><td>79 + 1 за Большую экспедицию + 1 за Заражение = уже 81. Восемь свойств усиливают Дориани</td></tr>
                 <tr><td><a href="#farm-plan">Бездна</a></td><td>Т15</td><td>Древние кости падают с 75, боссу Глубин хватает 78</td></tr>
                 <tr><td><a href="#farm-breach">Разлом</a></td><td>Т15</td><td>Катализаторам хватает 79. Каждое свойство карты даёт 5% шанса на дар уровнем выше</td></tr>
+                <tr><td><a href="#farm-sieges">Осады</a></td><td>Т15</td><td>Замок всегда 80 уровня, лучшим материалам хватает 75. Камень нужен только на карты вокруг</td></tr>
               </tbody>
             </table>
             <p class="links"><a href="https://poe2db.tw/ru/Waystones">Уровни карт</a><a href="https://raiddex.com/en/path-of-exile-2/guides/item-level">Уровень вещей</a><a href="https://poe2db.tw/us/Monster_Effectiveness">Эффективность монстров</a></p>
@@ -797,6 +805,108 @@
             <summary>Какой шанс на камень</summary>
             <p>До 1.0 игроки оценивали лучший камень с карты аномалии примерно в 5%, это 1–1,8 div за босса. Для Медведя шанса нет, но сага окупится уже при одном камне на 250 боёв. Олрот всегда даёт Расколовшийся Трискелион за 0,14 div.</p>
             <p class="links"><a href="https://poe2db.tw/ru/Anomaly_Map">Карты аномалий</a><a href="https://poe2db.tw/ru/Medveds_Saga">Сага Медведя</a><a href="https://note.com/poe2_sat/n/nbec6a6fa8d5c">Когда сага мешает</a></p>
+          </details>
+        </article>
+      </div>
+
+      <div id="farm-sieges" data-farm="farm-sieges">
+        <article class="topic" id="siege-run" data-title="Осада замка · порядок" data-terms="осады замки крепость войско армия сила катапульта трон сокровищница ключ охрана фракция эзомиты маракеты каруи castle siege">
+          <h2>Один круг</h2>
+          <div class="item-strip">
+            <span><img class="game-icon" src="assets/siege/guards.webp" alt="">1 · Охрана на Т15</span>
+            <span><img class="game-icon" src="assets/siege/castle.webp" alt="">2 · Осада → сокровищница</span>
+            <span><img class="game-icon" src="assets/TabletGeneric.webp" alt="">3 · Угодья на Т15 + 3 плитки</span>
+            <span><img class="game-icon" src="assets/items/Divine_Orb.webp" alt="">4 · Материалы на биржу</span>
+          </div>
+          <table>
+            <thead><tr><th>Где</th><th>Камень</th><th>Плитки</th><th>Что сделать</th></tr></thead>
+            <tbody>
+              <tr><td><img class="game-icon" src="assets/siege/guards.webp" alt="">Охрана замка</td><td>Т15</td><td>Не трать</td><td>Победи всю, иначе осада не откроется</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/castle.webp" alt="">Осада</td><td>—</td><td>—</td><td>Сбереги катапульту → убей владыку → сядь на трон → открой сокровищницу</td></tr>
+              <tr><td><img class="game-icon" src="assets/passives/ForestBiome.webp" alt="">Охотничьи угодья</td><td>Т15 · 8 свойств</td><td><strong>3 заражённые</strong></td><td>Пройди каждое один раз, пока замок у фракции</td></tr>
+            </tbody>
+          </table>
+          <p><strong>Забери сокровищницу до выхода в портал.</strong> Иначе добыча пропадёт.</p>
+          <details>
+            <summary>Сколько войск брать</summary>
+            <p>Атака открывается примерно с 67% силы замка. <strong>Лучше приди с двойной силой.</strong> Один игрок потерял 27% армии при перевесе в 1,1 раза и меньше 1% при 2,1.</p>
+            <p>Щиты и ближний бой вперёд, поддержку в середину, стрелков назад. Мест под отряды восемь, катапульта займёт одно.</p>
+            <p>Боевая карта на Т15 берёт около 3 500 припасов, на Т1 — 750. Припасы ищи на картах «Военные запасы». Элитные отряды на заставах найма вдвое сильнее обычных.</p>
+          </details>
+          <details>
+            <summary>Какой замок выбрать</summary>
+            <p>Открой карту фракций и сними галочку «Only My Castles». Пропускай замки с пометкой «Protected» и те, которые уже атакуют. Смотри на угодья рядом, их свойства у всех игроков одинаковые и не меняются до конца лиги.</p>
+          </details>
+        </article>
+
+        <article class="topic" id="siege-tablets" data-title="Плитки для охотничьих угодий" data-terms="купить трейд торговля осада замок угодья три заражённые плитки заряды эффективность монстров">
+          <h2>Плитки на угодья · 3 штуки</h2>
+          <div class="tablet-set">
+            <div class="tablet-pair">
+              <h3><img class="game-icon" src="assets/TabletGeneric.webp" alt="">Начни с этих <span>× 3</span></h3>
+              <p>Редкие · 10 зарядов · от 10% к эффективности монстров и от 30% к количеству путевых камней.</p>
+              <p><strong>12 хаосов</strong> за три · выкуп 22 декабря</p>
+              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QX2rDMAzGrzL8HEritcvaq4xi3EYdgsQJ_lNaQqD0AqVPvUaexlgpu4JyoykNg4zVerD1WT_5s2rhvPbBiUUtyspjacRCOFgHq1c5iCYSfl8Ba3ShtjtQSx_dmW4cbXd6om-60md3pC9qRXRvxZ3e6l9Im4zlDeYe7HCBGcuwq3Jco5_0gJLxy2wWxzKZc-1W5wF6MwWykyRumugxlKaplNNXmfyDnkdQ5SBk5WTYlAnFCqwqNyo4cMpCodGgeX_47rJZjqwPX1KjfHS02qLf_xkhSzy9fv0A4XrAGWIBAAA">Купить плитки<svg aria-hidden="true"><use href="#out"/></svg></a></div>
+            </div>
+            <div class="tablet-pair">
+              <h3><img class="game-icon" src="assets/TabletGeneric.webp" alt="">Если серия окупилась <span>× 3</span></h3>
+              <p>Редкие · 10 зарядов · от 10% к эффективности монстров и от 25% к количеству редких монстров.</p>
+              <p><strong>≈ 4,8 div</strong> за три · выкуп 18 декабря</p>
+              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QX2rCQBDGryL7HCSJRKtXEVlWM5aBZBP2jyghIL1A8anXyFMRpfQKkxs5MZSmNDsPu_Pt_Ga_nUpYp5y3YlWJonRYaLESFnbeqG0Gog6EO5XAGn1Q056poc_2Ql8cTfs-oW-607V9oxs1Ini24k7r6gdSOmV5j5kD019gyjIcywx36KYdIONwniRhGEdLrj2ozENnJkd2EoV1HYxCs8VyFjH2Ev-D4uQXKi34tJj2m9Q-34KRxV56C1YayBVq1K-j727qzcB6_yU5yAdHowy6058RssTT69YDx0sPt2IBAAA">Купить дорогие<svg aria-hidden="true"><use href="#out"/></svg></a></div>
+            </div>
+          </div>
+          <p><strong>До покупки открой угодье и проверь ячейки под плитки.</strong> Гайды о них не пишут. Трёх плиток хватит на 10 угодий, камни Т15 покупай кнопкой выше.</p>
+        </article>
+
+        <article class="topic" id="siege-loot" data-title="Добыча осад · что продавать" data-terms="царское железо бессмертная шкура вечное золото янтарное золото багровое железо сосуд крови перековка sovereign iron undying hide eternal gold forgemark bloodvial цена">
+          <h2>Что продавать</h2>
+          <table>
+            <thead><tr><th>Материал</th><th>Цена, div</th><th>Откуда</th></tr></thead>
+            <tbody>
+              <tr><td><img class="game-icon" src="assets/siege/PerfectCrimsonIron.webp" alt="">Царское железо</td><td><strong>5,76</strong></td><td>Сокровищница</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/PerfectScarletHide.webp" alt="">Бессмертная шкура</td><td><strong>5,64</strong></td><td>Сокровищница</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/PerfectVermilionGold.webp" alt="">Вечное золото</td><td><strong>4,95</strong></td><td>Сокровищница</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/RefinedVermilionGold.webp" alt="">Янтарное золото</td><td>1,93</td><td>Сокровищница</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/RefinedCrimsonIron.webp" alt="">Багровое железо</td><td>0,89</td><td>Сокровищница</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/RefinedScarletHide.webp" alt="">Неизлечимая шкура</td><td>0,40</td><td>Сокровищница</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/KaruiBossBloodVial.webp" alt="">Сосуды крови<small>Комаки · Эльдры · Севиры</small></td><td>0,51 · 0,41 · 0,33</td><td>Боссы Завоевателей</td></tr>
+            </tbody>
+          </table>
+          <p>Продавай сразу. Три верхних материала за неделю подорожали на 70–86% и могут откатиться. <a href="#loot-filter">Наш фильтр</a> их подсвечивает.</p>
+          <p class="fine">Цены <a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency">poe.ninja</a> на 23 декабря 2026, 01:38 по Алматы.</p>
+        </article>
+
+        <article class="topic" id="siege-grounds" data-title="Охотничьи угодья · свойства" data-terms="восставшие сангуарцы клятвокровные бродяги приверженцы ромиры пожиратель кристаллы крови окровавленные камни багровые тайники владычество алое диколесье hunting grounds">
+          <h2>Что ждёт в угодьях</h2>
+          <p>Какое свойство выгоднее, пока никто не измерил.</p>
+          <details>
+            <summary>Восемь свойств и что с ними делать</summary>
+          <table>
+            <thead><tr><th>Свойство</th><th>Что на карте</th><th>Что делать</th></tr></thead>
+            <tbody>
+              <tr><td><img class="game-icon" src="assets/siege/risen.webp" alt="">Владычество клятвокровных</td><td>Любой дополнительный контент может стать сангуарским</td><td>Проходи все механики</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/feeder.webp" alt="">Клятвокровный пожиратель</td><td>Пожиратель влияет на редких и уникальных монстров</td><td>Убей их всех</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/rogues.webp" alt="">Клятвокровные бродяги</td><td>+2 изгнанника</td><td>Убей обоих</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/stashes.webp" alt="">Багровые тайники</td><td>+1 ларец с редкими монстрами</td><td>Открой ларец</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/lattices.webp" alt="">Кристаллы крови</td><td>+2 группы с Сущностью</td><td>Освободи и убей</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/stones.webp" alt="">Окровавленные камни</td><td>+1 круг призыва</td><td>Призови босса</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/romira.webp" alt="">Приверженцы Ромиры</td><td>+2 алтаря</td><td>Активируй до боя</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/risen.webp" alt="">Восставшие сангуарцы</td><td>Кровь убитых призывает сангуарцев</td><td>Убивай плотными группами</td></tr>
+            </tbody>
+          </table>
+          </details>
+        </article>
+
+        <article class="topic" id="siege-worth" data-title="Осады · выгодно ли" data-terms="доход час окупаемость осада сравнение бездна проверка серия">
+          <h2>Когда бросать</h2>
+          <p><strong>Нужен один материал за 5–6 div на каждые 15 минут.</strong> Реже — возвращайся к <a href="#city-abyss">Бездне в городах</a>, она по чужой оценке даёт 21,5 div в час.</p>
+          <p>Пройди 5 замков и запиши время, материалы и потраченное золото.</p>
+          <details>
+            <summary>Что проверено, а что нет</summary>
+            <p><strong>Готовой стратегии осад у топовых авторов мы не нашли.</strong> Гайд GuyThatDies на Mobalytics не открылся. Три заражённые плитки ставит на обычные карты BawLoch, автор гайда Maxroll. Перенос на угодья, дорогой набор и умения Джадо — наш расчёт.</p>
+            <p>Уровень замка, свойства угодий и уровни материалов взяты из базы игры. Вход в угодья по камню, припасы и потери войск известны со слов игроков.</p>
+            <p>Не подтверждено, что угодья принимают плитки. Про камень на саму осаду гайды молчат. Влияние камня и плиток на сокровищницу нигде не описано, шансы материалов никто не публиковал.</p>
+            <p class="links"><a href="https://maxroll.gg/poe2/currency/tablet-farming-strategy">Плитки · BawLoch</a><a href="https://www.poe-vault.com/poe2/guides/conquerors-of-wraeclast">Осады · PoE Vault</a><a href="https://poexile.com/factions/guide/take-a-castle/">Как взять замок</a><a href="https://poexile.com/factions/battle/">Войска</a><a href="https://poe2db.tw/ru/Waystones">Свойства угодий</a><a href="https://poe2db.tw/us/Ezomyte_Castle">Уровень замка</a><a href="https://farmofexile.com/poe2/strategies/boss">Оценки за час</a></p>
           </details>
         </article>
       </div>

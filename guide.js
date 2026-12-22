@@ -14,6 +14,7 @@
     'farm-cleansed': ['Очищенные карты на Т16', 'Белый кристалл на Атласе · раскалывающие сферы и основы 82 уровня.'],
     'farm-ritual': ['Ритуалы на Т16', 'Джадо · цепочка на 6 карт за предзнаменованиями.', ['atlas-ritual','Дерево Ритуала'], ['jado','Джадо']],
     'farm-bosses': ['Боссы', 'Дориани · цитадели и верховные боссы по пути между картами.'],
+    'farm-sieges': ['Осады замков', 'Охрана → осада → сокровищница → охотничьи угодья на Т15.'],
     'farm-breach': ['Разлом на Т15', 'Джадо → кровь улья → обильные дары → катализаторы.'],
     atlas: [$('#title').textContent, $('#intro').textContent, ['masters', 'Мастера'], ['t15', 'План фарма']]
   }
@@ -177,7 +178,7 @@
       return terms.every(w => e.body.includes(w))
     })
       .sort((a,b) => rank(b) - rank(a))
-      : ['t15','t16','city-abyss','exp-tablets','loot-filter','uber-endgame','farm-expedition','exp-order','farm-plan','tablets','farm-breach','breach-tablets','farm-ritual','ritual-tablets','farm-cleansed','cleansed-tablets','farm-bosses','masters','atlas-ritual','atlas-delirium','atlas-temple','atlas-genesis']
+      : ['t15','t16','city-abyss','exp-tablets','loot-filter','uber-endgame','farm-expedition','exp-order','farm-plan','tablets','farm-breach','breach-tablets','farm-ritual','ritual-tablets','farm-cleansed','cleansed-tablets','farm-bosses','farm-sieges','masters','atlas-ritual','atlas-delirium','atlas-temple','atlas-genesis']
         .map(id => catalogue.find(e => e.id === id)).filter(Boolean)
     $('#matches').textContent = term ? 'Найдено · ' + found.length : 'Быстрые ссылки'
     results.replaceChildren()
