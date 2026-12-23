@@ -209,11 +209,11 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 #stash-t15 input{display:block;width:100%;font:14px/1.5 monospace;color:var(--ivory);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px;margin-top:5px}
 
 /* Таблицы Ритуалов, очищенных карт и выбора камня */
-:is(#ritual-tablets,#cleansed-tablets,#t15-or-t16,#farm-bosses,#farm-sieges) table{width:100%;border-collapse:collapse;margin:16px 0}
-:is(#ritual-tablets,#cleansed-tablets,#t15-or-t16,#farm-bosses,#farm-sieges) :is(th,td){padding:12px 8px;text-align:left;border-bottom:1px solid var(--line)}
+:is(#plain-maps,#ritual-tablets,#cleansed-tablets,#t15-or-t16,#farm-bosses,#farm-sieges) table{width:100%;border-collapse:collapse;margin:16px 0}
+:is(#plain-maps,#ritual-tablets,#cleansed-tablets,#t15-or-t16,#farm-bosses,#farm-sieges) :is(th,td){padding:12px 8px;text-align:left;border-bottom:1px solid var(--line)}
 #ritual-tablets :is(th,td):nth-child(n+2){text-align:right;white-space:nowrap}
 #ritual-tablets small{display:block;color:var(--dim);font-size:14px;margin-top:4px}
-:is(#ritual-tablets,#cleansed-tablets,#t15-or-t16,#farm-bosses,#farm-sieges) th{font-size:14px;color:var(--dim)}
+:is(#plain-maps,#ritual-tablets,#cleansed-tablets,#t15-or-t16,#farm-bosses,#farm-sieges) th{font-size:14px;color:var(--dim)}
 #t15-or-t16 td:nth-child(2){color:var(--teal);white-space:nowrap}
 #ritual-tablets td:nth-child(3){color:var(--teal)}
 #ritual-tablets .gold-button{min-height:40px;font-size:14px}
@@ -253,3 +253,9 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
   .farm-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px 12px}
   .farm-tabs a{font-size:14px;min-height:42px}
 }
+
+/* Обычные карты без механик */
+#plain-maps small{display:block;color:var(--dim);font-size:14px;margin-top:4px}
+#plain-maps{padding-top:26px}
+#plain-maps :is(th,td):last-child{white-space:nowrap}
+#plain-maps td:last-child{color:var(--teal)}
