@@ -66,6 +66,7 @@ Commander Sword	One Hand Swords	Benevolence
 Composite Bow	Bows	Doomfletch
 Conqueror Plate	Body Armours	Kaom's Heart
 Conscripted Instrument	Crossbows	Penance
+Construct Hammer	One Hand Maces	Goldshaper
 Corsair Cap	Helmets	The Black Insignia
 Corvus Mantle	Body Armours	Sacrosanctum
 Covered Sabatons	Boots	Shankgonne
@@ -287,6 +288,7 @@ Runeforged Changeling Talisman	Talismans	Amor Mandragora
 Runeforged Composite Bow	Bows	Doomfletch
 Runeforged Conqueror Plate	Body Armours	Kaom's Heart
 Runeforged Crescent Quarterstaff	Quarterstaves	Matsya
+Runeforged Crone Knife	Daggers	Seske's Spoon
 Runeforged Crude Bow	Bows	Widowhail
 Runeforged Crumbling Maul	Two Hand Maces	Quecholli
 Runeforged Cultist Greathammer	Two Hand Maces	The Empty Roar
@@ -299,6 +301,7 @@ Runeforged Forge Maul	Two Hand Maces	Trephina
 Runeforged Forked Spear	Spears	Tangletongue
 Runeforged Fur Plate	Body Armours	Blackbraid
 Runeforged Garment	Body Armours	Skin of the Loyal|Tabula Rasa
+Runeforged Glass Shank	Daggers	Winter's Bite
 Runeforged Gothic Quarterstaff	Quarterstaves	The Sentry
 Runeforged Hardwood Spear	Spears	Splinter of Lorrata
 Runeforged Hunting Spear	Spears	Chainsting
@@ -313,12 +316,14 @@ Runeforged Nettle Talisman	Talismans	Spiteful Floret
 Runeforged Oak Greathammer	Two Hand Maces	Hrimnor's Hymn
 Runeforged Pointed Maul	Two Hand Maces	Tidebreaker
 Runeforged Recurve Bow	Bows	Splinterheart
+Runeforged Sanctuary Sword	One Hand Swords	Greentusk
 Runeforged Shortbow	Bows	Quill Rain
+Runeforged Shortsword	One Hand Swords	Bluetongue|Redbeak
 Runeforged Slim Mace	One Hand Maces	Frostbreath
 Runeforged Spiked Club	One Hand Maces	Trenchtimbre
 Runeforged Steelpoint Quarterstaff	Quarterstaves	Nazir's Judgement
 Runeforged Studded Greatclub	Two Hand Maces	Brain Rattler
-Runeforged Sturdy Crossbow	Crossbows	
+Runeforged Sturdy Crossbow	Crossbows	Gatecrasher
 Runeforged Temple Maul	Two Hand Maces	Shyaba
 Runeforged Tense Crossbow	Crossbows	Rampart Raptor
 Runeforged Vicious Talisman	Talismans	The Flesh Poppet
@@ -463,6 +468,7 @@ Runemastered Primal Markings	Body Armours	Forgotten Warden
 Runemastered Quilted Vest	Body Armours	Foxshade
 Runemastered Raider Plate	Body Armours	
 Runemastered Rampart Tower Shield	Tower Shields	Lycosidae
+Runemastered Reckoner Jacket	Body Armours	Zerphi's Serape
 Runemastered Revered Vestments	Body Armours	The Unleashed
 Runemastered Rhoahide Coat	Body Armours	Briskwrap
 Runemastered Ridged Buckler	Bucklers	Kaltenhalt
@@ -519,7 +525,6 @@ Runemastered Tideseer Mantle	Body Armours	Waveshaper
 Runemastered Titan Mitts	Gloves	Empire's Grasp
 Runemastered Tonal Focus	Foci	Serpent's Lesson
 Runemastered Torment Club	One Hand Maces	Mjölner|Olrovasara
-Runemastered Torment Jacket	Body Armours	Zerphi's Serape
 Runemastered Torn Gloves	Gloves	Painter's Servant
 Runemastered Tribal Mask	Helmets	Glimpse of Chaos|The Vertex
 Runemastered Trimmed Greaves	Boots	Trampletoe
@@ -613,6 +618,7 @@ Strider Vest	Body Armours	Yriel's Fostering
 Studded Boots	Boots	Thunderstep
 Studded Greatclub	Two Hand Maces	Brain Rattler
 Studded Vest	Body Armours	Dustbloom
+Sturdy Crossbow	Crossbows	Gatecrasher
 Suede Bracers	Gloves	Northpaw
 Tapestry Relic	Relics	The Burden of Leadership
 Tattered Robe	Body Armours	Ghostwrithe
