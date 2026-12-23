@@ -32,8 +32,8 @@ const masters = (() => {
     }
     // Одинаковые наборы показываем одной схемой.
     const sets = new Map()
-    for (const [id,{master,picks,swap}] of Object.entries(farm.strategies)) {
-      const own = master === key ? picks : key === 'jado' && swap
+    for (const [id,{master,picks,swap,swapMaster = 'jado'}] of Object.entries(farm.strategies)) {
+      const own = master === key ? picks : key === swapMaster && swap
       if (!own) continue
       const same = own.join()
       if (!sets.has(same)) sets.set(same, {picks:own, links:[]})

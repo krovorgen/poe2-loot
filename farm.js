@@ -43,12 +43,19 @@ const farm = (() => {
   const setup = $('.farm-atlas')
   bindChoiceCopy(setup)
   // Умения мастеров — по названиям из masterSkills, первыми самые важные для стратегии.
-  // swap — тот же фарм с Джадо, если он удобнее основного мастера.
+  // swap — тот же фарм с другим мастером, если он удобнее основного. Без swapMaster это Джадо.
   const jado = ['Частичный перевод', 'Неожиданные задания', 'Непредвиденные угрозы', 'Внимательная оценка']
   const strategies = {
     t16: {
       master:'jado', picks:jado, extra:[39795],
       tip:'Главные — первые два. Остальные добирают карту.'
+    },
+    'farm-plain': {
+      master:'jado', picks:jado, extra:[39795,54111,5401,717],
+      tip:'Набор один для всех биомов, мастера между картами не меняй. Камень бери осквернённый, иначе «Неожиданные задания» не сработают. Карта сменится на случайную, бонус биома останется.',
+      swapMaster:'hilda', swapTitle:'Не в горах можно Хильду',
+      swap:['Сезон размножения', 'Древние письмена', 'Могучая добыча', 'Основательная облава'],
+      swapTip:'С Бездной и Делириумом она всегда усиливает плитки на 16% и добавляет редких монстров. Джадо усиливает плитки случайно, от 0 до 40%, и даёт ещё одно свойство карты. Доход с ними никто не сравнивал.'
     },
     'farm-cleansed': {
       master:'jado', mode:'Очищенные карты', extra:[54341],
@@ -99,7 +106,7 @@ const farm = (() => {
     const strategy = strategies[active]
     setup.hidden = !strategy
     if (!strategy) return
-    const {master,mode,extra,picks,tip,swap,swapTip,swapTitle = 'Если идёшь с Джадо'} = strategy
+    const {master,mode,extra,picks,tip,swap,swapTip,swapMaster = 'jado',swapTitle = 'Если идёшь с Джадо'} = strategy
     const board = $('#' + master)
     const title = board.querySelector('h3').textContent
     const choices = atlas.entries.filter(entry => atlasChoices[entry.skill])
@@ -132,7 +139,7 @@ const farm = (() => {
     setup.innerHTML = `<h2><a href="#${master}">${title}</a> <small>4 очка</small></h2>
     ${masters.plan(master,picks)}
     ${tip ? `<p>${tip}</p>` : ''}
-    ${swap ? `<details><summary>${swapTitle}</summary>${masters.plan('jado',swap)}${swapTip ? `<p>${swapTip}</p>` : ''}</details>` : ''}
+    ${swap ? `<details><summary>${swapTitle}</summary>${masters.plan(swapMaster,swap)}${swapTip ? `<p>${swapTip}</p>` : ''}</details>` : ''}
     <h2>Основной Атлас <small>какие варианты выбрать</small></h2>
     ${main.map(row).join('')}
     <details><summary>Что сменить после другой стратегии</summary><ul>${note}</ul></details>
@@ -143,7 +150,7 @@ const farm = (() => {
     const active = target.closest('[data-farm]')?.dataset.farm || 't15'
     showSetup(active)
     document.querySelector('.farm-tabs').hidden = active === 't15'
-    document.querySelector('.farm-toolbar').hidden = ['t16','city-abyss','farm-ritual','farm-cleansed'].includes(active)
+    document.querySelector('.farm-toolbar').hidden = ['farm-plain','t16','city-abyss','farm-ritual','farm-cleansed'].includes(active)
     const islands = active === 'farm-expedition'
     waystone.href = islands ? waystone.dataset.islands : waystoneSearch
     $('#waystone-packs').hidden = islands
