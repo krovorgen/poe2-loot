@@ -231,6 +231,21 @@ class FilterTest(unittest.TestCase):
                              [False, False, True, True])
             self.assertEqual(probe(dict(spear, ItemLevel=79, Sockets=sockets), rules)[0], "Show")
 
+    def test_enriched_amulets_ring_without_naming_them(self):
+        # The names came with patch 1.0.1. One name the game does not know turns off the whole filter.
+        self.assertNotIn('"Enriched', self.source)
+        for base in ("Enriched Bloodstone Amulet", "Enriched Crimson Amulet"):
+            for rarity in ("Normal", "Magic", "Rare"):
+                action, style, _ = probe(
+                    BASE | {"Class": "Amulets", "BaseType": base, "DropLevel": 65, "Rarity": rarity}, self.fixed)
+                self.assertEqual((action, style["MinimapIcon"]), ("Show", "0 Blue Diamond"))
+                self.assertIn("PlayAlertSound", style)
+        for base, level in (("Bloodstone Amulet", 18), ("Crimson Amulet", 1)):
+            _, _, line = probe(BASE | {"Class": "Amulets", "BaseType": base, "DropLevel": level, "Rarity": "Rare"},
+                               self.fixed)
+            self.assertNotEqual(line, probe(BASE | {"Class": "Amulets", "BaseType": f"Enriched {base}",
+                                                    "DropLevel": 65, "Rarity": "Rare"}, self.fixed)[2])
+
     def test_quality_of_white_charms_is_quiet(self):
         rules, _ = self.white()
         charm = dict(BASE, Class="Charms", BaseType="Silver Charm", ItemLevel=82)

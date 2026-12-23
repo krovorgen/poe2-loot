@@ -4,7 +4,7 @@ import operator
 import re
 import shlex
 
-BASE = dict(ItemLevel=79, AreaLevel=79, StackSize=1, WaystoneTier=0, Quality=0,
+BASE = dict(ItemLevel=79, AreaLevel=79, DropLevel=1, StackSize=1, WaystoneTier=0, Quality=0,
             UnidentifiedItemTier=1, Width=1, Height=1, Sockets=0, GemLevel=0,
             HasExplicitMod=(), Rarity="Normal")
 FLAGS = {

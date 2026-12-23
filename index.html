@@ -18,11 +18,11 @@
   <script src="passives.js?v=1" defer></script>
   <script src="choices.js?v=5" defer></script>
   <script src="tree.js?v=14" defer></script>
-  <script src="atlas.js?v=21" defer></script>
-  <script src="routes.js?v=12" defer></script>
+  <script src="atlas.js?v=22" defer></script>
+  <script src="routes.js?v=13" defer></script>
   <script src="mechanics.js?v=17" defer></script>
-  <script src="farm.js?v=26" defer></script>
-  <script src="handbook.js?v=37" defer></script>
+  <script src="farm.js?v=27" defer></script>
+  <script src="handbook.js?v=38" defer></script>
   <script src="masters.js?v=6" defer></script>
   <script src="uber.js?v=8" defer></script>
   <link rel="stylesheet" href="expedition.css?v=6">
@@ -75,7 +75,7 @@
     <section id="home" aria-label="Главная">
       <div class="cover">
         <div class="wrap">
-          <div class="eyebrow">Path of Exile 2 <i></i> <a href="#freshness">1.0.0c · 18.12.26</a></div>
+          <div class="eyebrow">Path of Exile 2 <i></i> <a href="#freshness">1.0.1 · 24.12.26</a></div>
           <h1>Стрела молнии</h1>
           <div class="character"><svg aria-hidden="true"><use href="#bolt"/></svg>Снайпер<i></i>Conquerors of Wraeclast</div>
         </div>
@@ -102,7 +102,7 @@
     </section>
     <div class="hero">
       <div class="wrap">
-        <div class="eyebrow">Path of Exile 2 <b><a href="#freshness">1.0.0c</a></b><i></i> Conquerors of Wraeclast</div>
+        <div class="eyebrow">Path of Exile 2 <b><a href="#freshness">1.0.1</a></b><i></i> Conquerors of Wraeclast</div>
         <h1 id="title">Атлас</h1>
         <p id="intro">Ритуал, Делириум, Храм ваал, Дерево зарождения и мастера.</p>
         <div class="hero-links"></div>
@@ -674,6 +674,7 @@
           </div>
           <p>Поставь Хильду и все три плитки. Закрой провалы → спустись в Глубины → дождись копий → открой сундуки.</p>
           <div class="item-strip" id="ulaman-copies"><span><img class="game-icon" src="assets/passives/AbyssNotable3.webp" alt=""><span><strong>Последний редкий монстр Уламана</strong> · дай ему создать копии, потом убей всех. У каждой копии своя добыча. За 10 секунд не разделился — не жди.</span></span></div>
+          <div class="item-strip"><span><img class="game-icon" src="assets/passives/AbyssNotable4.webp" alt=""><span><strong>«Оружие зла» в дереве Бездны</strong> · с 1.0.1 выбери 10% шанса на два очернённых свойства. Одно добавишь дешёвой костью, два сразу — нет.</span></span></div>
           <div class="item-strip"><span><img class="game-icon" src="assets/passives/MountainBiome.webp" alt=""><span><strong>Горная карта</strong> · <a href="#farm-plain">ставь 3 заражённые и Джадо</a></span></span></div>
           <div class="item-strip"><span><img class="game-icon" src="assets/TabletExpedition.webp" alt=""><span><strong>Попалась Экспедиция</strong> · <a href="#exp-maps">флаги и сундуки бери по пути</a></span></span></div>
           <details>
@@ -865,7 +866,7 @@
               <tr><td><img class="game-icon" src="assets/passives/RitualNotable3.webp" alt="">Хозяин в Туманах<small>Встреча с Хозяином</small></td><td>0,99</td><td><strong>+0,9</strong></td><td><strong>Бить</strong>, когда его значок рядом</td></tr>
               <tr><td><img class="game-icon" src="assets/abyss/jaw.webp" alt="">Сосуд Кулемака<small>Приглашение Кулемака</small></td><td>2,76</td><td><strong>+0,65</strong></td><td><strong>Бить</strong> партиями по 10</td></tr>
               <tr><td><img class="game-icon" src="assets/passives/BreachBossClaspedHands.webp" alt="">Ксешт<small>Мешок Повелителя Разлома</small></td><td>5,26</td><td>+2,4</td><td>Лотерея · без камня с шансом 3% будет −4</td></tr>
-              <tr><td><img class="game-icon" src="assets/passives/Blood2.webp" alt="">Севира<small>Три печатки</small></td><td>5,83</td><td>?</td><td>3–5 боёв на пробу</td></tr>
+              <tr><td><img class="game-icon" src="assets/passives/Blood2.webp" alt="">Севира<small>Три печатки</small></td><td>5,83</td><td>?</td><td>Подожди замеров после 1.0.1</td></tr>
               <tr><td><img class="game-icon" src="assets/passives/ExpeditionNotable1.webp" alt="">Отродье · Бодах<small>Трискелион Перекованный · 5 Зовов теней</small></td><td>0,17 · 0,09</td><td>+0,3</td><td>Если вход уже лежит</td></tr>
               <tr><td><img class="game-icon" src="assets/passives/StreamOfConsciousnessKeystone.webp" alt="">Божественный арбитр<small>Искра истока + Колыбель истока</small></td><td>1,87</td><td>+0,2</td><td>Продать вход · 98% боёв в минус</td></tr>
               <tr><td><img class="game-icon" src="assets/passives/KeepersUniqueNotable.webp" alt="">Арбитр пепла<small>Три переломных фрагмента</small></td><td>7,59</td><td>−1,0</td><td>Продать вход</td></tr>
@@ -881,7 +882,8 @@
           </details>
           <details>
             <summary>Откуда цифры</summary>
-            <p>Кулемак — запись 100 боёв на 1.0. У остальных шансы редких вещей собраны до 1.0. У Хозяина посчитана только Голова, «Прагматизм» за 29 div с шансом 6% идёт сверху. Для Севиры шансов уникальных предметов нет.</p>
+            <p>Кулемак — запись 100 боёв на 1.0. У остальных шансы редких вещей собраны до 1.0. У Хозяина посчитана только Голова, «Прагматизм» за 29 div с шансом 6% идёт сверху.</p>
+            <p>Севира с 1.0.1 даёт столько же добычи, сколько другие верховные боссы, здоровья у неё на 50% больше, паузы нет. Возрождения без ограничений. Самый дорогой камень, «Голод Сайласа» за 137 div, до патча падал примерно в 2% боёв — это <a href="https://www.poe2wiki.net/wiki/Sevira,_Sovereign_of_Silas">данные вики</a> по 53 боям. Новых замеров нет, а три печатки к ночи 24 декабря подорожали до 7,29 div.</p>
             <p>По чужим оценкам на 22 декабря Ритуалы и Бездна в городах приносят 21–27 div в час, Кулемак — 10,7, Отродье — 6,1, Бодах — 5. Поэтому боссов бей по пути, а основой оставляй карты.</p>
             <p class="links"><a href="https://farmofexile.com/poe2/strategies/boss">Оценки за час</a><a href="https://farmofexile.com/poe2/article/vessel-of-kulemak-empowered">Кулемак</a><a href="https://maxroll.gg/poe2/resources/boss-loot-table-cheat-sheet">Добыча боссов</a><a href="https://pathofkalandra.com/poe2/boss/xesht-we-that-are-one">Ксешт</a><a href="https://pathofkalandra.com/poe2/boss/the-arbiter-of-divinity">Божественный арбитр</a><a href="https://farmofexile.com/poe2/article/the-arbiter-of-ash">Арбитр пепла</a><a href="https://farmofexile.com/poe2/article/the-raven-trickster">Ворон-Плут</a></p>
           </details>
@@ -923,7 +925,7 @@
             <thead><tr><th>Где</th><th>Камень</th><th>Плитки</th><th>Что сделать</th></tr></thead>
             <tbody>
               <tr><td><img class="game-icon" src="assets/siege/guards.webp" alt="">Охрана замка</td><td>Т15</td><td>Не трать</td><td>Победи всю, иначе осада не откроется</td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/castle.webp" alt="">Осада</td><td>—</td><td>—</td><td>Сбереги катапульту → убей владыку → сядь на трон → открой сокровищницу</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/castle.webp" alt="">Осада</td><td>—</td><td>—</td><td>Сбереги катапульту → убей владыку → сядь на трон, он отмечен на миникарте → открой сокровищницу</td></tr>
               <tr><td><img class="game-icon" src="assets/passives/ForestBiome.webp" alt="">Охотничьи угодья</td><td>Т15 · 8 свойств</td><td><strong>3 заражённые</strong></td><td>Пройди каждое один раз, пока замок у фракции</td></tr>
             </tbody>
           </table>
@@ -933,10 +935,13 @@
             <p>Атака открывается примерно с 67% силы замка. <strong>Лучше приди с двойной силой.</strong> Один игрок потерял 27% армии при перевесе в 1,1 раза и меньше 1% при 2,1.</p>
             <p>Щиты и ближний бой вперёд, поддержку в середину, стрелков назад. Мест под отряды восемь, катапульта займёт одно.</p>
             <p>Боевая карта на Т15 берёт около 3 500 припасов, на Т1 — 750. Припасы ищи на картах «Военные запасы». Элитные отряды на заставах найма вдвое сильнее обычных.</p>
+            <p>Армия погибла — нажми кнопку повтора: битва начнётся сначала со всеми войсками.</p>
+            <p>С 1.0.1 картам командиров нужно меньше силы, и тратится её меньше. Если войск не хватило, очередь продолжится сама, когда пополнишь отряды.</p>
           </details>
           <details>
             <summary>Какой замок выбрать</summary>
             <p>Открой карту фракций и сними галочку «Only My Castles». Пропускай замки с пометкой «Protected» и те, которые уже атакуют. Смотри на угодья рядом, их свойства у всех игроков одинаковые и не меняются до конца лиги.</p>
+            <p>Замок Ратмир проверь заново. До 1.0.1 игра неверно считала для него нужную силу и уровень карты.</p>
           </details>
         </article>
 
@@ -970,27 +975,29 @@
               <tr><td><img class="game-icon" src="assets/siege/RefinedVermilionGold.webp" alt="">Янтарное золото</td><td>1,93</td><td>Сокровищница</td></tr>
               <tr><td><img class="game-icon" src="assets/siege/RefinedCrimsonIron.webp" alt="">Багровое железо</td><td>0,89</td><td>Сокровищница</td></tr>
               <tr><td><img class="game-icon" src="assets/siege/RefinedScarletHide.webp" alt="">Неизлечимая шкура</td><td>0,40</td><td>Сокровищница</td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/KaruiBossBloodVial.webp" alt="">Сосуды крови<small>Комаки · Эльдры · Севиры</small></td><td>0,51 · 0,41 · 0,33</td><td>Боссы Завоевателей</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/KaruiBossBloodVial.webp" alt="">Сосуды крови<small>Комаки · Эльдры · Севиры</small></td><td>0,51 · 0,41 · 0,33</td><td>Боссы Завоевателей<small>Владык призывают только на Т15 и выше</small></td></tr>
             </tbody>
           </table>
+          <p>С 1.0.1 сосуд Эльдры подходит щитам, фокусам и баклерам.</p>
           <p>Продавай сразу. Три верхних материала за неделю подорожали на 70–86% и могут откатиться. <a href="#loot-filter">Наш фильтр</a> их подсвечивает.</p>
           <p class="fine">Цены <a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency">poe.ninja</a> на 23 декабря 2026, 01:38 по Алматы.</p>
         </article>
 
         <article class="topic" id="siege-grounds" data-title="Охотничьи угодья · свойства" data-terms="восставшие сангуарцы клятвокровные бродяги приверженцы ромиры пожиратель кристаллы крови окровавленные камни багровые тайники владычество алое диколесье hunting grounds">
           <h2>Что ждёт в угодьях</h2>
-          <p>Какое свойство выгоднее, пока никто не измерил.</p>
+          <div class="item-strip"><span><img class="game-icon" src="assets/siege/enriched-bloodstone.webp" alt=""><img class="game-icon" src="assets/siege/enriched-crimson.webp" alt=""><span><strong>Начни с «Клятвокровных бродяг»</strong> · только с их изгнанников падают новые обогащённые амулеты</span></span></div>
+          <p>Цен на амулеты ещё нет, сверь на трейде перед продажей. <a href="#loot-filter">Наш фильтр</a> подаёт на них звук. Остальные свойства никто не сравнивал.</p>
           <details>
             <summary>Восемь свойств и что с ними делать</summary>
           <table>
             <thead><tr><th>Свойство</th><th>Что на карте</th><th>Что делать</th></tr></thead>
             <tbody>
               <tr><td><img class="game-icon" src="assets/siege/risen.webp" alt="">Владычество клятвокровных</td><td>Любой дополнительный контент может стать сангуарским</td><td>Проходи все механики</td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/feeder.webp" alt="">Клятвокровный пожиратель</td><td>Пожиратель влияет на редких и уникальных монстров</td><td>Убей их всех</td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/rogues.webp" alt="">Клятвокровные бродяги</td><td>+2 изгнанника</td><td>Убей обоих</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/feeder.webp" alt="">Клятвокровный пожиратель</td><td>Пожиратель влияет на редких и уникальных монстров</td><td>Убей их всех → <strong>Идол летучей мыши</strong></td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/rogues.webp" alt="">Клятвокровные бродяги</td><td>+2 изгнанника со свойством сангуарцев</td><td>Убей обоих → <strong>Обогащённый амулет</strong></td></tr>
               <tr><td><img class="game-icon" src="assets/siege/stashes.webp" alt="">Багровые тайники</td><td>+1 ларец с редкими монстрами</td><td>Открой ларец</td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/lattices.webp" alt="">Кристаллы крови</td><td>+2 группы с Сущностью</td><td>Освободи и убей</td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/stones.webp" alt="">Окровавленные камни</td><td>+1 круг призыва</td><td>Призови босса</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/lattices.webp" alt="">Кристаллы крови</td><td>+2 группы с Сущностью, с 1.0.1 сильнее и щедрее</td><td>Освободи и убей → две новые Сущности</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/stones.webp" alt="">Окровавленные камни</td><td>+1 круг призыва, у босса свойство сангуарцев</td><td>Призови босса</td></tr>
               <tr><td><img class="game-icon" src="assets/siege/romira.webp" alt="">Приверженцы Ромиры</td><td>+2 алтаря</td><td>Активируй до боя</td></tr>
               <tr><td><img class="game-icon" src="assets/siege/risen.webp" alt="">Восставшие сангуарцы</td><td>Кровь убитых призывает сангуарцев</td><td>Убивай плотными группами</td></tr>
             </tbody>
@@ -1140,9 +1147,16 @@
         </div>
         <p class="links"><a href="https://poe2db.tw/ru/Atlas_Masters">Все 36 умений на PoE2DB</a><a href="https://mobalytics.gg/poe-2/guides/atlas-tree-ascendancy">Распределение очков на Mobalytics</a></p>
       </article>
-      <details id="freshness" data-terms="актуальность обновлено обновления патчи версия новости 1.0.0c">
-        <summary>Патч 1.0.0c · 18 декабря 2026</summary>
-        <p><a href="https://poe2db.tw/us/Version_1.0.0C">1.0.0c</a> · Адепт пустынь больше не удваивает эффективность редких. Поэтому в нашем плане для островов теперь Лес · <a href="#farm-expedition">Экспедиция</a></p>
+      <details id="freshness" data-terms="актуальность обновлено обновления патчи версия новости 1.0.1 1.0.0c">
+        <summary>Патч 1.0.1 · 24 декабря 2026</summary>
+        <div class="item-strip"><span><img class="game-icon" src="assets/passives/AbyssNotable4.webp" alt=""><span><strong>Оружие зла</strong> → выбери 10% шанса на два очернённых свойства · <a href="#tablets">Бездна</a></span></span></div>
+        <div class="item-strip"><span><img class="game-icon" src="assets/siege/enriched-bloodstone.webp" alt=""><img class="game-icon" src="assets/siege/bat-idol.webp" alt=""><span><strong>Обогащённые амулеты и Идол летучей мыши</strong> → новая добыча <a href="#siege-grounds">охотничьих угодий</a></span></span></div>
+        <div class="item-strip"><span><img class="game-icon" src="assets/passives/Blood2.webp" alt=""><span><strong>Севира</strong> → добычу подняли, здоровья на 50% больше · <a href="#boss-pinnacle">Верховные боссы</a></span></span></div>
+        <div class="item-strip"><span><img class="game-icon" src="assets/siege/castle.webp" alt=""><span><strong>Осады</strong> → трон на миникарте, повтор битвы кнопкой, картам командиров нужно меньше силы · <a href="#siege-run">Порядок</a></span></span></div>
+        <div class="item-strip"><span><img class="game-icon" src="assets/abyss/Incursion.webp" alt=""><span><strong>Тайны Древних</strong> → лаборатория терраформирования даёт ещё одну особую комнату · <a href="#atlas-temple-20">Храм ваал</a></span></span></div>
+        <div class="item-strip"><span><img class="game-icon" src="assets/items/Divine_Orb.webp" alt=""><span><strong>Лут-фильтр</strong> → перезагрузи в игре, старая версия с 1.0.1 не работает · <a href="#loot-filter">T15 Expedition</a></span></span></div>
+        <p class="links"><a href="https://poe2db.tw/us/Version_1.0.1">Все изменения 1.0.1</a></p>
+        <p><a href="https://poe2db.tw/us/Version_1.0.0C">1.0.0c</a>, 18 декабря · Адепт пустынь больше не удваивает эффективность редких. Поэтому в нашем плане для островов теперь Лес · <a href="#farm-expedition">Экспедиция</a></p>
       </details>
       <p class="links"><a href="https://poe2db.tw/ru/Atlas_passive_skill">Свойства узлов</a><a href="#exp-tablets">Плитки для островов</a><a href="#tablets">Плитки Бездны</a><a href="#breach-tablets">Плитки Разлома</a></p>
     </section>

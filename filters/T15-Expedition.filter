@@ -154,7 +154,7 @@
 # !! Waypoint c0.start : "Start - Override ALL rules" : "Gold"
 
 # BEGIN DAILY PRICES
-# poe.ninja 2026-12-23T21:50:43Z / 1492 prices
+# poe.ninja 2026-12-23T22:00:08Z / 1492 prices
 
 Show # Daily - premium
 	BaseType == "Amanamu's Gaze" "Architect's Orb" "Auric Gold" "Carved Tenacity" "Concentrated Liquid Suffering" "Emergent Protection" "Emergent Vigour" "Esh's Prowess" "Eternal Gold" "Fracturing Orb" "Greater Rune of Alacrity" "Head of the King" "Hyrri's Draw" "Idol of Sirrius" "Jiquani's Soul Core of Malediction" "Jiquani's Soul Core of Quaking" "Jiquani's Soul Core of Radiance" "Khatal's Rejuvenation" "Medved's Felling" "Omen of Abyssal Echoes" "Omen of Chaotic Effectiveness" "Omen of Chaotic Monsters" "Omen of Chaotic Quantity" "Omen of Chaotic Rarity"
@@ -1574,6 +1574,18 @@ Show # T15 - Magic Pearlescent Amulet
 	SetBackgroundColor 0 75 30 255
 	DisableDropSound True
 	MinimapIcon 2 Blue Diamond
+
+Show # T15 - Enriched Bloodstone and Crimson Amulet, patch 1.0.1
+	Rarity Normal Magic Rare
+	BaseType "Bloodstone Amulet" "Crimson Amulet"
+	DropLevel >= 65
+	SetFontSize 42
+	SetTextColor 0 240 190 255
+	SetBorderColor 0 240 190 255
+	SetBackgroundColor 0 75 30 255
+	PlayAlertSound 3 300
+	PlayEffect Blue
+	MinimapIcon 0 Blue Diamond
 
 Show # %D8 $type->exoticbases $tier->kalandrabases !exotics_btier
 	Rarity Normal Magic Rare
