@@ -25,10 +25,10 @@
   <script src="handbook.js?v=35" defer></script>
   <script src="masters.js?v=5" defer></script>
   <script src="uber.js?v=8" defer></script>
-  <link rel="stylesheet" href="expedition.css?v=5">
+  <link rel="stylesheet" href="expedition.css?v=6">
   <script src="rewards.js?v=3" defer></script>
-  <script src="chain.js?v=2" defer></script>
-  <script src="expedition.js?v=5" defer></script>
+  <script src="chain.js?v=3" defer></script>
+  <script src="expedition.js?v=6" defer></script>
   <link rel="stylesheet" href="sekhemas.css?v=4">
   <script src="guide.js?v=53" defer></script>
   <script src="loot.js?v=3" defer></script>
@@ -177,7 +177,7 @@
             <div id="relic-plan"><p class="relic-empty">Загружаю цены…</p></div>
           </div>
           <p class="fine">Цены poe.ninja на <span id="reward-date">…</span> по Алматы, пересчёт каждый день после 11:00. Награду от 1 div бери всегда.</p>
-          <details class="extra-info"><summary>Как считается порядок</summary><p>Руна из золотой ячейки переходит на всех монстров после взрыва. Золотых ячеек бывает две, тогда переходят обе руны. Список наград они не меняют, его задают горящая руна, её место и число ячеек. Калькулятор ставит полезные руны раньше, мешающие — позже и пропускает реликты, которые не окупают бой. Награду от 1 div берёт всегда.</p><p>Польза рун расставлена по <a href="https://mobalytics.gg/poe-2/atlas-trees/fubgun-atlas-tree-strats">оценкам Fubgun</a>, в div её никто не замерял. Волну считаем за 15 секунд. Место реликтов на острове калькулятор не знает. Если порядок не ложится на карту, взрывай раньше те, что несут полезную руну, а дорогие и длинные оставляй ближе к концу.</p><label class="relic-income">Мой доход без реликтов, div в час<input id="reward-income" type="number" min="1" max="100" value="5"></label></details>
+          <details class="extra-info"><summary>Как считается порядок</summary><p>Руна из золотой ячейки переходит на всех монстров после взрыва. Золотых ячеек бывает две, тогда переходят обе руны. Список наград они не меняют, его задают горящая руна, её место и число ячеек. В порядок попадают все реликты: полезные руны раньше, мешающие позже. При равной пользе длинный бой и дорогая награда идут ближе к концу. Награду от 1 div калькулятор берёт всегда, из остальных выбирает с учётом длины боя.</p><p>Польза рун расставлена по <a href="https://mobalytics.gg/poe-2/atlas-trees/fubgun-atlas-tree-strats">оценкам Fubgun</a>, в div её никто не замерял. Волну считаем за 15 секунд. Место реликтов на острове калькулятор не знает. Если порядок не ложится на карту, взрывай раньше те, что несут полезную руну, а дорогие и длинные оставляй ближе к концу.</p><label class="relic-income">Мой доход без реликтов, div в час<input id="reward-income" type="number" min="1" max="100" value="5"></label></details>
         </article>
       </div>
       <div data-farm="t15">
@@ -365,7 +365,7 @@
             <tbody>
               <tr><td><img class="game-icon" src="assets/items/Expedition_Logbook.webp" alt="">Двойные красные флаги</td><td>Взорви → рунические монстры, с них падают журналы</td></tr>
               <tr><td><img class="game-icon" src="assets/chest.webp" alt="">Сундуки с валютой</td><td>Задень по пути</td></tr>
-              <tr><td><img class="game-icon" src="assets/expedition/rune-opulent.webp" alt="">Веризиевый реликт</td><td>Собери его в <a href="#exp-order">калькуляторе</a>, слабый пропусти</td></tr>
+              <tr><td><img class="game-icon" src="assets/expedition/rune-opulent.webp" alt="">Веризиевый реликт</td><td>Собери его в <a href="#exp-order">калькуляторе</a>, он подскажет награду</td></tr>
             </tbody>
           </table>
           <details class="extra-info"><summary>Почему не фармить специально</summary><p>Журнал 23 декабря стоит 2,65 хаоса. <a href="https://docs.google.com/spreadsheets/d/11dOJBdIyx-sEVDESv0Wv_42yuePpZP8Q">Лог на 71 карту с Бездной</a> даёт около 2,5 div чистыми с карты, это цена примерно 27 журналов.</p><p>Замеров дохода с Экспедиций на обычных картах в 1.0 мы не нашли, вывод наш. <a href="https://raidrelay.com/poe-2-grand-expedition-farming">Raid Relay</a> советует их только как прибавку журналов между островами.</p></details>

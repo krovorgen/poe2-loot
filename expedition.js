@@ -53,37 +53,30 @@
     return value ? number(value) + ' div' : 'нет цены'
   }
 
-  function limit(value) {
-    const minutes = value / rate() * 60
-    if (minutes >= 60) return 'окупит любой бой'
-    return 'бой до ' + (minutes < 1 ? Math.round(minutes * 60) + ' сек' : Math.round(minutes) + ' мин')
-  }
-
   // Реликт со всеми подходящими наградами в том виде, в каком его ждёт planChain.
   function weigh(relic, pick) {
     const all = list.filter(reward => fits(reward,relic))
     const fixed = pick && all.find(reward => reward.key === pick)
-    return {all, fixed, options:(fixed ? [fixed] : all).map(reward => ({reward, runes:reward.runes,
+    return {all, options:(fixed ? [fixed] : all).map(reward => ({reward, runes:reward.runes,
       value:reward.bonus ? 10 : reward.value || 0, passes:passes(reward,relic)}))}
   }
 
-  // Лучшая награда реликта с учётом остальной цепочки. weak — бой дороже любой награды.
+  // Лучшая награда реликта с учётом остальной цепочки.
   function advise(relics, index) {
-    const step = planChain(relics, rate() / 240).steps.find(step => step.index === index)
-    return {reward:step ? step.option.reward : relics[index].all[0], weak:!step}
+    return planChain(relics, rate() / 240).find(step => step.index === index).option.reward
   }
 
   // Награды с рунами по ячейкам, как в списке комбинаций в игре.
-  function prizes(relic, {all}, pick, {reward:best,weak}, group) {
+  function prizes(relic, {all}, pick, best, group) {
     const chosen = all.find(({key}) => key === pick) || best
     const option = reward => {
       const next = passes(reward,relic)
       return `<label><input type="radio" name="${group}" value="${reward.key}"${reward === chosen ? ' checked' : ''}>
         ${reward.image ? `<img src="assets/${reward.image}.webp" alt="">` : '<i></i>'}
-        <span>${title(reward)}${reward === best && !weak ? '<em>Бери</em>' : ''}
+        <span>${title(reward)}${reward === best && ready ? '<em>Бери</em>' : ''}
           <span class="recipe" aria-hidden="true">${reward.runes.map((rune,cell) =>
             `<span class="${relic.gold.includes(cell) ? 'gold' : ''}" title="${plain(rune)}">${picture(rune)}</span>`).join('')}</span>
-          <small>${[reward.bonus, plural(reward.runes.length - 1,'волна','волны','волн'), reward.value && limit(reward.value), next.length && 'дальше ' + next.map(plain).join(' и ')].filter(Boolean).join(' · ')}</small></span>
+          <small>${[reward.bonus, plural(reward.runes.length - 1,'волна','волны','волн'), next.length && 'дальше ' + next.map(plain).join(' и ')].filter(Boolean).join(' · ')}</small></span>
         <b>${price(reward)}</b></label>`
     }
     const cheap = all.filter(({bonus,free,value}) => !bonus && (free || value < cheapest))
@@ -118,8 +111,7 @@
       relics[index] = weigh(relic)
       const best = advise(relics,index)
       below = `<div class="relic-choices relic-offer">
-        <p><strong>${best.weak && ready ? 'Слабый реликт, бой дороже награды' : 'Какую награду выбрать'}</strong><button type="button" data-palette>Сменить руну</button></p>
-        ${best.weak && ready ? `<p>${slots <= 5 ? 'Смени руны жидким веризием или пропусти. ' : ''}Если взрываешь, бери верхнюю.</p>` : ''}
+        <p><strong>Какую награду выбрать</strong><button type="button" data-palette>Сменить руну</button></p>
         ${prizes(relic,relics[index],pick,best,'draft-pick')}
       </div>`
     } else {
@@ -159,7 +151,7 @@
       return
     }
     const relics = chain.map(relic => weigh(relic,relic.pick))
-    const {steps,skipped} = planChain(relics, rate() / 240)
+    const steps = planChain(relics, rate() / 240)
     const total = steps.reduce((sum,{option}) => sum + (option.reward.value || 0), 0)
 
     // Реликт в списке узнаётся так же, как на острове: по числу ячеек и горящей руне.
@@ -179,14 +171,13 @@
     }
     const reroll = index => chain[index].slots <= 5 ? '<small>Слабо. Смени руны жидким веризием</small>' : ''
 
-    plan.innerHTML = `<p class="relic-total"><strong>${steps.length ? plural(steps.length,'взрыв','взрыва','взрывов') : 'Взрывать нечего'}${total ? ` · ${number(total)} div` : ''}</strong><button type="button" data-clear>Очистить остров</button></p>
-    ${steps.length ? `<ol>${steps.map(({index,option:{reward,passes},carried},i) => {
+    plan.innerHTML = `<p class="relic-total"><strong>${plural(steps.length,'взрыв','взрыва','взрывов')}${total ? ` · ${number(total)} div` : ''}</strong><button type="button" data-clear>Очистить остров</button></p>
+    <ol>${steps.map(({index,option:{reward,passes},carried},i) => {
       const useful = i < steps.length - 1 ? passes.filter(rune => !carried.includes(rune)) : []
       const note = (kind,runes,tail = '') => runes.length ? `<small class="${kind}">${runes.map(picture).join('')}дальше: ${runes.map(plain).join(', ')}${tail}</small>` : ''
       const notes = note('carry',useful.filter(rune => carry.includes(rune))) + note('harm',useful.filter(rune => harm.includes(rune)),', мешает')
       return row(index, i + 1, reward.image, title(reward), notes || (reward.value < cheapest ? reroll(index) : ''), price(reward))
-    }).join('')}</ol>` : ''}
-    ${skipped.length ? `${steps.length ? '<h3>Не взрывай</h3>' : ''}<ul>${skipped.map(index => row(index, '–', '', 'Награда не окупит бой', reroll(index), '')).join('')}</ul>` : ''}`
+    }).join('')}</ol>`
   }
 
   function draw() {

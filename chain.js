@@ -11,19 +11,20 @@ const runeWeight = {
 // Дешевле этого, около 2 хаосов, награда сама по себе боя не стоит.
 const cheapest = .07
 
-// relics — [{options:[{value,runes,passes}], fixed}], passes — руны из всех золотых ячеек, waveCost — сколько div стоит время одной волны.
-// Возвращает шаги по порядку и номера реликтов, которые лучше не трогать.
+// relics — [{options:[{value,runes,passes}]}], passes — руны из всех золотых ячеек, waveCost — сколько div стоит время одной волны.
+// Возвращает порядок взрывов. Маршрут проходит через весь остров, поэтому в нём всегда все реликты:
+// время боя влияет на выбор награды, но не на то, взрывать ли реликт.
 function planChain(relics, waveCost) {
   const runes = Object.keys(runeWeight)
   const mask = list => runes.reduce((sum,rune,i) => list.includes(rune) ? sum | 1 << i : sum, 0)
 
-  const choices = relics.map(({options,fixed}) => {
+  const choices = relics.map(({options}) => {
     const top = Math.max(...options.map(({value}) => value))
     // Награду от 1 div берём всегда, какую бы руну она ни передавала.
     return options.filter(({value}) => top < 1 || value === top).map(option => {
       const waves = option.runes.length - 1
       const worth = option.value < cheapest ? option.value / 100 : option.value
-      return {option, waves, gain:worth - waves * waveCost + (fixed ? 1000 : 0),
+      return {option, waves, gain:worth - waves * waveCost,
         own:mask(option.runes), bit:mask(option.passes)}
     })
   })
@@ -32,12 +33,13 @@ function planChain(relics, waveCost) {
   function solve(used, carried, step) {
     const key = used * 65536 + carried
     if (known.has(key)) return known.get(key)
-    let result = {score:0}
+    let result = {score:used === (1 << relics.length) - 1 ? 0 : -Infinity}
     const active = runes.map((rune,i) => ({bit:1 << i, weight:runeWeight[rune]})).filter(({bit}) => carried & bit)
     choices.forEach((list,index) => {
       if (used & 1 << index) return
       for (const choice of list) {
-        let score = choice.gain + step * choice.waves * 1e-6 // При равной пользе длинный бой ставим позже.
+        // При равной пользе длинный бой ставим позже, а при равной длине — дорогую награду.
+        let score = choice.gain + step * (choice.waves + Math.min(choice.option.value, 100) / 1000) * 1e-6
         for (const {bit,weight} of active) if (!(choice.own & bit)) score += weight * choice.waves
         const next = solve(used | 1 << index, carried | choice.bit, step + 1)
         if (score + next.score > result.score) result = {score:score + next.score, index, choice, next}
@@ -54,5 +56,5 @@ function planChain(relics, waveCost) {
     steps.push({index:node.index, option, carried:[...carried]})
     for (const rune of option.passes) if (!carried.includes(rune)) carried.push(rune)
   }
-  return {steps, skipped:relics.map((_,i) => i).filter(i => !steps.some(({index}) => index === i))}
+  return steps
 }
