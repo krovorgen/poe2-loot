@@ -154,10 +154,10 @@
 # !! Waypoint c0.start : "Start - Override ALL rules" : "Gold"
 
 # BEGIN DAILY PRICES
-# poe.ninja 2026-12-23T22:00:08Z / 1492 prices
+# poe.ninja 2026-12-24T06:05:46Z / 1498 prices
 
 Show # Daily - premium
-	BaseType == "Amanamu's Gaze" "Architect's Orb" "Auric Gold" "Carved Tenacity" "Concentrated Liquid Suffering" "Emergent Protection" "Emergent Vigour" "Esh's Prowess" "Eternal Gold" "Fracturing Orb" "Greater Rune of Alacrity" "Head of the King" "Hyrri's Draw" "Idol of Sirrius" "Jiquani's Soul Core of Malediction" "Jiquani's Soul Core of Quaking" "Jiquani's Soul Core of Radiance" "Khatal's Rejuvenation" "Medved's Felling" "Omen of Abyssal Echoes" "Omen of Chaotic Effectiveness" "Omen of Chaotic Monsters" "Omen of Chaotic Quantity" "Omen of Chaotic Rarity"
+	BaseType == "Amanamu's Gaze" "Architect's Orb" "Auric Gold" "Carved Tenacity" "Concentrated Liquid Suffering" "Emergent Protection" "Emergent Vigour" "Esh's Prowess" "Eternal Gold" "Fracturing Orb" "Greater Rune of Alacrity" "Head of the King" "Hyrri's Draw" "Idol of Sirrius" "Jiquani's Soul Core of Malediction" "Jiquani's Soul Core of Quaking" "Jiquani's Soul Core of Radiance" "Khatal's Rejuvenation" "Medved's Felling" "Mórrigan's Insight" "Omen of Abyssal Echoes" "Omen of Chaotic Effectiveness" "Omen of Chaotic Monsters" "Omen of Chaotic Quantity"
 	SetFontSize 45
 	SetTextColor 255 0 0 255
 	SetBorderColor 255 0 0 255
@@ -167,7 +167,7 @@ Show # Daily - premium
 	MinimapIcon 0 Red Star
 
 Show # Daily - premium
-	BaseType == "Omen of Secret Compartments" "Omen of the Hunt" "Orb of Extraction" "Perfect Body Rune" "Perfect Charging Rune" "Perfect Desert Rune" "Perfect Glacial Rune" "Perfect Inspiration Rune" "Perfect Iron Rune" "Perfect Resolve Rune" "Perfect Robust Rune" "Perfect Storm Rune" "Perfect Ward Rune" "Potent Liquid Ferocity" "Sevira's Devotion" "Silas' Hunger" "Soul Core of Azcapa" "Sovereign Iron" "Tzamoto's Soul Core of Ferocity" "Ulaman's Gaze" "Undying Hide" "Vaal Catalysing Infuser" "Zerphi's Infamy"
+	BaseType == "Omen of Chaotic Rarity" "Omen of Reinforcements" "Omen of Secret Compartments" "Omen of the Hunt" "Orb of Extraction" "Perfect Body Rune" "Perfect Charging Rune" "Perfect Desert Rune" "Perfect Glacial Rune" "Perfect Inspiration Rune" "Perfect Iron Rune" "Perfect Resolve Rune" "Perfect Robust Rune" "Perfect Storm Rune" "Perfect Ward Rune" "Potent Liquid Ferocity" "Sevira's Devotion" "Silas' Hunger" "Soul Core of Azcapa" "Sovereign Iron" "Tzamoto's Soul Core of Ferocity" "Ulaman's Gaze" "Uncut Spirit Gem (Level 8)" "Undying Hide"
 	SetFontSize 45
 	SetTextColor 255 0 0 255
 	SetBorderColor 255 0 0 255
@@ -177,19 +177,7 @@ Show # Daily - premium
 	MinimapIcon 0 Red Star
 
 Show # Daily - premium
-	Rarity Unique
-	BaseType == "Anemic Flask" "Chain Tiara" "Commander Sword" "Cursed Blade" "Diamond" "Emerald" "Gargantuan Mana Flask" "Golden Charm" "Grand Manchettes" "Grand Regalia" "Heavy Belt" "Incense Relic" "Irradiated Tablet" "Lamellar Mail" "Leather Vest" "Maji Platemail" "Ornate Gauntlets" "Prismatic Ring" "Ring" "Ruby" "Runeforged Barbed Spear" "Runeforged Champion Cuirass" "Runeforged Composite Bow" "Runeforged Conqueror Plate"
-	SetFontSize 45
-	SetTextColor 255 0 0 255
-	SetBorderColor 255 0 0 255
-	SetBackgroundColor 255 255 255 255
-	PlayAlertSound 6 300
-	PlayEffect Red
-	MinimapIcon 0 Red Star
-
-Show # Daily - premium
-	Rarity Unique
-	BaseType == "Runeforged Garment" "Runeforged Hardwood Spear" "Runeforged Morning Star" "Runeforged Pointed Maul" "Runeforged Shortbow" "Runeforged Studded Greatclub" "Runemastered Aberrant Sledge" "Runemastered Adorned Coat" "Runemastered Ancient Leggings" "Runemastered Arcane Raiment" "Runemastered Array Buckler" "Runemastered Assassin Garb" "Runemastered Blacksteel Tower Shield" "Runemastered Chain Tiara" "Runemastered Corvus Mantle" "Runemastered Crucible Tower Shield" "Runemastered Death Mask" "Runemastered Decorated Helm" "Runemastered Emblem Crest Shield" "Runemastered Embroidered Gloves" "Runemastered Explorer Armour" "Runemastered Fine Bracers" "Runemastered Furtive Wraps" "Runemastered Gauze Wraps"
+	BaseType == "Vaal Catalysing Infuser" "Zerphi's Infamy"
 	SetFontSize 45
 	SetTextColor 255 0 0 255
 	SetBorderColor 255 0 0 255
@@ -200,7 +188,7 @@ Show # Daily - premium
 
 Show # Daily - premium
 	Rarity Unique
-	BaseType == "Runemastered Glacial Fortress" "Runemastered Grand Manchettes" "Runemastered Grand Regalia" "Runemastered Grand Visage" "Runemastered Heraldric Tower Shield" "Runemastered Hunter Hood" "Runemastered Intricate Crest Shield" "Runemastered Jade Tiara" "Runemastered Jingling Crest Shield" "Runemastered Knight Armour" "Runemastered Leatherbound Hood" "Runemastered Long Quarterstaff" "Runemastered Magus Tiara" "Runemastered Marabout Garb" "Runemastered Ornate Ringmail" "Runemastered Plumed Cap" "Runemastered Primal Markings" "Runemastered Reckoner Jacket" "Runemastered Runic Fork" "Runemastered Sacrificial Regalia" "Runemastered Serpentscale Coat" "Runemastered Smuggler Coat" "Runemastered Spiral Wraps" "Runemastered Strider Vest"
+	BaseType == "Anemic Flask" "Chain Tiara" "Commander Sword" "Cursed Blade" "Diamond" "Emerald" "Featherweight Boots" "Gargantuan Mana Flask" "Golden Charm" "Grand Manchettes" "Grand Regalia" "Heavy Belt" "Incense Relic" "Irradiated Tablet" "Lamellar Mail" "Lavish Crown" "Leather Vest" "Maji Platemail" "Ornate Gauntlets" "Prismatic Ring" "Ring" "Ruby" "Runeforged Barbed Spear" "Runeforged Champion Cuirass"
 	SetFontSize 45
 	SetTextColor 255 0 0 255
 	SetBorderColor 255 0 0 255
@@ -211,7 +199,29 @@ Show # Daily - premium
 
 Show # Daily - premium
 	Rarity Unique
-	BaseType == "Runemastered Studded Boots" "Runemastered Torment Club" "Runemastered Tribal Mask" "Runemastered Trimmed Greaves" "Runemastered Utility Wraps" "Runemastered Vampiric Longsword" "Runemastered Velvet Cap" "Runemastered Vermeil Circlet" "Runemastered Viper Cap" "Runic Fork" "Sapphire" "Silk Robe" "Silver Charm" "Tethering Bands" "Time-Lost Diamond" "Timeless Jewel" "Tribal Mask" "Unset Ring" "Utility Belt" "Vampiric Longsword" "Vase Relic" "Wide Belt" "Winged Dagger"
+	BaseType == "Runeforged Composite Bow" "Runeforged Conqueror Plate" "Runeforged Garment" "Runeforged Hardwood Spear" "Runeforged Morning Star" "Runeforged Pointed Maul" "Runeforged Shortbow" "Runeforged Studded Greatclub" "Runemastered Aberrant Sledge" "Runemastered Adorned Coat" "Runemastered Altar Robe" "Runemastered Ancient Leggings" "Runemastered Ancient Visor" "Runemastered Arcane Raiment" "Runemastered Array Buckler" "Runemastered Assassin Garb" "Runemastered Blacksteel Tower Shield" "Runemastered Chain Tiara" "Runemastered Covert Hood" "Runemastered Crucible Tower Shield" "Runemastered Death Mask" "Runemastered Decorated Helm" "Runemastered Embroidered Gloves" "Runemastered Explorer Armour"
+	SetFontSize 45
+	SetTextColor 255 0 0 255
+	SetBorderColor 255 0 0 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect Red
+	MinimapIcon 0 Red Star
+
+Show # Daily - premium
+	Rarity Unique
+	BaseType == "Runemastered Fine Bracers" "Runemastered Glacial Fortress" "Runemastered Grand Manchettes" "Runemastered Grand Regalia" "Runemastered Grand Visage" "Runemastered Heraldric Tower Shield" "Runemastered Hunter Hood" "Runemastered Intricate Crest Shield" "Runemastered Jade Tiara" "Runemastered Jingling Crest Shield" "Runemastered Knight Armour" "Runemastered Leatherbound Hood" "Runemastered Long Quarterstaff" "Runemastered Magus Tiara" "Runemastered Marabout Garb" "Runemastered Ornate Ringmail" "Runemastered Plumed Cap" "Runemastered Primal Markings" "Runemastered Reckoner Jacket" "Runemastered Runic Fork" "Runemastered Sacrificial Regalia" "Runemastered Serpentscale Coat" "Runemastered Smuggler Coat" "Runemastered Spiral Wraps"
+	SetFontSize 45
+	SetTextColor 255 0 0 255
+	SetBorderColor 255 0 0 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect Red
+	MinimapIcon 0 Red Star
+
+Show # Daily - premium
+	Rarity Unique
+	BaseType == "Runemastered Strider Vest" "Runemastered Studded Boots" "Runemastered Torment Club" "Runemastered Tribal Mask" "Runemastered Trimmed Greaves" "Runemastered Utility Wraps" "Runemastered Vampiric Longsword" "Runemastered Velvet Cap" "Runemastered Vermeil Circlet" "Runemastered Viper Cap" "Runic Fork" "Sapphire" "Silk Robe" "Silver Charm" "Tethering Bands" "Time-Lost Diamond" "Timeless Jewel" "Tribal Mask" "Unset Ring" "Utility Belt" "Vampiric Longsword" "Vase Relic" "Wide Belt" "Winged Dagger"
 	SetFontSize 45
 	SetTextColor 255 0 0 255
 	SetBorderColor 255 0 0 255
@@ -221,7 +231,7 @@ Show # Daily - premium
 	MinimapIcon 0 Red Star
 
 Show # Daily - alert
-	BaseType == "Omen of Answered Prayers" "Origin Cradle" "Transmutation Shard" "Uncut Spirit Gem (Level 14)" "Uncut Spirit Gem (Level 15)" "Uncut Spirit Gem (Level 16)" "Uncut Spirit Gem (Level 8)" "Uncut Spirit Gem (Level 9)"
+	BaseType == "Carved Cunning" "Origin Cradle" "Uncut Spirit Gem (Level 14)" "Uncut Spirit Gem (Level 15)" "Uncut Spirit Gem (Level 16)" "Uncut Spirit Gem (Level 9)"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 199 146 255
@@ -234,7 +244,7 @@ Show # Daily - alert
 	Rarity Unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
-	BaseType == "Aberrant Sledge" "Abyss Tablet" "Aeonic Quarterstaff" "Amber Amulet" "Amethyst Ring" "Array Buckler" "Ashbark Talisman" "Blacksteel Tower Shield" "Bloodstone Amulet" "Brimmed Helm" "Composite Bow" "Conqueror Plate" "Covetous Blade" "Crucible Tower Shield" "Decorated Helm" "Embroidered Gloves" "Engraved Bracers" "Featherweight Boots" "Garment" "Giant Maul" "Glass Shank" "Gold Ring" "Heartwood Shortbow" "Intricate Crest Shield"
+	BaseType == "Aberrant Sledge" "Abyss Tablet" "Aeonic Quarterstaff" "Amber Amulet" "Amethyst Ring" "Array Buckler" "Blacksteel Tower Shield" "Bloodstone Amulet" "Brimmed Helm" "Composite Bow" "Conqueror Plate" "Covetous Blade" "Crucible Tower Shield" "Decorated Helm" "Embroidered Gloves" "Engraved Bracers" "Garment" "Giant Maul" "Glass Shank" "Gold Ring" "Heartwood Shortbow" "Intricate Crest Shield" "Jade Amulet" "Knight Armour"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 199 146 255
@@ -247,7 +257,7 @@ Show # Daily - alert
 	Rarity Unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
-	BaseType == "Jade Amulet" "Knight Armour" "Lavish Crown" "Mail Belt" "Morning Star" "Moulded Mitts" "Ornate Belt" "Ornate Ringmail" "Perching Staff" "Plate Belt" "Plumed Cap" "Primed Quiver" "Pyrophyte Staff" "Ritual Tablet" "Runeforged Arced Blade" "Runeforged Bastard Sword" "Runeforged Changeling Talisman" "Runeforged Crescent Quarterstaff" "Runeforged Crude Bow" "Runeforged Crumbling Maul" "Runeforged Cultist Greathammer" "Runeforged Dualstring Bow" "Runeforged Dyad Crossbow" "Runeforged Familial Talisman"
+	BaseType == "Morning Star" "Moulded Mitts" "Ornate Ringmail" "Plate Belt" "Plumed Cap" "Primed Quiver" "Pyrophyte Staff" "Ritual Tablet" "Runeforged Arced Blade" "Runeforged Bastard Sword" "Runeforged Changeling Talisman" "Runeforged Crescent Quarterstaff" "Runeforged Crude Bow" "Runeforged Crumbling Maul" "Runeforged Cultist Greathammer" "Runeforged Dualstring Bow" "Runeforged Dyad Crossbow" "Runeforged Familial Talisman" "Runeforged Forge Maul" "Runeforged Forked Spear" "Runeforged Fur Plate" "Runeforged Gothic Quarterstaff" "Runeforged Hunting Spear" "Runeforged Ironhead Spear"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 199 146 255
@@ -260,7 +270,7 @@ Show # Daily - alert
 	Rarity Unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
-	BaseType == "Runeforged Forge Maul" "Runeforged Forked Spear" "Runeforged Fur Plate" "Runeforged Gothic Quarterstaff" "Runeforged Hunting Spear" "Runeforged Ironhead Spear" "Runeforged Kalguuran Forgehammer" "Runeforged Long Quarterstaff" "Runeforged Makeshift Crossbow" "Runeforged Marching Mace" "Runeforged Nettle Talisman" "Runeforged Oak Greathammer" "Runeforged Recurve Bow" "Runeforged Slim Mace" "Runeforged Spiked Club" "Runeforged Steelpoint Quarterstaff" "Runeforged Temple Maul" "Runeforged Tense Crossbow" "Runeforged Vicious Talisman" "Runeforged War Spear" "Runeforged Warden Bow" "Runeforged Warpick" "Runeforged Winged Spear" "Runeforged Wooden Club"
+	BaseType == "Runeforged Kalguuran Forgehammer" "Runeforged Long Quarterstaff" "Runeforged Makeshift Crossbow" "Runeforged Marching Mace" "Runeforged Nettle Talisman" "Runeforged Oak Greathammer" "Runeforged Recurve Bow" "Runeforged Slim Mace" "Runeforged Spiked Club" "Runeforged Steelpoint Quarterstaff" "Runeforged Temple Maul" "Runeforged Tense Crossbow" "Runeforged Vicious Talisman" "Runeforged War Spear" "Runeforged Warden Bow" "Runeforged Warpick" "Runeforged Winged Spear" "Runeforged Wooden Club" "Runeforged Zealot Bow" "Runemastered Ancestral Mail" "Runemastered Anchorite Garb" "Runemastered Ancient Mail" "Runemastered Antler Focus" "Runemastered Barricade Tower Shield"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 199 146 255
@@ -273,7 +283,7 @@ Show # Daily - alert
 	Rarity Unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
-	BaseType == "Runeforged Zealot Bow" "Runemastered Ancestral Mail" "Runemastered Anchorite Garb" "Runemastered Ancient Mail" "Runemastered Ancient Visor" "Runemastered Antler Focus" "Runemastered Barricade Tower Shield" "Runemastered Blazon Crest Shield" "Runemastered Bolstered Mitts" "Runemastered Braced Sabatons" "Runemastered Brimmed Helm" "Runemastered Bronze Greaves" "Runemastered Buckled Wraps" "Runemastered Burnished Gauntlets" "Runemastered Cinched Boots" "Runemastered Cleric Vestments" "Runemastered Corsair Cap" "Runemastered Covert Hood" "Runemastered Cowled Helm" "Runemastered Crescent Targe" "Runemastered Crystal Focus" "Runemastered Cultist Crown" "Runemastered Doubled Gauntlets" "Runemastered Dyad Crossbow"
+	BaseType == "Runemastered Blazon Crest Shield" "Runemastered Bolstered Mitts" "Runemastered Braced Sabatons" "Runemastered Brimmed Helm" "Runemastered Bronze Greaves" "Runemastered Buckled Wraps" "Runemastered Burnished Gauntlets" "Runemastered Cinched Boots" "Runemastered Cleric Vestments" "Runemastered Corsair Cap" "Runemastered Corvus Mantle" "Runemastered Cowled Helm" "Runemastered Crystal Focus" "Runemastered Cultist Crown" "Runemastered Doubled Gauntlets" "Runemastered Dyad Crossbow" "Runemastered Elementalist Robe" "Runemastered Emblem Crest Shield" "Runemastered Embossed Boots" "Runemastered Engraved Focus" "Runemastered Exquisite Vest" "Runemastered Familial Talisman" "Runemastered Feathered Sandals" "Runemastered Felled Greatclub"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 199 146 255
@@ -286,7 +296,7 @@ Show # Daily - alert
 	Rarity Unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
-	BaseType == "Runemastered Elementalist Robe" "Runemastered Embossed Boots" "Runemastered Engraved Focus" "Runemastered Exquisite Vest" "Runemastered Face Mask" "Runemastered Familial Talisman" "Runemastered Feathered Sandals" "Runemastered Felled Greatclub" "Runemastered Felt Cap" "Runemastered Fierce Greathelm" "Runemastered Firm Bracers" "Runemastered Gilded Vestments" "Runemastered Gold Circlet" "Runemastered Goldcast Cuffs" "Runemastered Gothic Quarterstaff" "Runemastered Hardwood Targe" "Runemastered Havoc Raiment" "Runemastered Heavy Belt" "Runemastered Heavy Crown" "Runemastered Hermit Garb" "Runemastered Heroic Armour" "Runemastered Hewn Mask" "Runemastered Hunting Shoes" "Runemastered Iron Buckler"
+	BaseType == "Runemastered Felt Cap" "Runemastered Fierce Greathelm" "Runemastered Firm Bracers" "Runemastered Furtive Wraps" "Runemastered Gauze Wraps" "Runemastered Gilded Vestments" "Runemastered Gold Circlet" "Runemastered Goldcast Cuffs" "Runemastered Gothic Quarterstaff" "Runemastered Hardwood Targe" "Runemastered Havoc Raiment" "Runemastered Heavy Belt" "Runemastered Heavy Crown" "Runemastered Hermit Garb" "Runemastered Heroic Armour" "Runemastered Hewn Mask" "Runemastered Hooded Mask" "Runemastered Hunting Shoes" "Runemastered Iron Buckler" "Runemastered Iron Crown" "Runemastered Iron Cuirass" "Runemastered Iron Greaves" "Runemastered Ironclad Vestments" "Runemastered Ironhead Spear"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 199 146 255
@@ -299,7 +309,7 @@ Show # Daily - alert
 	Rarity Unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
-	BaseType == "Runemastered Iron Crown" "Runemastered Iron Cuirass" "Runemastered Iron Greaves" "Runemastered Ironclad Vestments" "Runemastered Ironhead Spear" "Runemastered Lace Hood" "Runemastered Laced Boots" "Runemastered Lattice Sandals" "Runemastered Layered Gauntlets" "Runemastered Leather Buckler" "Runemastered Lizardscale Boots" "Runemastered Mail Sabatons" "Runemastered Mail Vestments" "Runemastered Maraketh Cuirass" "Runemastered Martyr Crown" "Runemastered Moulded Mitts" "Runemastered Nettle Talisman" "Runemastered Oak Greathammer" "Runemastered Omen Crest Shield" "Runemastered Ornate Buckler" "Runemastered Pathfinder Coat" "Runemastered Pauascale Gloves" "Runemastered Pilgrim Vestments" "Runemastered Plate Gauntlets"
+	BaseType == "Runemastered Lace Hood" "Runemastered Laced Boots" "Runemastered Lattice Sandals" "Runemastered Layered Gauntlets" "Runemastered Leather Buckler" "Runemastered Lizardscale Boots" "Runemastered Mail Sabatons" "Runemastered Mail Vestments" "Runemastered Maraketh Cuirass" "Runemastered Martyr Crown" "Runemastered Moulded Mitts" "Runemastered Nettle Talisman" "Runemastered Oak Greathammer" "Runemastered Omen Crest Shield" "Runemastered Ornate Buckler" "Runemastered Pathfinder Coat" "Runemastered Pauascale Gloves" "Runemastered Pilgrim Vestments" "Runemastered Plate Gauntlets" "Runemastered Plumed Focus" "Runemastered Rampart Tower Shield" "Runemastered Revered Vestments" "Runemastered Ringmail Gauntlets" "Runemastered Riveted Mitts"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 199 146 255
@@ -312,7 +322,7 @@ Show # Daily - alert
 	Rarity Unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
-	BaseType == "Runemastered Plumed Focus" "Runemastered Rampart Tower Shield" "Runemastered Revered Vestments" "Runemastered Ringmail Gauntlets" "Runemastered Riveted Mitts" "Runemastered Rope Cuffs" "Runemastered Rough Greaves" "Runemastered Rusted Greathelm" "Runemastered Sacrificial Mantle" "Runemastered Scale Mail" "Runemastered Scholar's Raiment" "Runemastered Sectioned Bracers" "Runemastered Secured Leggings" "Runemastered Shaman Mantle" "Runemastered Shrouded Vest" "Runemastered Silk Robe" "Runemastered Silk Slippers" "Runemastered Sombre Gloves" "Runemastered Spiked Buckler" "Runemastered Spined Bracers" "Runemastered Spired Greathelm" "Runemastered Stacked Sabatons" "Runemastered Stitched Gloves" "Runemastered Stocky Mitts"
+	BaseType == "Runemastered Rope Cuffs" "Runemastered Rough Greaves" "Runemastered Rusted Greathelm" "Runemastered Sacrificial Mantle" "Runemastered Scale Mail" "Runemastered Scholar's Raiment" "Runemastered Sectioned Bracers" "Runemastered Secured Leggings" "Runemastered Shaman Mantle" "Runemastered Shrouded Vest" "Runemastered Silk Robe" "Runemastered Silk Slippers" "Runemastered Sombre Gloves" "Runemastered Spiked Buckler" "Runemastered Spined Bracers" "Runemastered Spired Greathelm" "Runemastered Stacked Sabatons" "Runemastered Stitched Gloves" "Runemastered Stocky Mitts" "Runemastered Stone Greaves" "Runemastered Studded Greatclub" "Runemastered Studded Vest" "Runemastered Suede Bracers" "Runemastered Tattered Robe"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 199 146 255
@@ -325,7 +335,7 @@ Show # Daily - alert
 	Rarity Unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
-	BaseType == "Runemastered Stone Greaves" "Runemastered Studded Greatclub" "Runemastered Studded Vest" "Runemastered Suede Bracers" "Runemastered Tattered Robe" "Runemastered Tempered Mitts" "Runemastered Tenebrous Crown" "Runemastered Tense Crossbow" "Runemastered Threaded Shoes" "Runemastered Tideseer Mantle" "Runemastered Titan Mitts" "Runemastered Tonal Focus" "Runemastered Torn Gloves" "Runemastered Twig Focus" "Runemastered Vaal Cuirass" "Runemastered Vaal Tower Shield" "Runemastered Veiled Mask" "Runemastered Veridical Chain" "Runemastered Verisium Cuffs" "Runemastered Visored Helm" "Runemastered Voodoo Focus" "Runemastered Votive Raiment" "Runemastered Warding Quarterstaff" "Runemastered Warrior Greathelm"
+	BaseType == "Runemastered Tempered Mitts" "Runemastered Tenebrous Crown" "Runemastered Tense Crossbow" "Runemastered Threaded Shoes" "Runemastered Tideseer Mantle" "Runemastered Titan Mitts" "Runemastered Tonal Focus" "Runemastered Torn Gloves" "Runemastered Twig Focus" "Runemastered Vaal Cuirass" "Runemastered Vaal Tower Shield" "Runemastered Veiled Mask" "Runemastered Veridical Chain" "Runemastered Verisium Cuffs" "Runemastered Visored Helm" "Runemastered Voodoo Focus" "Runemastered Votive Raiment" "Runemastered Warding Quarterstaff" "Runemastered Warrior Greathelm" "Runemastered Waxed Jacket" "Runemastered Wayfarer Jacket" "Runemastered Wooden Club" "Runemastered Woven Focus" "Runemastered Wrapped Sandals"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 199 146 255
@@ -338,20 +348,7 @@ Show # Daily - alert
 	Rarity Unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
-	BaseType == "Runemastered Waxed Jacket" "Runemastered Wayfarer Jacket" "Runemastered Wooden Club" "Runemastered Woven Focus" "Runemastered Wrapped Sandals" "Sacred Focus" "Sapphire Ring" "Searing Wand" "Shrine Sceptre" "Solar Amulet" "Sombre Gloves" "Spiral Wraps" "Stellar Amulet" "Stoic Sceptre" "Stone Charm" "Thawing Charm" "Torment Club" "Transcendent Mana Flask" "Trarthan Cannon" "Tribal Bow" "Twilight Longsword" "Two-Stone Ring" "Ultimate Life Flask" "Ultimate Mana Flask"
-	SetFontSize 43
-	SetTextColor 255 255 255 255
-	SetBorderColor 255 199 146 255
-	SetBackgroundColor 129 48 32 255
-	PlayAlertSound 3 245
-	PlayEffect Orange
-	MinimapIcon 1 Orange Star
-
-Show # Daily - alert
-	Rarity Unique
-	TwiceCorrupted False
-	HasVaalUniqueMod False
-	BaseType == "Vermeil Circlet"
+	BaseType == "Sacred Focus" "Sapphire Ring" "Shrine Sceptre" "Solar Amulet" "Sombre Gloves" "Spiral Wraps" "Stellar Amulet" "Stone Charm" "Thawing Charm" "Torment Club" "Transcendent Mana Flask" "Tribal Bow" "Two-Stone Ring" "Vermeil Circlet"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 199 146 255
@@ -362,7 +359,7 @@ Show # Daily - alert
 
 Show # Daily - alert
 	TwiceCorrupted False
-	BaseType == "Olroth's Conviction" "Olroth's Hubris"
+	BaseType == "Olroth's Hubris"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 199 146 255
@@ -373,7 +370,7 @@ Show # Daily - alert
 
 Show # Daily - alert
 	StackSize <= 1
-	BaseType == "Atziri's Soul Core of Vitality" "Perfect Jeweller's Orb" "Serle's Triumph" "Vaal Cultivation Orb"
+	BaseType == "Celestial Alloy" "Kolr's Hunt" "Perfect Jeweller's Orb" "Serle's Triumph"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 199 146 255
@@ -384,7 +381,7 @@ Show # Daily - alert
 
 Show # Daily - alert
 	StackSize <= 2
-	BaseType == "Cadigan's Epiphany" "Celestial Alloy" "Kolr's Hunt"
+	BaseType == "Atziri's Soul Core of Vitality" "Cadigan's Epiphany"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 199 146 255
@@ -395,7 +392,7 @@ Show # Daily - alert
 
 Show # Daily - alert
 	StackSize <= 3
-	BaseType == "Atziri's Soul Core of Devotion"
+	BaseType == "Atziri's Soul Core of Devotion" "Olroth's Crest of the Sun" "Refined Reaver Catalyst" "Transcendent Alloy"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 199 146 255
@@ -406,18 +403,7 @@ Show # Daily - alert
 
 Show # Daily - alert
 	StackSize <= 4
-	BaseType == "Refined Reaver Catalyst" "The Runefather's Alloy"
-	SetFontSize 43
-	SetTextColor 255 255 255 255
-	SetBorderColor 255 199 146 255
-	SetBackgroundColor 129 48 32 255
-	PlayAlertSound 3 245
-	PlayEffect Orange
-	MinimapIcon 1 Orange Star
-
-Show # Daily - alert
-	StackSize <= 5
-	BaseType == "Transcendent Alloy"
+	BaseType == "The Runefather's Alloy"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 199 146 255
@@ -438,7 +424,7 @@ Show # Daily - alert
 	MinimapIcon 1 Orange Star
 
 Show # Daily - alert
-	StackSize <= 9
+	StackSize <= 8
 	BaseType == "The Runebinder's Alloy"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
@@ -450,7 +436,7 @@ Show # Daily - alert
 
 Show # Daily - alert
 	StackSize >= 2
-	BaseType == "Call of the Shadows" "Iron Rune" "Olroth's Crest of the Sun" "Rune of Reach" "Runic Alloy"
+	BaseType == "Call of the Shadows" "Iron Rune" "Rune of Reach" "Runic Alloy"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 199 146 255
@@ -461,7 +447,7 @@ Show # Daily - alert
 
 Show # Daily - alert
 	StackSize >= 2
-	StackSize <= 11
+	StackSize <= 10
 	BaseType == "Refined Sibilant Catalyst"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
@@ -473,7 +459,7 @@ Show # Daily - alert
 
 Show # Daily - alert
 	StackSize >= 2
-	StackSize <= 12
+	StackSize <= 13
 	BaseType == "Thaumaturgic Flux (Level 20)"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
@@ -485,7 +471,7 @@ Show # Daily - alert
 
 Show # Daily - alert
 	StackSize >= 3
-	BaseType == "Ancient Liquid Despair" "Lesser Essence of Abrasion" "Lesser Essence of Battle" "Lesser Essence of Ruin" "Warding Rune of Salvaging"
+	BaseType == "Body Rune" "Lesser Body Rune" "Lesser Essence of Abrasion" "Rune of the Hunt" "Warding Rune of Hollowing"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 199 146 255
@@ -496,7 +482,7 @@ Show # Daily - alert
 
 Show # Daily - alert
 	StackSize >= 4
-	BaseType == "Body Rune" "Lesser Body Rune" "Lesser Robust Rune" "Rune of the Hunt" "Warding Rune of Symbiosis"
+	BaseType == "Gnawed Jawbone" "Lesser Adept Rune" "Lesser Essence of Opulence" "Liquid Envy" "Liquid Paranoia" "Resolve Rune" "Thaumaturgic Flux (Level 15)"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 199 146 255
@@ -507,7 +493,7 @@ Show # Daily - alert
 
 Show # Daily - alert
 	StackSize >= 5
-	BaseType == "Glacial Rune" "Gnawed Jawbone" "Lesser Adept Rune" "Lesser Essence of Opulence" "Liquid Envy" "Liquid Paranoia" "Rebirth Rune" "Storm Rune"
+	BaseType == "Adept Rune" "Ancient Diluted Liquid Greed" "Ancient Liquid Despair" "Expansive Alloy" "Glacial Rune" "Gnawed Rib" "Lesser Iron Rune" "Lesser Resolve Rune" "Robust Rune"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 199 146 255
@@ -518,7 +504,7 @@ Show # Daily - alert
 
 Show # Daily - alert
 	StackSize >= 6
-	BaseType == "Ancient Rune of Retaliation" "Expansive Alloy" "Gnawed Rib" "Greater Robust Rune" "Lesser Iron Rune" "Lesser Resolve Rune" "Robust Rune"
+	BaseType == "Ancient Rune of Retaliation" "Greater Robust Rune" "Lesser Robust Rune" "Storm Rune"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 199 146 255
@@ -529,18 +515,7 @@ Show # Daily - alert
 
 Show # Daily - alert
 	StackSize >= 7
-	BaseType == "Ancient Liquid Paranoia" "Ancient Rune of Shattering" "Lesser Essence of Haste"
-	SetFontSize 43
-	SetTextColor 255 255 255 255
-	SetBorderColor 255 199 146 255
-	SetBackgroundColor 129 48 32 255
-	PlayAlertSound 3 245
-	PlayEffect Orange
-	MinimapIcon 1 Orange Star
-
-Show # Daily - alert
-	StackSize >= 8
-	BaseType == "Ancient Liquid Disgust" "Lesser Glacial Rune" "Resolve Rune" "Thaumaturgic Flux (Level 15)"
+	BaseType == "Ancient Rune of Shattering" "Greater Charging Rune"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 199 146 255
@@ -551,7 +526,7 @@ Show # Daily - alert
 
 Show # Daily - alert
 	StackSize >= 9
-	BaseType == "Warding Rune of Disintegration"
+	BaseType == "Greater Body Rune" "Greater Iron Rune" "Lesser Essence of Haste" "Warding Rune of Disintegration"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 199 146 255
@@ -562,7 +537,7 @@ Show # Daily - alert
 
 Show # Daily - alert
 	StackSize >= 10
-	BaseType == "Lesser Storm Rune" "Rune of Consistency"
+	BaseType == "Ancient Liquid Disgust" "Ancient Liquid Paranoia" "Desert Rune" "Greater Resolve Rune" "Lesser Ward Rune" "Rebirth Rune" "Ward Rune"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 199 146 255
@@ -572,18 +547,7 @@ Show # Daily - alert
 	MinimapIcon 1 Orange Star
 
 Show # Daily - alert
-	StackSize >= 15
-	BaseType == "Armourer's Scrap"
-	SetFontSize 43
-	SetTextColor 255 255 255 255
-	SetBorderColor 255 199 146 255
-	SetBackgroundColor 129 48 32 255
-	PlayAlertSound 3 245
-	PlayEffect Orange
-	MinimapIcon 1 Orange Star
-
-Show # Daily - alert
-	StackSize >= 16
+	StackSize >= 12
 	BaseType == "Glassblower's Bauble"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
@@ -594,7 +558,18 @@ Show # Daily - alert
 	MinimapIcon 1 Orange Star
 
 Show # Daily - alert
-	StackSize >= 17
+	StackSize >= 13
+	BaseType == "Armourer's Scrap"
+	SetFontSize 43
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 199 146 255
+	SetBackgroundColor 129 48 32 255
+	PlayAlertSound 3 245
+	PlayEffect Orange
+	MinimapIcon 1 Orange Star
+
+Show # Daily - alert
+	StackSize >= 14
 	BaseType == "Blacksmith's Whetstone"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
@@ -605,7 +580,7 @@ Show # Daily - alert
 	MinimapIcon 1 Orange Star
 
 Show # Daily - alert
-	StackSize >= 19
+	StackSize >= 16
 	BaseType == "Arcanist's Etcher"
 	SetFontSize 43
 	SetTextColor 255 255 255 255
@@ -616,7 +591,7 @@ Show # Daily - alert
 	MinimapIcon 1 Orange Star
 
 Show # Daily - visible
-	BaseType == "Ancient Diluted Liquid Ire" "Ancient Rune of Decay" "Ancient Rune of Detonation" "Cat Idol" "Craiceann's Rune of Recovery" "Essence of Alacrity" "Essence of Battle" "Essence of the Mind" "Farrul's Rune of Grace" "Greater Essence of Alacrity" "Greater Essence of Battle" "Greater Essence of Command" "Greater Essence of Electricity" "Greater Essence of Enhancement" "Greater Essence of Flames" "Greater Essence of Ice" "Greater Essence of Seeking" "Greater Essence of Sorcery" "Greater Essence of the Body" "Greater Essence of the Infinite" "Greater Essence of the Mind" "Omen of Gambling" "Omen of Refreshment" "Omen of the Sovereign"
+	BaseType == "Ancient Diluted Liquid Ire" "Ancient Rune of Blades" "Ancient Rune of Decay" "Ancient Rune of the Titan" "Cat Idol" "Craiceann's Rune of Recovery" "Essence of Alacrity" "Essence of the Mind" "Farrul's Rune of Grace" "Greater Essence of Alacrity" "Greater Essence of Battle" "Greater Essence of Command" "Greater Essence of Electricity" "Greater Essence of Enhancement" "Greater Essence of Flames" "Greater Essence of Ice" "Greater Essence of Seeking" "Greater Essence of Sorcery" "Greater Essence of the Body" "Greater Essence of the Mind" "Omen of Gambling" "Omen of Refreshment" "Omen of the Sovereign" "Perfect Essence of Alacrity"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
 	SetBorderColor 249 192 133 186
@@ -624,15 +599,7 @@ Show # Daily - visible
 	DisableDropSound True
 
 Show # Daily - visible
-	BaseType == "Perfect Essence of Alacrity" "Perfect Essence of Flames" "Perfect Essence of Ice" "Perfect Essence of Insulation" "Perfect Essence of Ruin" "Perfect Essence of Thawing" "Perfect Essence of the Body" "Revered Starlit Ore" "Stag Idol" "Thane Girt's Rune of Wildness" "Thane Leld's Rune of Spring" "Thane Myrk's Rune of Summer" "Thaumaturgic Flux (Level 17)" "Twilight Reliquary Key" "Uhtred's Crest of the Chalice" "Uncut Skill Gem (Level 1)" "Uncut Skill Gem (Level 5)" "Uncut Skill Gem (Level 7)" "Uncut Skill Gem (Level 8)" "Vaal Arcanist's Infuser" "Vaal Siphoner" "Venerable Starlit Ore" "Veridical Starlit Ore" "Warding Rune of Glancing"
-	SetFontSize 37
-	SetTextColor 249 192 133 255
-	SetBorderColor 249 192 133 186
-	SetBackgroundColor 14 18 23 228
-	DisableDropSound True
-
-Show # Daily - visible
-	BaseType == "Warding Rune of Obsession" "Warding Rune of Stability"
+	BaseType == "Perfect Essence of Ice" "Perfect Essence of Ruin" "Perfect Essence of Sorcery" "Perfect Essence of Thawing" "Perfect Essence of the Body" "Revered Starlit Ore" "Stag Idol" "Thane Leld's Rune of Spring" "Thane Myrk's Rune of Summer" "Thaumaturgic Flux (Level 17)" "Twilight Reliquary Key" "Uncut Skill Gem (Level 1)" "Uncut Skill Gem (Level 5)" "Uncut Skill Gem (Level 7)" "Uncut Skill Gem (Level 8)" "Vaal Arcanist's Infuser" "Vaal Siphoner" "Venerable Starlit Ore" "Veridical Starlit Ore" "Warding Rune of Obsession" "Warding Rune of Stability"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
 	SetBorderColor 249 192 133 186
@@ -641,7 +608,7 @@ Show # Daily - visible
 
 Show # Daily - visible
 	TwiceCorrupted False
-	BaseType == "Ailith's Chimes" "Arakaali's Lust" "Arjun's Medal" "Atziri's Impatience" "Bhatair's Vengeance" "Cirel's Cultivation" "Daresso's Passion" "Darktongue's Reproach" "Einhar's Beastrite" "Eonyr's Thunder" "Guatelitzi's Ablation" "Hayoxi's Fulmination" "Helbrym's Hide" "Kalisa's Crescendo" "Kulemak's Dominion" "Kurgal's Leash" "Morgana's Tempest" "Ngamahu's Fire" "Oisín's Oath" "Paquate's Pact" "Prototype Seventeen" "Ratha's Assault" "Romira's Requital" "Sevira's Malice"
+	BaseType == "Ailith's Chimes" "Arakaali's Lust" "Arjun's Medal" "Atziri's Impatience" "Bhatair's Vengeance" "Cirel's Cultivation" "Daresso's Passion" "Darktongue's Reproach" "Einhar's Beastrite" "Eonyr's Thunder" "Guatelitzi's Ablation" "Hayoxi's Fulmination" "Helbrym's Hide" "Innocence's Ambition" "Kulemak's Dominion" "Kurgal's Leash" "Morgana's Tempest" "Ngamahu's Fire" "Oisín's Oath" "Olroth's Conviction" "Paquate's Pact" "Prototype Seventeen" "Ratha's Assault" "Romira's Requital"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
 	SetBorderColor 249 192 133 186
@@ -650,7 +617,7 @@ Show # Daily - visible
 
 Show # Daily - visible
 	TwiceCorrupted False
-	BaseType == "Styrn's Mountain" "Tacati's Ire" "Tasalio's Rhythm" "Tawhoa's Tending" "Tul's Avalanche" "Varashta's Blessing" "Vilenta's Propulsion" "Viridi's Lead" "Vruun's Aftermath" "Vruun's Inevitability" "Zarokh's Revolt"
+	BaseType == "Sevira's Malice" "Solerai's Spite" "Styrn's Mountain" "Tacati's Ire" "Tasalio's Rhythm" "Tawhoa's Tending" "Tul's Avalanche" "Varashta's Blessing" "Vilenta's Propulsion" "Viridi's Lead" "Vruun's Aftermath" "Vruun's Inevitability" "Xibaqua's Rending" "Zarokh's Revolt"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
 	SetBorderColor 249 192 133 186
@@ -659,7 +626,7 @@ Show # Daily - visible
 
 Show # Daily - visible
 	StackSize <= 1
-	BaseType == "Ancient Potent Liquid Ferocity" "Atmohua's Soul Core of Retreat" "Call of the Shadows" "Chaos Orb" "Crackling Flux" "Esh's Catalyst" "Essence of Abrasion" "Estazunti's Soul Core of Convalescence" "Fenumus' Rune of Agony" "Gnawed Collarbone" "Greater Exalted Orb" "Idol of Alira" "Idol of Kraityn" "Iron Rune" "Jiquani's Soul Core of Automation" "Jiquani's Soul Core of Rallying" "Liquid Disgust" "Liquid Verisium" "Olroth's Crest of the Sun" "Omen of Catalysing Exaltation" "Omen of Dextral Exaltation" "Orb of Chance" "Perfect Essence of Haste" "Preserved Rib"
+	BaseType == "Ancient Rune of Witchcraft" "Blazing Flux" "Bloodvial of Rithva" "Call of the Shadows" "Chaos Orb" "Crackling Flux" "Craiceann's Rune of Warding" "Esh's Catalyst" "Essence of Battle" "Essence of Ruin" "Farrul's Rune of the Hunt" "Fenumus' Rune of Agony" "Gnawed Collarbone" "Greater Exalted Orb" "Idol of Alira" "Idol of Kraityn" "Idol of the Sycophant" "Iron Rune" "Jiquani's Soul Core of Automation" "Liquid Disgust" "Liquid Verisium" "Medved's Tending" "Mystic Alloy" "Omen of Catalysing Exaltation"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
 	SetBorderColor 249 192 133 186
@@ -668,7 +635,16 @@ Show # Daily - visible
 
 Show # Daily - visible
 	StackSize <= 1
-	BaseType == "Refined Carapace Catalyst" "Refined Sibilant Catalyst" "Refined Skittering Catalyst" "Rune of Liberation" "Rune of Reach" "Runic Alloy" "Sanguar Oil" "Saqawal's Rune of the Sky" "Skittering Catalyst" "Soul Core of Cholotl" "Soul Core of Ticaba" "Soul Core of Topotante" "Soul Core of Tzamoto" "Soul Core of Zalatl" "Thaumaturgic Flux (Level 20)" "Tul's Catalyst" "Xoph's Catalyst"
+	BaseType == "Omen of Dextral Exaltation" "Omen of Sinistral Exaltation" "Orb of Chance" "Ox Idol" "Perfect Essence of Haste" "Preserved Rib" "Refined Carapace Catalyst" "Refined Sibilant Catalyst" "Refined Skittering Catalyst" "Rune of Reach" "Runic Alloy" "Sanguar Oil" "Saqawal's Rune of the Sky" "Skittering Catalyst" "Soul Core of Cholotl" "Soul Core of Opiloti" "Soul Core of Ticaba" "Soul Core of Topotante" "Soul Core of Tzamoto" "Soul Core of Xopec" "Soul Core of Zalatl" "Soul Core of Zantipi" "Tacati's Soul Core of Affliction" "Thaumaturgic Flux (Level 20)"
+	SetFontSize 37
+	SetTextColor 249 192 133 255
+	SetBorderColor 249 192 133 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+
+Show # Daily - visible
+	StackSize <= 1
+	BaseType == "Tul's Catalyst" "Warding Rune of Reinforcement" "Xoph's Catalyst"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
 	SetBorderColor 249 192 133 186
@@ -677,7 +653,7 @@ Show # Daily - visible
 
 Show # Daily - visible
 	StackSize <= 2
-	BaseType == "Ancient Liquid Despair" "Chayula's Catalyst" "Citaqualotl's Soul Core of Foulness" "Courtesan Mannan's Rune of Cruelty" "Essence of Delirium" "Essence of Ruin" "Essence of the Abyss" "Essence of the Body" "Farrul's Rune of the Hunt" "Fenumus' Rune of Draining" "Fenumus' Rune of Spinning" "Greater Essence of Haste" "Greater Essence of Ruin" "Hayoxi's Soul Core of Heatproofing" "Idol of Grold" "Idol of Oak" "Idol of Yeena" "Jiquani's Soul Core of Targeting" "Lesser Essence of Abrasion" "Lesser Essence of Battle" "Lesser Essence of Ruin" "Omen of Bartering" "Omen of Greater Exaltation" "Omen of Sinistral Exaltation"
+	BaseType == "Atmohua's Soul Core of Retreat" "Body Rune" "Chayula's Catalyst" "Citaqualotl's Soul Core of Foulness" "Courtesan Mannan's Rune of Cruelty" "Essence of the Abyss" "Essence of the Body" "Fenumus' Rune of Draining" "Greater Essence of Haste" "Greater Essence of Ruin" "Hayoxi's Soul Core of Heatproofing" "Idol of Oak" "Jiquani's Soul Core of Targeting" "Jiquani's Soul Core of Thundering" "Lesser Body Rune" "Lesser Essence of Abrasion" "Omen of Bartering" "Omen of the Ancients" "Omen of the Blackblooded" "Panther Idol" "Perfect Essence of Enhancement" "Refined Uul-Netol's Catalyst" "Rune of Accumulation" "Rune of Liberation"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
 	SetBorderColor 249 192 133 186
@@ -686,7 +662,7 @@ Show # Daily - visible
 
 Show # Daily - visible
 	StackSize <= 2
-	BaseType == "Omen of the Ancients" "Omen of the Blackblooded" "Panther Idol" "Perfect Essence of Enhancement" "Refined Uul-Netol's Catalyst" "Rune of Vitality" "Saqawal's Rune of Erosion" "Soul Core of Opiloti" "Soul Core of Xopec" "The Greatwolf's Rune of Claws" "The Greatwolf's Rune of Willpower" "Thrud's Might" "Topotante's Soul Core of Dampening" "Uromoti's Soul Core of Attenuation" "Warding Rune of Nourishment" "Warding Rune of Salvaging"
+	BaseType == "Rune of the Blossom" "Rune of the Hunt" "The Greatwolf's Rune of Claws" "The Greatwolf's Rune of Willpower" "Uromoti's Soul Core of Attenuation" "Warding Rune of Glancing" "Warding Rune of Hollowing"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
 	SetBorderColor 249 192 133 186
@@ -695,7 +671,16 @@ Show # Daily - visible
 
 Show # Daily - visible
 	StackSize <= 3
-	BaseType == "Adaptive Alloy" "Adaptive Catalyst" "Body Rune" "Essence of Command" "Essence of Haste" "Flesh Catalyst" "Idol of the Pharisee" "Lesser Body Rune" "Lesser Robust Rune" "Necrotic Catalyst" "Passion of Aldur" "Perfect Essence of Opulence" "Protective Alloy" "Refined Neural Catalyst" "Rune of Accumulation" "Rune of the Blossom" "Rune of the Hunt" "Saqawal's Rune of Memory" "Simulacrum Splinter" "Thaumaturgic Flux (Level 13)" "Vermilion Gold" "Warding Rune of Heart" "Warding Rune of Symbiosis" "Zalatl's Soul Core of Insulation"
+	BaseType == "Adaptive Catalyst" "Essence of Haste" "Fenumus' Rune of Spinning" "Flesh Catalyst" "Gnawed Jawbone" "Greater Essence of the Infinite" "Idol of Grold" "Idol of Yeena" "Lesser Adept Rune" "Lesser Essence of Opulence" "Liquid Envy" "Liquid Paranoia" "Necrotic Catalyst" "Omen of Greater Exaltation" "Passion of Aldur" "Perfect Essence of Command" "Perfect Essence of Grounding" "Protective Alloy" "Resolve Rune" "Rune of Vitality" "Rune of the Prism" "Saqawal's Rune of Erosion" "Saqawal's Rune of Memory" "Simulacrum Splinter"
+	SetFontSize 37
+	SetTextColor 249 192 133 255
+	SetBorderColor 249 192 133 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+
+Show # Daily - visible
+	StackSize <= 3
+	BaseType == "Swift Alloy" "Thaumaturgic Flux (Level 13)" "Thaumaturgic Flux (Level 15)" "Topotante's Soul Core of Dampening" "Vermilion Gold" "Warding Rune of Heart" "Warding Rune of Nourishment" "Wolf Idol" "Yaomac's Orb of Sacrifice" "Yugul's Orb of Sacrifice"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
 	SetBorderColor 249 192 133 186
@@ -704,7 +689,7 @@ Show # Daily - visible
 
 Show # Daily - visible
 	StackSize <= 4
-	BaseType == "Ancient Rune of Dueling" "Ancient Rune of Extraction" "Ancient Rune of the Horde" "Bear Idol" "Glacial Rune" "Gnawed Jawbone" "Lesser Adept Rune" "Lesser Essence of Opulence" "Liquid Envy" "Liquid Paranoia" "Mystic Alloy" "Perfect Essence of Grounding" "Preserved Jawbone" "Prismatic Alloy" "Rebirth Rune" "Rune of the Prism" "Stoat Idol" "Storm Rune" "Thane Grannell's Rune of Mastery" "Warding Rune of Reinforcement" "Yaomac's Orb of Sacrifice" "Yugul's Orb of Sacrifice"
+	BaseType == "Adept Rune" "Ancient Diluted Liquid Greed" "Ancient Liquid Despair" "Ancient Rune of Dueling" "Ancient Rune of Extraction" "Bear Idol" "Cyclonic Alloy" "Essence of Flames" "Expansive Alloy" "Glacial Rune" "Gnawed Rib" "Idol of Silk" "Lesser Iron Rune" "Lesser Resolve Rune" "Perfect Essence of Insulation" "Preserved Jawbone" "Prismatic Alloy" "Refined Neural Catalyst" "Robust Rune" "Sanguar Resin" "Stoat Idol" "Thane Grannell's Rune of Mastery" "Uhtred's Crest of the Chalice" "Zalatl's Soul Core of Insulation"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
 	SetBorderColor 249 192 133 186
@@ -713,16 +698,7 @@ Show # Daily - visible
 
 Show # Daily - visible
 	StackSize <= 5
-	BaseType == "Ancient Rune of Mechanism" "Ancient Rune of Retaliation" "Ancient Rune of Splinters" "Ancient Rune of Witchcraft" "Boar Idol" "Essence of Enhancement" "Essence of Grounding" "Essence of Insulation" "Essence of Seeking" "Essence of Sorcery" "Expansive Alloy" "Gnawed Rib" "Greater Essence of Abrasion" "Greater Essence of Insulation" "Greater Robust Rune" "Greater Ward Rune" "Idol of Silk" "Lesser Iron Rune" "Lesser Resolve Rune" "Omen of Resurgence" "Perfect Essence of Abrasion" "Perfect Essence of Command" "Perfect Essence of the Mind" "Robust Rune"
-	SetFontSize 37
-	SetTextColor 249 192 133 255
-	SetBorderColor 249 192 133 186
-	SetBackgroundColor 14 18 23 228
-	DisableDropSound True
-
-Show # Daily - visible
-	StackSize <= 5
-	BaseType == "Sanguar Resin" "Snake Idol" "Uul-Netol's Catalyst" "Warding Rune of Bodyguards" "Warding Rune of Equinox" "Xipocado's Soul Core of Dominion"
+	BaseType == "Ancient Rune of Retaliation" "Ancient Rune of the Horde" "Boar Idol" "Cholotl's Soul Core of War" "Essence of Enhancement" "Essence of Grounding" "Essence of Insulation" "Essence of Seeking" "Essence of Sorcery" "Essence of the Infinite" "Greater Essence of Abrasion" "Greater Robust Rune" "Greater Ward Rune" "Idol of the Pharisee" "Lesser Robust Rune" "Omen of Resurgence" "Perfect Essence of the Mind" "Snake Idol" "Storm Rune" "Uul-Netol's Catalyst" "Xipocado's Soul Core of Dominion"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
 	SetBorderColor 249 192 133 186
@@ -731,7 +707,7 @@ Show # Daily - visible
 
 Show # Daily - visible
 	StackSize <= 6
-	BaseType == "Ancient Liquid Paranoia" "Ancient Rune of Shattering" "Cholotl's Soul Core of War" "Essence of Ice" "Essence of Thawing" "Essence of the Infinite" "Gemcutter's Prism" "Greater Essence of Grounding" "Greater Essence of Thawing" "Ire of Aldur" "Lesser Essence of Haste" "Owl Idol" "Refined Adaptive Catalyst" "Refined Flesh Catalyst" "Swift Alloy" "Wolf Idol"
+	BaseType == "Ancient Rune of Mechanism" "Ancient Rune of Shattering" "Ancient Rune of Splinters" "Essence of Ice" "Essence of Thawing" "Greater Charging Rune" "Greater Essence of Grounding" "Greater Essence of Insulation" "Greater Essence of Thawing" "Ire of Aldur" "Lady Hestra's Rune of Winter" "Perfect Essence of Abrasion" "Refined Flesh Catalyst" "Rune of Culmination" "Warding Rune of Bodyguards" "Warding Rune of Equinox"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
 	SetBorderColor 249 192 133 186
@@ -740,7 +716,7 @@ Show # Daily - visible
 
 Show # Daily - visible
 	StackSize <= 7
-	BaseType == "Ancient Liquid Disgust" "Cyclonic Alloy" "Essence of Electricity" "Essence of Flames" "Greater Jeweller's Orb" "Lesser Glacial Rune" "Perfect Essence of Seeking" "Perfect Essence of the Infinite" "Resolve Rune" "Rune of Culmination" "Thaumaturgic Flux (Level 15)"
+	BaseType == "Ancient Rune of Discovery" "Breath of Aldur" "Carapace Catalyst" "Essence of Electricity" "Gemcutter's Prism" "Neural Catalyst" "Owl Idol" "Perfect Essence of Seeking" "Perfect Essence of the Infinite"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
 	SetBorderColor 249 192 133 186
@@ -749,7 +725,7 @@ Show # Daily - visible
 
 Show # Daily - visible
 	StackSize <= 8
-	BaseType == "Ancient Rune of Discovery" "Breath of Aldur" "Carapace Catalyst" "Neural Catalyst" "Perfect Essence of Electricity" "Warding Rune of Armature" "Warding Rune of Disintegration"
+	BaseType == "Ancient Rune of Detonation" "Greater Body Rune" "Greater Iron Rune" "Greater Jeweller's Orb" "Lesser Essence of Haste" "Perfect Essence of Electricity" "Warding Rune of Disintegration"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
 	SetBorderColor 249 192 133 186
@@ -758,7 +734,7 @@ Show # Daily - visible
 
 Show # Daily - visible
 	StackSize <= 9
-	BaseType == "Ancient Rune of Blades" "Ancient Rune of the Titan" "Greater Regal Orb" "Lady Hestra's Rune of Winter" "Lesser Storm Rune" "Perfect Essence of Sorcery" "Rune of Consistency"
+	BaseType == "Ancient Liquid Disgust" "Ancient Liquid Paranoia" "Desert Rune" "Exceptional Verisium" "Greater Regal Orb" "Greater Resolve Rune" "Lesser Ward Rune" "Perfect Essence of Flames" "Rebirth Rune" "Thane Girt's Rune of Wildness" "Ward Rune" "Warding Rune of Armature"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
 	SetBorderColor 249 192 133 186
@@ -767,7 +743,7 @@ Show # Daily - visible
 
 Show # Daily - visible
 	StackSize <= 12
-	BaseType == "Thaumaturgic Flux (Level 19)"
+	BaseType == "Refined Adaptive Catalyst"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
 	SetBorderColor 249 192 133 186
@@ -776,16 +752,7 @@ Show # Daily - visible
 
 Show # Daily - visible
 	StackSize <= 13
-	BaseType == "Sanguar Thread"
-	SetFontSize 37
-	SetTextColor 249 192 133 255
-	SetBorderColor 249 192 133 186
-	SetBackgroundColor 14 18 23 228
-	DisableDropSound True
-
-Show # Daily - visible
-	StackSize <= 15
-	BaseType == "Crimson Iron" "Exceptional Verisium"
+	BaseType == "Sanguar Thread" "Thaumaturgic Flux (Level 19)"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
 	SetBorderColor 249 192 133 186
@@ -794,6 +761,15 @@ Show # Daily - visible
 
 Show # Daily - visible
 	StackSize <= 17
+	BaseType == "Crimson Iron"
+	SetFontSize 37
+	SetTextColor 249 192 133 255
+	SetBorderColor 249 192 133 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+
+Show # Daily - visible
+	StackSize <= 18
 	BaseType == "Scarlet Hide"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
@@ -803,7 +779,7 @@ Show # Daily - visible
 
 Show # Daily - visible
 	StackSize >= 2
-	BaseType == "Adept Rune" "Ancient Diluted Liquid Greed" "Desert Rune" "Diluted Liquid Greed" "Exalted Orb" "Greater Adept Rune" "Greater Body Rune" "Greater Iron Rune" "Greater Resolve Rune" "Inspiration Rune" "Lesser Essence of Alacrity" "Lesser Essence of Command" "Lesser Essence of Seeking" "Lesser Essence of the Body" "Lesser Ward Rune" "Regal Orb" "Ward Rune" "Warding Rune of Annihilation"
+	BaseType == "Chance Shard" "Diluted Liquid Greed" "Exalted Orb" "Greater Adept Rune" "Inspiration Rune" "Lesser Desert Rune" "Lesser Essence of Alacrity" "Lesser Essence of Ruin" "Lesser Essence of Seeking" "Lesser Essence of the Body" "Lesser Essence of the Infinite" "Lesser Glacial Rune" "Lesser Mind Rune" "Lesser Rebirth Rune" "Lesser Storm Rune" "Regal Orb" "Rune of Consistency" "Transmutation Shard" "Warding Rune of Annihilation"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
 	SetBorderColor 249 192 133 186
@@ -822,17 +798,7 @@ Show # Daily - visible
 
 Show # Daily - visible
 	StackSize >= 2
-	StackSize <= 14
-	BaseType == "Armourer's Scrap"
-	SetFontSize 37
-	SetTextColor 249 192 133 255
-	SetBorderColor 249 192 133 186
-	SetBackgroundColor 14 18 23 228
-	DisableDropSound True
-
-Show # Daily - visible
-	StackSize >= 2
-	StackSize <= 15
+	StackSize <= 11
 	BaseType == "Glassblower's Bauble"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
@@ -842,7 +808,17 @@ Show # Daily - visible
 
 Show # Daily - visible
 	StackSize >= 2
-	StackSize <= 16
+	StackSize <= 12
+	BaseType == "Armourer's Scrap"
+	SetFontSize 37
+	SetTextColor 249 192 133 255
+	SetBorderColor 249 192 133 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+
+Show # Daily - visible
+	StackSize >= 2
+	StackSize <= 13
 	BaseType == "Blacksmith's Whetstone"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
@@ -852,17 +828,7 @@ Show # Daily - visible
 
 Show # Daily - visible
 	StackSize >= 2
-	StackSize <= 17
-	BaseType == "Orb of Alchemy"
-	SetFontSize 37
-	SetTextColor 249 192 133 255
-	SetBorderColor 249 192 133 186
-	SetBackgroundColor 14 18 23 228
-	DisableDropSound True
-
-Show # Daily - visible
-	StackSize >= 2
-	StackSize <= 18
+	StackSize <= 15
 	BaseType == "Arcanist's Etcher"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
@@ -871,8 +837,18 @@ Show # Daily - visible
 	DisableDropSound True
 
 Show # Daily - visible
+	StackSize >= 2
+	StackSize <= 16
+	BaseType == "Orb of Alchemy"
+	SetFontSize 37
+	SetTextColor 249 192 133 255
+	SetBorderColor 249 192 133 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+
+Show # Daily - visible
 	StackSize >= 3
-	BaseType == "Ancient Liquid Envy" "Chance Shard" "Diluted Liquid Guilt" "Lesser Desert Rune" "Lesser Rebirth Rune" "Regal Shard"
+	BaseType == "Ancient Liquid Envy" "Ancient Rune of Animosity" "Diluted Liquid Guilt" "Greater Rebirth Rune" "Greater Storm Rune" "Lesser Essence of Electricity" "Lesser Essence of Flames" "Lesser Essence of Grounding" "Lesser Essence of Ice" "Lesser Essence of Thawing" "Omen of the Liege" "Rune of Confrontation" "Vorana's Crest of the Scythe" "Warding Rune of Desperation" "Warding Rune of Protection" "Warding Rune of Salvaging"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
 	SetBorderColor 249 192 133 186
@@ -881,7 +857,7 @@ Show # Daily - visible
 
 Show # Daily - visible
 	StackSize >= 4
-	BaseType == "Ancient Diluted Liquid Guilt" "Ancient Rune of Animosity" "Ancient Rune of Prowess" "Artificer's Orb" "Greater Charging Rune" "Greater Rebirth Rune" "Greater Storm Rune" "Lesser Essence of Electricity" "Lesser Essence of Grounding" "Lesser Essence of Ice" "Lesser Essence of Sorcery" "Lesser Essence of Thawing" "Lesser Essence of the Infinite" "Mind Rune" "Omen of the Liege" "Rune of Confrontation" "Rune of Vital Flame" "Thaumaturgic Flux (Level 16)" "Thaumaturgic Flux (Level 18)" "Warding Rune of Desperation" "Warding Rune of Hollowing" "Warding Rune of Protection"
+	BaseType == "Ancient Diluted Liquid Guilt" "Ancient Rune of Prowess" "Artificer's Orb" "Greater Desert Rune" "Lesser Essence of Battle" "Lesser Essence of Enhancement" "Lesser Essence of Sorcery" "Lesser Inspiration Rune" "Mind Rune" "Rune of Vital Flame" "Stone Rune" "Thaumaturgic Flux (Level 16)" "Thaumaturgic Flux (Level 18)" "Warding Rune of Symbiosis"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
 	SetBorderColor 249 192 133 186
@@ -890,7 +866,7 @@ Show # Daily - visible
 
 Show # Daily - visible
 	StackSize >= 5
-	BaseType == "Artificer's Shard" "Greater Desert Rune" "Greater Glacial Rune" "Lesser Essence of Enhancement" "Lesser Essence of Flames" "Lesser Inspiration Rune" "Stone Rune"
+	BaseType == "Ancient Rune of Control" "Greater Glacial Rune" "Greater Inspiration Rune" "Greater Mind Rune" "Lesser Essence of Command" "Warding Rune of Courage"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
 	SetBorderColor 249 192 133 186
@@ -899,7 +875,7 @@ Show # Daily - visible
 
 Show # Daily - visible
 	StackSize >= 6
-	BaseType == "Lesser Essence of the Mind" "Vorana's Crest of the Scythe" "Warding Rune of Courage"
+	BaseType == "Artificer's Shard" "Diluted Liquid Ire" "Greater Orb of Transmutation" "Lesser Essence of Insulation"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
 	SetBorderColor 249 192 133 186
@@ -908,7 +884,7 @@ Show # Daily - visible
 
 Show # Daily - visible
 	StackSize >= 7
-	BaseType == "Diluted Liquid Ire" "Greater Inspiration Rune" "Greater Mind Rune" "Greater Orb of Augmentation" "Greater Orb of Transmutation" "Lesser Essence of Insulation" "Lesser Stone Rune"
+	BaseType == "Greater Orb of Augmentation"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
 	SetBorderColor 249 192 133 186
@@ -916,8 +892,8 @@ Show # Daily - visible
 	DisableDropSound True
 
 Show # Daily - visible
-	StackSize >= 10
-	BaseType == "Ancient Rune of Control"
+	StackSize >= 9
+	BaseType == "Lesser Essence of the Mind" "Lesser Stone Rune"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
 	SetBorderColor 249 192 133 186
@@ -944,7 +920,7 @@ Show # Daily - visible
 
 Show # Daily - visible
 	StackSize >= 20
-	StackSize <= 39
+	StackSize <= 36
 	BaseType == "Breach Splinter"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
@@ -954,7 +930,7 @@ Show # Daily - visible
 
 Show # Daily - visible
 	StackSize >= 150
-	StackSize <= 891
+	StackSize <= 910
 	BaseType == "Verisium"
 	SetFontSize 37
 	SetTextColor 249 192 133 255
@@ -1024,7 +1000,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	AnyEnchantment False
-	BaseType == "Abyssal Signet" "Acrid Wand" "Adorned Coat" "Aged Cuffs" "Altar Robe" "Amethyst Charm" "Amphora Relic" "Ancestral Mail" "Anchorite Garb" "Ancient Leggings" "Ancient Mail" "Ancient Visor" "Antidote Charm" "Antler Focus" "Arcane Raiment" "Arced Blade" "Artillery Bow" "Ascetic Garb" "Ashen Staff" "Assassin Garb" "Attuned Wand" "Azure Amulet" "Barbed Spear" "Barricade Tower Shield"
+	BaseType == "Abyssal Signet" "Acrid Wand" "Adorned Coat" "Aged Cuffs" "Altar Robe" "Amethyst Charm" "Amphora Relic" "Ancestral Mail" "Anchorite Garb" "Ancient Leggings" "Ancient Mail" "Ancient Visor" "Antidote Charm" "Antler Focus" "Arcane Raiment" "Arced Blade" "Artillery Bow" "Ascetic Garb" "Ashbark Talisman" "Ashen Staff" "Assassin Garb" "Attuned Wand" "Azure Amulet" "Barbed Spear"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1036,7 +1012,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	AnyEnchantment False
-	BaseType == "Barrier Quarterstaff" "Bastard Sword" "Beaded Circlet" "Blazon Crest Shield" "Bloodletting Dagger" "Blunt Quiver" "Bold Sabatons" "Bolstered Mitts" "Bone Raiment" "Bone Wand" "Braced Sabatons" "Braced Tower Shield" "Breach Tablet" "Broadhead Quiver" "Bronze Greaves" "Buckled Wraps" "Burnished Gauntlets" "Chain Mail" "Champion Cuirass" "Changeling Talisman" "Chieftain Cuirass" "Chiming Staff" "Chronal Sceptre" "Cinched Boots"
+	BaseType == "Barricade Tower Shield" "Barrier Quarterstaff" "Bastard Sword" "Beaded Circlet" "Blazon Crest Shield" "Bloodletting Dagger" "Blunt Quiver" "Bold Sabatons" "Bolstered Mitts" "Bone Raiment" "Bone Wand" "Braced Sabatons" "Braced Tower Shield" "Breach Tablet" "Broadhead Quiver" "Bronze Greaves" "Buckled Wraps" "Burnished Gauntlets" "Chain Mail" "Champion Cuirass" "Changeling Talisman" "Chieftain Cuirass" "Chiming Staff" "Chronal Sceptre"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1048,7 +1024,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	AnyEnchantment False
-	BaseType == "Clasped Sceptre" "Cleric Vestments" "Cloaked Mail" "Closed Helm" "Conscripted Instrument" "Corsair Cap" "Corvus Mantle" "Covered Sabatons" "Covert Hood" "Cowled Helm" "Crescent Quarterstaff" "Crescent Targe" "Crimson Amulet" "Crone Knife" "Crude Bow" "Crumbling Maul" "Crystal Focus" "Cultist Crown" "Cultist Greathammer" "Death Mask" "Deified Crest Shield" "Delirium Tablet" "Desolate Crossbow" "Destroyer Mitts"
+	BaseType == "Cinched Boots" "Clasped Sceptre" "Cleric Vestments" "Cloaked Mail" "Closed Helm" "Conscripted Instrument" "Corsair Cap" "Corvus Mantle" "Covered Sabatons" "Covert Hood" "Cowled Helm" "Crescent Quarterstaff" "Crescent Targe" "Crimson Amulet" "Crone Knife" "Crude Bow" "Crumbling Maul" "Crystal Focus" "Cultist Crown" "Cultist Greathammer" "Death Mask" "Deified Crest Shield" "Delirium Tablet" "Desolate Crossbow"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1060,7 +1036,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	AnyEnchantment False
-	BaseType == "Double Belt" "Doubled Gauntlets" "Dousing Charm" "Druidic Staff" "Dualstring Bow" "Dyad Crossbow" "Elementalist Robe" "Elite Greathelm" "Emblem Crest Shield" "Embossed Boots" "Emerald Ring" "Engraved Focus" "Execratus Hammer" "Explorer Armour" "Exquisite Vest" "Face Mask" "Familial Talisman" "Fanatic Bow" "Feathered Robe" "Feathered Sandals" "Feathered Tiara" "Felled Greatclub" "Felt Cap" "Fierce Greathelm"
+	BaseType == "Destroyer Mitts" "Double Belt" "Doubled Gauntlets" "Dousing Charm" "Druidic Staff" "Dualstring Bow" "Dyad Crossbow" "Elementalist Robe" "Elite Greathelm" "Emblem Crest Shield" "Embossed Boots" "Emerald Ring" "Engraved Focus" "Execratus Hammer" "Explorer Armour" "Exquisite Vest" "Face Mask" "Familial Talisman" "Fanatic Bow" "Feathered Robe" "Feathered Sandals" "Feathered Tiara" "Felled Greatclub" "Felt Cap"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1072,7 +1048,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	AnyEnchantment False
-	BaseType == "Fine Belt" "Fine Bracers" "Fire Quiver" "Firm Bracers" "Flanged Mace" "Forge Maul" "Forked Spear" "Frayed Shoes" "Frigid Wand" "Full Plate" "Fur Plate" "Furtive Wraps" "Galvanic Wand" "Gargantuan Life Flask" "Gauze Wraps" "Gelid Staff" "Gilded Vestments" "Glacial Fortress" "Gladiator Armour" "Gold Amulet" "Gold Circlet" "Goldcast Cuffs" "Goliath Greathelm" "Gothic Quarterstaff"
+	BaseType == "Fierce Greathelm" "Fine Belt" "Fine Bracers" "Fire Quiver" "Firm Bracers" "Flanged Mace" "Forge Maul" "Forked Spear" "Frayed Shoes" "Frigid Wand" "Full Plate" "Fur Plate" "Furtive Wraps" "Galvanic Wand" "Gargantuan Life Flask" "Gauze Wraps" "Gelid Staff" "Gilded Vestments" "Glacial Fortress" "Gladiator Armour" "Gold Amulet" "Gold Circlet" "Goldcast Cuffs" "Goliath Greathelm"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1084,7 +1060,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	AnyEnchantment False
-	BaseType == "Grand Cuisses" "Grand Spear" "Grand Visage" "Greatbow" "Grounding Charm" "Guarded Helm" "Hardwood Spear" "Hardwood Targe" "Havoc Raiment" "Heavy Bow" "Heavy Crown" "Helix Spear" "Heraldric Tower Shield" "Hermit Garb" "Heroic Armour" "Hewn Mask" "Hexer's Robe" "Hooded Mask" "Horned Crown" "Hunter Hood" "Hunting Shoes" "Hunting Spear" "Intricate Gloves" "Iron Buckler"
+	BaseType == "Gothic Quarterstaff" "Grand Cuisses" "Grand Spear" "Grand Visage" "Greatbow" "Grounding Charm" "Guarded Helm" "Hardwood Spear" "Hardwood Targe" "Havoc Raiment" "Heavy Bow" "Heavy Crown" "Helix Spear" "Heraldric Tower Shield" "Hermit Garb" "Heroic Armour" "Hewn Mask" "Hexer's Robe" "Hooded Mask" "Horned Crown" "Hunter Hood" "Hunting Shoes" "Hunting Spear" "Intricate Gloves"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1096,7 +1072,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	AnyEnchantment False
-	BaseType == "Iron Crown" "Iron Cuirass" "Iron Greaves" "Iron Ring" "Ironhead Spear" "Jade Tiara" "Jewelled Gloves" "Jingling Crest Shield" "Kalguuran Cuffs" "Kalguuran Forgehammer" "Keth Raiment" "Lace Hood" "Laced Boots" "Laminate Buckler" "Lapis Amulet" "Lattice Sandals" "Layered Gauntlets" "Lazuli Ring" "Leaden Greathammer" "Leather Buckler" "Leatherbound Hood" "Linen Belt" "Lizardscale Boots" "Loaded Belt"
+	BaseType == "Iron Buckler" "Iron Crown" "Iron Cuirass" "Iron Greaves" "Iron Ring" "Ironhead Spear" "Jade Tiara" "Jewelled Gloves" "Jingling Crest Shield" "Kalguuran Cuffs" "Kalguuran Forgehammer" "Keth Raiment" "Lace Hood" "Laced Boots" "Laminate Buckler" "Lapis Amulet" "Lattice Sandals" "Layered Gauntlets" "Lazuli Ring" "Leaden Greathammer" "Leather Buckler" "Leatherbound Hood" "Linen Belt" "Lizardscale Boots"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1108,7 +1084,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	AnyEnchantment False
-	BaseType == "Long Belt" "Long Quarterstaff" "Lumbering Talisman" "Lunar Amulet" "Magus Tiara" "Mail Sabatons" "Mail Vestments" "Makeshift Crossbow" "Marabout Garb" "Maraketh Cuirass" "Marching Mace" "Martyr Crown" "Monument Greaves" "Nettle Talisman" "Oak Greathammer" "Omen Crest Shield" "Omen Sceptre" "Ornate Buckler" "Overseer Tablet" "Painted Tower Shield" "Pathfinder Coat" "Pauascale Gloves" "Pearl Ring" "Penetrating Quiver"
+	BaseType == "Loaded Belt" "Long Belt" "Long Quarterstaff" "Lumbering Talisman" "Lunar Amulet" "Magus Tiara" "Mail Belt" "Mail Sabatons" "Mail Vestments" "Makeshift Crossbow" "Marabout Garb" "Maraketh Cuirass" "Marching Mace" "Martyr Crown" "Monument Greaves" "Nettle Talisman" "Oak Greathammer" "Omen Crest Shield" "Omen Sceptre" "Ornate Belt" "Ornate Buckler" "Overseer Tablet" "Painted Tower Shield" "Pathfinder Coat"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1120,7 +1096,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	AnyEnchantment False
-	BaseType == "Permafrost Staff" "Piercing Crossbow" "Pilgrim Vestments" "Plate Gauntlets" "Plated Buckler" "Plated Vestments" "Pointed Maul" "Primal Markings" "Pronged Spear" "Quilted Vest" "Rampart Tower Shield" "Rattling Sceptre" "Ravenous Staff" "Rawhide Belt" "Reckoner Jacket" "Recurve Bow" "Reefsteel Greaves" "Reflecting Staff" "Revered Vestments" "Rhoahide Coat" "Ridged Buckler" "Ringmail Gauntlets" "Riveted Mitts" "Roaring Staff"
+	BaseType == "Pauascale Gloves" "Pearl Ring" "Penetrating Quiver" "Perching Staff" "Permafrost Staff" "Piercing Crossbow" "Pilgrim Vestments" "Plate Gauntlets" "Plated Buckler" "Plated Vestments" "Pointed Maul" "Primal Markings" "Pronged Spear" "Quilted Vest" "Rampart Tower Shield" "Rattling Sceptre" "Ravenous Staff" "Rawhide Belt" "Reckoner Jacket" "Recurve Bow" "Reefsteel Greaves" "Reflecting Staff" "Revered Vestments" "Rhoahide Coat"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1132,7 +1108,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	AnyEnchantment False
-	BaseType == "Rogue Armour" "Rope Cuffs" "Rotwood Oar" "Rough Greaves" "Ruby Charm" "Ruby Ring" "Runeforged Felled Greatclub" "Runeforged Leaden Greathammer" "Runeforged Wrapped Quarterstaff" "Runemastered Aged Cuffs" "Runemastered Beaded Circlet" "Runemastered Bone Raiment" "Runemastered Braced Tower Shield" "Runemastered Chain Mail" "Runemastered Cloaked Mail" "Runemastered Covered Sabatons" "Runemastered Elite Greathelm" "Runemastered Feathered Robe" "Runemastered Full Plate" "Runemastered Guarded Helm" "Runemastered Hexer's Robe" "Runemastered Hooded Mask" "Runemastered Horned Crown" "Runemastered Intricate Gloves"
+	BaseType == "Ridged Buckler" "Ringmail Gauntlets" "Riveted Mitts" "Roaring Staff" "Rogue Armour" "Rope Cuffs" "Rotwood Oar" "Rough Greaves" "Ruby Charm" "Ruby Ring" "Runeforged Felled Greatclub" "Runeforged Leaden Greathammer" "Runeforged Wrapped Quarterstaff" "Runemastered Aged Cuffs" "Runemastered Beaded Circlet" "Runemastered Bone Raiment" "Runemastered Braced Tower Shield" "Runemastered Chain Mail" "Runemastered Cloaked Mail" "Runemastered Covered Sabatons" "Runemastered Crescent Targe" "Runemastered Elite Greathelm" "Runemastered Face Mask" "Runemastered Feathered Robe"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1144,7 +1120,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	AnyEnchantment False
-	BaseType == "Runemastered Jewelled Gloves" "Runemastered Keth Raiment" "Runemastered Leather Vest" "Runemastered Painted Tower Shield" "Runemastered Plated Buckler" "Runemastered Quilted Vest" "Runemastered Rhoahide Coat" "Runemastered Ridged Buckler" "Runemastered Rogue Armour" "Runemastered Rusted Cuirass" "Runemastered Scout's Vest" "Runemastered Shabby Hood" "Runemastered Shielded Helm" "Runemastered Sigil Crest Shield" "Runemastered Soldier Greathelm" "Runemastered Solid Mask" "Runemastered Spiritbone Crown" "Runemastered Splintered Tower Shield" "Runemastered Steel Plate" "Runemastered Straw Sandals" "Runemastered Twig Circlet" "Runemastered Venerable Defender" "Runemastered Wicker Tiara" "Runemastered Wooden Buckler"
+	BaseType == "Runemastered Full Plate" "Runemastered Guarded Helm" "Runemastered Hexer's Robe" "Runemastered Horned Crown" "Runemastered Intricate Gloves" "Runemastered Jewelled Gloves" "Runemastered Keth Raiment" "Runemastered Leather Vest" "Runemastered Painted Tower Shield" "Runemastered Plated Buckler" "Runemastered Quilted Vest" "Runemastered Rhoahide Coat" "Runemastered Ridged Buckler" "Runemastered Rogue Armour" "Runemastered Rusted Cuirass" "Runemastered Scout's Vest" "Runemastered Shabby Hood" "Runemastered Shielded Helm" "Runemastered Sigil Crest Shield" "Runemastered Soldier Greathelm" "Runemastered Solid Mask" "Runemastered Spiritbone Crown" "Runemastered Splintered Tower Shield" "Runemastered Steel Plate"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1156,7 +1132,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	AnyEnchantment False
-	BaseType == "Runemastered Wrapped Greathelm" "Rusted Cuirass" "Rusted Greathelm" "Sacral Quiver" "Sacrificial Mantle" "Sacrificial Regalia" "Sanctuary Sword" "Sapphire Charm" "Scale Mail" "Scarlet Pendant" "Scholar's Raiment" "Scout's Vest" "Seaglass Spear" "Seal Relic" "Sectioned Bracers" "Secured Leggings" "Serpentscale Coat" "Shabby Hood" "Shaded Mask" "Shaman Mantle" "Shielded Helm" "Shortbow" "Shortsword" "Shrouded Vest"
+	BaseType == "Runemastered Straw Sandals" "Runemastered Twig Circlet" "Runemastered Venerable Defender" "Runemastered Wicker Tiara" "Runemastered Wooden Buckler" "Runemastered Wrapped Greathelm" "Rusted Cuirass" "Rusted Greathelm" "Sacral Quiver" "Sacrificial Mantle" "Sacrificial Regalia" "Sanctuary Sword" "Sapphire Charm" "Scale Mail" "Scarlet Pendant" "Scholar's Raiment" "Scout's Vest" "Seaglass Spear" "Seal Relic" "Searing Wand" "Sectioned Bracers" "Secured Leggings" "Serpentscale Coat" "Shabby Hood"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1168,7 +1144,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	AnyEnchantment False
-	BaseType == "Sickle Sword" "Sigil Crest Shield" "Silk Slippers" "Siphoning Wand" "Slim Mace" "Smuggler Coat" "Soldier Greathelm" "Solid Mask" "Spiked Buckler" "Spiked Club" "Spined Bracers" "Spired Greathelm" "Splintered Tower Shield" "Stacked Sabatons" "Staunching Charm" "Steel Plate" "Steelpoint Quarterstaff" "Stitched Gloves" "Stocky Mitts" "Stone Greaves" "Straw Sandals" "Strider Vest" "Studded Boots" "Studded Greatclub"
+	BaseType == "Shaded Mask" "Shaman Mantle" "Shielded Helm" "Shortbow" "Shortsword" "Shrouded Vest" "Sickle Sword" "Sigil Crest Shield" "Silk Slippers" "Siphoning Wand" "Slim Mace" "Smuggler Coat" "Soldier Greathelm" "Solid Mask" "Spiked Buckler" "Spiked Club" "Spined Bracers" "Spired Greathelm" "Splintered Tower Shield" "Stacked Sabatons" "Staunching Charm" "Steel Plate" "Steelpoint Quarterstaff" "Stitched Gloves"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1180,7 +1156,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	AnyEnchantment False
-	BaseType == "Studded Vest" "Suede Bracers" "Tapestry Relic" "Tattered Robe" "Tempered Mitts" "Temple Maul" "Tenebrous Crown" "Tense Crossbow" "Threaded Shoes" "Tideseer Mantle" "Titan Mitts" "Tonal Focus" "Topaz Charm" "Topaz Ring" "Torn Gloves" "Totemic Greatclub" "Toxic Quiver" "Trimmed Greaves" "Twig Circlet" "Twig Focus" "Twisted Wand" "Utility Wraps" "Vaal Cuirass" "Vaal Tower Shield"
+	BaseType == "Stocky Mitts" "Stoic Sceptre" "Stone Greaves" "Straw Sandals" "Strider Vest" "Studded Boots" "Studded Greatclub" "Studded Vest" "Suede Bracers" "Tapestry Relic" "Tattered Robe" "Tempered Mitts" "Temple Maul" "Tenebrous Crown" "Tense Crossbow" "Threaded Shoes" "Tideseer Mantle" "Titan Mitts" "Tonal Focus" "Topaz Charm" "Topaz Ring" "Torn Gloves" "Totemic Greatclub" "Toxic Quiver"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1192,7 +1168,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	AnyEnchantment False
-	BaseType == "Veiled Mask" "Velvet Cap" "Venerable Defender" "Veridical Chain" "Vicious Talisman" "Viper Cap" "Visceral Quiver" "Visored Helm" "Volant Quiver" "Volatile Wand" "Voltaic Staff" "Voodoo Focus" "Votive Raiment" "War Spear" "Warden Bow" "Warding Quarterstaff" "Warpick" "Warrior Greathelm" "Waxed Jacket" "Wayfarer Jacket" "Wicker Tiara" "Winged Spear" "Withered Wand" "Wooden Buckler"
+	BaseType == "Trarthan Cannon" "Trimmed Greaves" "Twig Circlet" "Twig Focus" "Twilight Longsword" "Twisted Wand" "Ultimate Life Flask" "Ultimate Mana Flask" "Utility Wraps" "Vaal Cuirass" "Vaal Tower Shield" "Veiled Mask" "Velvet Cap" "Venerable Defender" "Veridical Chain" "Vicious Talisman" "Viper Cap" "Visceral Quiver" "Visored Helm" "Volant Quiver" "Volatile Wand" "Voltaic Staff" "Voodoo Focus" "Votive Raiment"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1204,7 +1180,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	AnyEnchantment False
-	BaseType == "Wooden Club" "Woven Focus" "Wrapped Greathelm" "Wrapped Quarterstaff" "Wrapped Sandals" "Zealot Bow"
+	BaseType == "War Spear" "Warden Bow" "Warding Quarterstaff" "Warpick" "Warrior Greathelm" "Waxed Jacket" "Wayfarer Jacket" "Wicker Tiara" "Winged Spear" "Withered Wand" "Wooden Buckler" "Wooden Club" "Woven Focus" "Wrapped Greathelm" "Wrapped Quarterstaff" "Wrapped Sandals" "Zealot Bow"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1216,7 +1192,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	Corrupted False
-	BaseType == "Abyssal Signet" "Acrid Wand" "Adorned Coat" "Aged Cuffs" "Altar Robe" "Amethyst Charm" "Amphora Relic" "Ancestral Mail" "Anchorite Garb" "Ancient Leggings" "Ancient Mail" "Ancient Visor" "Antidote Charm" "Antler Focus" "Arcane Raiment" "Arced Blade" "Artillery Bow" "Ascetic Garb" "Ashen Staff" "Assassin Garb" "Attuned Wand" "Azure Amulet" "Barbed Spear" "Barricade Tower Shield"
+	BaseType == "Abyssal Signet" "Acrid Wand" "Adorned Coat" "Aged Cuffs" "Altar Robe" "Amethyst Charm" "Amphora Relic" "Ancestral Mail" "Anchorite Garb" "Ancient Leggings" "Ancient Mail" "Ancient Visor" "Antidote Charm" "Antler Focus" "Arcane Raiment" "Arced Blade" "Artillery Bow" "Ascetic Garb" "Ashbark Talisman" "Ashen Staff" "Assassin Garb" "Attuned Wand" "Azure Amulet" "Barbed Spear"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1228,7 +1204,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	Corrupted False
-	BaseType == "Barrier Quarterstaff" "Bastard Sword" "Beaded Circlet" "Blazon Crest Shield" "Bloodletting Dagger" "Blunt Quiver" "Bold Sabatons" "Bolstered Mitts" "Bone Raiment" "Bone Wand" "Braced Sabatons" "Braced Tower Shield" "Breach Tablet" "Broadhead Quiver" "Bronze Greaves" "Buckled Wraps" "Burnished Gauntlets" "Chain Mail" "Champion Cuirass" "Changeling Talisman" "Chieftain Cuirass" "Chiming Staff" "Chronal Sceptre" "Cinched Boots"
+	BaseType == "Barricade Tower Shield" "Barrier Quarterstaff" "Bastard Sword" "Beaded Circlet" "Blazon Crest Shield" "Bloodletting Dagger" "Blunt Quiver" "Bold Sabatons" "Bolstered Mitts" "Bone Raiment" "Bone Wand" "Braced Sabatons" "Braced Tower Shield" "Breach Tablet" "Broadhead Quiver" "Bronze Greaves" "Buckled Wraps" "Burnished Gauntlets" "Chain Mail" "Champion Cuirass" "Changeling Talisman" "Chieftain Cuirass" "Chiming Staff" "Chronal Sceptre"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1240,7 +1216,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	Corrupted False
-	BaseType == "Clasped Sceptre" "Cleric Vestments" "Cloaked Mail" "Closed Helm" "Conscripted Instrument" "Corsair Cap" "Corvus Mantle" "Covered Sabatons" "Covert Hood" "Cowled Helm" "Crescent Quarterstaff" "Crescent Targe" "Crimson Amulet" "Crone Knife" "Crude Bow" "Crumbling Maul" "Crystal Focus" "Cultist Crown" "Cultist Greathammer" "Death Mask" "Deified Crest Shield" "Delirium Tablet" "Desolate Crossbow" "Destroyer Mitts"
+	BaseType == "Cinched Boots" "Clasped Sceptre" "Cleric Vestments" "Cloaked Mail" "Closed Helm" "Conscripted Instrument" "Corsair Cap" "Corvus Mantle" "Covered Sabatons" "Covert Hood" "Cowled Helm" "Crescent Quarterstaff" "Crescent Targe" "Crimson Amulet" "Crone Knife" "Crude Bow" "Crumbling Maul" "Crystal Focus" "Cultist Crown" "Cultist Greathammer" "Death Mask" "Deified Crest Shield" "Delirium Tablet" "Desolate Crossbow"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1252,7 +1228,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	Corrupted False
-	BaseType == "Double Belt" "Doubled Gauntlets" "Dousing Charm" "Druidic Staff" "Dualstring Bow" "Dyad Crossbow" "Elementalist Robe" "Elite Greathelm" "Emblem Crest Shield" "Embossed Boots" "Emerald Ring" "Engraved Focus" "Execratus Hammer" "Explorer Armour" "Exquisite Vest" "Face Mask" "Familial Talisman" "Fanatic Bow" "Feathered Robe" "Feathered Sandals" "Feathered Tiara" "Felled Greatclub" "Felt Cap" "Fierce Greathelm"
+	BaseType == "Destroyer Mitts" "Double Belt" "Doubled Gauntlets" "Dousing Charm" "Druidic Staff" "Dualstring Bow" "Dyad Crossbow" "Elementalist Robe" "Elite Greathelm" "Emblem Crest Shield" "Embossed Boots" "Emerald Ring" "Engraved Focus" "Execratus Hammer" "Explorer Armour" "Exquisite Vest" "Face Mask" "Familial Talisman" "Fanatic Bow" "Feathered Robe" "Feathered Sandals" "Feathered Tiara" "Felled Greatclub" "Felt Cap"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1264,7 +1240,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	Corrupted False
-	BaseType == "Fine Belt" "Fine Bracers" "Fire Quiver" "Firm Bracers" "Flanged Mace" "Forge Maul" "Forked Spear" "Frayed Shoes" "Frigid Wand" "Full Plate" "Fur Plate" "Furtive Wraps" "Galvanic Wand" "Gargantuan Life Flask" "Gauze Wraps" "Gelid Staff" "Gilded Vestments" "Glacial Fortress" "Gladiator Armour" "Gold Amulet" "Gold Circlet" "Goldcast Cuffs" "Goliath Greathelm" "Gothic Quarterstaff"
+	BaseType == "Fierce Greathelm" "Fine Belt" "Fine Bracers" "Fire Quiver" "Firm Bracers" "Flanged Mace" "Forge Maul" "Forked Spear" "Frayed Shoes" "Frigid Wand" "Full Plate" "Fur Plate" "Furtive Wraps" "Galvanic Wand" "Gargantuan Life Flask" "Gauze Wraps" "Gelid Staff" "Gilded Vestments" "Glacial Fortress" "Gladiator Armour" "Gold Amulet" "Gold Circlet" "Goldcast Cuffs" "Goliath Greathelm"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1276,7 +1252,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	Corrupted False
-	BaseType == "Grand Cuisses" "Grand Spear" "Grand Visage" "Greatbow" "Grounding Charm" "Guarded Helm" "Hardwood Spear" "Hardwood Targe" "Havoc Raiment" "Heavy Bow" "Heavy Crown" "Helix Spear" "Heraldric Tower Shield" "Hermit Garb" "Heroic Armour" "Hewn Mask" "Hexer's Robe" "Hooded Mask" "Horned Crown" "Hunter Hood" "Hunting Shoes" "Hunting Spear" "Intricate Gloves" "Iron Buckler"
+	BaseType == "Gothic Quarterstaff" "Grand Cuisses" "Grand Spear" "Grand Visage" "Greatbow" "Grounding Charm" "Guarded Helm" "Hardwood Spear" "Hardwood Targe" "Havoc Raiment" "Heavy Bow" "Heavy Crown" "Helix Spear" "Heraldric Tower Shield" "Hermit Garb" "Heroic Armour" "Hewn Mask" "Hexer's Robe" "Hooded Mask" "Horned Crown" "Hunter Hood" "Hunting Shoes" "Hunting Spear" "Intricate Gloves"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1288,7 +1264,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	Corrupted False
-	BaseType == "Iron Crown" "Iron Cuirass" "Iron Greaves" "Iron Ring" "Ironhead Spear" "Jade Tiara" "Jewelled Gloves" "Jingling Crest Shield" "Kalguuran Cuffs" "Kalguuran Forgehammer" "Keth Raiment" "Lace Hood" "Laced Boots" "Laminate Buckler" "Lapis Amulet" "Lattice Sandals" "Layered Gauntlets" "Lazuli Ring" "Leaden Greathammer" "Leather Buckler" "Leatherbound Hood" "Linen Belt" "Lizardscale Boots" "Loaded Belt"
+	BaseType == "Iron Buckler" "Iron Crown" "Iron Cuirass" "Iron Greaves" "Iron Ring" "Ironhead Spear" "Jade Tiara" "Jewelled Gloves" "Jingling Crest Shield" "Kalguuran Cuffs" "Kalguuran Forgehammer" "Keth Raiment" "Lace Hood" "Laced Boots" "Laminate Buckler" "Lapis Amulet" "Lattice Sandals" "Layered Gauntlets" "Lazuli Ring" "Leaden Greathammer" "Leather Buckler" "Leatherbound Hood" "Linen Belt" "Lizardscale Boots"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1300,7 +1276,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	Corrupted False
-	BaseType == "Long Belt" "Long Quarterstaff" "Lumbering Talisman" "Lunar Amulet" "Magus Tiara" "Mail Sabatons" "Mail Vestments" "Makeshift Crossbow" "Marabout Garb" "Maraketh Cuirass" "Marching Mace" "Martyr Crown" "Monument Greaves" "Nettle Talisman" "Oak Greathammer" "Omen Crest Shield" "Omen Sceptre" "Ornate Buckler" "Overseer Tablet" "Painted Tower Shield" "Pathfinder Coat" "Pauascale Gloves" "Pearl Ring" "Penetrating Quiver"
+	BaseType == "Loaded Belt" "Long Belt" "Long Quarterstaff" "Lumbering Talisman" "Lunar Amulet" "Magus Tiara" "Mail Belt" "Mail Sabatons" "Mail Vestments" "Makeshift Crossbow" "Marabout Garb" "Maraketh Cuirass" "Marching Mace" "Martyr Crown" "Monument Greaves" "Nettle Talisman" "Oak Greathammer" "Omen Crest Shield" "Omen Sceptre" "Ornate Belt" "Ornate Buckler" "Overseer Tablet" "Painted Tower Shield" "Pathfinder Coat"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1312,7 +1288,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	Corrupted False
-	BaseType == "Permafrost Staff" "Piercing Crossbow" "Pilgrim Vestments" "Plate Gauntlets" "Plated Buckler" "Plated Vestments" "Pointed Maul" "Primal Markings" "Pronged Spear" "Quilted Vest" "Rampart Tower Shield" "Rattling Sceptre" "Ravenous Staff" "Rawhide Belt" "Reckoner Jacket" "Recurve Bow" "Reefsteel Greaves" "Reflecting Staff" "Revered Vestments" "Rhoahide Coat" "Ridged Buckler" "Ringmail Gauntlets" "Riveted Mitts" "Roaring Staff"
+	BaseType == "Pauascale Gloves" "Pearl Ring" "Penetrating Quiver" "Perching Staff" "Permafrost Staff" "Piercing Crossbow" "Pilgrim Vestments" "Plate Gauntlets" "Plated Buckler" "Plated Vestments" "Pointed Maul" "Primal Markings" "Pronged Spear" "Quilted Vest" "Rampart Tower Shield" "Rattling Sceptre" "Ravenous Staff" "Rawhide Belt" "Reckoner Jacket" "Recurve Bow" "Reefsteel Greaves" "Reflecting Staff" "Revered Vestments" "Rhoahide Coat"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1324,7 +1300,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	Corrupted False
-	BaseType == "Rogue Armour" "Rope Cuffs" "Rotwood Oar" "Rough Greaves" "Ruby Charm" "Ruby Ring" "Runeforged Felled Greatclub" "Runeforged Leaden Greathammer" "Runeforged Wrapped Quarterstaff" "Runemastered Aged Cuffs" "Runemastered Beaded Circlet" "Runemastered Bone Raiment" "Runemastered Braced Tower Shield" "Runemastered Chain Mail" "Runemastered Cloaked Mail" "Runemastered Covered Sabatons" "Runemastered Elite Greathelm" "Runemastered Feathered Robe" "Runemastered Full Plate" "Runemastered Guarded Helm" "Runemastered Hexer's Robe" "Runemastered Hooded Mask" "Runemastered Horned Crown" "Runemastered Intricate Gloves"
+	BaseType == "Ridged Buckler" "Ringmail Gauntlets" "Riveted Mitts" "Roaring Staff" "Rogue Armour" "Rope Cuffs" "Rotwood Oar" "Rough Greaves" "Ruby Charm" "Ruby Ring" "Runeforged Felled Greatclub" "Runeforged Leaden Greathammer" "Runeforged Wrapped Quarterstaff" "Runemastered Aged Cuffs" "Runemastered Beaded Circlet" "Runemastered Bone Raiment" "Runemastered Braced Tower Shield" "Runemastered Chain Mail" "Runemastered Cloaked Mail" "Runemastered Covered Sabatons" "Runemastered Crescent Targe" "Runemastered Elite Greathelm" "Runemastered Face Mask" "Runemastered Feathered Robe"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1336,7 +1312,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	Corrupted False
-	BaseType == "Runemastered Jewelled Gloves" "Runemastered Keth Raiment" "Runemastered Leather Vest" "Runemastered Painted Tower Shield" "Runemastered Plated Buckler" "Runemastered Quilted Vest" "Runemastered Rhoahide Coat" "Runemastered Ridged Buckler" "Runemastered Rogue Armour" "Runemastered Rusted Cuirass" "Runemastered Scout's Vest" "Runemastered Shabby Hood" "Runemastered Shielded Helm" "Runemastered Sigil Crest Shield" "Runemastered Soldier Greathelm" "Runemastered Solid Mask" "Runemastered Spiritbone Crown" "Runemastered Splintered Tower Shield" "Runemastered Steel Plate" "Runemastered Straw Sandals" "Runemastered Twig Circlet" "Runemastered Venerable Defender" "Runemastered Wicker Tiara" "Runemastered Wooden Buckler"
+	BaseType == "Runemastered Full Plate" "Runemastered Guarded Helm" "Runemastered Hexer's Robe" "Runemastered Horned Crown" "Runemastered Intricate Gloves" "Runemastered Jewelled Gloves" "Runemastered Keth Raiment" "Runemastered Leather Vest" "Runemastered Painted Tower Shield" "Runemastered Plated Buckler" "Runemastered Quilted Vest" "Runemastered Rhoahide Coat" "Runemastered Ridged Buckler" "Runemastered Rogue Armour" "Runemastered Rusted Cuirass" "Runemastered Scout's Vest" "Runemastered Shabby Hood" "Runemastered Shielded Helm" "Runemastered Sigil Crest Shield" "Runemastered Soldier Greathelm" "Runemastered Solid Mask" "Runemastered Spiritbone Crown" "Runemastered Splintered Tower Shield" "Runemastered Steel Plate"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1348,7 +1324,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	Corrupted False
-	BaseType == "Runemastered Wrapped Greathelm" "Rusted Cuirass" "Rusted Greathelm" "Sacral Quiver" "Sacrificial Mantle" "Sacrificial Regalia" "Sanctuary Sword" "Sapphire Charm" "Scale Mail" "Scarlet Pendant" "Scholar's Raiment" "Scout's Vest" "Seaglass Spear" "Seal Relic" "Sectioned Bracers" "Secured Leggings" "Serpentscale Coat" "Shabby Hood" "Shaded Mask" "Shaman Mantle" "Shielded Helm" "Shortbow" "Shortsword" "Shrouded Vest"
+	BaseType == "Runemastered Straw Sandals" "Runemastered Twig Circlet" "Runemastered Venerable Defender" "Runemastered Wicker Tiara" "Runemastered Wooden Buckler" "Runemastered Wrapped Greathelm" "Rusted Cuirass" "Rusted Greathelm" "Sacral Quiver" "Sacrificial Mantle" "Sacrificial Regalia" "Sanctuary Sword" "Sapphire Charm" "Scale Mail" "Scarlet Pendant" "Scholar's Raiment" "Scout's Vest" "Seaglass Spear" "Seal Relic" "Searing Wand" "Sectioned Bracers" "Secured Leggings" "Serpentscale Coat" "Shabby Hood"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1360,7 +1336,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	Corrupted False
-	BaseType == "Sickle Sword" "Sigil Crest Shield" "Silk Slippers" "Siphoning Wand" "Slim Mace" "Smuggler Coat" "Soldier Greathelm" "Solid Mask" "Spiked Buckler" "Spiked Club" "Spined Bracers" "Spired Greathelm" "Splintered Tower Shield" "Stacked Sabatons" "Staunching Charm" "Steel Plate" "Steelpoint Quarterstaff" "Stitched Gloves" "Stocky Mitts" "Stone Greaves" "Straw Sandals" "Strider Vest" "Studded Boots" "Studded Greatclub"
+	BaseType == "Shaded Mask" "Shaman Mantle" "Shielded Helm" "Shortbow" "Shortsword" "Shrouded Vest" "Sickle Sword" "Sigil Crest Shield" "Silk Slippers" "Siphoning Wand" "Slim Mace" "Smuggler Coat" "Soldier Greathelm" "Solid Mask" "Spiked Buckler" "Spiked Club" "Spined Bracers" "Spired Greathelm" "Splintered Tower Shield" "Stacked Sabatons" "Staunching Charm" "Steel Plate" "Steelpoint Quarterstaff" "Stitched Gloves"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1372,7 +1348,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	Corrupted False
-	BaseType == "Studded Vest" "Suede Bracers" "Tapestry Relic" "Tattered Robe" "Tempered Mitts" "Temple Maul" "Tenebrous Crown" "Tense Crossbow" "Threaded Shoes" "Tideseer Mantle" "Titan Mitts" "Tonal Focus" "Topaz Charm" "Topaz Ring" "Torn Gloves" "Totemic Greatclub" "Toxic Quiver" "Trimmed Greaves" "Twig Circlet" "Twig Focus" "Twisted Wand" "Utility Wraps" "Vaal Cuirass" "Vaal Tower Shield"
+	BaseType == "Stocky Mitts" "Stoic Sceptre" "Stone Greaves" "Straw Sandals" "Strider Vest" "Studded Boots" "Studded Greatclub" "Studded Vest" "Suede Bracers" "Tapestry Relic" "Tattered Robe" "Tempered Mitts" "Temple Maul" "Tenebrous Crown" "Tense Crossbow" "Threaded Shoes" "Tideseer Mantle" "Titan Mitts" "Tonal Focus" "Topaz Charm" "Topaz Ring" "Torn Gloves" "Totemic Greatclub" "Toxic Quiver"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1384,7 +1360,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	Corrupted False
-	BaseType == "Veiled Mask" "Velvet Cap" "Venerable Defender" "Veridical Chain" "Vicious Talisman" "Viper Cap" "Visceral Quiver" "Visored Helm" "Volant Quiver" "Volatile Wand" "Voltaic Staff" "Voodoo Focus" "Votive Raiment" "War Spear" "Warden Bow" "Warding Quarterstaff" "Warpick" "Warrior Greathelm" "Waxed Jacket" "Wayfarer Jacket" "Wicker Tiara" "Winged Spear" "Withered Wand" "Wooden Buckler"
+	BaseType == "Trarthan Cannon" "Trimmed Greaves" "Twig Circlet" "Twig Focus" "Twilight Longsword" "Twisted Wand" "Ultimate Life Flask" "Ultimate Mana Flask" "Utility Wraps" "Vaal Cuirass" "Vaal Tower Shield" "Veiled Mask" "Velvet Cap" "Venerable Defender" "Veridical Chain" "Vicious Talisman" "Viper Cap" "Visceral Quiver" "Visored Helm" "Volant Quiver" "Volatile Wand" "Voltaic Staff" "Voodoo Focus" "Votive Raiment"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1396,7 +1372,7 @@ Hide # Daily - hidden unique
 	TwiceCorrupted False
 	HasVaalUniqueMod False
 	Corrupted False
-	BaseType == "Wooden Club" "Woven Focus" "Wrapped Greathelm" "Wrapped Quarterstaff" "Wrapped Sandals" "Zealot Bow"
+	BaseType == "War Spear" "Warden Bow" "Warding Quarterstaff" "Warpick" "Warrior Greathelm" "Waxed Jacket" "Wayfarer Jacket" "Wicker Tiara" "Winged Spear" "Withered Wand" "Wooden Buckler" "Wooden Club" "Woven Focus" "Wrapped Greathelm" "Wrapped Quarterstaff" "Wrapped Sandals" "Zealot Bow"
 	SetFontSize 32
 	SetTextColor 233 150 81 200
 	SetBorderColor 0 0 0 0
@@ -1728,7 +1704,7 @@ Show # White - loud, extra socket
 	Rarity Normal
 	Sockets >= 3
 	ItemLevel >= 75
-	BaseType == "Abyssal Cuirass" "Assassin Garb" "Chiming Staff" "Construct Crossbow" "Extravagant Crossbow" "Giant Maul" "Greatsword" "Holy Longsword" "Ironwood Greathammer" "Khanda" "Massive Greathammer" "Obliterator Bow" "Ornate Plate" "Rending Staff" "Slicing Quarterstaff" "Slipstrike Vest" "Tribal Bow" "Vile Robe" "Warmonger Bow"
+	BaseType == "Abyssal Cuirass" "Anchorite Garb" "Assassin Garb" "Chiming Staff" "Construct Crossbow" "Extravagant Crossbow" "Giant Maul" "Greatsword" "Holy Longsword" "Ironwood Greathammer" "Khanda" "Massive Greathammer" "Obliterator Bow" "Ornate Plate" "Rending Staff" "Slicing Quarterstaff" "Slipstrike Vest" "Tribal Bow" "Vile Robe" "Warmonger Bow"
 	SetFontSize 43
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -1790,7 +1766,7 @@ Show # White - loud, extra socket
 	Rarity Normal
 	Sockets >= 3
 	ItemLevel >= 81
-	BaseType == "Bombard Crossbow" "Chieftain Sword" "Claymore" "Cloaked Mail" "Conduit Trap" "Crumbling Maul" "Desolate Crossbow" "Guardian Bow" "Montante" "Piercing Crossbow" "Pointed Maul" "Quilted Vest" "Reckoner Jacket" "Runic Shortsword" "Smooth Quarterstaff" "Voltfang Talisman" "Warbow" "Wayfarer Jacket"
+	BaseType == "Bombard Crossbow" "Chieftain Sword" "Claymore" "Cloaked Mail" "Condemned Talisman" "Conduit Trap" "Crumbling Maul" "Desolate Crossbow" "Dreaming Quarterstaff" "Graceful Quarterstaff" "Guardian Bow" "Montante" "Piercing Crossbow" "Pointed Maul" "Quilted Vest" "Reckoner Jacket" "Runic Shortsword" "Smooth Quarterstaff" "Totemic Greatclub" "Voltfang Talisman" "Warbow" "Wayfarer Jacket"
 	SetFontSize 43
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -1805,7 +1781,7 @@ Show # White - loud, extra socket
 	Rarity Normal
 	Sockets >= 3
 	ItemLevel >= 82
-	BaseType == "Adorned Coat" "Anima Quarterstaff" "Balanced Longsword" "Cavalry Bow" "Chieftain Bow" "Chieftain Cuirass" "Cleric Vestments" "Colosseum Plate" "Corsair Coat" "Corsair Vest" "Double Limb Bow" "Dreaming Quarterstaff" "Enlightened Robe" "Esoteric Crossbow" "Falconer's Jacket" "Fanatic Bow" "Flowing Raiment" "Graceful Quarterstaff" "Greatbow" "Heavy Trap" "Hungering Longsword" "Infernal Crossbow" "Intricate Crossbow" "Juggernaut Plate" "Kalguuran Shortsword" "Lethal Trap" "Lithe Blade" "Maji Talisman" "Mechanised Trap" "Rambler Jacket" "Regalia Longsword" "Ritual Sword" "Sacramental Robe" "Sacred Maul" "Scoundrel Jacket" "Siege Crossbow" "Sleek Jacket" "Smuggler Coat" "Striking Quarterstaff" "Totemic Greatclub" "Tyrant Blade" "Venerated Mantle" "Votive Raiment"
+	BaseType == "Adorned Coat" "Anima Quarterstaff" "Balanced Longsword" "Cavalry Bow" "Chieftain Bow" "Chieftain Cuirass" "Cleric Vestments" "Colosseum Plate" "Corsair Coat" "Corsair Vest" "Double Limb Bow" "Dread Longsword" "Enlightened Robe" "Esoteric Crossbow" "Falconer's Jacket" "Fanatic Bow" "Flowing Raiment" "Greatbow" "Hardleather Coat" "Heavy Trap" "Intricate Crossbow" "Juggernaut Plate" "Kalguuran Shortsword" "Lethal Trap" "Lithe Blade" "Maji Talisman" "Mechanised Trap" "Rambler Jacket" "Regalia Longsword" "Ritual Sword" "Sacramental Robe" "Sacred Maul" "Scoundrel Jacket" "Siege Crossbow" "Sleek Jacket" "Smuggler Coat" "Striking Quarterstaff" "Tyrant Blade" "Venerated Mantle" "Votive Raiment"
 	SetFontSize 43
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -1820,7 +1796,7 @@ Show # White - loud, extra socket
 	Rarity Normal
 	Sockets >= 3
 	ItemLevel >= 83
-	BaseType == "Amphora Trap" "Arcane Raiment" "Conjurer Mantle" "Conqueror Plate" "Dedalian Crossbow" "Dread Longsword" "Engraved Crossbow" "Flamberge" "Gemini Bow" "Havoc Raiment" "Hook Trap" "Ironwood Shortbow" "Lamellar Mail" "Masterwork Trap" "Ornate Longsword" "Overclad Armour" "Razor Quarterstaff" "Roaring Staff" "Sanctified Staff" "Seastorm Mantle" "Soldier Cuirass" "Spiny Talisman" "Swiftstalker Coat" "Tawhoan Greatclub" "Thane Mail" "Voltaic Staff" "Voltaic Trap"
+	BaseType == "Amphora Trap" "Arcane Raiment" "Conjurer Mantle" "Conqueror Plate" "Dedalian Crossbow" "Engraved Crossbow" "Flamberge" "Gemini Bow" "Havoc Raiment" "Hook Trap" "Hungering Longsword" "Infernal Crossbow" "Lamellar Mail" "Masterwork Trap" "Ornate Longsword" "Overclad Armour" "Razor Quarterstaff" "Roaring Staff" "Sanctified Staff" "Seastorm Mantle" "Soldier Cuirass" "Spiny Talisman" "Swiftstalker Coat" "Tawhoan Greatclub" "Thane Mail" "Voltaic Staff" "Voltaic Trap"
 	SetFontSize 43
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -1835,7 +1811,7 @@ Show # White - loud, extra socket
 	Rarity Normal
 	Sockets >= 2
 	ItemLevel >= 75
-	BaseType == "Adorned Gloves" "Blacksteel Tower Shield" "Bone Wand" "Bound Cuffs" "Buckled Wraps" "Crescent Dagger" "Cultist Gauntlets" "Dueling Wand" "Elegant Wraps" "Embroidered Gloves" "Feathered Sandals" "Fierce Greathelm" "Frigid Wand" "Gleaming Cuffs" "Grand Bracers" "Honed Dagger" "Jade Tiara" "Kamasan Tiara" "Knightly Mitts" "Lavish Crown" "Lizardscale Boots" "Luxurious Slippers" "Opulent Gloves" "Ornate Gauntlets" "Ornate Knife" "Ornate Mitts" "Paragon Greathelm" "Phantom Kris" "Plate Piercer" "Rattling Sceptre" "Reefsteel Greaves" "Sandsworn Sandals" "Signet Cuffs" "Siphoning Wand" "Spectral Kris" "Stalking Bracers" "Steelmail Gauntlets" "Storm Dagger" "Tribal Mask" "Utility Wraps" "Vaal Gloves" "Vaal Greaves" "Vaal Mitts" "Vaal Wraps" "War Wraps" "Withered Wand"
+	BaseType == "Adorned Gloves" "Ancient Cuffs" "Blacksteel Tower Shield" "Bone Wand" "Bound Cuffs" "Bound Sandals" "Buckled Wraps" "Chronal Sceptre" "Cinquedea" "Crescent Dagger" "Cultist Gauntlets" "Dueling Wand" "Elegant Wraps" "Embroidered Gloves" "Feathered Sandals" "Fierce Greathelm" "Frigid Wand" "Gleaming Cuffs" "Grand Bracers" "Honed Dagger" "Jade Tiara" "Kamasan Tiara" "Knightly Mitts" "Lavish Crown" "Lizardscale Boots" "Luxurious Slippers" "Opulent Gloves" "Ornate Gauntlets" "Ornate Knife" "Ornate Mitts" "Paragon Greathelm" "Phantom Kris" "Plate Piercer" "Rattling Sceptre" "Reefsteel Greaves" "Sandsworn Sandals" "Shrine Sceptre" "Signet Cuffs" "Siphoning Wand" "Spectral Kris" "Stalking Bracers" "Steelmail Gauntlets" "Stoic Sceptre" "Storm Dagger" "Tribal Mask" "Utility Wraps" "Vaal Gloves" "Vaal Greaves" "Vaal Mitts" "Vaal Wraps" "War Wraps" "Withered Wand"
 	SetFontSize 43
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -1882,7 +1858,7 @@ Show # White - loud, extra socket
 	Rarity Normal
 	Sockets >= 2
 	ItemLevel >= 80
-	BaseType == "Ancestral Tiara" "Ancient Cuffs" "Attuned Wand" "Barbed Bracers" "Blacksteel Gauntlets" "Bound Sandals" "Bulwark Greaves" "Charged Dirk" "Chronal Sceptre" "Cinquedea" "Clasped Sceptre" "Cutlass" "Daggerfoot Shoes" "Destroyer Mitts" "Effigial Tower Shield" "Elaborate Sandals" "Engraved Bracers" "Frayed Shoes" "Furtive Wraps" "Galvanic Wand" "Gold Circlet" "Grim Gloves" "Hardened Bracers" "Hunter Hood" "Hunting Shoes" "Imperial Greathelm" "Massive Mitts" "Moulded Mitts" "Omen Crest Shield" "Omen Sceptre" "Ornate Greaves" "Polished Bracers" "Righteous Cuffs" "Searing Wand" "Secured Wraps" "Sekhema Sandals" "Shrine Sceptre" "Sirenscale Gloves" "Sorcerous Tiara" "Spined Bracers" "Stoic Sceptre" "Tasalian Focus" "Tasalian Greaves" "Tawhoan Tower Shield" "Titan Mitts" "Totemic Greaves" "Volatile Wand"
+	BaseType == "Ancestral Tiara" "Attuned Wand" "Barbed Bracers" "Blacksteel Gauntlets" "Blacksteel Sabatons" "Bulwark Greaves" "Charged Dirk" "Clasped Sceptre" "Daggerfoot Shoes" "Destroyer Mitts" "Effigial Tower Shield" "Elaborate Sandals" "Engraved Bracers" "Frayed Shoes" "Furtive Wraps" "Galvanic Wand" "Gold Circlet" "Grim Gloves" "Hardened Bracers" "Hunter Hood" "Hunting Shoes" "Imperial Greathelm" "Mail Breaker" "Massive Mitts" "Monument Greaves" "Moulded Mitts" "Omen Crest Shield" "Omen Sceptre" "Ornate Greaves" "Polished Bracers" "Righteous Cuffs" "Ritual Dagger" "Searing Wand" "Secured Wraps" "Sekhema Sandals" "Sirenscale Gloves" "Sorcerous Tiara" "Spined Bracers" "Tasalian Focus" "Tasalian Greaves" "Tawhoan Tower Shield" "Titan Mitts" "Torment Club" "Totemic Greaves" "Volatile Wand"
 	SetFontSize 43
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -1913,7 +1889,7 @@ Show # White - loud, extra socket
 	Rarity Normal
 	Sockets >= 2
 	ItemLevel >= 81
-	BaseType == "Adherent Cuffs" "Akoyan Club" "Beaded Circlet" "Blacksteel Sabatons" "Bloodletting Dagger" "Bronze Greaves" "Burnished Gauntlets" "Closed Helm" "Commander Gauntlets" "Crossblade Spear" "Detailed Mitts" "Doubled Gauntlets" "Execratus Hammer" "Fine Bracers" "Flanged Mace" "Flax Sandals" "Fortress Sabatons" "Hexed Blade" "Jade Club" "Kalguuran Cuffs" "Lattice Sandals" "Lumen Mace" "Marauding Mace" "Midnight Dirk" "Morning Star" "Parrying Dagger" "Pauascale Gloves" "Pelt Leggings" "Ritual Dagger" "Shielded Helm" "Silk Slippers" "Spired Greathelm" "Stone Greaves" "Strife Pick" "Studded Boots" "Studded Sandals" "Torment Club" "Veiled Mask" "Vermeil Circlet" "Viper Cap" "Warrior Greathelm"
+	BaseType == "Adherent Cuffs" "Beaded Circlet" "Bloodletting Dagger" "Bronze Greaves" "Burnished Gauntlets" "Closed Helm" "Commander Gauntlets" "Crossblade Spear" "Cutlass" "Detailed Mitts" "Doubled Gauntlets" "Execratus Hammer" "Fine Bracers" "Flanged Mace" "Flax Sandals" "Fortress Sabatons" "Grinning Mask" "Hexed Blade" "Jade Club" "Kalguuran Cuffs" "Lattice Sandals" "Lumen Mace" "Marauding Mace" "Midnight Dirk" "Morning Star" "Parrying Dagger" "Pauascale Gloves" "Pelt Leggings" "Shielded Helm" "Silk Slippers" "Spired Greathelm" "Stone Greaves" "Strife Pick" "Studded Boots" "Studded Sandals" "Veiled Mask" "Vermeil Circlet" "Viper Cap" "Warrior Greathelm"
 	SetFontSize 43
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -1928,7 +1904,7 @@ Show # White - loud, extra socket
 	Rarity Normal
 	Sockets >= 2
 	ItemLevel >= 82
-	BaseType == "Akoyan Spear" "Apostle Leggings" "Bladed Shoes" "Bold Sabatons" "Cavalry Boots" "Charmed Shoes" "Cinched Boots" "Commander Sword" "Covered Sabatons" "Crown Mace" "Crucible Tower Shield" "Cryptic Leggings" "Dragonscale Boots" "Drakeskin Boots" "Edged Buckler" "Embroidered Boots" "Faithful Leggings" "Flared Boots" "Flexile Sabatons" "Fortified Hammer" "Freebooter Cap" "Gilt Leggings" "Gladiatorial Helm" "Goliath Greathelm" "Grinning Mask" "Guardian Greathelm" "Heraldric Tower Shield" "Leatherplate Boots" "Magus Tiara" "Masked Greathelm" "Molten Hammer" "Monument Greaves" "Noble Circlet" "Noble Sabatons" "Pious Leggings" "Quickslip Shoes" "Skycrown Tiara" "Stalking Spear" "Steelpoint Shoes" "Tonal Focus" "Twilight Tiara" "Velour Shoes" "Veteran Sabatons" "Wanderer Shoes" "Warlock Leggings" "Wayward Crest Shield" "Whorl Focus"
+	BaseType == "Akoyan Club" "Akoyan Spear" "Apostle Leggings" "Bladed Shoes" "Bold Sabatons" "Cavalry Boots" "Charmed Shoes" "Cinched Boots" "Commander Sword" "Covered Sabatons" "Crown Mace" "Crucible Tower Shield" "Cryptic Leggings" "Dragonscale Boots" "Drakeskin Boots" "Edged Buckler" "Embroidered Boots" "Faithful Leggings" "Flared Boots" "Flexile Sabatons" "Fortified Hammer" "Gilt Leggings" "Gladiatorial Helm" "Goliath Greathelm" "Guardian Greathelm" "Heraldric Tower Shield" "Imperial Sword" "Leatherplate Boots" "Masked Greathelm" "Molten Hammer" "Noble Circlet" "Noble Sabatons" "Pious Leggings" "Quickslip Shoes" "Sacred Focus" "Skycrown Tiara" "Steelpoint Shoes" "Tonal Focus" "Velour Shoes" "Veteran Sabatons" "Wanderer Shoes" "Warlock Leggings" "Wayward Crest Shield" "Whorl Focus"
 	SetFontSize 43
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -1943,7 +1919,21 @@ Show # White - loud, extra socket
 	Rarity Normal
 	Sockets >= 2
 	ItemLevel >= 83
-	BaseType == "Cryptic Crown" "Golden Targe" "Grand Spear" "Mosaic Targe" "Sentinel Greathelm" "Warmonger Greathelm"
+	BaseType == "Cryptic Crown" "Freebooter Cap" "Golden Targe" "Grand Spear" "Magus Tiara" "Mosaic Targe" "Sentinel Greathelm" "Soaring Spear" "Stalking Spear" "Trapper Hood" "Twilight Tiara" "Warmonger Greathelm"
+	SetFontSize 43
+	SetTextColor 0 0 0 255
+	SetBorderColor 0 0 0 255
+	SetBackgroundColor 235 235 235 255
+	PlayAlertSound 2 300
+	PlayEffect White
+	MinimapIcon 0 White Pentagon
+
+Show # White - loud
+	Mirrored False
+	Corrupted False
+	Rarity Normal
+	ItemLevel >= 80
+	BaseType == "Golden Charm"
 	SetFontSize 43
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -1957,7 +1947,7 @@ Show # White - loud
 	Corrupted False
 	Rarity Normal
 	ItemLevel >= 81
-	BaseType == "Bolting Quarterstaff" "Dousing Charm" "Gold Amulet" "Golden Charm" "Greatsword"
+	BaseType == "Bolting Quarterstaff" "Dousing Charm" "Gold Amulet" "Greatsword"
 	SetFontSize 43
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -1971,7 +1961,7 @@ Show # White - loud
 	Corrupted False
 	Rarity Normal
 	ItemLevel >= 82
-	BaseType == "Amethyst Ring" "Ancestral Tiara" "Bloodstone Amulet" "Gold Ring" "Guardian Bow" "Heavy Belt" "Hungering Longsword" "Ironwood Greathammer" "Midnight Dirk" "Ornate Plate" "Plate Belt" "Primed Quiver" "Prismatic Ring" "Rawhide Belt" "Reaping Staff" "Ruby Charm" "Sapphire Ring" "Sekhema Sandals" "Sinister Quarterstaff" "Solar Amulet" "Stellar Amulet" "Tasalian Greaves" "Thawing Charm" "Totemic Greaves" "Tribal Mask" "Utility Belt" "Vile Robe" "Volant Quiver" "Warlord Cuirass" "Warmonger Bow"
+	BaseType == "Amethyst Ring" "Ancestral Tiara" "Bloodstone Amulet" "Clasped Sceptre" "Gold Ring" "Guardian Bow" "Heavy Belt" "Hungering Longsword" "Ironwood Greathammer" "Massive Mitts" "Midnight Dirk" "Obliterator Bow" "Ornate Longsword" "Ornate Plate" "Plate Piercer" "Primed Quiver" "Prismatic Ring" "Rawhide Belt" "Reaping Staff" "Ruby Charm" "Ruby Ring" "Sapphire Ring" "Secured Wraps" "Sekhema Sandals" "Solar Amulet" "Stellar Amulet" "Tasalian Greaves" "Thawing Charm" "Totemic Greaves" "Tribal Bow" "Tribal Mask" "Utility Belt" "Vile Robe" "Volant Quiver" "Warmonger Bow"
 	SetFontSize 43
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -1985,7 +1975,7 @@ Show # White - loud
 	Corrupted False
 	Rarity Normal
 	ItemLevel >= 83
-	BaseType == "Charged Dirk" "Holy Longsword" "Kamasan Tiara" "Khanda" "Obliterator Bow" "Ornate Greaves" "Ornate Knife" "Plate Piercer" "Rattling Sceptre" "Sandsworn Sandals" "Sirenscale Gloves" "Slipstrike Vest" "Storm Dagger" "Ultimate Life Flask" "Ultimate Mana Flask" "Vaal Greaves"
+	BaseType == "Charged Dirk" "Holy Longsword" "Kamasan Tiara" "Ornate Greaves" "Ornate Knife" "Rattling Sceptre" "Sandsworn Sandals" "Sirenscale Gloves" "Slipstrike Vest" "Storm Dagger" "Ultimate Life Flask" "Ultimate Mana Flask" "Vaal Greaves" "Warlord Cuirass"
 	SetFontSize 43
 	SetTextColor 0 0 0 255
 	SetBorderColor 0 0 0 255
@@ -2029,7 +2019,7 @@ Show # White - quiet, extra socket
 	Rarity Normal
 	Sockets >= 3
 	ItemLevel >= 80
-	BaseType == "Trarthan Cannon"
+	BaseType == "Keth Raiment" "Trarthan Cannon"
 	SetFontSize 38
 	SetTextColor 235 235 235 255
 	SetBorderColor 235 235 235 186
@@ -2058,7 +2048,7 @@ Show # White - quiet, extra socket
 	Rarity Normal
 	Sockets >= 3
 	ItemLevel >= 81
-	BaseType == "Anchorite Garb" "Arming Longsword" "Hefty Quarterstaff"
+	BaseType == "Arming Longsword"
 	SetFontSize 38
 	SetTextColor 235 235 235 255
 	SetBorderColor 235 235 235 186
@@ -2073,7 +2063,22 @@ Show # White - quiet, extra socket
 	Sockets >= 3
 	ItemLevel >= 81
 	ItemLevel <= 81
-	BaseType == "Adorned Coat" "Flowing Raiment" "Lithe Blade" "Smuggler Coat"
+	BaseType == "Adorned Coat" "Flowing Raiment" "Smuggler Coat"
+	SetFontSize 38
+	SetTextColor 235 235 235 255
+	SetBorderColor 235 235 235 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+	MinimapIcon 2 White Pentagon
+
+Show # White - quiet, extra socket
+	Mirrored False
+	Corrupted False
+	Rarity Normal
+	Sockets >= 3
+	ItemLevel >= 81
+	ItemLevel <= 82
+	BaseType == "Conqueror Plate"
 	SetFontSize 38
 	SetTextColor 235 235 235 255
 	SetBorderColor 235 235 235 186
@@ -2087,7 +2092,7 @@ Show # White - quiet, extra socket
 	Rarity Normal
 	Sockets >= 3
 	ItemLevel >= 82
-	BaseType == "Greatmace" "Lead Trap" "Serpentscale Coat"
+	BaseType == "Greatmace" "Lead Trap" "Lunar Quarterstaff" "Serpentscale Coat"
 	SetFontSize 38
 	SetTextColor 235 235 235 255
 	SetBorderColor 235 235 235 186
@@ -2102,7 +2107,7 @@ Show # White - quiet, extra socket
 	Sockets >= 3
 	ItemLevel >= 82
 	ItemLevel <= 82
-	BaseType == "Conjurer Mantle" "Conqueror Plate" "Engraved Crossbow" "Gemini Bow" "Razor Quarterstaff" "Voltaic Trap"
+	BaseType == "Conjurer Mantle" "Engraved Crossbow" "Gemini Bow" "Hungering Longsword"
 	SetFontSize 38
 	SetTextColor 235 235 235 255
 	SetBorderColor 235 235 235 186
@@ -2116,7 +2121,7 @@ Show # White - quiet, extra socket
 	Rarity Normal
 	Sockets >= 3
 	ItemLevel >= 83
-	BaseType == "Arsonist's Trap" "Dastard Armour" "Elementalist Robe" "Fungal Talisman" "Hardleather Coat" "Heavy Bow" "Lumbering Talisman" "Paralysing Staff" "Wyrmscale Coat"
+	BaseType == "Arsonist's Trap" "Elementalist Robe" "Ironwood Shortbow" "Lumbering Talisman" "Paralysing Staff" "Wyrmscale Coat"
 	SetFontSize 38
 	SetTextColor 235 235 235 255
 	SetBorderColor 235 235 235 186
@@ -2145,7 +2150,7 @@ Show # White - quiet, extra socket
 	Sockets >= 2
 	ItemLevel >= 75
 	ItemLevel <= 79
-	BaseType == "Ancient Cuffs" "Attuned Wand" "Bound Sandals" "Cinquedea" "Destroyer Mitts" "Effigial Tower Shield" "Elaborate Sandals" "Engraved Bracers" "Furtive Wraps" "Galvanic Wand" "Hardened Bracers" "Hunting Shoes" "Searing Wand" "Shrine Sceptre" "Titan Mitts"
+	BaseType == "Attuned Wand" "Destroyer Mitts" "Effigial Tower Shield" "Elaborate Sandals" "Engraved Bracers" "Furtive Wraps" "Galvanic Wand" "Hardened Bracers" "Hunting Shoes" "Ritual Dagger" "Searing Wand" "Titan Mitts"
 	SetFontSize 38
 	SetTextColor 235 235 235 255
 	SetBorderColor 235 235 235 186
@@ -2160,7 +2165,7 @@ Show # White - quiet, extra socket
 	Sockets >= 2
 	ItemLevel >= 75
 	ItemLevel <= 80
-	BaseType == "Crossblade Spear" "Ritual Dagger" "Stone Greaves" "Veiled Mask" "Warrior Greathelm"
+	BaseType == "Crossblade Spear" "Stone Greaves" "Veiled Mask"
 	SetFontSize 38
 	SetTextColor 235 235 235 255
 	SetBorderColor 235 235 235 186
@@ -2174,7 +2179,7 @@ Show # White - quiet, extra socket
 	Rarity Normal
 	Sockets >= 2
 	ItemLevel >= 80
-	BaseType == "Deified Crest Shield" "Solid Mask" "Trimmed Greaves"
+	BaseType == "Deified Crest Shield" "Trimmed Greaves"
 	SetFontSize 38
 	SetTextColor 235 235 235 255
 	SetBorderColor 235 235 235 186
@@ -2189,7 +2194,22 @@ Show # White - quiet, extra socket
 	Sockets >= 2
 	ItemLevel >= 80
 	ItemLevel <= 80
-	BaseType == "Bloodletting Dagger" "Closed Helm" "Commander Sword" "Kalguuran Cuffs" "Marauding Mace" "Monument Greaves" "Parrying Dagger" "Silk Slippers" "Studded Boots" "Torment Club" "Vermeil Circlet"
+	BaseType == "Bloodletting Dagger" "Closed Helm" "Commander Sword" "Cutlass" "Kalguuran Cuffs" "Marauding Mace" "Parrying Dagger" "Silk Slippers" "Studded Boots" "Vermeil Circlet" "Warrior Greathelm"
+	SetFontSize 38
+	SetTextColor 235 235 235 255
+	SetBorderColor 235 235 235 186
+	SetBackgroundColor 14 18 23 228
+	DisableDropSound True
+	MinimapIcon 2 White Pentagon
+
+Show # White - quiet, extra socket
+	Mirrored False
+	Corrupted False
+	Rarity Normal
+	Sockets >= 2
+	ItemLevel >= 80
+	ItemLevel <= 81
+	BaseType == "Sacred Focus"
 	SetFontSize 38
 	SetTextColor 235 235 235 255
 	SetBorderColor 235 235 235 186
@@ -2218,7 +2238,7 @@ Show # White - quiet, extra socket
 	Sockets >= 2
 	ItemLevel >= 81
 	ItemLevel <= 81
-	BaseType == "Gladiatorial Helm" "Molten Hammer" "Tonal Focus"
+	BaseType == "Akoyan Club" "Molten Hammer" "Tonal Focus"
 	SetFontSize 38
 	SetTextColor 235 235 235 255
 	SetBorderColor 235 235 235 186
@@ -2232,7 +2252,7 @@ Show # White - quiet, extra socket
 	Rarity Normal
 	Sockets >= 2
 	ItemLevel >= 82
-	BaseType == "Imperial Sword" "Plate Gauntlets" "Rawhide Boots" "Sacred Focus"
+	BaseType == "Rawhide Boots"
 	SetFontSize 38
 	SetTextColor 235 235 235 255
 	SetBorderColor 235 235 235 186
@@ -2247,7 +2267,7 @@ Show # White - quiet, extra socket
 	Sockets >= 2
 	ItemLevel >= 82
 	ItemLevel <= 82
-	BaseType == "Cryptic Crown"
+	BaseType == "Cryptic Crown" "Twilight Tiara"
 	SetFontSize 38
 	SetTextColor 235 235 235 255
 	SetBorderColor 235 235 235 186
@@ -2287,7 +2307,7 @@ Show # White - quiet
 	Corrupted False
 	Rarity Normal
 	ItemLevel >= 75
-	ItemLevel <= 80
+	ItemLevel <= 79
 	BaseType == "Golden Charm"
 	SetFontSize 38
 	SetTextColor 235 235 235 255
@@ -2301,7 +2321,7 @@ Show # White - quiet
 	Corrupted False
 	Rarity Normal
 	ItemLevel >= 80
-	BaseType == "Artillery Bow" "Lead Trap" "Stone Greaves"
+	BaseType == "Artillery Bow" "Gargantuan Life Flask" "Lead Trap" "Stone Greaves"
 	SetFontSize 38
 	SetTextColor 235 235 235 255
 	SetBorderColor 235 235 235 186
@@ -2314,8 +2334,8 @@ Show # White - quiet
 	Corrupted False
 	Rarity Normal
 	ItemLevel >= 80
-	ItemLevel <= 81
-	BaseType == "Heavy Belt"
+	ItemLevel <= 80
+	BaseType == "Gold Amulet"
 	SetFontSize 38
 	SetTextColor 235 235 235 255
 	SetBorderColor 235 235 235 186
@@ -2342,7 +2362,7 @@ Show # White - quiet
 	Rarity Normal
 	ItemLevel >= 81
 	ItemLevel <= 81
-	BaseType == "Gold Ring" "Ironwood Greathammer" "Ornate Plate" "Rawhide Belt"
+	BaseType == "Ironwood Greathammer" "Ornate Plate" "Rawhide Belt" "Solar Amulet"
 	SetFontSize 38
 	SetTextColor 235 235 235 255
 	SetBorderColor 235 235 235 186
@@ -2355,7 +2375,7 @@ Show # White - quiet
 	Corrupted False
 	Rarity Normal
 	ItemLevel >= 82
-	BaseType == "Assassin Garb" "Corvus Mantle" "Crescent Dagger" "Distorted Amulet" "Fanatic Bow" "Grounding Charm" "Intricate Crossbow" "Massive Mitts" "Montante" "Ornate Longsword" "Ruby Ring" "Spectral Kris" "Studded Boots" "Topaz Ring" "Tribal Bow" "Wide Belt"
+	BaseType == "Corvus Mantle" "Distorted Amulet" "Fanatic Bow" "Grounding Charm" "Intricate Crossbow" "Montante" "Ornate Belt" "Ritual Dagger" "Sinister Quarterstaff" "Spectral Kris" "Studded Boots" "Topaz Ring" "Wide Belt"
 	SetFontSize 38
 	SetTextColor 235 235 235 255
 	SetBorderColor 235 235 235 186
@@ -2369,7 +2389,7 @@ Show # White - quiet
 	Rarity Normal
 	ItemLevel >= 82
 	ItemLevel <= 82
-	BaseType == "Holy Longsword" "Ornate Greaves" "Plate Piercer" "Sandsworn Sandals" "Sirenscale Gloves" "Storm Dagger" "Vaal Greaves"
+	BaseType == "Charged Dirk" "Ornate Knife" "Sandsworn Sandals" "Storm Dagger" "Warlord Cuirass"
 	SetFontSize 38
 	SetTextColor 235 235 235 255
 	SetBorderColor 235 235 235 186
@@ -2382,7 +2402,7 @@ Show # White - quiet
 	Corrupted False
 	Rarity Normal
 	ItemLevel >= 83
-	BaseType == "Daggerfoot Shoes" "Vaal Mitts"
+	BaseType == "Daggerfoot Shoes" "Khanda" "Vaal Mitts"
 	SetFontSize 38
 	SetTextColor 235 235 235 255
 	SetBorderColor 235 235 235 186
@@ -2396,7 +2416,7 @@ Hide # White - cheap, extra socket
 	Rarity Normal
 	Sockets >= 3
 	ItemLevel >= 75
-	BaseType == "Aegis Quarterstaff" "Aeonic Quarterstaff" "Alpha Talisman" "Ancestral Mail" "Ancestral Sword" "Anvil Maul" "Ashen Staff" "Austere Garb" "Belted Coat" "Champion Cuirass" "Cinderbark Talisman" "Clockwork Trap" "Condemned Talisman" "Cumbrous Crossbow" "Death Mail" "Death Mantle" "Druidic Staff" "Elegant Crossbow" "Exquisite Vest" "Fanatic Greathammer" "Fang Talisman" "Flexed Crossbow" "Gemini Crossbow" "Gilded Vestments" "Gladiator Armour" "Glorious Plate" "Heroic Armour" "Imperial Robe" "Jade Talisman" "Jaw Trap" "Lunar Quarterstaff" "Monastic Garb" "Pious Quarterstaff" "Pyrophyte Staff" "Reaping Staff" "Refined Trap" "Roaring Talisman" "Ruination Maul" "Scholar's Raiment" "Skullcrusher Quarterstaff" "Strider Vest" "Thunder Talisman" "Tournament Mail" "Umbral Garb" "Utzaal Cuirass" "Wildwood Talisman" "Wingbeat Talisman" "Wolfskin Mantle" "Zenith Vestments"
+	BaseType == "Aegis Quarterstaff" "Aeonic Quarterstaff" "Alpha Talisman" "Ancestral Mail" "Ancestral Sword" "Anvil Maul" "Ashen Staff" "Austere Garb" "Belted Coat" "Champion Cuirass" "Cinderbark Talisman" "Clockwork Trap" "Cumbrous Crossbow" "Dastard Armour" "Death Mail" "Death Mantle" "Druidic Staff" "Elegant Crossbow" "Exquisite Vest" "Fanatic Greathammer" "Fang Talisman" "Flexed Crossbow" "Fungal Talisman" "Gemini Crossbow" "Gilded Vestments" "Gladiator Armour" "Glorious Plate" "Heavy Bow" "Heroic Armour" "Imperial Robe" "Jade Talisman" "Jaw Trap" "Medallion Trap" "Monastic Garb" "Pious Quarterstaff" "Pyrophyte Staff" "Reaping Staff" "Refined Trap" "Roaring Talisman" "Ruination Maul" "Scholar's Raiment" "Skullcrusher Quarterstaff" "Strider Vest" "Thunder Talisman" "Tournament Mail" "Umbral Garb" "Utzaal Cuirass" "Wildwood Talisman" "Wingbeat Talisman" "Wolfskin Mantle" "Zenith Vestments"
 	Quality <= 20
 	DisableDropSound True
 
@@ -2407,7 +2427,7 @@ Hide # White - cheap, extra socket
 	Sockets >= 3
 	ItemLevel >= 75
 	ItemLevel <= 79
-	BaseType == "Barrier Quarterstaff" "Blackfire Crossbow" "Bolting Quarterstaff" "Corvus Mantle" "Full Plate" "Gelid Staff" "Hefty Quarterstaff" "Reckoner Jacket" "Revered Vestments" "Runic Shortsword" "Scalper's Jacket" "Scout's Vest" "Trarthan Cannon" "Twilight Longsword"
+	BaseType == "Barrier Quarterstaff" "Blackfire Crossbow" "Bolting Quarterstaff" "Corvus Mantle" "Full Plate" "Gelid Staff" "Keth Raiment" "Reckoner Jacket" "Revered Vestments" "Runic Shortsword" "Scalper's Jacket" "Scout's Vest" "Trarthan Cannon" "Twilight Longsword"
 	Quality <= 20
 	DisableDropSound True
 
@@ -2418,7 +2438,7 @@ Hide # White - cheap, extra socket
 	Sockets >= 3
 	ItemLevel >= 75
 	ItemLevel <= 80
-	BaseType == "Adorned Coat" "Arming Longsword" "Claymore" "Desolate Crossbow" "Flowing Raiment" "Guardian Bow" "Lithe Blade" "Montante" "Piercing Crossbow" "Smooth Quarterstaff" "Smuggler Coat" "Warbow"
+	BaseType == "Adorned Coat" "Arming Longsword" "Claymore" "Condemned Talisman" "Conqueror Plate" "Desolate Crossbow" "Dreaming Quarterstaff" "Flowing Raiment" "Graceful Quarterstaff" "Guardian Bow" "Montante" "Piercing Crossbow" "Smooth Quarterstaff" "Smuggler Coat" "Totemic Greatclub" "Warbow"
 	Quality <= 20
 	DisableDropSound True
 
@@ -2429,7 +2449,7 @@ Hide # White - cheap, extra socket
 	Sockets >= 3
 	ItemLevel >= 75
 	ItemLevel <= 81
-	BaseType == "Anima Quarterstaff" "Balanced Longsword" "Cavalry Bow" "Chieftain Bow" "Chieftain Cuirass" "Cleric Vestments" "Colosseum Plate" "Conjurer Mantle" "Conqueror Plate" "Corsair Coat" "Corsair Vest" "Double Limb Bow" "Dreaming Quarterstaff" "Engraved Crossbow" "Enlightened Robe" "Esoteric Crossbow" "Falconer's Jacket" "Fanatic Bow" "Gemini Bow" "Graceful Quarterstaff" "Greatbow" "Greatmace" "Heavy Trap" "Hungering Longsword" "Infernal Crossbow" "Intricate Crossbow" "Juggernaut Plate" "Kalguuran Shortsword" "Lead Trap" "Lethal Trap" "Maji Talisman" "Mechanised Trap" "Rambler Jacket" "Razor Quarterstaff" "Regalia Longsword" "Sacramental Robe" "Sacred Maul" "Sacrificial Mantle" "Serpentscale Coat" "Siege Crossbow" "Sleek Jacket" "Striking Quarterstaff" "Totemic Greatclub" "Tyrant Blade" "Venerated Mantle" "Voltaic Trap"
+	BaseType == "Anima Quarterstaff" "Balanced Longsword" "Cavalry Bow" "Chieftain Bow" "Chieftain Cuirass" "Cleric Vestments" "Colosseum Plate" "Conjurer Mantle" "Corsair Coat" "Corsair Vest" "Double Limb Bow" "Dread Longsword" "Engraved Crossbow" "Enlightened Robe" "Esoteric Crossbow" "Falconer's Jacket" "Fanatic Bow" "Gemini Bow" "Greatbow" "Greatmace" "Hardleather Coat" "Heavy Trap" "Hefty Quarterstaff" "Hungering Longsword" "Intricate Crossbow" "Juggernaut Plate" "Kalguuran Shortsword" "Lead Trap" "Lethal Trap" "Lithe Blade" "Lunar Quarterstaff" "Maji Talisman" "Mechanised Trap" "Rambler Jacket" "Regalia Longsword" "Sacramental Robe" "Sacred Maul" "Sacrificial Mantle" "Serpentscale Coat" "Siege Crossbow" "Sleek Jacket" "Striking Quarterstaff" "Tyrant Blade" "Venerated Mantle"
 	Quality <= 20
 	DisableDropSound True
 
@@ -2440,7 +2460,7 @@ Hide # White - cheap, extra socket
 	Sockets >= 3
 	ItemLevel >= 75
 	ItemLevel <= 82
-	BaseType == "Amphora Trap" "Arcane Raiment" "Arsonist's Trap" "Ascetic Garb" "Clandestine Jacket" "Dastard Armour" "Dedalian Crossbow" "Dread Longsword" "Elementalist Robe" "Flamberge" "Fungal Talisman" "Hardleather Coat" "Havoc Raiment" "Heavy Bow" "Hook Trap" "Ironwood Shortbow" "Lamellar Mail" "Lumbering Talisman" "Masterwork Trap" "Medallion Trap" "Mystic Raiment" "Overclad Armour" "Paralysing Staff" "Precise Greathammer" "Roaring Staff" "Sanctified Staff" "Seastorm Mantle" "Soldier Cuirass" "Spiny Talisman" "Swiftstalker Coat" "Tawhoan Greatclub" "Thane Mail" "Tideseer Mantle" "Voltaic Staff" "Wyrmscale Coat"
+	BaseType == "Amphora Trap" "Arcane Raiment" "Arsonist's Trap" "Ascetic Garb" "Clandestine Jacket" "Dedalian Crossbow" "Elementalist Robe" "Flamberge" "Havoc Raiment" "Hook Trap" "Infernal Crossbow" "Ironwood Shortbow" "Lamellar Mail" "Lumbering Talisman" "Masterwork Trap" "Mystic Raiment" "Overclad Armour" "Paralysing Staff" "Precise Greathammer" "Razor Quarterstaff" "Roaring Staff" "Sanctified Staff" "Seastorm Mantle" "Soldier Cuirass" "Spiny Talisman" "Swiftstalker Coat" "Tawhoan Greatclub" "Thane Mail" "Tideseer Mantle" "Voltaic Staff" "Voltaic Trap" "Wyrmscale Coat"
 	Quality <= 20
 	DisableDropSound True
 
@@ -2483,7 +2503,7 @@ Hide # White - cheap, extra socket
 	Rarity Normal
 	Sockets >= 2
 	ItemLevel >= 75
-	BaseType == "Aegis Buckler" "Ancient Buckler" "Archon Crown" "Attuned Focus" "Baroque Targe" "Blacksteel Crest Shield" "Bladed Spear" "Brigand Mask" "Champion Helm" "Covert Hood" "Cryptic Helm" "Death Mask" "Defiant Tower Shield" "Desert Buckler" "Desert Cap" "Divine Crown" "Druidic Crown" "Druidic Focus" "Empyreal Crest Shield" "Falchion" "Faridun Mask" "Flying Spear" "Fortress Tower Shield" "Gallant Helm" "Grand Targe" "Guardian Spear" "Gutspike Buckler" "Helix Spear" "Intricate Crest Shield" "Leatherbound Hood" "Leyline Focus" "Machete" "Mammoth Targe" "Messer" "Molten Shortsword" "Mortuary Sword" "Oracular Focus" "Orichalcum Spear" "Ornate Buckler" "Phalanx Tower Shield" "Plumed Cap" "Pronged Spear" "Radiant Focus" "Royal Tower Shield" "Sabre" "Saintly Crown" "Sekheman Crest Shield" "Soaring Mask" "Soaring Spear" "Soaring Targe" "Spiked Spear" "Stoic Crest Shield" "Temple Spear" "Trapper Hood" "Vaal Crest Shield" "Vaal Tower Shield" "Vampiric Sword" "Velvet Cap" "Warded Helm" "Woven Cap" "Wrath Sceptre"
+	BaseType == "Aegis Buckler" "Ancient Buckler" "Archon Crown" "Attuned Focus" "Baroque Targe" "Blacksteel Crest Shield" "Bladed Spear" "Brigand Mask" "Champion Helm" "Covert Hood" "Cryptic Helm" "Death Mask" "Decorated Helm" "Defiant Tower Shield" "Desert Buckler" "Desert Cap" "Divine Crown" "Druidic Crown" "Druidic Focus" "Empyreal Crest Shield" "Falchion" "Faridun Mask" "Flying Spear" "Fortress Tower Shield" "Gallant Helm" "Grand Targe" "Guardian Spear" "Gutspike Buckler" "Helix Spear" "Intricate Crest Shield" "Leatherbound Hood" "Leyline Focus" "Machete" "Mammoth Targe" "Messer" "Molten Shortsword" "Mortuary Sword" "Oracular Focus" "Orichalcum Spear" "Ornate Buckler" "Phalanx Tower Shield" "Plumed Cap" "Pronged Spear" "Radiant Focus" "Royal Tower Shield" "Sabre" "Saintly Crown" "Sekheman Crest Shield" "Soaring Mask" "Soaring Targe" "Spiked Spear" "Stoic Crest Shield" "Temple Spear" "Vaal Crest Shield" "Vaal Tower Shield" "Vampiric Sword" "Velvet Cap" "Warded Helm" "Woven Cap" "Wrath Sceptre"
 	Quality <= 20
 	DisableDropSound True
 
@@ -2494,7 +2514,7 @@ Hide # White - cheap, extra socket
 	Sockets >= 2
 	ItemLevel >= 75
 	ItemLevel <= 79
-	BaseType == "Charged Dirk" "Chronal Sceptre" "Clasped Sceptre" "Cowled Helm" "Deified Crest Shield" "Elite Greathelm" "Feathered Tiara" "Kopis" "Marauding Mace" "Omen Sceptre" "Ornate Greaves" "Parrying Dagger" "Plate Gauntlets" "Righteous Cuffs" "Sorcerous Tiara" "Stoic Sceptre" "Torment Club" "Totemic Greaves" "Volatile Wand"
+	BaseType == "Charged Dirk" "Clasped Sceptre" "Cowled Helm" "Deified Crest Shield" "Elite Greathelm" "Feathered Tiara" "Kopis" "Marauding Mace" "Omen Sceptre" "Ornate Greaves" "Parrying Dagger" "Plate Gauntlets" "Righteous Cuffs" "Sacred Focus" "Sorcerous Tiara" "Torment Club" "Totemic Greaves" "Volatile Wand" "Warrior Greathelm"
 	Quality <= 20
 	DisableDropSound True
 
@@ -2505,7 +2525,7 @@ Hide # White - cheap, extra socket
 	Sockets >= 2
 	ItemLevel >= 75
 	ItemLevel <= 80
-	BaseType == "Akoyan Club" "Burnished Gauntlets" "Execratus Hammer" "Flanged Mace" "Fortress Sabatons" "Gladiatorial Helm" "Hexed Blade" "Lumen Mace" "Midnight Dirk" "Molten Hammer" "Pelt Leggings" "Strife Pick"
+	BaseType == "Akoyan Club" "Burnished Gauntlets" "Execratus Hammer" "Flanged Mace" "Fortress Sabatons" "Grinning Mask" "Hexed Blade" "Lumen Mace" "Midnight Dirk" "Molten Hammer" "Pelt Leggings" "Strife Pick"
 	Quality <= 20
 	DisableDropSound True
 
@@ -2516,7 +2536,7 @@ Hide # White - cheap, extra socket
 	Sockets >= 2
 	ItemLevel >= 75
 	ItemLevel <= 81
-	BaseType == "Akoyan Spear" "Apostle Leggings" "Bladed Shoes" "Bold Sabatons" "Cavalry Boots" "Charmed Shoes" "Cinched Boots" "Covered Sabatons" "Crown Mace" "Crucible Tower Shield" "Cryptic Crown" "Cryptic Leggings" "Dragonscale Boots" "Drakeskin Boots" "Edged Buckler" "Embroidered Boots" "Faithful Leggings" "Flexile Sabatons" "Fortified Hammer" "Freebooter Cap" "Gilt Leggings" "Goliath Greathelm" "Grinning Mask" "Guardian Greathelm" "Imperial Sword" "Laminate Buckler" "Leatherplate Boots" "Magus Tiara" "Masked Greathelm" "Noble Circlet" "Noble Sabatons" "Pious Leggings" "Quickslip Shoes" "Sacred Focus" "Skycrown Tiara" "Stalking Spear" "Steelpoint Shoes" "Stratified Targe" "Twilight Tiara" "Velour Shoes" "Veteran Sabatons" "Wanderer Shoes" "Warlock Leggings" "Wayward Crest Shield" "Weaver Leggings" "Whorl Focus"
+	BaseType == "Akoyan Spear" "Apostle Leggings" "Bladed Shoes" "Bold Sabatons" "Cavalry Boots" "Charmed Shoes" "Cinched Boots" "Covered Sabatons" "Crown Mace" "Crucible Tower Shield" "Cryptic Crown" "Cryptic Leggings" "Dragonscale Boots" "Drakeskin Boots" "Edged Buckler" "Embroidered Boots" "Faithful Leggings" "Flexile Sabatons" "Fortified Hammer" "Gilt Leggings" "Gladiatorial Helm" "Goliath Greathelm" "Guardian Greathelm" "Imperial Sword" "Laminate Buckler" "Leatherplate Boots" "Masked Greathelm" "Noble Circlet" "Noble Sabatons" "Pious Leggings" "Quickslip Shoes" "Skycrown Tiara" "Steelpoint Shoes" "Stratified Targe" "Twilight Tiara" "Velour Shoes" "Veteran Sabatons" "Wanderer Shoes" "Warlock Leggings" "Wayward Crest Shield" "Weaver Leggings" "Whorl Focus"
 	Quality <= 20
 	DisableDropSound True
 
@@ -2527,7 +2547,7 @@ Hide # White - cheap, extra socket
 	Sockets >= 2
 	ItemLevel >= 75
 	ItemLevel <= 82
-	BaseType == "Ancestor Tower Shield" "Array Buckler" "Aureate Targe" "Carved Targe" "Commander Greathelm" "Corsair Cap" "Dark Blade" "Decorated Helm" "Golden Targe" "Gothic Sword" "Grand Spear" "Mosaic Targe" "Pearl Buckler" "Seaglass Spear" "Seer Crest Shield" "Sentinel Greathelm" "Shaded Mask" "Spiritbone Crown" "Striking Spear" "Warmonger Greathelm"
+	BaseType == "Ancestor Tower Shield" "Array Buckler" "Aureate Targe" "Carved Targe" "Commander Greathelm" "Corsair Cap" "Dark Blade" "Freebooter Cap" "Golden Targe" "Gothic Sword" "Grand Spear" "Magus Tiara" "Mosaic Targe" "Pearl Buckler" "Seaglass Spear" "Seer Crest Shield" "Sentinel Greathelm" "Shaded Mask" "Soaring Spear" "Spiritbone Crown" "Stalking Spear" "Striking Spear" "Trapper Hood" "Warmonger Greathelm"
 	Quality <= 20
 	DisableDropSound True
 
@@ -2538,7 +2558,7 @@ Hide # White - cheap, extra socket
 	Sockets >= 2
 	ItemLevel >= 80
 	ItemLevel <= 80
-	BaseType == "Adherent Cuffs" "Blacksteel Sabatons" "Commander Gauntlets" "Fine Bracers" "Flax Sandals" "Iron Buckler" "Jade Club" "Shielded Helm" "Studded Sandals"
+	BaseType == "Adherent Cuffs" "Commander Gauntlets" "Fine Bracers" "Flax Sandals" "Iron Buckler" "Jade Club" "Shielded Helm" "Solid Mask" "Studded Sandals"
 	Quality <= 20
 	DisableDropSound True
 
@@ -2549,7 +2569,7 @@ Hide # White - cheap, extra socket
 	Sockets >= 2
 	ItemLevel >= 80
 	ItemLevel <= 81
-	BaseType == "Flared Boots" "Plumed Focus" "Runed Focus"
+	BaseType == "Flared Boots" "Plumed Focus" "Runed Focus" "Voodoo Focus"
 	Quality <= 20
 	DisableDropSound True
 
@@ -2560,7 +2580,7 @@ Hide # White - cheap, extra socket
 	Sockets >= 2
 	ItemLevel >= 81
 	ItemLevel <= 81
-	BaseType == "Commander Sword" "Cowled Helm" "Monument Greaves" "Rampart Tower Shield" "Visored Helm" "Voodoo Focus"
+	BaseType == "Commander Sword" "Cowled Helm" "Rampart Tower Shield" "Visored Helm"
 	Quality <= 20
 	DisableDropSound True
 
@@ -2575,13 +2595,24 @@ Hide # White - cheap, extra socket
 	Quality <= 20
 	DisableDropSound True
 
+Hide # White - cheap, extra socket
+	Mirrored False
+	Corrupted False
+	Rarity Normal
+	Sockets >= 2
+	ItemLevel >= 82
+	ItemLevel <= 82
+	BaseType == "Plate Gauntlets"
+	Quality <= 20
+	DisableDropSound True
+
 Hide # White - cheap
 	Mirrored False
 	Corrupted False
 	Rarity Normal
 	ItemLevel >= 75
 	ItemLevel <= 79
-	BaseType == "Heavy Belt"
+	BaseType == "Gold Amulet" "Sacral Quiver"
 	Quality <= 20
 	DisableDropSound True
 
@@ -2591,7 +2622,7 @@ Hide # White - cheap
 	Rarity Normal
 	ItemLevel >= 75
 	ItemLevel <= 80
-	BaseType == "Amethyst Charm" "Crimson Amulet" "Dousing Charm" "Gold Amulet" "Gold Ring" "Rawhide Belt" "Sapphire Charm" "Staunching Charm" "Transcendent Life Flask"
+	BaseType == "Amethyst Charm" "Crimson Amulet" "Dousing Charm" "Rawhide Belt" "Sapphire Charm" "Solar Amulet" "Staunching Charm" "Transcendent Life Flask"
 	Quality <= 20
 	DisableDropSound True
 
@@ -2601,7 +2632,7 @@ Hide # White - cheap
 	Rarity Normal
 	ItemLevel >= 75
 	ItemLevel <= 81
-	BaseType == "Amber Amulet" "Amethyst Ring" "Antidote Charm" "Azure Amulet" "Bloodstone Amulet" "Blunt Quiver" "Distorted Amulet" "Double Belt" "Fine Belt" "Fire Quiver" "Grounding Charm" "Lapis Amulet" "Lazuli Ring" "Linen Belt" "Long Belt" "Mail Belt" "Ornate Belt" "Plate Belt" "Primed Quiver" "Prismatic Ring" "Ruby Charm" "Ruby Ring" "Sapphire Ring" "Serrated Quiver" "Silver Charm" "Solar Amulet" "Stellar Amulet" "Stone Charm" "Thawing Charm" "Topaz Charm" "Topaz Ring" "Transcendent Mana Flask" "Twisted Amulet" "Utility Belt" "Volant Quiver" "Wide Belt"
+	BaseType == "Amber Amulet" "Amethyst Ring" "Antidote Charm" "Azure Amulet" "Bloodstone Amulet" "Blunt Quiver" "Distorted Amulet" "Double Belt" "Fine Belt" "Fire Quiver" "Gold Ring" "Grounding Charm" "Heavy Belt" "Lapis Amulet" "Lazuli Ring" "Linen Belt" "Long Belt" "Mail Belt" "Ornate Belt" "Primed Quiver" "Prismatic Ring" "Ruby Charm" "Ruby Ring" "Sapphire Ring" "Serrated Quiver" "Silver Charm" "Stellar Amulet" "Stone Charm" "Thawing Charm" "Topaz Charm" "Topaz Ring" "Transcendent Mana Flask" "Twisted Amulet" "Utility Belt" "Volant Quiver" "Wide Belt"
 	Quality <= 20
 	DisableDropSound True
 
@@ -2611,7 +2642,7 @@ Hide # White - cheap
 	Rarity Normal
 	ItemLevel >= 75
 	ItemLevel <= 82
-	BaseType == "Broadhead Quiver" "Emerald Ring" "Iron Ring" "Jade Amulet" "Lunar Amulet" "Pearl Ring" "Pearlescent Amulet" "Penetrating Quiver" "Toxic Quiver" "Two-Point Quiver" "Ultimate Life Flask" "Ultimate Mana Flask" "Unset Ring" "Visceral Quiver"
+	BaseType == "Broadhead Quiver" "Emerald Ring" "Iron Ring" "Jade Amulet" "Lunar Amulet" "Pearl Ring" "Pearlescent Amulet" "Penetrating Quiver" "Plate Belt" "Toxic Quiver" "Two-Point Quiver" "Ultimate Life Flask" "Ultimate Mana Flask" "Unset Ring" "Visceral Quiver"
 	Quality <= 20
 	DisableDropSound True
 
