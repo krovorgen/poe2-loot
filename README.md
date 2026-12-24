@@ -1,6 +1,6 @@
 # База знаний PoE 2 · Фарм на Т15 и Т16
 
-[Стратегии фарма](https://krovorgen.github.io/poe2-loot/#t15) · [Сехемы](https://krovorgen.github.io/poe2-loot/#sekhemas) · [Атлас и мастера](https://krovorgen.github.io/poe2-loot/#atlas) · [Лут-фильтр](https://krovorgen.github.io/poe2-loot/#loot-filter)
+[Стратегии фарма](https://krovorgen.github.io/poe2-loot/#t15) · [Сехемы](https://krovorgen.github.io/poe2-loot/#sekhemas) · [Атлас и мастера](https://krovorgen.github.io/poe2-loot/#atlas) · [Лут-фильтр](https://krovorgen.github.io/poe2-loot/#loot-filter) · [Крафты](https://krovorgen.github.io/poe2-loot/#crafts)
 
 ## Стратегии фарма
 
@@ -42,6 +42,12 @@
 [Калькулятор возврата](https://krovorgen.github.io/poe2-loot/#uber-refund) доступен отдельно по ссылке и через поиск. Тарифы в `uber.js` взяты из [Gold Respec](https://poe2db.tw/ru/Gold).
 
 Публикуй только общую схему. Профили, экспорты персонажей, их экипировку и персональные расчёты храни вне этого репозитория.
+
+## Крафты
+
+Раздел [«Крафты»](https://krovorgen.github.io/poe2-loot/#crafts) собирает то, что выгодно или интересно сделать самому. Каждый крафт — отдельная карточка `craft-…` в `index.html` и строка в оглавлении [handbook.js](handbook.js). В карточке держи порядок действий, закупку с ценой попытки, что делать с добычей и сумму, на которой остановиться. Допущения и чужие замеры подписывай.
+
+Первый крафт — [«Охотник за головами» из белого пояса](https://krovorgen.github.io/poe2-loot/#craft-headhunter) через Предзнаменование древних и Сферу удачи. Шансы разработчики не публиковали, поэтому проценты в таблице ставок посчитаны от трёх допущений. Цена попытки — белый пояс, предзнаменование и сфера. Если она или цена «Охотника» сдвинулась, пересчитай таблицу ставок и точку безубыточности: цена «Охотника», делённая на цену попытки. Белые пояса и «Охотника» сверяй на трейде с мгновенным выкупом, остальное — на poe.ninja.
 
 ## T15 Expedition
 

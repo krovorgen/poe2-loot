@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="style.css?v=4">
   <link rel="stylesheet" href="guide.css?v=14">
   <link rel="stylesheet" href="mechanics.css?v=12">
-  <link rel="stylesheet" href="farm.css?v=33">
+  <link rel="stylesheet" href="farm.css?v=34">
   <link rel="stylesheet" href="handbook.css?v=10">
   <link rel="stylesheet" href="masters.css?v=5">
   <script src="app.js?v=6" defer></script>
@@ -22,7 +22,7 @@
   <script src="routes.js?v=13" defer></script>
   <script src="mechanics.js?v=17" defer></script>
   <script src="farm.js?v=28" defer></script>
-  <script src="handbook.js?v=38" defer></script>
+  <script src="handbook.js?v=39" defer></script>
   <script src="masters.js?v=6" defer></script>
   <script src="uber.js?v=8" defer></script>
   <link rel="stylesheet" href="expedition.css?v=6">
@@ -30,7 +30,7 @@
   <script src="chain.js?v=3" defer></script>
   <script src="expedition.js?v=6" defer></script>
   <link rel="stylesheet" href="sekhemas.css?v=4">
-  <script src="guide.js?v=57" defer></script>
+  <script src="guide.js?v=58" defer></script>
   <script src="loot.js?v=3" defer></script>
 </head>
 <body data-page="home">
@@ -59,6 +59,7 @@
         <a href="#sekhemas">Сехемы</a>
         <a href="#atlas">Атлас</a>
         <a href="#loot-filter">Лут-фильтр</a>
+        <a href="#crafts">Крафты</a>
         <a href="#uber-endgame">Uber Endgame</a>
       </nav>
       <div class="utilities">
@@ -169,6 +170,73 @@
           <label>Сменить атрибут<input id="uber-swap" type="number" min="0" max="148" placeholder="0"></label>
           <output id="uber-cost" for="uber-level uber-count uber-swap" aria-live="polite">Введи уровень</output>
         </div>
+      </article>
+    </section>
+
+    <section id="crafts" class="wrap chapter" aria-label="Крафты" data-terms="крафт скрафтить сделать самому создание предметов лотерея азарт">
+      <article id="craft-headhunter" class="topic" data-title="«Охотник за головами» · лотерея на белых поясах" data-terms="пояс headhunter хедхантер хантер омен волшебная кровь mageblood сфера удачи orb of chance предзнаменование древних omen of the ancients белый пояс уник">
+        <h2><img class="game-icon" src="assets/uber/headhunter.webp" alt="">«Охотник за головами» из белого пояса</h2>
+        <p><strong>Это лотерея.</strong> Предзнаменование гарантирует уникальный пояс, но какой именно — случайность. Шансы никто не публиковал. Ставь сумму, которую не жалко, а на <a href="#uber-gear">покупку пояса</a> копи отдельно.</p>
+        <div class="item-strip">
+          <span><img class="game-icon" src="assets/crafts/plate-belt.webp" alt="">1 · Возьми белый пояс</span>
+          <span><img class="game-icon" src="assets/crafts/omen-of-the-ancients.webp" alt="">2 · Включи предзнаменование правой кнопкой</span>
+          <span><img class="game-icon" src="assets/expedition/orb-of-chance.webp" alt="">3 · Примени Сферу удачи к поясу</span>
+        </div>
+        <p>Предзнаменование сгорает за один раз. Проверяй перед каждой сферой, что оно активно: без него сфера может уничтожить пояс.</p>
+        <h2>Что купить · ≈ 2,2 хаоса за попытку</h2>
+        <table>
+          <thead><tr><th>Предмет</th><th>За штуку</th><th>Золото</th><th>На 100 попыток</th><th>Где</th></tr></thead>
+          <tbody>
+            <tr><td><img class="game-icon" src="assets/crafts/plate-belt.webp" alt="">Любой белый пояс<small>От 75 уровня, без осквернения. Тяжёлый ремень не бери, он в 5 раз дороже.</small></td><td>3 сферы возвышения</td><td>≈ 680</td><td>1,0 div</td><td><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WPwQqDQAxE_yVn6a0U_JUiJa5RAtGVJBZE9t-72152D80pM2_IkAvM0Q-D_oK4O8cNejAKh-IoBKn78oyfF_i5U6a4TdDBzOKkBQxpqOQv9qp0tQZ0WqKeTRuGQGbZvY0kXioVlb0NbVFXlAJZ3lLQytl_3FPK3soW_lVG1WN3mppzM4rl78p8APhyUaUCAQAA">Купить&nbsp;пояса ↗</a></td></tr>
+            <tr><td><img class="game-icon" src="assets/crafts/omen-of-the-ancients.webp" alt=""><a href="https://poe2db.tw/ru/Omen_of_the_Ancients">Предзнаменование древних</a></td><td>0,031 div</td><td>250</td><td>3,1 div</td><td>Биржа в игре</td></tr>
+            <tr><td><img class="game-icon" src="assets/expedition/orb-of-chance.webp" alt=""><a href="https://poe2db.tw/ru/Orb_of_Chance">Сфера удачи</a></td><td>0,052 div</td><td>1000</td><td>5,2 div</td><td>Биржа в игре</td></tr>
+            <tr><td><strong>Одна попытка</strong></td><td><strong>0,094 div</strong></td><td>≈ 1930<small>193 тысячи на 100</small></td><td><strong>9,4 div</strong></td><td></td></tr>
+          </tbody>
+        </table>
+        <h2>Что делать с добычей</h2>
+        <table>
+          <thead><tr><th>Выпало</th><th>Цена</th><th>Дальше</th></tr></thead>
+          <tbody>
+            <tr><td><img class="game-icon" src="assets/uber/headhunter.webp" alt="">Охотник за головами</td><td><strong>275 div</strong></td><td>С двумя ячейками надевай. С одной стоит столько же → продай и купи с двумя.</td></tr>
+            <tr><td><img class="game-icon" src="assets/crafts/mageblood.webp" alt="">Волшебная кровь</td><td><strong>≈ 410 div</strong></td><td>Продай → купи «Охотника». Цена зависит от наследий, сверь похожие на трейде.</td></tr>
+            <tr><td><img class="game-icon" src="assets/crafts/solerais-radiance.webp" alt=""><img class="game-icon" src="assets/crafts/cowards-legacy.webp" alt="">Сияние Солераи · Наследие труса</td><td>0,08 div</td><td>Продай, вернёшь почти всю попытку.</td></tr>
+            <tr><td>Остальные пояса</td><td>до 0,04 div</td><td>Не трать время на продажу.</td></tr>
+          </tbody>
+        </table>
+        <h2>Сколько ставить</h2>
+        <table>
+          <thead><tr><th>Ставка</th><th>Попыток</th><th>Золото</th><th>Шанс при 1 к 200</th><th>При 1 к 1000</th><th>При 1 к 3000</th></tr></thead>
+          <tbody>
+            <tr><td>10 div</td><td>105</td><td>203 тысячи</td><td>41%</td><td>10%</td><td>3%</td></tr>
+            <tr><td>25 div</td><td>265</td><td>511 тысяч</td><td>74%</td><td>23%</td><td>8%</td></tr>
+            <tr><td>50 div</td><td>535</td><td>1,0 млн</td><td>93%</td><td>41%</td><td>16%</td></tr>
+          </tbody>
+        </table>
+        <p>Проценты — шанс вытащить хотя бы одного «Охотника», если он падает с такой частотой. Сами частоты — допущения: 1&nbsp;к&nbsp;200 близко к старому замеру на обычной Сфере удачи, около 1&nbsp;к&nbsp;3000 крафт выходит в ноль.</p>
+        <p><strong>Начни с 10 div и остановись, когда они кончатся.</strong> Неудачи не копятся: после сотни пустых попыток шанс следующей тот же.</p>
+        <details>
+          <summary>Почему не другим способом</summary>
+          <table>
+            <thead><tr><th>Способ</th><th>Попытка</th><th>В чём минус</th></tr></thead>
+            <tbody>
+              <tr><td>Тяжёлый ремень + Сфера удачи</td><td>0,10 div</td><td>Почти всегда уничтожает ремень. Зато есть замер: <a href="https://vortexgaming.io/en/postdetail/554285">6 «Охотников» из 1152 ремней</a>, один игрок, сентябрь 2025. Какой из двух способов выгоднее, никто не проверял.</td></tr>
+              <tr><td>То же + <a href="https://poe2db.tw/ru/Omen_of_Chance">Предзнаменование удачи</a></td><td>9,5 div</td><td>Спасает от уничтожения ремень за 0,05 div.</td></tr>
+              <tr><td><a href="https://poe2db.tw/ru/Vaal_Cultivation_Orb">Культивирующая сфера ваал</a> на дешёвый уникальный пояс</td><td>0,72 div</td><td>Тоже даёт случайный пояс, сразу осквернённый, но в 8 раз дороже.</td></tr>
+            </tbody>
+          </table>
+        </details>
+        <details>
+          <summary>«Охотник» выпал с одной ячейкой, а продавать не хочется</summary>
+          <p><img class="game-icon" src="assets/crafts/omen-of-the-blessed.webp" alt=""><a href="https://poe2db.tw/ru/Omen_of_the_Blessed">Предзнаменование благодатных</a> + <img class="game-icon" src="assets/items/Divine_Orb.webp" alt="">Божественная сфера, ≈ 1,2 div за бросок. По описанию сфера меняет тогда только собственные свойства пояса, а число ячеек, 1 или 2, — одно из них. Здоровье, сила и ловкость останутся прежними.</p>
+        </details>
+        <details>
+          <summary>Что ещё неизвестно</summary>
+          <ul>
+            <li>Влияет ли уровень белого пояса. Берём от 75, так перекрыты требования обоих дорогих поясов, а цена та же.</li>
+            <li>Все ли пояса участвуют. «Зубастый кушак» за 340 div на PoE2DB указан добычей Средоточия порчи, на него не рассчитывай.</li>
+          </ul>
+        </details>
+        <p class="fine">Цены на 24 декабря 2026, 18:00 по Алматы. Белые пояса и «Охотник» — первые лоты трейда с мгновенным выкупом, остальное — <a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/ritual">poe.ninja</a>.</p>
       </article>
     </section>
 
