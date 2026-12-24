@@ -185,7 +185,7 @@ Iron Cuirass	Body Armours	Edyrn's Tusks
 Iron Greaves	Boots	Corpsewade
 Iron Ring	Rings	Blackheart|Icefang Orbit|Prized Pain|Venopuncture
 Ironhead Spear	Spears	Tyranny's Grip
-Irradiated Tablet	Tablet	Mastered Domain|The Grand Project|Visions of Paradise
+Irradiated Tablet	Tablet	Anoint in Blood|Mastered Domain|The Grand Project|Visions of Paradise
 Jade Amulet	Amulets	Choir of the Storm|Defiance of Destiny|Surefooted Sigil
 Jade Tiara	Helmets	Scold's Bridle
 Jewelled Gloves	Gloves	Kitoko's Current
@@ -284,6 +284,7 @@ Ruby Ring	Rings	Blistering Bond|Cracklecreep
 Runeforged Arced Blade	Two Hand Swords	Hiltless
 Runeforged Barbed Spear	Spears	Saitha's Spear
 Runeforged Bastard Sword	Two Hand Swords	Shiversting
+Runeforged Bloodletting Dagger	Daggers	Viper's Pledge
 Runeforged Champion Cuirass	Body Armours	The Brass Dome
 Runeforged Changeling Talisman	Talismans	Amor Mandragora
 Runeforged Composite Bow	Bows	Doomfletch
@@ -315,6 +316,7 @@ Runeforged Marching Mace	One Hand Maces	Seeing Stars
 Runeforged Morning Star	One Hand Maces	Brutus' Lead Sprinkler
 Runeforged Nettle Talisman	Talismans	Spiteful Floret
 Runeforged Oak Greathammer	Two Hand Maces	Hrimnor's Hymn
+Runeforged Piercing Crossbow	Crossbows	Ancestral Arbalest
 Runeforged Pointed Maul	Two Hand Maces	Tidebreaker
 Runeforged Recurve Bow	Bows	Splinterheart
 Runeforged Sanctuary Sword	One Hand Swords	Greentusk
@@ -347,11 +349,13 @@ Runemastered Ancient Visor	Helmets	Decree of Acuity
 Runemastered Antler Focus	Foci	Effigy of Cruelty
 Runemastered Arcane Raiment	Body Armours	Silks of Veneration
 Runemastered Array Buckler	Bucklers	Sunsplinter
+Runemastered Ascetic Garb	Body Armours	Sorrowshroud
 Runemastered Assassin Garb	Body Armours	Cospri's Will
 Runemastered Barricade Tower Shield	Tower Shields	Window to Paradise
 Runemastered Beaded Circlet	Helmets	Visage of Ayah
 Runemastered Blacksteel Tower Shield	Tower Shields	Chernobog's Pillar
 Runemastered Blazon Crest Shield	Crest Shields	Alkem Eira
+Runemastered Bold Sabatons	Boots	Duskblight
 Runemastered Bolstered Mitts	Gloves	Dreadfist
 Runemastered Bone Raiment	Body Armours	Necromantle
 Runemastered Braced Sabatons	Boots	Darkray Vectors
@@ -362,9 +366,11 @@ Runemastered Buckled Wraps	Gloves	Killjoy
 Runemastered Burnished Gauntlets	Gloves	Pledge of Absolution
 Runemastered Chain Mail	Body Armours	Coat of Red
 Runemastered Chain Tiara	Helmets	Sandstorm Visage
+Runemastered Chieftain Cuirass	Body Armours	The Leviathan
 Runemastered Cinched Boots	Boots	Atziri's Step
 Runemastered Cleric Vestments	Body Armours	The Mutable Star
 Runemastered Cloaked Mail	Body Armours	Pariah's Embrace
+Runemastered Closed Helm	Helmets	The Honoured Dead
 Runemastered Corsair Cap	Helmets	The Black Insignia
 Runemastered Corvus Mantle	Body Armours	Sacrosanctum
 Runemastered Covered Sabatons	Boots	Shankgonne
@@ -376,6 +382,8 @@ Runemastered Crystal Focus	Foci	The Eternal Spark
 Runemastered Cultist Crown	Helmets	Crown of the Pale King
 Runemastered Death Mask	Helmets	Mind of the Council
 Runemastered Decorated Helm	Helmets	The Bringer of Rain
+Runemastered Deified Crest Shield	Crest Shields	Aegis Aurora
+Runemastered Destroyer Mitts	Gloves	The Celestial Brace
 Runemastered Doubled Gauntlets	Gloves	Deathblow
 Runemastered Dyad Crossbow	Crossbows	Double Vision
 Runemastered Effigial Tower Shield	Tower Shields	
@@ -392,18 +400,22 @@ Runemastered Familial Talisman	Talismans	Hysseg's Claw
 Runemastered Feathered Robe	Body Armours	Bitterbloom
 Runemastered Feathered Sandals	Boots	Windscream
 Runemastered Feathered Tiara	Helmets	Mask of the Stitched Demon
+Runemastered Featherweight Boots	Boots	Seven-League Step
 Runemastered Felled Greatclub	Two Hand Maces	Hoghunt
 Runemastered Felt Cap	Helmets	Goldrim
 Runemastered Fierce Greathelm	Helmets	Blood Price
 Runemastered Fine Bracers	Gloves	Maligaro's Virtuosity
 Runemastered Firm Bracers	Gloves	Grip of Winter
+Runemastered Frayed Shoes	Boots	Nightwalker
 Runemastered Full Plate	Body Armours	The Biting Gale
 Runemastered Furtive Wraps	Gloves	Essentia Sanguis
 Runemastered Gauze Wraps	Gloves	Plaguefinger
 Runemastered Gilded Vestments	Body Armours	Couture of Crimson
 Runemastered Glacial Fortress	Tower Shields	Nightfall
+Runemastered Gladiator Armour	Body Armours	Daresso's Defiance
 Runemastered Gold Circlet	Helmets	Atziri's Disdain
 Runemastered Goldcast Cuffs	Gloves	Blueflame Bracers
+Runemastered Goliath Greathelm	Helmets	Abyssus
 Runemastered Gothic Quarterstaff	Quarterstaves	The Sentry
 Runemastered Grand Cuisses	Boots	Ab Aeterno
 Runemastered Grand Manchettes	Gloves	Sine Aequo
@@ -438,7 +450,10 @@ Runemastered Keth Raiment	Body Armours	Prayers for Rain
 Runemastered Knight Armour	Body Armours	Irongrasp|Perfidy|The Sunken Vessel|Widow's Reign
 Runemastered Lace Hood	Helmets	Radiant Grief
 Runemastered Laced Boots	Boots	Briarpatch
+Runemastered Lamellar Mail	Body Armours	The Fallen Formation
+Runemastered Laminate Buckler	Bucklers	Stalwart Ode
 Runemastered Lattice Sandals	Boots	Bones of Ullr
+Runemastered Lavish Crown	Helmets	The Hallowed Monarch
 Runemastered Layered Gauntlets	Gloves	Aurseize
 Runemastered Leather Buckler	Bucklers	Dunkelhalt
 Runemastered Leather Vest	Body Armours	Bristleboar
@@ -448,9 +463,11 @@ Runemastered Long Quarterstaff	Quarterstaves	Pillar of the Caged God
 Runemastered Magus Tiara	Helmets	Indigon
 Runemastered Mail Sabatons	Boots	The Knight-errant
 Runemastered Mail Vestments	Body Armours	Icetomb
+Runemastered Maji Platemail	Body Armours	Pragmatism
 Runemastered Marabout Garb	Body Armours	Sierran Inheritance
 Runemastered Maraketh Cuirass	Body Armours	Titanrot Cataphract
 Runemastered Martyr Crown	Helmets	Veil of the Night
+Runemastered Monument Greaves	Boots	Kaom's Roots
 Runemastered Moulded Mitts	Gloves	Atziri's Acuity|Hateforge
 Runemastered Nettle Talisman	Talismans	Spiteful Floret
 Runemastered Oak Greathammer	Two Hand Maces	Hrimnor's Hymn
@@ -470,6 +487,7 @@ Runemastered Quilted Vest	Body Armours	Foxshade
 Runemastered Raider Plate	Body Armours	
 Runemastered Rampart Tower Shield	Tower Shields	Lycosidae
 Runemastered Reckoner Jacket	Body Armours	Zerphi's Serape
+Runemastered Reefsteel Greaves	Boots	Torchoak Step
 Runemastered Revered Vestments	Body Armours	The Unleashed
 Runemastered Rhoahide Coat	Body Armours	Briskwrap
 Runemastered Ridged Buckler	Bucklers	Kaltenhalt
@@ -490,6 +508,7 @@ Runemastered Sectioned Bracers	Gloves	Idle Hands
 Runemastered Secured Leggings	Boots	Wake of Destruction
 Runemastered Serpentscale Coat	Body Armours	Quatl's Molt
 Runemastered Shabby Hood	Helmets	Innsmouth
+Runemastered Shaded Mask	Helmets	Fidelio
 Runemastered Shaman Mantle	Body Armours	Reverie
 Runemastered Shielded Helm	Helmets	The Vile Knight
 Runemastered Shrouded Vest	Body Armours	Sands of Silk
