@@ -136,12 +136,12 @@ class FilterTest(unittest.TestCase):
                 build.verify(start + rules + end, quote)
 
     def test_stack_boundaries_and_price_changes(self):
-        flask = dict(BASE, Class="Stackable Currency", BaseType="Glassblower's Bauble")
-        rules = self.reprice((0.005, flask))
-        self.assertEqual(probe(flask, rules)[0], "Hide")
-        self.assertEqual(probe(dict(flask, StackSize=2), rules)[0], "Show")
-        self.assertTrue(SOUND.intersection(probe(dict(flask, StackSize=20), rules)[1]))
-        self.assertEqual(probe(flask, self.reprice((0.02, flask)))[0], "Show")
+        orb = dict(BASE, Class="Stackable Currency", BaseType="Lesser Jeweller's Orb")  # NeverSink hides it.
+        rules = self.reprice((0.005, orb))
+        self.assertEqual(probe(orb, rules)[0], "Hide")
+        self.assertEqual(probe(dict(orb, StackSize=2), rules)[0], "Show")
+        self.assertTrue(SOUND.intersection(probe(dict(orb, StackSize=20), rules)[1]))
+        self.assertEqual(probe(orb, self.reprice((0.02, orb)))[0], "Show")
 
     def test_preserve_big_stack_alert(self):
         item = dict(BASE, Class="Stackable Currency", BaseType="Verisium")
