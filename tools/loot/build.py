@@ -26,7 +26,6 @@ LOCAL = ZoneInfo("Asia/Almaty")
 DAILY_HOUR = 11
 VISIBLE = Decimal("0.01")
 ALERT = Decimal("0.10")
-UNIQUE_ALERT = Decimal("0.05")
 PREMIUM = Decimal("1")
 GEAR_CHAOS = 2  # Uniques and white bases cheaper than this many Chaos Orbs are hidden.
 KEEP = Decimal("0.03")  # Below it even a good price last week is no reason for a sound.
@@ -137,10 +136,8 @@ def unique_styles(quotes):
     for base, price in unique_prices(quotes).items():
         if price < floor:
             result[base] = "hidden unique" if UNIQUE_NAMES[base] <= quoted[base] else "quiet unique"
-        elif price >= PREMIUM:
-            result[base] = "premium"
         else:
-            result[base] = "alert" if price >= UNIQUE_ALERT else "quiet unique"
+            result[base] = "premium" if price >= PREMIUM else "alert"
     return result
 
 

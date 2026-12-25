@@ -73,7 +73,7 @@ class FilterTest(unittest.TestCase):
     def test_gear_is_hidden_below_two_chaos_of_the_day(self):
         bow = dict(BASE, Class="Bows", BaseType="Greatbow", Rarity="Unique")
         for chaos, price, style in ((0.036, 0.0719, "hidden unique"), (0.036, 0.072, "alert"), (0.05, 0.0999, "hidden unique"),
-                                    (0.02, 0.0399, "hidden unique"), (0.02, 0.04, "quiet unique"), (0.6, 1.1, "hidden unique")):
+                                    (0.02, 0.0399, "hidden unique"), (0.02, 0.04, "alert"), (0.6, 1.1, "hidden unique")):
             quotes = [("Currency", "Chaos Orb", chaos, CHAOS[3])]
             quotes += [("UniqueWeapons", name, price, bow) for name in build.UNIQUE_NAMES["Greatbow"]]
             self.assertEqual(build.unique_styles(quotes), {"Greatbow": style}, (chaos, price))
