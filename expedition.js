@@ -18,7 +18,6 @@
   const limitRelics = 10
   const form = $('#relic-form')
   const plan = $('#relic-plan')
-  const income = $('#reward-income')
   const list = rewards.map(([item,name,count,image,runes,bonus]) =>
     ({key:item + '|' + count + '|' + runes, item, name, count, image, bonus, free:bonus === '', runes:runes.split(' ')}))
   const blank = slots => ({slots, place:null, gold:[], rune:null, pick:''})
@@ -39,13 +38,13 @@
   const spark = '<svg viewBox="0 0 24 16" aria-hidden="true"><path d="M2 16 5 6l3 10zM9 16l3-16 3 16zM16 16l3-10 3 10z"/></svg>'
   const title = ({name,count}) => name + (count > 1 ? ' × ' + count : '')
   const about = ({slots,place,rune}) => `${plural(slots,'ячейка','ячейки','ячеек')}, в ${place + 1}-й горит ${plain(rune)}`
-  // Рецепты на 2–3 руны рассчитаны на карты до 77 уровня: на Т15 игра их не предлагает.
-  const fits = ({runes}, {slots,place,rune}) => runes.length <= slots && runes.length >= Math.min(4,slots) && runes[place] === rune
+  const fits = ({runes}, {slots,place,rune}) => runes.length <= slots && runes[place] === rune
   const passes = ({runes}, {gold}) => [...new Set(gold.map(cell => runes[cell]).filter(Boolean))]
   const complete = ({place,rune}) => place !== null && rune !== null
   // Начальная руна всегда из рецепта такой же длины, как сам реликт.
   const possible = (slots,place,rune) => !dark[slots]?.includes(place) && list.some(({runes}) => runes.length === slots && runes[place] === rune)
-  const rate = () => Math.max(1, Number(income.value) || 5)
+  // Волна — 15 секунд, час — 25 div. При доходе от 1 до 44 div ответ меняется не больше чем на 0,05 div за остров.
+  const waveCost = 25 / 240
 
   function price({bonus,free,value}) {
     if (bonus) return 'навсегда'
@@ -63,7 +62,7 @@
 
   // Лучшая награда реликта с учётом остальной цепочки.
   function advise(relics, index) {
-    return planChain(relics, rate() / 240).find(step => step.index === index).option.reward
+    return planChain(relics, waveCost).find(step => step.index === index).option.reward
   }
 
   // Награды с рунами по ячейкам, как в списке комбинаций в игре.
@@ -124,7 +123,7 @@
     }
     form.innerHTML = `
       ${editing === null ? '' : `<p class="relic-editing"><span>Исправляешь реликт: ${about(chain[editing])}</span><button type="button" data-cancel>Отмена</button></p>`}
-      <div class="relic-size" role="group" aria-label="Сколько ячеек"><span>Ячеек</span>${[3,4,5,6,7,8,9,10].map(value =>
+      <div class="relic-size" role="group" aria-label="Сколько ячеек"><span>Ячеек</span>${[4,5,6,7,8,9,10].map(value =>
         `<button type="button" data-slots="${value}" aria-pressed="${value === slots}">${value}</button>`).join('')}</div>
       <div class="plate" data-step="${step}">${cells.map(cell => `<div>
         <button type="button" class="spark" data-gold="${cell}" aria-pressed="${gold.includes(cell)}" aria-label="Золотые искры над ${cell + 1}-й ячейкой" title="Золотые искры">${spark}</button>
@@ -151,7 +150,7 @@
       return
     }
     const relics = chain.map(relic => weigh(relic,relic.pick))
-    const steps = planChain(relics, rate() / 240)
+    const steps = planChain(relics, waveCost)
     const total = steps.reduce((sum,{option}) => sum + (option.reward.value || 0), 0)
 
     // Реликт в списке узнаётся так же, как на острове: по числу ячеек и горящей руне.
@@ -279,15 +278,13 @@
     plan.querySelector('input:checked').focus({preventScroll:true})
   })
 
-  income.addEventListener('input', draw)
-
   function restore() {
     const whole = (value,from,to) => Number.isInteger(value) && value >= from && value < to
     try {
       const values = JSON.parse(localStorage.getItem(saved))
       // Раньше золотая ячейка была одна и хранилась числом, −1 означало «искр нет».
       const golds = ({gold}) => Array.isArray(gold) ? gold : gold === -1 ? [] : [gold]
-      if (Array.isArray(values)) chain = values.map(relic => relic && {...relic, gold:golds(relic), pick:relic.pick || ''}).filter(relic => relic && names[relic.rune] && whole(relic.slots,3,11) &&
+      if (Array.isArray(values)) chain = values.map(relic => relic && {...relic, gold:golds(relic), pick:relic.pick || ''}).filter(relic => relic && names[relic.rune] && whole(relic.slots,4,11) &&
         whole(relic.place,0,relic.slots) && relic.gold.every(cell => whole(cell,0,relic.slots)) && list.some(reward => fits(reward,relic))).slice(0,limitRelics)
     } catch {}
   }
