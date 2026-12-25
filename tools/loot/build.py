@@ -36,7 +36,7 @@ STACKABLE = {"Stackable Currency", "Omen"}
 FARM = {"Abyss Tablet", "Breach Tablet", "Irradiated Tablet", "Expedition Tablet"}
 TRADE = {"Delirium Tablet", "Overseer Tablet", "Ritual Tablet", "Temple Tablet"}
 MUTED = {"Overseer Tablet", "Temple Tablet"}  # Trade tablets without sound below ALERT.
-# Verified against PoE2DB Unique_item and Runeforging, independent of NeverSink tiers.
+# Verified against PoE2DB Unique_item, independent of NeverSink tiers.
 CATALOGUE = Path(__file__).with_name("unique-bases.tsv")
 UNIQUE_BASES, UNIQUE_NAMES = {}, {}  # Class of every base and the uniques that drop on it.
 for _line in CATALOGUE.read_text(encoding="utf-8").splitlines():
@@ -107,8 +107,7 @@ def daily_rule(style, conditions):
 
 
 def unique_prices(quotes):
-    # Unidentified items share a signal. Runeforged and Runemastered bases have
-    # their own in-game names and must not raise the price of the ordinary drop.
+    # Unidentified items on one base share a signal.
     prices = {}
     for _, _, value, item in quotes:
         if item["Rarity"] != "Unique":

@@ -72,14 +72,9 @@ _GEAR_CLASSES = {
     "Wand": "Wands",
 }
 
-# Bases renamed by a patch. The market quotes old listings for days, and one old name disables the whole filter.
-_RENAMED = {
-    "Runemastered Torment Jacket": "Runemastered Reckoner Jacket",  # 1.0.1, Zerphi's Serape
-}
-
 
 def _equipment(category: str, row: dict) -> dict:
-    base = _RENAMED.get(row["baseType"], row["baseType"])
+    base = row["baseType"]
     # Examples from the stash feed include [Focus] and [Mace|One Hand Mace].
     if not isinstance(row.get("category"), str):
         raise ValueError("missing equipment category")
@@ -170,6 +165,8 @@ def cases(snapshot: dict[str, dict]) -> list[tuple[str, str, float, dict]]:
         for row in data["lines"]:
             if category == "PrecursorTablets" and row["listingCount"] < MIN_LISTINGS:
                 continue  # A handful of listings is a wish, not a price.
+            if stash and row["baseType"].startswith(("Runeforged ", "Runemastered ")):
+                continue  # Made at the anvil, monsters do not drop them.
             try:
                 price = row["primaryValue"]
                 if type(price) not in (float, int) or not isfinite(price) or price <= 0:

@@ -2,8 +2,7 @@
 
 import unittest
 
-from build import UNIQUE_BASES
-from catalog import _RENAMED, cases
+from catalog import cases
 from probe import BASE
 
 
@@ -91,15 +90,11 @@ class CatalogTests(unittest.TestCase):
             self.assertEqual(item["Rarity"], "Unique")
             self.assertEqual(item["Class"], "Rings")
 
-    def test_old_names_of_renamed_bases_never_reach_the_filter(self):
+    def test_uniques_made_at_the_anvil_have_no_price(self):
         serape = dict(category="Body Armour", name="Zerphi's Serape")
         rows = cases({"UniqueArmours": stash(*(dict(serape, baseType=base) for base in (
-            "Runemastered Torment Jacket", "Runemastered Reckoner Jacket", "Reckoner Jacket")))})
-        self.assertEqual([item["BaseType"] for *_, item in rows], [
-            "Runemastered Reckoner Jacket", "Runemastered Reckoner Jacket", "Reckoner Jacket"])
-        for old, new in _RENAMED.items():
-            self.assertNotIn(old, UNIQUE_BASES)
-            self.assertIn(new, UNIQUE_BASES)
+            "Runeforged Reckoner Jacket", "Runemastered Reckoner Jacket", "Reckoner Jacket")))})
+        self.assertEqual([item["BaseType"] for *_, item in rows], ["Reckoner Jacket"])
 
     def test_tablet_rarities_and_stash_categories(self):
         tablet = dict(category="Tablet", baseType="Breach Tablet", name="Breach Tablet", listingCount=100)

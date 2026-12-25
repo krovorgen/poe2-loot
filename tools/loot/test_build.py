@@ -59,13 +59,6 @@ class FilterTest(unittest.TestCase):
                 rare = dict(bow, Rarity="Rare")
                 self.assertEqual(probe(rare, rules), probe(rare, self.fixed))
 
-    def test_runeforged_prices_do_not_raise_ordinary_bases(self):
-        ordinary = dict(BASE, Class="Body Armours", BaseType="Silk Robe", Rarity="Unique")
-        upgraded = dict(ordinary, BaseType="Runemastered Silk Robe")
-        rules = self.reprice((1000, upgraded), (0.01, ordinary))
-        self.assertEqual(probe(upgraded, rules)[1]["MinimapIcon"], "0 Red Star")
-        self.assertFalse(SOUND.intersection(probe(ordinary, rules)[1]))
-
     def test_cheap_unique_exceptions_keep_their_alerts(self):
         bow = dict(BASE, Class="Bows", BaseType="Greatbow", Rarity="Unique")
         ring = dict(BASE, Class="Rings", BaseType="Ring", Rarity="Unique")
