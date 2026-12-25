@@ -7,10 +7,10 @@
 | Стратегия | Мастер | Цель |
 |---|---|---|
 | [Т15 · Обычные карты](https://krovorgen.github.io/poe2-loot/#farm-plain) | Джадо в горах, иначе Дориани | Карты без значков механик. В горах 3 заражённые плитки, в остальных биомах 2 Бездны и Делириум |
-| [Т15 · Бездна](https://krovorgen.github.io/poe2-loot/#farm-plan) | Дориани | Предзнаменования и приглашения из Глубин |
+| [Т15 · Бездна](https://krovorgen.github.io/poe2-loot/#farm-plan) | Дориани | Предзнаменования из Глубин |
 | [Т16 · Города](https://krovorgen.github.io/poe2-loot/#city-abyss) | Хильда | Бездна под 200% Делириума на картах с четырьмя слотами |
 | [Т15 · Экспедиция](https://krovorgen.github.io/poe2-loot/#farm-expedition) | Дориани | Острова, журналы с биржи |
-| [Т15 · Разлом](https://krovorgen.github.io/poe2-loot/#farm-breach) | Джадо | Мешки Повелителя Разлома из колоний Улья |
+| [Т15 · Разлом](https://krovorgen.github.io/poe2-loot/#farm-breach) | Джадо | Мешки Повелителя Разлома из колоний улья |
 | [Т16 · Ритуалы](https://krovorgen.github.io/poe2-loot/#farm-ritual) | Дориани, с Головой Хозяина — Джадо | Предзнаменования |
 | [Т15 · Очищенные карты](https://krovorgen.github.io/poe2-loot/#farm-cleansed) | Джадо | Раскалывающие сферы |
 | [Т15 · Боссы](https://krovorgen.github.io/poe2-loot/#farm-bosses) | Дориани, на верховных и аномалиях — Джадо | Фрагменты цитаделей, Голова Хозяина, входы на продажу |
