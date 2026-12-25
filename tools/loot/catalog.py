@@ -67,32 +67,25 @@ _GEAR_CLASSES = {
     "Talisman": "Talismans",
     "Targe": "Targes",
     "Tower Shield": "Tower Shields",
+    "Trap": "Traps",
     "Two Hand Mace": "Two Hand Maces",
     "Two Hand Sword": "Two Hand Swords",
     "Wand": "Wands",
 }
 
-# Bases renamed by a patch. The market quotes old listings for days, and one old name disables the whole filter.
-_RENAMED = {
-    "Runemastered Torment Jacket": "Runemastered Reckoner Jacket",  # 1.0.1, Zerphi's Serape
-}
-
 
 def _equipment(category: str, row: dict) -> dict:
-    base = _RENAMED.get(row["baseType"], row["baseType"])
+    base = row["baseType"]
     # Examples from the stash feed include [Focus] and [Mace|One Hand Mace].
     if not isinstance(row.get("category"), str):
         raise ValueError("missing equipment category")
     label = row["category"].strip("[]").split("|")[-1]
-    if label == "Flask":
-        if base.endswith("Life Flask"):
-            item_class = "Life Flasks"
-        elif base.endswith("Mana Flask") or base == "Anemic Flask":
-            item_class = "Mana Flasks"
-        else:
-            raise ValueError(f"unknown flask base {base!r}")
-    else:
-        item_class = _GEAR_CLASSES[label]
+    # A new kind keeps its label. It fails the check of unique bases and loses only its own price.
+    item_class = _GEAR_CLASSES.get(label, label)
+    if base.endswith("Life Flask"):
+        item_class = "Life Flasks"
+    elif base.endswith("Mana Flask") or base == "Anemic Flask":
+        item_class = "Mana Flasks"
     rarity = row["variant"] if category == "PrecursorTablets" else "Unique"
     if not isinstance(row.get("corrupted"), bool):
         raise ValueError("expected boolean corrupted flag")
@@ -170,6 +163,8 @@ def cases(snapshot: dict[str, dict]) -> list[tuple[str, str, float, dict]]:
         for row in data["lines"]:
             if category == "PrecursorTablets" and row["listingCount"] < MIN_LISTINGS:
                 continue  # A handful of listings is a wish, not a price.
+            if stash and row["baseType"].startswith(("Runeforged ", "Runemastered ")):
+                continue  # Made at the anvil, monsters do not drop them.
             try:
                 price = row["primaryValue"]
                 if type(price) not in (float, int) or not isfinite(price) or price <= 0:

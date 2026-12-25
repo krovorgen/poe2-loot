@@ -31,7 +31,7 @@
   <script src="expedition.js?v=7" defer></script>
   <link rel="stylesheet" href="sekhemas.css?v=5">
   <script src="guide.js?v=60" defer></script>
-  <script src="loot.js?v=3" defer></script>
+  <script src="loot.js?v=4" defer></script>
 </head>
 <body data-page="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1144,7 +1144,17 @@
             <button type="button" id="loot-copy" disabled>Скопировать и открыть PoE</button>
           </div>
         </div>
-        <p><strong>Уники и белые основы видны от 2 сфер хаоса</strong> по курсу дня. Уник оцениваем по самому дорогому на базе. Рунные версии считаются отдельно.</p>
+        <details class="extra-info" id="loot-auto" data-title="Автообновление лут-фильтра на Windows" data-terms="автозагрузка скрипт">
+          <summary>Автообновление файла на Windows</summary>
+          <p>Свежий фильтр с сайта сам попадает в папку игры каждый день в 12:00 и при входе в Windows. Права администратора не нужны. Окно мелькнёт на пару секунд и может забрать фокус у игры.</p>
+          <ol>
+            <li>Правая кнопка по «Пуску» → <strong>Терминал</strong> или <strong>Windows PowerShell</strong></li>
+            <li>Вставь команду и нажми Enter, в конце появится «OK» <code>irm https://krovorgen.github.io/poe2-loot/filters/T15-Expedition.ps1 | iex</code></li>
+            <li>PoE → Настройки → Игра → <strong>T15-Expedition</strong>. С дефисом — файл, без дефиса — подписка</li>
+          </ol>
+          <p>Обновился во время игры → перезагрузи фильтр. Отключить → Планировщик заданий → удали «T15 Expedition». <a href="https://github.com/krovorgen/poe2-loot/blob/main/filters/T15-Expedition.ps1">Код скрипта</a></p>
+        </details>
+        <p><strong>Уники и белые основы видны от 2 сфер хаоса</strong> по курсу дня. Уник оцениваем по самому дорогому на базе.</p>
         <dl class="loot-legend" id="loot-signals">
           <dt><span aria-hidden="true">★</span>Красная звезда</dt>
           <dd><img class="game-icon" src="assets/items/Divine_Orb.webp" alt=""><span>Уники от 1 div · божественные сферы · древние кости · приглашение Кулемака · фрагменты кризиса</span></dd>
@@ -1161,7 +1171,7 @@
           <dt>Обычно без звука</dt>
           <dd><img class="game-icon" src="assets/items/Exalted_Orb.webp" alt=""><span>Т15 · стопки дешевле 0,1 div · Бария Джинна с 80-го уровня</span></dd>
           <dt>Обычно скрыто</dt>
-          <dd><img class="game-icon" src="assets/items/Breach_Splinter.webp" alt=""><span>Уники и белые вещи дешевле 2 хаосов · обычные Т13–Т14 · до 29 веризия · до 3 осколков Разлома · Бария Джинна ниже 80-го уровня</span></dd>
+          <dd><img class="game-icon" src="assets/items/Breach_Splinter.webp" alt=""><span>Уники и белые вещи дешевле 2 хаосов · синие с лишней ячейкой на дешёвой основе · обычные Т13–Т14 · до 29 веризия · до 3 осколков Разлома · Бария Джинна ниже 80-го уровня</span></dd>
         </dl>
         <p><img class="game-icon" src="assets/items/Vaal_Orb.webp" alt=""><strong>Со звуком</strong> · уники с двойным осквернением или свойством ваал, Т16, Барии Испытаний времени, хитрости, воли и силы.</p>
         <details class="extra-info"><summary>Ограничения фильтра</summary><p><a href="https://github.com/NeverSinkDev/NeverSink-Filter-for-PoE2/releases/tag/1.0.3">NeverSink 6 Uber Plus Strict, версия 1.0.3</a> · учитывает размер стопки. Редкие вещи рангов 4–5 и часть синих видны при любой цене: она зависит от свойств, проверяй вручную.</p></details>

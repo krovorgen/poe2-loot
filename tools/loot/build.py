@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 
 import bases
 from catalog import cases
+import game
 import market
 from probe import BASE, RARITIES, SOUND, narrow, parse, probe
 
@@ -26,7 +27,6 @@ LOCAL = ZoneInfo("Asia/Almaty")
 DAILY_HOUR = 11
 VISIBLE = Decimal("0.01")
 ALERT = Decimal("0.10")
-UNIQUE_ALERT = Decimal("0.05")
 PREMIUM = Decimal("1")
 GEAR_CHAOS = 2  # Uniques and white bases cheaper than this many Chaos Orbs are hidden.
 KEEP = Decimal("0.03")  # Below it even a good price last week is no reason for a sound.
@@ -36,7 +36,7 @@ STACKABLE = {"Stackable Currency", "Omen"}
 FARM = {"Abyss Tablet", "Breach Tablet", "Irradiated Tablet", "Expedition Tablet"}
 TRADE = {"Delirium Tablet", "Overseer Tablet", "Ritual Tablet", "Temple Tablet"}
 MUTED = {"Overseer Tablet", "Temple Tablet"}  # Trade tablets without sound below ALERT.
-# Verified against PoE2DB Unique_item and Runeforging, independent of NeverSink tiers.
+# Verified against PoE2DB Unique_item, independent of NeverSink tiers.
 CATALOGUE = Path(__file__).with_name("unique-bases.tsv")
 UNIQUE_BASES, UNIQUE_NAMES = {}, {}  # Class of every base and the uniques that drop on it.
 for _line in CATALOGUE.read_text(encoding="utf-8").splitlines():
@@ -107,8 +107,7 @@ def daily_rule(style, conditions):
 
 
 def unique_prices(quotes):
-    # Unidentified items share a signal. Runeforged and Runemastered bases have
-    # their own in-game names and must not raise the price of the ordinary drop.
+    # Unidentified items on one base share a signal.
     prices = {}
     for _, _, value, item in quotes:
         if item["Rarity"] != "Unique":
@@ -118,6 +117,23 @@ def unique_prices(quotes):
             raise ValueError(f"Check unique base and class against PoE2DB: {base!r}, {item['Class']!r}")
         prices[base] = max(prices.get(base, 0), Decimal(str(value)))
     return prices
+
+
+def usable(quotes, trade, names):
+    """Leave out unchecked unique bases and names the game does not know. A unique without a price keeps its alert."""
+    good, unchecked, lost = [], set(), set()
+    for quote in quotes:
+        _, name, _, item = quote
+        base, unique = item["BaseType"], item["Rarity"] == "Unique"
+        if unique and UNIQUE_BASES.get(base) != item["Class"]:
+            unchecked.add(f"{base} ({item['Class']}, {name})")
+        elif game.lost([base], trade if unique else names):
+            lost.add(base)
+        else:
+            good.append(quote)
+    report("skipped prices, check these bases against PoE2DB", unchecked)
+    report("skipped prices, the game does not know these names", lost)
+    return good
 
 
 def gear_floor(quotes):
@@ -138,16 +154,14 @@ def unique_styles(quotes):
     for base, price in unique_prices(quotes).items():
         if price < floor:
             result[base] = "hidden unique" if UNIQUE_NAMES[base] <= quoted[base] else "quiet unique"
-        elif price >= PREMIUM:
-            result[base] = "premium"
         else:
-            result[base] = "alert" if price >= UNIQUE_ALERT else "quiet unique"
+            result[base] = "premium" if price >= PREMIUM else "alert"
     return result
 
 
-def base_names(rules):
+def base_names(rules, exact=False):
     return {name for _, _, tests, _ in rules for key, args in tests
-            if key == "BaseType" for name in args if name not in ("=", "==", "!=")}
+            if key == "BaseType" and (args[0] == "==" or not exact) for name in args if name not in ("=", "==", "!=")}
 
 
 def market_prices(quotes):
@@ -284,7 +298,8 @@ def verify(text, quotes, whites=None):
     verify_uniques(rules, quotes)
     verify_market(rules, quotes)
     verify_landmarks(rules, quotes)
-    verify_gear(rules, whites, gear_floor(quotes))
+    if whites:
+        verify_gear(rules, whites, gear_floor(quotes))
 
 
 def verify_uniques(rules, quotes):
@@ -380,10 +395,7 @@ def verify_landmarks(rules, quotes):
 
 
 def verify_gear(rules, whites, least):
-    """White and blue equipment: sound only for a price or an exotic base, no extra socket is hidden for free.
-
-    Without fresh white prices only the last part can be checked.
-    """
+    """White and blue equipment: sound only for a price or an exotic base, no extra socket is hidden without a price."""
     exotic = {name for _, _, tests, effects in rules
               if SOUND.intersection(effects) and any(
                   key == "Rarity" and {"Normal", "Magic"} <= set(args) for key, args in tests)
@@ -399,8 +411,9 @@ def verify_gear(rules, whites, least):
             for kind, sockets in (("plain", 0), ("socketed", extra)):
                 if kind == "socketed" and not extra:
                     continue
-                expected = bases.styles(kind, whites[kind].get(base, {}), least) if whites and rarity == "Normal" else {}
-                if kind == "socketed" and expected:
+                # A blue item follows only the price of a white one with the same extra socket.
+                expected = {} if (kind, rarity) == ("plain", "Magic") else bases.styles(kind, whites[kind].get(base, {}), least)
+                if (kind, rarity) == ("socketed", "Normal"):
                     # An extra socket never makes the same base worse, and a cheap plain copy says nothing about it.
                     plain = bases.styles("plain", whites["plain"].get(base, {}), least)
                     expected = {level: max((style, plain[level]), key=bases.RANK.get)
@@ -411,8 +424,7 @@ def verify_gear(rules, whites, least):
                     loud = bool(SOUND.intersection(effects))
                     label = f"{rarity} {base!r}, level {level}, {sockets} sockets, line {line}"
                     style = expected.get(min(level, 83)) or (expected.get(75) if level < 80 else None)
-                    if kind == "socketed" and action == "Hide" and style != "cheap" and (
-                            whites or rarity == "Magic"):
+                    if kind == "socketed" and action == "Hide" and style != "cheap":
                         raise ValueError(f"Hidden extra socket without a price for {label}")
                     if base in exotic or kind == "socketed" and rarity == "Magic":
                         continue
@@ -420,7 +432,7 @@ def verify_gear(rules, whites, least):
                         raise ValueError(f"Incorrect {style} signal for {label}")
                     if style and (action == "Hide") != (style == "cheap"):
                         raise ValueError(f"{action} instead of {style} for {label}")
-                    if loud and not style and whites:
+                    if loud and not style:
                         raise ValueError(f"Sound without a price for {label}")
 
 
@@ -458,9 +470,7 @@ def reward_names():
 def reward_prices(quotes):
     prices = {name: price for _, name, price, _ in quotes}
     names = reward_names()
-    missing = [name for name in names if name not in prices]
-    if missing:
-        print("WARNING: no price for Expedition rewards: " + ", ".join(missing), file=sys.stderr)
+    report("no price for Expedition rewards", set(names) - set(prices))
     return {name: float(f"{prices[name]:.4g}") for name in names if name in prices}
 
 
@@ -468,20 +478,36 @@ def warn(text, error):
     print(f"WARNING: {text}: {type(error).__name__}: {str(error)[:300]}", file=sys.stderr)
 
 
+def report(text, names):
+    if names:
+        print(f"WARNING: {text}: " + "; ".join(sorted(names)), file=sys.stderr)
+
+
 def update(folder, snapshot, now):
     target = folder / FILE
-    quotes = cases(market.read_snapshot(snapshot))
+    try:
+        trade, names = game.read_snapshot(snapshot)
+    except Exception as error:
+        warn("names were not checked against the game", error)
+        trade = names = None
+    quotes = usable(cases(market.read_snapshot(snapshot)), trade, names)
     source = target.read_text(encoding="utf-8")
     manifest = folder / MANIFEST
     previous = json.loads(manifest.read_bytes()) if manifest.exists() else {}
     try:
         whites = bases.read_snapshot(snapshot, now.astimezone(LOCAL).date())
+        lost = game.lost([*whites["plain"], *whites["socketed"]], trade)
+        report("skipped prices, the game does not know these white bases", lost)
+        for kind in ("plain", "socketed"):
+            whites[kind] = {base: bands for base, bands in whites[kind].items() if base not in lost}
         payload, info = generate(source, quotes, now, whites)
     except Exception as error:
         # A second source must not hold back the main prices. Yesterday's bases stay.
         # If the main prices are at fault, the next line fails with the same error.
         warn("white bases were not updated", error)
         payload, info = generate(source, quotes, now, bases_day=previous.get("bases_day"))
+    report("the game will not load the filter, it does not know these names",
+           game.lost(base_names(parse(payload.decode("utf-8")), exact=True), names))
     info["rewards"] = reward_prices(quotes)
     metadata = json.dumps(info, indent=2) + "\n"
     # Finish both writes before replacing either file.
@@ -522,10 +548,11 @@ def main():
         snapshot = args.snapshot or args.cache or Path(temp) / "feed"
         if not args.snapshot:
             market.download(snapshot)
-            try:
-                bases.download(snapshot)
-            except Exception as error:
-                warn("no fresh prices of white bases", error)
+            for name, source in (("prices of white bases", bases), ("names of the game", game)):
+                try:
+                    source.download(snapshot)
+                except Exception as error:
+                    warn(f"no fresh {name}", error)
         update(FOLDER, snapshot, datetime.now(timezone.utc))
 
 

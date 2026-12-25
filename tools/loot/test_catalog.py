@@ -2,8 +2,7 @@
 
 import unittest
 
-from build import UNIQUE_BASES
-from catalog import _RENAMED, cases
+from catalog import cases
 from probe import BASE
 
 
@@ -91,15 +90,11 @@ class CatalogTests(unittest.TestCase):
             self.assertEqual(item["Rarity"], "Unique")
             self.assertEqual(item["Class"], "Rings")
 
-    def test_old_names_of_renamed_bases_never_reach_the_filter(self):
+    def test_uniques_made_at_the_anvil_have_no_price(self):
         serape = dict(category="Body Armour", name="Zerphi's Serape")
         rows = cases({"UniqueArmours": stash(*(dict(serape, baseType=base) for base in (
-            "Runemastered Torment Jacket", "Runemastered Reckoner Jacket", "Reckoner Jacket")))})
-        self.assertEqual([item["BaseType"] for *_, item in rows], [
-            "Runemastered Reckoner Jacket", "Runemastered Reckoner Jacket", "Reckoner Jacket"])
-        for old, new in _RENAMED.items():
-            self.assertNotIn(old, UNIQUE_BASES)
-            self.assertIn(new, UNIQUE_BASES)
+            "Runeforged Reckoner Jacket", "Runemastered Reckoner Jacket", "Reckoner Jacket")))})
+        self.assertEqual([item["BaseType"] for *_, item in rows], ["Reckoner Jacket"])
 
     def test_tablet_rarities_and_stash_categories(self):
         tablet = dict(category="Tablet", baseType="Breach Tablet", name="Breach Tablet", listingCount=100)
@@ -108,15 +103,22 @@ class CatalogTests(unittest.TestCase):
             "UniqueTablets": stash(dict(tablet, name="Example")),
             "UniqueFlasks": stash(dict(category="[Flask]", baseType="Anemic Flask", name="Example")),
             "UniqueWeapons": stash(dict(category="[Mace|One Hand Mace]", baseType="Club", name="Example")),
+            "UniqueArmours": stash(dict(category="[Trap]", baseType="Basket Trap", name="Example")),
         }
         rows = cases(sample)
         by_category = {cat: item["Class"] for cat, _, _, item in rows}
         self.assertEqual(by_category["UniqueWeapons"], "One Hand Maces")
         self.assertEqual(by_category["UniqueFlasks"], "Mana Flasks")
+        self.assertEqual(by_category["UniqueArmours"], "Traps")
         self.assertCountEqual(
             [item["Rarity"] for _, _, _, item in rows if item["Class"] == "Tablet"],
             ["Normal", "Magic", "Rare", "Unique"],
         )
+
+    def test_new_kind_of_unique_keeps_its_label(self):
+        rows = cases({"UniqueWeapons": stash(dict(category="[Flail]", baseType="Spiked Flail", name="Example"),
+                                             dict(category="[Flask]", baseType="Odd Flask", name="Example"))})
+        self.assertEqual([item["Class"] for *_, item in rows], ["Flail", "Flask"])
 
     def test_tablet_price_needs_listings(self):
         tablet = dict(category="Tablet", baseType="Overseer Tablet", name="Overseer Tablet")
@@ -157,7 +159,7 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "UncutGems"):
             cases({"UncutGems": exchange("Uncut Skill Gem")})
         with self.assertRaisesRegex(ValueError, "UniqueArmours"):
-            cases({"UniqueArmours": stash(dict(category="Unknown", baseType="Cap", name="Example"))})
+            cases({"UniqueArmours": stash(dict(baseType="Cap", name="Example"))})
 
 
 if __name__ == "__main__":
