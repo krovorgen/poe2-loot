@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="style.css?v=5">
   <link rel="stylesheet" href="guide.css?v=15">
   <link rel="stylesheet" href="mechanics.css?v=13">
-  <link rel="stylesheet" href="farm.css?v=36">
+  <link rel="stylesheet" href="farm.css?v=37">
   <link rel="stylesheet" href="handbook.css?v=11">
   <link rel="stylesheet" href="masters.css?v=6">
   <script src="app.js?v=6" defer></script>
@@ -243,6 +243,51 @@
           <details class="extra-info"><summary>Как считается порядок</summary><p>Руна из золотой ячейки переходит на всех монстров после взрыва. Золотых ячеек бывает две, тогда переходят обе руны. Список наград они не меняют, его задают горящая руна, её место и число ячеек. В порядок попадают все реликты: полезные руны раньше, мешающие позже. При равной пользе длинный бой и дорогая награда идут ближе к концу. Награду от 1 div калькулятор берёт всегда, из остальных выбирает с учётом длины боя.</p><p>Польза рун расставлена по <a href="https://mobalytics.gg/poe-2/atlas-trees/fubgun-atlas-tree-strats">оценкам Fubgun</a>, в div её никто не замерял. Волну считаем за 15 секунд, час — за 25 div. При доходе от 5 до 44 div часть советов была бы другой, но в среднем это до 0,05 div с острова. Место реликтов на острове калькулятор не знает. Если порядок не ложится на карту, взрывай раньше те, что несут полезную руну, а дорогие и длинные оставляй ближе к концу.</p></details>
         </article>
       </div>
+      <div class="farm-toolbar">
+        <article id="waystone" data-title="Путевой камень Т15 · 8 свойств" data-terms="купить редкий карта карты 8 модов трейд мгновенный выкуп экспедиция бездна разлом ритуал">
+          <div id="waystone-stats">
+            <span>Эффективность монстров <b>от 25%</b></span>
+            <span>Редкость монстров <b>от 15%</b></span>
+            <span id="waystone-packs">Размер групп монстров <b>от 20%</b></span>
+          </div>
+          <a class="gold-button waystone-trade" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE3VPS0oDQRC9ylArA00wgYD0VSQ0lZkeaZz-0B8xGRpEt97BhRcQIQtFPUPNjaQdoxPE2tTn8T7VQ4gYUwDeg3VRWQMcgqyTx00nITOIWyeBAz0Md8Mt7emZPuilold6ojfa0_twX53Q43AzrxarGbAvvQD8vD8w0TTAoFVdlH4EVAMcXJCpsfOxCZP0RnphW4Ftq66Ftk0ABlfYJVmyaWWAn-W8zuuJ1ughJvtk9OhV3B495tFLyDkz0Oj-oRVE44WqhbYm_FyL_3L1zSw6f-HFAXZYXwa1-w2-PM2lPgHf5h6QbQEAAA" data-islands="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VPSwrCMBS8SslKQQSFgngVkRBtKoGmKfmIUgKiW-_gwguI4EJRz_B6I1-sSkXM5uXNMPNmSmIss86QYUlUYYXKyZAYPnWaTTJOfIfYZcERg121qdZwgiPc4RzBBQ5wxfVWbaMW7KtVN-rFbdJ5-qHdqHwrWZ4gnIrMcl0TIkG4MNwlqlsPmjs54ZqqlLI0FQsqVWJQNWeZ4yGbFBhs4P3Yjxte9Q3a2BtfzbSwy69iCGEnj60kK_7IAiPZTEwxQ24-aLjfj1_K4PNL92If3gMUXQOFUwEAAA" aria-describedby="waystone-stats" title="Редкий путевой камень Т15 · Мгновенный выкуп">
+            <img src="assets/abyss/t15.webp" alt="" width="32" height="32">
+            Купить Т15 с 8 свойствами
+            <svg aria-hidden="true"><use href="#out"/></svg>
+          </a>
+        </article>
+        <details id="stash-t15" data-title="Поиск Т15 и Т16 в тайнике" data-terms="regex регулярки строки поиска осквернённые путевые камни города обычные карты горы">
+          <summary>Найти камни в тайнике</summary>
+          <div class="stash-actions">
+            <strong><img class="game-icon" src="assets/abyss/t15.webp" alt="">В тайнике</strong>
+            <button type="button" data-stash="stash-normal" aria-live="polite">Т15 · 15%+ <span>Копировать</span></button>
+            <button type="button" data-stash="stash-islands" aria-live="polite">Т15 · острова <span>Копировать</span></button>
+            <button type="button" data-stash="stash-mountain" aria-live="polite">Т15 · горы <span>Копировать</span></button>
+            <button type="button" data-stash="stash-city" aria-live="polite">Т16 · 30%+ <span>Копировать</span></button>
+            <button type="button" data-stash="stash-mountain-16" aria-live="polite">Т16 · горы <span>Копировать</span></button>
+            <span role="status"></span>
+          </div>
+          <details>
+            <summary>Строки поиска</summary>
+            <p>Вставь строку в поиск вкладки Т15 или Т16. Число свойств проверь вручную — 8 на Т15, 6 на Т16 и для гор. Размер групп ≥20%, для островов и гор не важен. Эффективность ≥25% на Т15 и ≥15% на Т16.</p>
+            <label>Т16 · города и Ритуалы · редкость монстров ≥30%
+              <input id="stash-city" readonly value='"групп.*([2-9]\d|\d{3})%" "дкость м.*([3-9]\d|\d{3})%" "вность.*(1[5-9]|[2-9]\d|\d{3})%"'>
+            </label>
+            <label>Т15 · обычные карты · редкость монстров ≥15%
+              <input id="stash-normal" readonly value='"групп.*([2-9]\d|\d{3})%" "дкость м.*(1[5-9]|[2-9]\d|\d{3})%" "вность.*(2[5-9]|[3-9]\d|\d{3})%"'>
+            </label>
+            <label>Т15 · острова · редкость монстров ≥15%
+              <input id="stash-islands" readonly value='"дкость м.*(1[5-9]|[2-9]\d|\d{3})%" "вность.*(2[5-9]|[3-9]\d|\d{3})%"'>
+            </label>
+            <label>Т15 · горы · шанс путевого камня ≥100%, эффективность ≥29%
+              <input id="stash-mountain" readonly value='"адения.*\d{3}%" "вность.*(29|[3-9]\d|\d{3})%"'>
+            </label>
+            <label>Т16 · горы · шанс путевого камня ≥100%, эффективность ≥26%
+              <input id="stash-mountain-16" readonly value='"адения.*\d{3}%" "вность.*(2[6-9]|[3-9]\d|\d{3})%"'>
+            </label>
+          </details>
+        </details>
+      </div>
       <div data-farm="t15">
         <article class="topic" id="farm-route" data-title="Стратегии фарма Т15 и Т16" data-terms="план фарм валюты порядок прокачки что фармить первым доход с карты в час сравнение стратегий сколько стоит вход комплекты куда свернуть значок окупится минута короткий замер">
           <h2>Что фармить первым</h2>
@@ -312,51 +357,6 @@
         </article>
       </div>
       <div class="farm-atlas" hidden></div>
-      <div class="farm-toolbar">
-        <article id="waystone" data-title="Путевой камень Т15 · 8 свойств" data-terms="купить редкий карта карты 8 модов трейд мгновенный выкуп экспедиция бездна разлом ритуал">
-          <div id="waystone-stats">
-            <span>Эффективность монстров <b>от 25%</b></span>
-            <span>Редкость монстров <b>от 15%</b></span>
-            <span id="waystone-packs">Размер групп монстров <b>от 20%</b></span>
-          </div>
-          <a class="gold-button waystone-trade" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE3VPS0oDQRC9ylArA00wgYD0VSQ0lZkeaZz-0B8xGRpEt97BhRcQIQtFPUPNjaQdoxPE2tTn8T7VQ4gYUwDeg3VRWQMcgqyTx00nITOIWyeBAz0Md8Mt7emZPuilold6ojfa0_twX53Q43AzrxarGbAvvQD8vD8w0TTAoFVdlH4EVAMcXJCpsfOxCZP0RnphW4Ftq66Ftk0ABlfYJVmyaWWAn-W8zuuJ1ughJvtk9OhV3B495tFLyDkz0Oj-oRVE44WqhbYm_FyL_3L1zSw6f-HFAXZYXwa1-w2-PM2lPgHf5h6QbQEAAA" data-islands="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VPSwrCMBS8SslKQQSFgngVkRBtKoGmKfmIUgKiW-_gwguI4EJRz_B6I1-sSkXM5uXNMPNmSmIss86QYUlUYYXKyZAYPnWaTTJOfIfYZcERg121qdZwgiPc4RzBBQ5wxfVWbaMW7KtVN-rFbdJ5-qHdqHwrWZ4gnIrMcl0TIkG4MNwlqlsPmjs54ZqqlLI0FQsqVWJQNWeZ4yGbFBhs4P3Yjxte9Q3a2BtfzbSwy69iCGEnj60kK_7IAiPZTEwxQ24-aLjfj1_K4PNL92If3gMUXQOFUwEAAA" aria-describedby="waystone-stats" title="Редкий путевой камень Т15 · Мгновенный выкуп">
-            <img src="assets/abyss/t15.webp" alt="" width="32" height="32">
-            Купить Т15 с 8 свойствами
-            <svg aria-hidden="true"><use href="#out"/></svg>
-          </a>
-        </article>
-        <details id="stash-t15" data-title="Поиск Т15 и Т16 в тайнике" data-terms="regex регулярки строки поиска осквернённые путевые камни города обычные карты горы">
-          <summary>Найти камни в тайнике</summary>
-          <div class="stash-actions">
-            <strong><img class="game-icon" src="assets/abyss/t15.webp" alt="">В тайнике</strong>
-            <button type="button" data-stash="stash-normal" aria-live="polite">Т15 · 15%+ <span>Копировать</span></button>
-            <button type="button" data-stash="stash-islands" aria-live="polite">Т15 · острова <span>Копировать</span></button>
-            <button type="button" data-stash="stash-mountain" aria-live="polite">Т15 · горы <span>Копировать</span></button>
-            <button type="button" data-stash="stash-city" aria-live="polite">Т16 · 30%+ <span>Копировать</span></button>
-            <button type="button" data-stash="stash-mountain-16" aria-live="polite">Т16 · горы <span>Копировать</span></button>
-            <span role="status"></span>
-          </div>
-          <details>
-            <summary>Строки поиска</summary>
-            <p>Вставь строку в поиск вкладки Т15 или Т16. Число свойств проверь вручную — 8 на Т15, 6 на Т16 и для гор. Размер групп ≥20%, для островов и гор не важен. Эффективность ≥25% на Т15 и ≥15% на Т16.</p>
-            <label>Т16 · города и Ритуалы · редкость монстров ≥30%
-              <input id="stash-city" readonly value='"групп.*([2-9]\d|\d{3})%" "дкость м.*([3-9]\d|\d{3})%" "вность.*(1[5-9]|[2-9]\d|\d{3})%"'>
-            </label>
-            <label>Т15 · обычные карты · редкость монстров ≥15%
-              <input id="stash-normal" readonly value='"групп.*([2-9]\d|\d{3})%" "дкость м.*(1[5-9]|[2-9]\d|\d{3})%" "вность.*(2[5-9]|[3-9]\d|\d{3})%"'>
-            </label>
-            <label>Т15 · острова · редкость монстров ≥15%
-              <input id="stash-islands" readonly value='"дкость м.*(1[5-9]|[2-9]\d|\d{3})%" "вность.*(2[5-9]|[3-9]\d|\d{3})%"'>
-            </label>
-            <label>Т15 · горы · шанс путевого камня ≥100%, эффективность ≥29%
-              <input id="stash-mountain" readonly value='"адения.*\d{3}%" "вность.*(29|[3-9]\d|\d{3})%"'>
-            </label>
-            <label>Т16 · горы · шанс путевого камня ≥100%, эффективность ≥26%
-              <input id="stash-mountain-16" readonly value='"адения.*\d{3}%" "вность.*(2[6-9]|[3-9]\d|\d{3})%"'>
-            </label>
-          </details>
-        </details>
-      </div>
 
       <div id="farm-plain" data-farm="farm-plain">
         <article class="topic" id="plain-maps" data-title="Обычные карты без механик · что вставить" data-terms="пустая карта пустые карты без значков без механики без модификаторов обычные карты т15 т16 чем фармить плитки на продажу какие плитки ставить какой мастер джадо дориани шпион шпионаж бездна делириум заражённые заражение смотритель фарм плиток горы океан лес пустыня трава биом основы 82 купить трейд">
