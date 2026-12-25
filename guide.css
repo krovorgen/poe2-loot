@@ -19,7 +19,7 @@ body[data-page=atlas] .hero:before{
 /* Прямая ссылка на главу должна показывать её заголовок на обложке. */
 main>section{scroll-margin-top:450px}
 main>.chapter{margin-top:0;border:0;padding-top:30px}
-.chapter>h2,.atlas-top h2,.topic h2{font-size:clamp(26px,2.4vw,34px);margin:0;letter-spacing:-.035em}
+.atlas-top h2,.topic h2{font-size:clamp(26px,2.4vw,34px);margin:0;letter-spacing:-.035em}
 .chapter .fine{color:var(--dim);font-size:14px;line-height:1.5}
 :is(.topic,details,.atlas-top){scroll-margin-top:22px}
 .links a[href^="#"]:after{content:' →'}
@@ -55,7 +55,7 @@ body[data-page=uber-endgame] .hero:before{
 .uber-pair{display:flex;align-items:center;justify-content:center}
 .uber-pair img{width:36px}
 .uber-pair img+img{margin-left:-6px}
-.uber-item small,.uber-shop>li>strong small{display:block;color:var(--dim);font-size:13px;font-weight:400}
+.uber-item small{display:block;color:var(--dim);font-size:13px;font-weight:400}
 .uber-item small{margin-bottom:3px}
 .uber-item a{display:block;width:fit-content}
 .uber-item a:after{content:' ↗';font-size:13px;white-space:nowrap}
@@ -94,7 +94,6 @@ body[data-page=uber-endgame] .hero:before{
   .bar{gap:10px}
 }
 @media(max-width:970px){
-  #find span{display:none}
   #find{padding:0;width:40px;justify-content:center}
   .utilities{gap:8px}
   .hero p{max-width:56%}
@@ -116,17 +115,6 @@ body[data-page=uber-endgame] .hero:before{
   .atlas-foot{margin-bottom:28px}
   .chapter .fine{font-size:13px}
 }
-@media(max-width:500px){
-  body[data-page=atlas] .hero:before{background-position:80% 44%;background-size:720px auto}
-  .hero:after{background:linear-gradient(90deg,#090e0fec 0%,#090e0fba 44%,#090e0f14 94%),linear-gradient(0deg,#0d1012de,transparent 68%)}
-  .hero p{max-width:85%}
-  .bar nav{font-size:clamp(11px,3.18vw,14px);letter-spacing:-.02em}
-  .hero-links{column-gap:13px}
-  #results a{font-size:15px}
-}
-@media(max-width:374px){
-  .hero-links{font-size:12px;column-gap:9px}
-}
 
 /* Предметы и короткие последовательности действий */
 .game-icon{display:inline-block;vertical-align:middle;object-fit:contain;width:34px;height:34px;margin-right:8px;flex:none}
@@ -138,7 +126,6 @@ body[data-page=uber-endgame] .hero:before{
 .item-strip>span{display:inline-flex;align-items:center;gap:8px}
 .item-strip img{margin:0}
 .item-strip strong{color:var(--teal)}
-#uber-zarokh summary{color:var(--gold)}
 .extra-info summary{font-size:15px;color:var(--gold)}
 .extra-info p{font-size:14px}
 #loot-signals dd{display:flex;align-items:center;gap:6px}

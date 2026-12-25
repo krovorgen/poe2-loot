@@ -110,8 +110,6 @@
 .recipe .gold{border-color:#ffcf4a;box-shadow:0 0 0 1px #ffcf4a}
 .recipe img,.relic-choices label .recipe img{display:block;width:24px;height:24px}
 .relic-choices small{display:block;font-size:13px;color:var(--dim)}
-.relic-income{display:flex;align-items:center;gap:14px;margin:14px 0 6px;font-size:14px}
-.relic-income input{width:84px;height:38px;padding:0 10px;background:var(--panel);border:1px solid #4d5255;border-radius:6px}
 @media(prefers-reduced-motion:no-preference){
   #relic-plan .fresh{animation:relic-fresh 1.6s ease-out}
   @keyframes relic-fresh{from{background:#4a3a1f}}

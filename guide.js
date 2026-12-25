@@ -5,7 +5,7 @@
     home: ['Стрела молнии', 'База знаний по Path of Exile 2'],
     'uber-endgame': ['Переход на Uber Endgame', 'Камень → руны → дерево → пояс → лук → оберег → жезл.'],
     'loot-filter': ['Лут-фильтр для Т15', 'T15 Expedition · Большие экспедиции, Бездна, Разлом и верховные боссы.'],
-    crafts: ['Крафты', 'Что можно сделать самому, сколько стоит попытка и когда остановиться.'],
+    crafts: ['Крафты', 'Что собрать самому, сколько стоят части и когда остановиться.'],
     t15: ['Стратегии фарма', 'Что фармить первым, сколько стоит вход и ради чего сворачивать с карт.'],
     'city-abyss': ['Бездна в городах на Т16', 'Хильда · четыре слота · только под 200% Делириума.'],
     sekhemas: ['Фарм Сехем', 'Акт 2 → Испытание Сехем → Алтарь реликвий', ['sek-altar','Реликвии'], ['sek-run','Маршрут'], ['sek-chests','Сундуки'], ['t15','Стратегии фарма']],
@@ -179,7 +179,7 @@
       return terms.every(w => e.body.includes(w))
     })
       .sort((a,b) => rank(b) - rank(a))
-      : ['t15','farm-plain','city-abyss','exp-tablets','loot-filter','uber-endgame','craft-headhunter','farm-expedition','exp-order','exp-maps','farm-plan','tablets','farm-breach','breach-tablets','farm-ritual','ritual-tablets','farm-cleansed','cleansed-tablets','farm-bosses','farm-sieges','masters','atlas-ritual','atlas-delirium','atlas-temple','atlas-genesis']
+      : ['t15','farm-plain','city-abyss','exp-tablets','loot-filter','uber-endgame','craft-taming','farm-expedition','exp-order','exp-maps','farm-plan','tablets','farm-breach','breach-tablets','farm-ritual','ritual-tablets','farm-cleansed','cleansed-tablets','farm-bosses','farm-sieges','masters','atlas-ritual','atlas-delirium','atlas-temple','atlas-genesis']
         .map(id => catalogue.find(e => e.id === id)).filter(Boolean)
     $('#matches').textContent = term ? 'Найдено · ' + found.length : 'Быстрые ссылки'
     results.replaceChildren()
