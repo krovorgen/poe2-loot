@@ -1,6 +1,6 @@
 .sek-link, .sek-entry, .sek-entry a, .sek-buy a, .sek-buy strong, .sek-buy > div,
-.sek-reward, .sek-combo, .sek-stats {display:flex; align-items:center; gap:14px}
-.sek-link img, .sek-combo img {width:36px; height:36px; object-fit:contain}
+.sek-reward, .sek-stats {display:flex; align-items:center; gap:14px}
+.sek-link img {width:36px; height:36px; object-fit:contain}
 #city-abyss .biome-check a:first-child small {color:#e5ad81}
 #city-abyss .biome-check a:last-child small {color:#86ddc7}
 #sekhemas {max-width:1050px; padding-bottom:80px}
@@ -8,7 +8,7 @@
 #sekhemas small {display:block; font-size:15px; line-height:1.45; font-weight:400; color:#c1c7c8}
 #sekhemas details {margin-top:12px}
 #sekhemas p {margin:14px 0; color:#c2c9ca}
-.sek-entry, .sek-kit, .sek-floors > div, .sek-combo {border:1px solid #554933; background:#191c1e; border-radius:10px; padding:18px}
+.sek-entry, .sek-kit, .sek-floors > div {border:1px solid #554933; background:#191c1e; border-radius:10px; padding:18px}
 .sek-entry > img {width:56px}
 .sek-entry a, .sek-buy a {text-decoration:none; border:1px solid #735d38; border-radius:7px; padding:10px 15px}
 .sek-entry a, .sek-buy strong {margin-left:auto; gap:6px; color:#ffd389; white-space:nowrap}
@@ -31,8 +31,6 @@
 .sek-floors {display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
 .sek-floors > div {font-size:16px; line-height:1.5; padding:14px}
 .sek-floors b {display:block; color:#efcb8a; margin:8px 0}
-.sek-combo {justify-content:space-evenly; font-size:15px; color:#f0c580}
-.sek-combo img {display:block; margin:0 auto 6px}
 .sek-reward {border-top:1px solid #484337; padding:14px 0}
 .sek-reward div {flex:none; width:135px; text-align:center}
 .sek-reward img {width:44px; height:56px; object-fit:contain}
@@ -41,13 +39,11 @@
   .sek-kit {gap:12px}
   .sek-buy a {gap:8px; padding:8px}
   .sek-buy a > img {width:38px}
-  .sek-combo {gap:5px}
 }
 
-.sek-chests {display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:12px; align-items:start}
+.sek-chests {display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start}
 .sek-chests > div {--key:#f4ca82; background:#191c1e; border:1px solid #484337; border-radius:10px; padding:0 14px}
 .sek-chests > div:nth-child(2) {--key:#c2d6e4}
-.sek-chests > div:nth-child(3) {--key:#e5ad81}
 .sek-chests h3 {display:flex; align-items:center; gap:8px; font-size:18px; color:var(--key); margin:10px 0}
 .sek-chests img {width:32px; height:42px; object-fit:contain}
 .sek-chests ol {margin:0; padding:0 0 0 22px; font-size:16px; line-height:1.35}
