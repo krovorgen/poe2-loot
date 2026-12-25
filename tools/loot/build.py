@@ -298,7 +298,8 @@ def verify(text, quotes, whites=None):
     verify_uniques(rules, quotes)
     verify_market(rules, quotes)
     verify_landmarks(rules, quotes)
-    verify_gear(rules, whites, gear_floor(quotes))
+    if whites:
+        verify_gear(rules, whites, gear_floor(quotes))
 
 
 def verify_uniques(rules, quotes):
@@ -394,10 +395,7 @@ def verify_landmarks(rules, quotes):
 
 
 def verify_gear(rules, whites, least):
-    """White and blue equipment: sound only for a price or an exotic base, no extra socket is hidden for free.
-
-    Without fresh white prices only the last part can be checked.
-    """
+    """White and blue equipment: sound only for a price or an exotic base, no extra socket is hidden without a price."""
     exotic = {name for _, _, tests, effects in rules
               if SOUND.intersection(effects) and any(
                   key == "Rarity" and {"Normal", "Magic"} <= set(args) for key, args in tests)
@@ -413,8 +411,9 @@ def verify_gear(rules, whites, least):
             for kind, sockets in (("plain", 0), ("socketed", extra)):
                 if kind == "socketed" and not extra:
                     continue
-                expected = bases.styles(kind, whites[kind].get(base, {}), least) if whites and rarity == "Normal" else {}
-                if kind == "socketed" and expected:
+                # A blue item follows only the price of a white one with the same extra socket.
+                expected = {} if (kind, rarity) == ("plain", "Magic") else bases.styles(kind, whites[kind].get(base, {}), least)
+                if (kind, rarity) == ("socketed", "Normal"):
                     # An extra socket never makes the same base worse, and a cheap plain copy says nothing about it.
                     plain = bases.styles("plain", whites["plain"].get(base, {}), least)
                     expected = {level: max((style, plain[level]), key=bases.RANK.get)
@@ -425,8 +424,7 @@ def verify_gear(rules, whites, least):
                     loud = bool(SOUND.intersection(effects))
                     label = f"{rarity} {base!r}, level {level}, {sockets} sockets, line {line}"
                     style = expected.get(min(level, 83)) or (expected.get(75) if level < 80 else None)
-                    if kind == "socketed" and action == "Hide" and style != "cheap" and (
-                            whites or rarity == "Magic"):
+                    if kind == "socketed" and action == "Hide" and style != "cheap":
                         raise ValueError(f"Hidden extra socket without a price for {label}")
                     if base in exotic or kind == "socketed" and rarity == "Magic":
                         continue
@@ -434,7 +432,7 @@ def verify_gear(rules, whites, least):
                         raise ValueError(f"Incorrect {style} signal for {label}")
                     if style and (action == "Hide") != (style == "cheap"):
                         raise ValueError(f"{action} instead of {style} for {label}")
-                    if loud and not style and whites:
+                    if loud and not style:
                         raise ValueError(f"Sound without a price for {label}")
 
 

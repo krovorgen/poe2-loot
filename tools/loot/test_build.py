@@ -205,6 +205,11 @@ class FilterTest(unittest.TestCase):
         self.assertTrue(self.loud(amulet, rules, Rarity="Rare"))
         self.assertEqual(probe(buckler, rules)[0], "Hide")
         self.assertEqual([self.loud(robe, rules, Sockets=sockets) for sockets in (0, 2, 3)], [False, False, True])
+        # Blue copies follow the price of the white one, rare ones and better unidentified tiers do not.
+        blue = dict(buckler, Rarity="Magic")
+        self.assertEqual([probe(dict(blue, UnidentifiedItemTier=tier), rules)[0] for tier in (1, 2, 3)], ["Hide", "Hide", "Show"])
+        for item in (dict(blue, Quality=21), dict(buckler, Rarity="Rare"), dict(robe, Rarity="Magic", Sockets=3)):
+            self.assertTrue(self.loud(item, rules), item)
 
     def test_unpriced_extra_socket_and_quality_are_quiet(self):
         rules, _ = self.white()

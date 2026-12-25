@@ -229,6 +229,10 @@ def section(snapshot, least):
         action = "Hide" if style == "cheap" else "Show"
         title = f"White - {style}" + (", extra socket" if sockets else "")
         result.append(f"{action} # {title}\n\t" + "\n\t".join(lines) + "\n\n")
+        if style == "cheap" and sockets:
+            # A blue copy is worth no more. Better unidentified tiers have rules of their own.
+            blue = "\n\t".join(lines).replace("Rarity Normal", "Rarity Magic\n\tUnidentifiedItemTier <= 2")
+            result.append(f"Hide # Blue - cheap, extra socket\n\t{blue}\n\n")
     return "".join(result)
 
 
