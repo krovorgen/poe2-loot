@@ -145,7 +145,7 @@
     if (!ready) return
     try { localStorage.setItem(saved, JSON.stringify(chain)) } catch {}
     if (!chain.length) {
-      plan.innerHTML = '<p class="relic-empty">Повтори слева реликт с экрана игры. Здесь появится порядок и награда для каждого.</p>'
+      plan.innerHTML = '<p class="relic-empty">Повтори реликт с экрана игры. Здесь появится порядок и награда для каждого.</p>'
         + (cleared.length ? '<p class="relic-undo"><button type="button" data-undo>Вернуть прежний остров</button></p>' : '')
       return
     }
