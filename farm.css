@@ -72,8 +72,8 @@
 body[data-page=t15] .hero-links{display:none}
 body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 #t15{padding-top:0}
-/* Прямая ссылка на вкладку открывает её с начала, вместе с мастером и Атласом. */
-#t15 :is([data-farm],#t16,#city-abyss){scroll-margin-top:3000px}
+/* Прямая ссылка на вкладку открывает её с начала, вместе с меню вкладок. */
+#t15 :is([data-farm],#city-abyss){scroll-margin-top:3000px}
 #t15 [data-farm]>article:first-child{scroll-margin-top:124px}
 .farm-toolbar{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:0 16px;border-bottom:1px solid #3a3a36;margin-bottom:26px}
 .farm-tabs{height:auto;gap:clamp(8px,.83vw,12px);flex-wrap:wrap;align-items:stretch;border-bottom:1px solid var(--line);margin-bottom:18px}
@@ -84,26 +84,11 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 #waystone-stats b{font-weight:550;color:var(--teal)}
 .waystone-trade{order:-1;white-space:nowrap;padding:6px 14px 6px 10px;gap:10px}
 .waystone-trade img{object-fit:contain}
-#t15 [data-farm]>.topic+.topic{padding-top:26px;margin-top:26px;border-top:1px solid var(--line)}
-#t15 .farm-priorities{list-style:none;counter-reset:farm-step;padding:0;margin-top:12px}
-#t15 .farm-priorities li{margin:0;counter-increment:farm-step}
-.farm-priorities li+li{border-top:1px solid var(--line)}
-.farm-priorities a{
-  display:grid;grid-template-columns:24px 56px 1fr auto;gap:16px;align-items:center;
-  padding:14px 4px;color:#c1c8ca;font-size:14px;line-height:1.45
-}
-.farm-priorities a:before{content:counter(farm-step,decimal-leading-zero);color:var(--gold);font-variant-numeric:tabular-nums}
-.farm-priorities strong{display:block;font-size:17px;font-weight:550;color:var(--ivory);margin-bottom:3px}
-.farm-priorities svg{color:var(--gold)}
-.farm-priorities img,.farm-art{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
-.farm-art{background:url(assets/farms.webp) 0 50% / 300% auto}
-.breach-art{background-position:50% 0}
-.farm-priorities a:hover strong{color:var(--gold)}
+#t15 [data-farm]>:is(.topic,.farm-atlas)+.topic{padding-top:26px;margin-top:26px;border-top:1px solid var(--line)}
 @media(max-width:1020px){
   .farm-tabs{gap:18px}
   #waystone{gap:12px}
   .waystone-trade{gap:6px;padding-inline:8px}
-  .farm-priorities a{grid-template-columns:20px 44px 1fr auto;gap:10px}
 }
 @media(max-width:920px){
   .farm-toolbar{align-items:flex-start;gap:0}
@@ -121,10 +106,7 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
   .farm-tabs{gap:6px}
   .farm-tabs a{min-height:44px;font-size:clamp(12px,3.6vw,14px)}
   .farm-tabs a[aria-current]:after{bottom:1px}
-  .farm-priorities a{padding:12px 0;gap:9px;grid-template-columns:17px 38px 1fr auto;font-size:13px}
-  .farm-priorities strong{font-size:16px}
-  .farm-priorities svg{width:15px}
-  #t15 [data-farm]>.topic+.topic{padding-top:22px;margin-top:20px}
+  #t15 [data-farm]>:is(.topic,.farm-atlas)+.topic{padding-top:22px;margin-top:20px}
   body[data-page=t15] .hero h1{font-size:clamp(26px,6.6vw,36px)}
 }
 
@@ -137,22 +119,6 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 .journal-search h3{font:550 17px/1.35 Golos,sans-serif}
 .journal-search .gold-button{flex:none;margin-left:auto;min-height:44px}
 #t15 .journal-search p{font-size:15px;margin-top:6px}
-#farm-route .strategy,.strategy-head{
-  display:grid;grid-template-columns:50px 1.15fr 1fr 1.25fr 22px;gap:18px;align-items:center;
-  padding:16px 12px;border-bottom:1px solid var(--line);color:#cbd0cf;font-size:15px
-}
-.strategy-head{color:var(--dim);font-size:13px;padding-block:10px}
-.strategy-head span:first-child{grid-column:1/3}
-#farm-route .strategy:hover,#farm-route .strategy:focus-visible{background:#1b2425}
-.strategy img{width:48px;height:48px;object-fit:contain}
-.strategy strong{display:block;font:550 19px/1.4 Golos,sans-serif;color:var(--ivory)}
-.strategy small{display:block;color:var(--teal);font-size:14px;margin-top:3px}
-.strategy svg,.strategy:hover strong{color:var(--gold)}
-@media(max-width:940px){
-  #farm-route .strategy,.strategy-head{grid-template-columns:38px 1.15fr 1fr 1.2fr 18px;gap:10px;padding-inline:4px;font-size:14px}
-  .strategy img{width:38px;height:38px}
-  .strategy strong{font-size:16px}
-}
 @media(max-width:900px){
   .journal-search{display:grid;grid-template-columns:48px 1fr;padding:15px;gap:12px}
   .journal-search img{width:100%}
@@ -208,18 +174,22 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 #stash-t15 label{display:block;color:var(--teal);margin-top:12px}
 #stash-t15 input{display:block;width:100%;font:14px/1.5 monospace;color:var(--ivory);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px;margin-top:5px}
 
-/* Таблицы Ритуалов, очищенных карт, выбора камня и крафтов */
-:is(#plain-maps,#ritual-tablets,#cleansed-tablets,#t15-or-t16,#farm-bosses,#farm-sieges,#crafts) table{width:100%;border-collapse:collapse;margin:16px 0}
-:is(#plain-maps,#ritual-tablets,#cleansed-tablets,#t15-or-t16,#farm-bosses,#farm-sieges,#crafts) :is(th,td){padding:12px 8px;text-align:left;border-bottom:1px solid var(--line)}
+/* Таблицы обзора, вкладок фарма, Сехем и крафтов */
+:is(#farm-route,#plain-maps,#tablets,#ritual-tablets,#cleansed-tablets,#farm-bosses,#farm-sieges,#sek-altar,#crafts) table{width:100%;border-collapse:collapse;margin:16px 0}
+:is(#farm-route,#plain-maps,#tablets,#ritual-tablets,#cleansed-tablets,#farm-bosses,#farm-sieges,#sek-altar,#crafts) :is(th,td){padding:12px 8px;text-align:left;border-bottom:1px solid var(--line)}
 #ritual-tablets :is(th,td):nth-child(n+2){text-align:right;white-space:nowrap}
-#ritual-tablets small{display:block;color:var(--dim);font-size:14px;margin-top:4px}
-:is(#plain-maps,#ritual-tablets,#cleansed-tablets,#t15-or-t16,#farm-bosses,#farm-sieges,#crafts) th{font-size:14px;color:var(--dim)}
+:is(#farm-route,#plain-maps,#tablets,#ritual-tablets,#farm-bosses,#farm-sieges) td small{display:block;color:var(--dim);font-size:14px;margin-top:4px}
+:is(#farm-route,#plain-maps,#tablets,#ritual-tablets,#cleansed-tablets,#farm-bosses,#farm-sieges,#sek-altar,#crafts) th{font-size:14px;color:var(--dim)}
 #t15-or-t16 td:nth-child(2){color:var(--teal);white-space:nowrap}
-#ritual-tablets td:nth-child(3){color:var(--teal)}
+#ritual-tablets>table:first-of-type td:nth-child(3),#tablets td:nth-child(2){color:var(--teal);white-space:nowrap}
 #ritual-tablets .gold-button{min-height:40px;font-size:14px}
-#ritual-tablets details+h2{margin-top:26px}
+:is(#farm-route,#breach-tablets,#ritual-tablets,#cleansed-tablets) h2:not(:first-child){margin-top:26px}
+#farm-route{padding-top:26px}
+#farm-route>table:first-of-type td:first-child,#farm-route>table td:nth-child(3),#siege-run td:is(:nth-child(2),:nth-child(3)){white-space:nowrap}
+#farm-route>table td>strong{color:var(--teal);font-weight:600;white-space:nowrap}
+#farm-route td a strong{color:inherit}
 
-.farm-atlas{margin:0 0 16px;border-bottom:1px solid var(--line)}
+.farm-atlas{margin-top:26px;padding-top:26px;border-top:1px solid var(--line)}
 .farm-atlas h2{font-size:20px;margin:0 0 12px}
 .farm-atlas h2 small{margin-left:8px;color:var(--dim);font:400 14px/1.4 Golos,sans-serif;letter-spacing:0}
 #t15 .farm-atlas p{margin:12px 0 0;font-size:14px;color:#b9c0c1}
@@ -241,25 +211,23 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
   .farm-choice span{grid-column:1/-1}
 }
 
-:is(#farm-bosses,#farm-sieges) td small{display:block;color:var(--dim);font-size:14px;margin-top:4px}
-#boss-pinnacle :is(th,td):is(:nth-child(2),:nth-child(3)),#boss-anomaly :is(th,td):nth-child(3),#siege-loot :is(th,td):nth-child(2){text-align:right;white-space:nowrap}
+#boss-anomaly :is(th,td):nth-child(3),:is(#boss-pinnacle,#siege-loot) :is(th,td):nth-child(2){text-align:right;white-space:nowrap}
 #boss-pinnacle :is(th,td):last-child,#boss-anomaly :is(th,td):last-child,#siege-loot :is(th,td):last-child{padding-left:32px}
 :is(#farm-bosses,#farm-sieges) td strong{color:var(--teal);font-weight:600}
-:is(#farm-bosses,#farm-sieges) .topic>details:last-child{border-bottom:0}
+#t15 .topic>details:last-child{border-bottom:0}
 
-#cleansed-tablets h2:not(:first-child){margin-top:26px}
 #cleansed-tablets .gold-button{white-space:normal;text-align:center}
-/* Одиннадцать вкладок не входят в строку, поэтому два ровных ряда. */
-.farm-tabs:not([hidden]){display:grid;grid-template-columns:repeat(6,auto);gap:4px 12px}
+/* Десять вкладок не входят в строку, поэтому два ровных ряда. */
+.farm-tabs:not([hidden]){display:grid;grid-template-columns:repeat(5,auto);gap:4px 12px}
 .farm-tabs a{min-height:42px}
 @media(max-width:1270px){.farm-tabs a{font-size:14px}}
 
+#exp-rumours ul+h3{margin-top:18px}
+
 /* Обычные карты без механик */
-#farm-plain{margin-bottom:26px}
-#plain-maps details:last-child{border-bottom:0}
-#plain-maps small{display:block;color:var(--dim);font-size:14px;margin-top:4px}
 #plain-maps>table :is(th,td):last-child{white-space:nowrap}
 #plain-maps>table td:last-child{color:var(--teal)}
+#plain-maps td a{white-space:nowrap}
 
 /* Крафты */
 #crafts h2:not(:first-child){margin-top:28px;font-size:22px}

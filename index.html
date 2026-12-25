@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="style.css?v=4">
   <link rel="stylesheet" href="guide.css?v=14">
   <link rel="stylesheet" href="mechanics.css?v=12">
-  <link rel="stylesheet" href="farm.css?v=34">
+  <link rel="stylesheet" href="farm.css?v=36">
   <link rel="stylesheet" href="handbook.css?v=10">
   <link rel="stylesheet" href="masters.css?v=5">
   <script src="app.js?v=6" defer></script>
@@ -269,6 +269,113 @@
           <details class="extra-info"><summary>Как считается порядок</summary><p>Руна из золотой ячейки переходит на всех монстров после взрыва. Золотых ячеек бывает две, тогда переходят обе руны. Список наград они не меняют, его задают горящая руна, её место и число ячеек. В порядок попадают все реликты: полезные руны раньше, мешающие позже. При равной пользе длинный бой и дорогая награда идут ближе к концу. Награду от 1 div калькулятор берёт всегда, из остальных выбирает с учётом длины боя.</p><p>Польза рун расставлена по <a href="https://mobalytics.gg/poe-2/atlas-trees/fubgun-atlas-tree-strats">оценкам Fubgun</a>, в div её никто не замерял. Волну считаем за 15 секунд. Место реликтов на острове калькулятор не знает. Если порядок не ложится на карту, взрывай раньше те, что несут полезную руну, а дорогие и длинные оставляй ближе к концу.</p><label class="relic-income">Мой доход без реликтов, div в час<input id="reward-income" type="number" min="1" max="100" value="5"></label></details>
         </article>
       </div>
+      <div data-farm="t15">
+        <article class="topic" id="farm-route" data-title="Стратегии фарма Т15 и Т16" data-terms="план фарм валюты порядок прокачки что фармить первым доход с карты в час сравнение стратегий куда свернуть значок замер">
+          <h2>Что фармить первым</h2>
+          <table>
+            <thead><tr><th>Стратегия</th><th>Когда идти</th><th>Вход на 10 карт</th><th>Чистыми с карты</th></tr></thead>
+            <tbody>
+              <tr><td><img class="game-icon" src="assets/abyss/tablet.webp" alt=""><a href="#farm-plan"><strong>Бездна</strong></a><small>Т15 · Дориани</small></td><td>Основа. Любой биом, кроме гор</td><td>2–4 div</td><td><strong>2,3–2,7 div</strong><small><a href="https://www.youtube.com/watch?v=tbl85Tygfbs">71 карта&nbsp;↗</a> · <a href="https://www.youtube.com/watch?v=SpQqj1ppUJA">100 карт&nbsp;↗</a></small></td></tr>
+              <tr><td><img class="game-icon" src="assets/items/Fracturing_Orb.webp" alt=""><a href="#farm-cleansed"><strong>Очищенные</strong></a><small>Т15 · Джадо</small></td><td>Рядом белый кристалл → туда в первую очередь</td><td>2,6–5 div</td><td><strong>1,7–2,5 div</strong><small><a href="https://www.youtube.com/watch?v=aVprdKjXqh4">60 карт&nbsp;↗</a> · <a href="https://www.youtube.com/watch?v=xpy3GMqzVOE">40&nbsp;↗</a> · <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml/sheet?headers=false&amp;gid=490903713">30&nbsp;↗</a><br>Засекали: 24–34 div в час</small></td></tr>
+              <tr><td><img class="game-icon" src="assets/TabletExpedition.webp" alt=""><a href="#farm-expedition"><strong>Экспедиция</strong></a><small>Т15 · Дориани</small></td><td>Рядом корабль, а у острова от трёх слухов</td><td>≈ 6 div</td><td><strong>3,4–4,6 div</strong><small><a href="https://www.youtube.com/watch?v=nV6qwdwyiIw">67 карт&nbsp;↗</a> вместе с проходными</small></td></tr>
+              <tr><td><img class="game-icon" src="assets/passives/MountainBiome.webp" alt=""><a href="#farm-plain"><strong>Горы</strong></a><small>Т15 · Джадо</small></td><td>Вокруг только горы</td><td>1,2–1,6 div</td><td><strong>2–3 div</strong><small><a href="https://www.youtube.com/watch?v=QBpjmvO_3sw">Больше 100 карт&nbsp;↗</a>, слова автора</small></td></tr>
+              <tr><td><img class="game-icon" src="assets/passives/CityBiome.webp" alt=""><a href="#city-abyss"><strong>Города</strong></a><small>Т16 · Хильда</small></td><td>Выпало Большое зеркало и туман набрал 200%</td><td>9,3 div</td><td><strong>3,9–4,7 div</strong><small><a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml/sheet?headers=false&amp;gid=490903713">30 карт&nbsp;↗</a></small></td></tr>
+              <tr><td><img class="game-icon" src="assets/TabletBreach.webp" alt=""><a href="#farm-breach"><strong>Разлом</strong></a><small>Т15 · Джадо</small></td><td>Рядом колония Улья. Нет её → Бездна</td><td>2–4 div</td><td><strong>2,3–2,4 div</strong><small><a href="https://www.youtube.com/watch?v=yr2-RfaCeHw">50 карт&nbsp;↗</a><br>Без колоний <a href="https://www.youtube.com/watch?v=f2MmeXBpI2o">1,6–2,1&nbsp;↗</a></small></td></tr>
+              <tr><td><img class="game-icon" src="assets/items/Ritual_Tablet.webp" alt=""><a href="#farm-ritual"><strong>Ритуалы</strong></a><small>Т16 · Дориани</small></td><td>По желанию: карта долгая, у автора 7 минут</td><td>4,3 div</td><td><strong>1,7–2,3 div</strong><small><a href="https://www.youtube.com/watch?v=Q_rsExklRmI">50 карт&nbsp;↗</a><br>Засекали: 15–20 div в час</small></td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/castle.webp" alt=""><a href="#farm-sieges"><strong>Осады</strong></a><small>Т15 · Дориани</small></td><td>Кругом по трём сюжетным замкам между картами</td><td>1,6 div и армия</td><td><strong>8,6 div за круг</strong><small>Расчёт. Запись до 1.0.1 — 1,5 div с карты, <a href="https://www.youtube.com/watch?v=sYDEcDuOl4A">12&nbsp;карт&nbsp;↗</a></small></td></tr>
+              <tr><td><img class="game-icon" src="assets/passives/BossNotableDropMoreItems.webp" alt=""><a href="#farm-bosses"><strong>Боссы</strong></a><small>Т15 · Дориани</small></td><td>Цитадель и Хозяин — когда значок рядом. Остальной вход продай</td><td>0,1–9,7 div за бой</td><td><strong>От −5 до +1 div</strong><small>За бой, расчёт</small></td></tr>
+              <tr><td><img class="game-icon" src="assets/sekhemas/Djinn_Barya.webp" alt=""><a href="#sekhemas"><strong>Сехемы</strong></a><small>Акт 2</small></td><td>По желанию: доход никто не мерил</td><td>8,6 div один раз</td><td><strong>2,5–6 div</strong><small>За забег, расчёт</small></td></tr>
+            </tbody>
+          </table>
+          <p class="fine">Доход — чужие записи на 1.0 по ценам 25 декабря. Одна запись ошибается на ±1 div, поэтому соседние строки почти равны. Доход в час показан, только если автор засекал время, карта занимает 3–7 минут.</p>
+          <p><strong>Держи три комплекта:</strong> Бездна, горы, острова. Вместе с камнями это 8,7 div. Остальное покупай, когда выпал повод.</p>
+          <p><strong>Скорость важнее плиток.</strong> Карта за 3 минуты и 1,7 div — это 34 div в час, за 7 минут и 2,3 div — только 20.</p>
+          <h2>Ради чего сворачивать с карт</h2>
+          <table>
+            <thead><tr><th>Значок рядом</th><th>Что даёт</th><th>Чистыми</th><th>Окупится, если уйдёт до</th></tr></thead>
+            <tbody>
+              <tr><td><img class="game-icon" src="assets/passives/BossNotableDropMoreItems.webp" alt=""><a href="#boss-tablets">Цитадель</a> после пяти могучих боссов</td><td>Два фрагмента</td><td><strong>5,1 div</strong></td><td>10–14 минут</td></tr>
+              <tr><td><img class="game-icon" src="assets/TabletBreach.webp" alt=""><a href="#farm-breach">Колония Улья</a></td><td>Мешок минус Камень Разлома</td><td><strong>4,1 div</strong></td><td>8–11 минут</td></tr>
+              <tr><td><img class="game-icon" src="assets/items/Fracturing_Orb.webp" alt=""><a href="#farm-cleansed">«Замурованная ярость»</a> на белом кристалле</td><td>Раскалывающая сфера</td><td><strong>2,7 div</strong></td><td>5–7 минут</td></tr>
+              <tr><td><img class="game-icon" src="assets/passives/BossNotableDropMoreItems.webp" alt=""><a href="#boss-tablets">Цитадель</a></td><td>Фрагмент</td><td><strong>2,6 div</strong></td><td>5–7 минут</td></tr>
+              <tr><td><img class="game-icon" src="assets/items/Ritual_Tablet.webp" alt=""><a href="#boss-pinnacle">Хозяин в Туманах</a></td><td>Голова минус «Встреча», изредка «Прагматизм»</td><td><strong>1,2–2,2 div</strong></td><td>4–6 минут</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/castle.webp" alt=""><a href="#siege-run">Сюжетный замок</a></td><td>Печатка и сосуд</td><td><strong>3,1 div</strong></td><td>6–8 минут, а уходит 10–12 → только кругом по трём</td></tr>
+            </tbody>
+          </table>
+          <p>«Встречу с Хозяином» и Камень Разлома держи в инвентаре: без них Хозяина и колоний на Атласе не видно.</p>
+          <details>
+            <summary>Короткий замер: сколько стоит твоя минута</summary>
+            <p>Меряй минуты и расход, а не добычу. Одна карта гуляет почти на 5 div, и по 10–20 картам лучший набор угадывается в трёх случаях из четырёх.</p>
+            <table>
+              <thead><tr><th>Серия</th><th>Что записать</th><th>Как решать</th></tr></thead>
+              <tbody>
+                <tr><td>10 карт Бездны</td><td>Минуты от входа до разобранной добычи, золото до и после</td><td>Это твоя минута карты, с ней сравнивай остальное</td></tr>
+                <tr><td>10–15 карт островов вместе с проходными</td><td>То же и журналы</td><td>Дольше Бездны меньше чем в 1,3 раза → острова первые, больше чем вдвое → только по пути</td></tr>
+                <tr><td>20 очищенных карт</td><td>Только раскалывающие сферы</td><td>Меньше 12 → не ходи ради них, больше 20 → ищи их первыми</td></tr>
+                <tr><td>Круг по трём замкам</td><td>Минуты, печатки, припасы</td><td>До 17 минут → оставь серией, дольше 24 → убыток</td></tr>
+              </tbody>
+            </table>
+          </details>
+          <details id="t15-or-t16" data-title="Т15 или Т16" data-terms="какой камень т15 т16 уровень области 79 80 81 82 основы заражение сравнение">
+            <summary>Где Т15, а где Т16</summary>
+            <p>Т16 поднимает область с 79 до 80, заражённая плитка — ещё на 1. <strong>В области 81 вещи с редких монстров падают 82-го уровня.</strong> На Т16 бывает до 6 свойств, на Т15 — до 8. За ту же цену у Т15 выше эффективность или редкость монстров.</p>
+            <table>
+              <thead><tr><th>Стратегия</th><th>Камень</th><th>Почему</th></tr></thead>
+              <tbody>
+                <tr><td><a href="#farm-ritual">Ритуалы</a></td><td>Т16</td><td>В тесте до 1.0 Т16 принёс в 1,6 раза больше. Дорогие предзнаменования падают уже с 79</td></tr>
+                <tr><td><a href="#farm-cleansed">Очищенные</a></td><td>Т15</td><td>Сферы падают с 75 уровня. Т16 и заражённая плитка нужны только ради белых основ 82</td></tr>
+                <tr><td><a href="#city-abyss">Города</a></td><td>Т16 + 1 заражённая</td><td>От 16 Бездн на карте → основы 82</td></tr>
+                <tr><td><a href="#farm-expedition">Экспедиция</a></td><td>Т15</td><td>79 + 1 за Большую экспедицию + 1 за Заражение = уже 81. Восемь свойств усиливают Дориани</td></tr>
+                <tr><td><a href="#farm-plain">Обычные</a></td><td>Т15</td><td>Оба замера на Т15. Горы на Т16 — ради белых основ 82</td></tr>
+                <tr><td><a href="#farm-plan">Бездна</a></td><td>Т15</td><td>Древние кости падают с 75, боссу Глубин хватает 78</td></tr>
+                <tr><td><a href="#farm-breach">Разлом</a></td><td>Т15</td><td>Катализаторам хватает 79. Каждое свойство карты даёт 5% шанса на дар уровнем выше</td></tr>
+                <tr><td><a href="#farm-sieges">Осады</a></td><td>Т15</td><td>На картах с мечами и в сюжетных замках. Ниже Т15 владыку не призвать</td></tr>
+              </tbody>
+            </table>
+            <p class="links"><a href="https://poe2db.tw/ru/Waystones">Уровни карт</a><a href="https://raiddex.com/en/path-of-exile-2/guides/item-level">Уровень вещей</a><a href="https://poe2db.tw/us/Monster_Effectiveness">Эффективность монстров</a></p>
+          </details>
+          <p class="links"><a href="#masters">Мастера Атласа</a><a href="#atlas-ritual">Дерево Ритуала</a><a href="#atlas-genesis">Дерево зарождения</a></p>
+        </article>
+      </div>
+      <div class="farm-atlas" hidden></div>
+      <div class="farm-toolbar">
+        <article id="waystone" data-title="Путевой камень Т15 · 8 свойств" data-terms="купить редкий карта карты 8 модов трейд мгновенный выкуп экспедиция бездна разлом ритуал">
+          <div id="waystone-stats">
+            <span>Эффективность монстров <b>от 25%</b></span>
+            <span>Редкость монстров <b>от 15%</b></span>
+            <span id="waystone-packs">Размер групп монстров <b>от 20%</b></span>
+          </div>
+          <a class="gold-button waystone-trade" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE3VPS0oDQRC9ylArA00wgYD0VSQ0lZkeaZz-0B8xGRpEt97BhRcQIQtFPUPNjaQdoxPE2tTn8T7VQ4gYUwDeg3VRWQMcgqyTx00nITOIWyeBAz0Md8Mt7emZPuilold6ojfa0_twX53Q43AzrxarGbAvvQD8vD8w0TTAoFVdlH4EVAMcXJCpsfOxCZP0RnphW4Ftq66Ftk0ABlfYJVmyaWWAn-W8zuuJ1ughJvtk9OhV3B495tFLyDkz0Oj-oRVE44WqhbYm_FyL_3L1zSw6f-HFAXZYXwa1-w2-PM2lPgHf5h6QbQEAAA" data-islands="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VPSwrCMBS8SslKQQSFgngVkRBtKoGmKfmIUgKiW-_gwguI4EJRz_B6I1-sSkXM5uXNMPNmSmIss86QYUlUYYXKyZAYPnWaTTJOfIfYZcERg121qdZwgiPc4RzBBQ5wxfVWbaMW7KtVN-rFbdJ5-qHdqHwrWZ4gnIrMcl0TIkG4MNwlqlsPmjs54ZqqlLI0FQsqVWJQNWeZ4yGbFBhs4P3Yjxte9Q3a2BtfzbSwy69iCGEnj60kK_7IAiPZTEwxQ24-aLjfj1_K4PNL92If3gMUXQOFUwEAAA" aria-describedby="waystone-stats" title="Редкий путевой камень Т15 · Мгновенный выкуп">
+            <img src="assets/abyss/t15.webp" alt="" width="32" height="32">
+            Купить Т15 с 8 свойствами
+            <svg aria-hidden="true"><use href="#out"/></svg>
+          </a>
+        </article>
+        <details id="stash-t15" data-title="Поиск Т15 и Т16 в тайнике" data-terms="regex регулярки строки поиска осквернённые путевые камни города обычные карты">
+          <summary>Найти камни в тайнике</summary>
+          <div class="stash-actions">
+            <strong><img class="game-icon" src="assets/abyss/t15.webp" alt="">В тайнике</strong>
+            <button type="button" data-stash="stash-city" aria-live="polite">Т16 · 30%+ <span>Копировать</span></button>
+            <button type="button" data-stash="stash-normal" aria-live="polite">Т15 · 15%+ <span>Копировать</span></button>
+            <button type="button" data-stash="stash-islands" aria-live="polite">Т15 · острова <span>Копировать</span></button>
+            <span role="status"></span>
+          </div>
+          <details>
+            <summary>Строки поиска</summary>
+            <p>Вставь строку в поиск вкладки Т15 или Т16. Число свойств проверь вручную — 8 на Т15, 6 на Т16. Размер групп ≥20%, для островов не важен. Эффективность ≥25% на Т15 и ≥15% на Т16.</p>
+            <label>Т16 · города, Ритуалы, очищенные · редкость монстров ≥30%
+              <input id="stash-city" readonly value='"групп.*([2-9]\d|\d{3})%" "дкость м.*([3-9]\d|\d{3})%" "вность.*(1[5-9]|[2-9]\d|\d{3})%"'>
+            </label>
+            <label>Т15 · обычные карты · редкость монстров ≥15%
+              <input id="stash-normal" readonly value='"групп.*([2-9]\d|\d{3})%" "дкость м.*(1[5-9]|[2-9]\d|\d{3})%" "вность.*(2[5-9]|[3-9]\d|\d{3})%"'>
+            </label>
+            <label>Т15 · острова · редкость монстров ≥15%
+              <input id="stash-islands" readonly value='"дкость м.*(1[5-9]|[2-9]\d|\d{3})%" "вность.*(2[5-9]|[3-9]\d|\d{3})%"'>
+            </label>
+          </details>
+        </details>
+      </div>
+
       <div id="farm-plain" data-farm="farm-plain">
         <article class="topic" id="plain-maps" data-title="Обычные Т15 без механик · что вставить" data-terms="пустая карта пустые карты без значков без механики без модификаторов обычные карты т15 чем фармить какие плитки ставить какой мастер джадо шпион шпионаж бездна делириум заражённые горы океан лес пустыня трава биом купить трейд">
           <h2>Мастер — всегда Джадо, плитки — по биому</h2>
@@ -313,137 +420,6 @@
           </details>
         </article>
       </div>
-      <div data-farm="t15">
-        <article id="farm-route" data-title="Стратегии фарма Т15 и Т16" data-terms="план фарм валюты порядок прокачки">
-          <div class="strategy-head"><span>Стратегия</span><span>Цель</span><span>Что взять</span></div>
-          <a class="strategy" href="#farm-plain">
-            <img src="assets/abyss/t15.webp" alt="">
-            <span><strong>Т15 · Обычные карты</strong><small>Без значков механик · Джадо</small></span>
-            <span>Плитки на продажу и предзнаменования</span><span>В горах 3 заражённые, иначе 2 Бездны + 1&nbsp;Делириум</span>
-            <svg aria-hidden="true"><use href="#east"/></svg>
-          </a>
-          <a class="strategy" href="#t16">
-            <img src="assets/t16.png" alt="">
-            <span><strong>Т16 · Заражение</strong><small>Горы · Джадо</small></span>
-            <span>Плитки на продажу</span><span>3 заражённые плитки</span>
-            <svg aria-hidden="true"><use href="#east"/></svg>
-          </a>
-          <a class="strategy" href="#farm-plan">
-            <img src="assets/abyss/tablet.webp" alt="">
-            <span><strong>Т15 · Бездна</strong><small>Любые карты · Хильда</small></span>
-            <span>Предзнаменования и приглашения из Глубин</span><span>2 на Глубины + 1 Делириум</span>
-            <svg aria-hidden="true"><use href="#east"/></svg>
-          </a>
-          <a class="strategy" href="#city-abyss">
-            <img src="assets/passives/CityBiome.webp" alt="">
-            <span><strong>Т16 · Города</strong><small>Городская Бездна · Хильда</small></span>
-            <span>Только под 200% Делириума</span><span>4 разных типа плиток</span>
-            <svg aria-hidden="true"><use href="#east"/></svg>
-          </a>
-          <a class="strategy" href="#farm-expedition">
-            <img src="assets/TabletExpedition.webp" alt="">
-            <span><strong>Т15 · Экспедиция</strong><small>Острова · Дориани</small></span>
-            <span>Рунические реликты и «Упавшие звёзды»</span><span>Журнал + 3 заражённые плитки</span>
-            <svg aria-hidden="true"><use href="#east"/></svg>
-          </a>
-          <a class="strategy" href="#farm-breach">
-            <img src="assets/TabletBreach.webp" alt="">
-            <span><strong>Т15 · Разлом</strong><small>Любые карты · Джадо</small></span>
-            <span>Катализаторы</span><span>3 плитки на кровь улья</span>
-            <svg aria-hidden="true"><use href="#east"/></svg>
-          </a>
-          <a class="strategy" href="#farm-ritual">
-            <img src="assets/items/Ritual_Tablet.webp" alt="">
-            <span><strong>Т16 · Ритуалы</strong><small>Цепочка на 6 карт · Джадо</small></span>
-            <span>Предзнаменования</span><span>Голова Хозяина + 3 плитки</span>
-            <svg aria-hidden="true"><use href="#east"/></svg>
-          </a>
-          <a class="strategy" href="#farm-cleansed">
-            <img src="assets/items/Fracturing_Orb.webp" alt="">
-            <span><strong>Т16 · Очищенные карты</strong><small>Белый кристалл · Джадо</small></span>
-            <span>Раскалывающие сферы и основы 82 уровня</span><span>1 заражённая + 2 плитки Бездны</span>
-            <svg aria-hidden="true"><use href="#east"/></svg>
-          </a>
-          <a class="strategy" href="#farm-bosses">
-            <img src="assets/passives/BossNotableDropMoreItems.webp" alt="">
-            <span><strong>Т15 · Боссы</strong><small>По пути между картами · Дориани</small></span>
-            <span>Фрагменты цитаделей и Голова Хозяина</span><span>1 плитка Смотрителя + 2 Бездны</span>
-            <svg aria-hidden="true"><use href="#east"/></svg>
-          </a>
-          <a class="strategy" href="#farm-sieges">
-            <img src="assets/siege/castle.webp" alt="">
-            <span><strong>Т15 · Осады замков</strong><small>Замок → угодья вокруг · Джадо</small></span>
-            <span>Царское железо, Бессмертная шкура, Вечное золото</span><span>Войско + 3 заражённые плитки</span>
-            <svg aria-hidden="true"><use href="#east"/></svg>
-          </a>
-          <details id="t15-or-t16" data-title="Т15 или Т16" data-terms="какой камень т15 т16 уровень области 79 80 81 82 основы заражение сравнение">
-            <summary>Где Т15, а где Т16</summary>
-            <p>Т16 поднимает область с 79 до 80, заражённая плитка — ещё на 1. <strong>В области 81 вещи с редких монстров падают 82-го уровня.</strong> На Т16 бывает до 6 свойств, на Т15 — до 8. За ту же цену у Т15 выше эффективность или редкость монстров.</p>
-            <table>
-              <thead><tr><th>Стратегия</th><th>Камень</th><th>Почему</th></tr></thead>
-              <tbody>
-                <tr><td><a href="#t16">Заражение</a></td><td>Т16</td><td>Область 81 с заражёнными плитками</td></tr>
-                <tr><td><a href="#farm-ritual">Ритуалы</a></td><td>Т16</td><td>В тесте до 1.0 Т16 принёс в 1,6 раза больше. Дорогие предзнаменования падают уже с 79</td></tr>
-                <tr><td><a href="#farm-cleansed">Очищенные</a></td><td>Т16 + 1 заражённая</td><td>Много редких монстров → основы 82. Только ради сфер хватит Т15</td></tr>
-                <tr><td><a href="#city-abyss">Города</a></td><td>Т16 + 1 заражённая</td><td>Только под 200% Делириума. От 16 Бездн на карте → основы 82</td></tr>
-                <tr><td><a href="#farm-expedition">Экспедиция</a></td><td>Т15</td><td>79 + 1 за Большую экспедицию + 1 за Заражение = уже 81. Восемь свойств усиливают Дориани</td></tr>
-                <tr><td><a href="#farm-plain">Обычные</a></td><td>Т15</td><td>Оба замера дохода сделаны на Т15, с Т16 их не сравнивали</td></tr>
-                <tr><td><a href="#farm-plan">Бездна</a></td><td>Т15</td><td>Древние кости падают с 75, боссу Глубин хватает 78</td></tr>
-                <tr><td><a href="#farm-breach">Разлом</a></td><td>Т15</td><td>Катализаторам хватает 79. Каждое свойство карты даёт 5% шанса на дар уровнем выше</td></tr>
-                <tr><td><a href="#farm-sieges">Осады</a></td><td>Т15</td><td>Замок всегда 80 уровня, лучшим материалам хватает 75. Камень нужен только на карты вокруг</td></tr>
-              </tbody>
-            </table>
-            <p class="links"><a href="https://poe2db.tw/ru/Waystones">Уровни карт</a><a href="https://raiddex.com/en/path-of-exile-2/guides/item-level">Уровень вещей</a><a href="https://poe2db.tw/us/Monster_Effectiveness">Эффективность монстров</a></p>
-          </details>
-          <details>
-            <summary>Деревья Атласа и мастера</summary>
-              <ol class="farm-priorities">
-                <li><a href="#masters"><img src="assets/DoryaniKeystone12.webp" alt=""><span><strong>Мастера Атласа · по 4 очка</strong>Джадо, Хильда и Дориани · какие умения взять под каждую стратегию</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
-                <li><a href="#atlas-ritual"><img src="assets/items/Ritual_Tablet.webp" alt=""><span><strong>Ритуал · 36 очков</strong>Обновление даров → отсрочка → 30 · Порочная</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
-                <li><a href="#atlas-genesis"><span class="farm-art breach-art"></span><span><strong>Дерево зарождения · 4 ветки</strong>Катализаторы, кольца, амулеты и пояса за кровь улья</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
-              </ol>
-          </details>
-        </article>
-      </div>
-      <div class="farm-atlas" hidden></div>
-      <div class="farm-toolbar">
-        <article id="waystone" data-title="Путевой камень Т15 · 8 свойств" data-terms="купить редкий карта карты 8 модов трейд мгновенный выкуп экспедиция бездна разлом ритуал">
-          <div id="waystone-stats">
-            <span>Эффективность монстров <b>от 25%</b></span>
-            <span>Редкость монстров <b>от 15%</b></span>
-            <span id="waystone-packs">Размер групп монстров <b>от 20%</b></span>
-          </div>
-          <a class="gold-button waystone-trade" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE3VPS0oDQRC9ylArA00wgYD0VSQ0lZkeaZz-0B8xGRpEt97BhRcQIQtFPUPNjaQdoxPE2tTn8T7VQ4gYUwDeg3VRWQMcgqyTx00nITOIWyeBAz0Md8Mt7emZPuilold6ojfa0_twX53Q43AzrxarGbAvvQD8vD8w0TTAoFVdlH4EVAMcXJCpsfOxCZP0RnphW4Ftq66Ftk0ABlfYJVmyaWWAn-W8zuuJ1ughJvtk9OhV3B495tFLyDkz0Oj-oRVE44WqhbYm_FyL_3L1zSw6f-HFAXZYXwa1-w2-PM2lPgHf5h6QbQEAAA" data-islands="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VPSwrCMBS8SslKQQSFgngVkRBtKoGmKfmIUgKiW-_gwguI4EJRz_B6I1-sSkXM5uXNMPNmSmIss86QYUlUYYXKyZAYPnWaTTJOfIfYZcERg121qdZwgiPc4RzBBQ5wxfVWbaMW7KtVN-rFbdJ5-qHdqHwrWZ4gnIrMcl0TIkG4MNwlqlsPmjs54ZqqlLI0FQsqVWJQNWeZ4yGbFBhs4P3Yjxte9Q3a2BtfzbSwy69iCGEnj60kK_7IAiPZTEwxQ24-aLjfj1_K4PNL92If3gMUXQOFUwEAAA" aria-describedby="waystone-stats" title="Редкий путевой камень Т15 · Мгновенный выкуп">
-            <img src="assets/abyss/t15.webp" alt="" width="32" height="32">
-            Купить Т15 с 8 свойствами
-            <svg aria-hidden="true"><use href="#out"/></svg>
-          </a>
-        </article>
-        <details id="stash-t15" data-title="Поиск Т15 и Т16 в тайнике" data-terms="regex регулярки строки поиска осквернённые путевые камни города обычные карты">
-          <summary>Найти камни в тайнике</summary>
-          <div class="stash-actions">
-            <strong><img class="game-icon" src="assets/abyss/t15.webp" alt="">В тайнике</strong>
-            <button type="button" data-stash="stash-city" aria-live="polite">Т16 · 30%+ <span>Копировать</span></button>
-            <button type="button" data-stash="stash-normal" aria-live="polite">Т15 · 15%+ <span>Копировать</span></button>
-            <button type="button" data-stash="stash-islands" aria-live="polite">Т15 · острова <span>Копировать</span></button>
-            <span role="status"></span>
-          </div>
-          <details>
-            <summary>Строки поиска</summary>
-            <p>Вставь строку в поиск вкладки Т15 или Т16. Число свойств проверь вручную — 8 на Т15, 6 на Т16. Размер групп ≥20%, для островов не важен. Эффективность ≥25% на Т15 и ≥15% на Т16.</p>
-            <label>Т16 · города, Ритуалы, очищенные · редкость монстров ≥30%
-              <input id="stash-city" readonly value='"групп.*([2-9]\d|\d{3})%" "дкость м.*([3-9]\d|\d{3})%" "вность.*(1[5-9]|[2-9]\d|\d{3})%"'>
-            </label>
-            <label>Т15 · обычные карты · редкость монстров ≥15%
-              <input id="stash-normal" readonly value='"групп.*([2-9]\d|\d{3})%" "дкость м.*(1[5-9]|[2-9]\d|\d{3})%" "вность.*(2[5-9]|[3-9]\d|\d{3})%"'>
-            </label>
-            <label>Т15 · острова · редкость монстров ≥15%
-              <input id="stash-islands" readonly value='"дкость м.*(1[5-9]|[2-9]\d|\d{3})%" "вность.*(2[5-9]|[3-9]\d|\d{3})%"'>
-            </label>
-          </details>
-        </details>
-      </div>
-
       <div data-farm="t16">
         <article class="topic" id="t16" data-title="Т16 · Заражение · закупка на 10 карт" data-terms="t16 фарм плиток горы Джадо заражённые плитки путевые камни трейд">
           <h2>Что купить на 10 карт</h2>
