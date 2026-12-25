@@ -80,15 +80,12 @@ def _equipment(category: str, row: dict) -> dict:
     if not isinstance(row.get("category"), str):
         raise ValueError("missing equipment category")
     label = row["category"].strip("[]").split("|")[-1]
-    if label == "Flask":
-        if base.endswith("Life Flask"):
-            item_class = "Life Flasks"
-        elif base.endswith("Mana Flask") or base == "Anemic Flask":
-            item_class = "Mana Flasks"
-        else:
-            raise ValueError(f"unknown flask base {base!r}")
-    else:
-        item_class = _GEAR_CLASSES[label]
+    # A new kind keeps its label. It fails the check of unique bases and loses only its own price.
+    item_class = _GEAR_CLASSES.get(label, label)
+    if base.endswith("Life Flask"):
+        item_class = "Life Flasks"
+    elif base.endswith("Mana Flask") or base == "Anemic Flask":
+        item_class = "Mana Flasks"
     rarity = row["variant"] if category == "PrecursorTablets" else "Unique"
     if not isinstance(row.get("corrupted"), bool):
         raise ValueError("expected boolean corrupted flag")

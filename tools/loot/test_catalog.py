@@ -115,6 +115,11 @@ class CatalogTests(unittest.TestCase):
             ["Normal", "Magic", "Rare", "Unique"],
         )
 
+    def test_new_kind_of_unique_keeps_its_label(self):
+        rows = cases({"UniqueWeapons": stash(dict(category="[Flail]", baseType="Spiked Flail", name="Example"),
+                                             dict(category="[Flask]", baseType="Odd Flask", name="Example"))})
+        self.assertEqual([item["Class"] for *_, item in rows], ["Flail", "Flask"])
+
     def test_tablet_price_needs_listings(self):
         tablet = dict(category="Tablet", baseType="Overseer Tablet", name="Overseer Tablet")
         rows = cases({"PrecursorTablets": stash(dict(tablet, variant="Normal", listingCount=5),
@@ -154,7 +159,7 @@ class CatalogTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "UncutGems"):
             cases({"UncutGems": exchange("Uncut Skill Gem")})
         with self.assertRaisesRegex(ValueError, "UniqueArmours"):
-            cases({"UniqueArmours": stash(dict(category="Unknown", baseType="Cap", name="Example"))})
+            cases({"UniqueArmours": stash(dict(baseType="Cap", name="Example"))})
 
 
 if __name__ == "__main__":
