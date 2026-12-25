@@ -30,18 +30,18 @@ const masters = (() => {
     for (const [,name,effect] of masterSkills[key]) {
       entries.push({id:key, category:title, name, text:[key, alias, effect].join(' ')})
     }
-    // Одинаковые наборы показываем одной схемой.
+    // Одинаковые наборы показываем одной схемой. Запасной — замена мастера без своего повода в swapTitle.
     const sets = new Map()
-    for (const [id,{master,picks,swap,swapMaster = 'jado'}] of Object.entries(farm.strategies)) {
+    for (const [id,{master,picks,swap,swapTitle,swapMaster = 'jado'}] of Object.entries(farm.strategies)) {
       const own = master === key ? picks : key === swapMaster && swap
       if (!own) continue
       const same = own.join()
-      if (!sets.has(same)) sets.set(same, {picks:own, links:[]})
+      if (!sets.has(same)) sets.set(same, {picks:own, main:[], spare:[]})
       const name = document.querySelector(`.farm-tabs a[href="#${id}"]`).textContent
-      sets.get(same).links.push(`<a href="#${id}">${name}</a>`)
+      sets.get(same)[master === key || swapTitle ? 'main' : 'spare'].push(`<a href="#${id}">${name}</a>`)
     }
-    board.insertAdjacentHTML('beforeend', `<div class="master-sets">${[...sets.values()].map(({picks,links}) =>
-      `<div class="master-set"><p>${links.join(' · ')}</p>${plan(key,picks,true)}</div>`).join('')}</div>`)
+    board.insertAdjacentHTML('beforeend', `<div class="master-sets">${[...sets.values()].map(({picks,main,spare}) =>
+      `<div class="master-set"><p>${main.join(' · ')}${spare.length ? `<small>Запасной: ${spare.join(' · ')}</small>` : ''}</p>${plan(key,picks,true)}</div>`).join('')}</div>`)
   }
 
   return {entries, plan}
