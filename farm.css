@@ -184,7 +184,7 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 #ritual-tablets>table:first-of-type td:nth-child(3),#tablets td:nth-child(2){color:var(--teal);white-space:nowrap}
 #ritual-tablets .gold-button{min-height:40px;font-size:14px}
 :is(#farm-route,#breach-tablets,#ritual-tablets,#cleansed-tablets) h2:not(:first-child){margin-top:26px}
-#farm-route{padding-top:26px}
+#farm-route{padding-top:26px;margin-bottom:20px}
 #farm-route>table:first-of-type td:first-child,#farm-route>table td:nth-child(3),#siege-run td:is(:nth-child(2),:nth-child(3)){white-space:nowrap}
 #farm-route>table td>strong{color:var(--teal);font-weight:600;white-space:nowrap}
 #farm-route td a strong{color:inherit}

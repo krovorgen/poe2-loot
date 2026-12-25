@@ -152,7 +152,7 @@
     }
     for (const t of part.querySelectorAll('article[id],details[id]')) {
       add({id:t.id, name:t.dataset.title || t.querySelector('h2,h3,summary').textContent,
-        category, text:[t.dataset.terms, t.id === 'masters' ? '' : t.textContent].join(' ')})
+        category, text:[t.dataset.terms, t.matches('#masters,#farm-route') ? '' : t.textContent].join(' ')})
     }
   }
   mechanics.entries.forEach(add)
