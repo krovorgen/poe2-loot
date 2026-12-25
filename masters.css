@@ -5,6 +5,7 @@
 #masters .master-board>p{margin:6px 0 0;font-size:15px}
 .master-sets{display:grid;grid-template-columns:1fr 1fr;gap:22px 28px;margin-top:18px}
 #masters .master-set p{margin:0 0 10px;font-size:15px;line-height:1.5}
+.master-set p small{display:block;color:var(--dim);font-size:14px}
 
 /* Доска умений: четыре нужных светятся и пронумерованы, остальные приглушены. */
 .master-plan{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}

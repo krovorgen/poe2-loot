@@ -11,26 +11,26 @@
   <link rel="stylesheet" href="style.css?v=4">
   <link rel="stylesheet" href="guide.css?v=14">
   <link rel="stylesheet" href="mechanics.css?v=12">
-  <link rel="stylesheet" href="farm.css?v=34">
+  <link rel="stylesheet" href="farm.css?v=36">
   <link rel="stylesheet" href="handbook.css?v=10">
-  <link rel="stylesheet" href="masters.css?v=5">
+  <link rel="stylesheet" href="masters.css?v=6">
   <script src="app.js?v=6" defer></script>
   <script src="passives.js?v=1" defer></script>
-  <script src="choices.js?v=5" defer></script>
+  <script src="choices.js?v=6" defer></script>
   <script src="tree.js?v=14" defer></script>
-  <script src="atlas.js?v=22" defer></script>
-  <script src="routes.js?v=13" defer></script>
-  <script src="mechanics.js?v=17" defer></script>
-  <script src="farm.js?v=28" defer></script>
-  <script src="handbook.js?v=39" defer></script>
-  <script src="masters.js?v=6" defer></script>
+  <script src="atlas.js?v=23" defer></script>
+  <script src="routes.js?v=14" defer></script>
+  <script src="mechanics.js?v=18" defer></script>
+  <script src="farm.js?v=29" defer></script>
+  <script src="handbook.js?v=41" defer></script>
+  <script src="masters.js?v=7" defer></script>
   <script src="uber.js?v=8" defer></script>
   <link rel="stylesheet" href="expedition.css?v=6">
   <script src="rewards.js?v=3" defer></script>
   <script src="chain.js?v=3" defer></script>
   <script src="expedition.js?v=6" defer></script>
-  <link rel="stylesheet" href="sekhemas.css?v=4">
-  <script src="guide.js?v=58" defer></script>
+  <link rel="stylesheet" href="sekhemas.css?v=5">
+  <script src="guide.js?v=60" defer></script>
   <script src="loot.js?v=3" defer></script>
 </head>
 <body data-page="home">
@@ -90,7 +90,7 @@
           <a href="#t15"><img src="assets/portal.webp" alt=""><span>Стратегии фарма<small>Т15 и Т16 · закупка и запуск</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
           <a href="#atlas"><img src="assets/compass.webp" alt=""><span>Атлас<small>Ритуал, Делириум, Храм и мастера</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
           <a href="#farm-plan"><img src="assets/chest.webp" alt=""><span>Бездна<small>Обычные карты Т15</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
-          <a href="#farm-breach"><img src="assets/TabletBreach.webp" alt=""><span>Разлом<small>Плитки и катализаторы</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
+          <a href="#farm-breach"><img src="assets/TabletBreach.webp" alt=""><span>Разлом<small>Мешки из колоний улья</small></span><svg aria-hidden="true"><use href="#east"/></svg></a>
         </div>
         <div class="shelf-title"><h2>Под рукой</h2><a class="sek-link" href="#sekhemas"><img src="assets/sekhemas/Djinn_Barya.webp" alt="">Фарм Сехем ↗</a></div>
         <div class="tools-list">
@@ -248,7 +248,6 @@
       <nav class="farm-tabs" aria-label="Стратегии фарма">
         <a href="#t15">Все стратегии</a>
         <a href="#farm-plain"><img class="game-icon" src="assets/abyss/t15.webp" alt="">Обычные</a>
-        <a href="#t16"><img class="game-icon" src="assets/t16.png" alt="">Т16 Заражение</a>
         <a href="#farm-plan"><img class="game-icon" src="assets/abyss/tablet.webp" alt="">Бездна</a>
         <a href="#city-abyss"><img class="game-icon" src="assets/passives/CityBiome.webp" alt="">Города</a>
         <a href="#farm-expedition"><img class="game-icon" src="assets/TabletExpedition.webp" alt="">Экспедиция</a>
@@ -269,140 +268,72 @@
           <details class="extra-info"><summary>Как считается порядок</summary><p>Руна из золотой ячейки переходит на всех монстров после взрыва. Золотых ячеек бывает две, тогда переходят обе руны. Список наград они не меняют, его задают горящая руна, её место и число ячеек. В порядок попадают все реликты: полезные руны раньше, мешающие позже. При равной пользе длинный бой и дорогая награда идут ближе к концу. Награду от 1 div калькулятор берёт всегда, из остальных выбирает с учётом длины боя.</p><p>Польза рун расставлена по <a href="https://mobalytics.gg/poe-2/atlas-trees/fubgun-atlas-tree-strats">оценкам Fubgun</a>, в div её никто не замерял. Волну считаем за 15 секунд. Место реликтов на острове калькулятор не знает. Если порядок не ложится на карту, взрывай раньше те, что несут полезную руну, а дорогие и длинные оставляй ближе к концу.</p><label class="relic-income">Мой доход без реликтов, div в час<input id="reward-income" type="number" min="1" max="100" value="5"></label></details>
         </article>
       </div>
-      <div id="farm-plain" data-farm="farm-plain">
-        <article class="topic" id="plain-maps" data-title="Обычные Т15 без механик · что вставить" data-terms="пустая карта пустые карты без значков без механики без модификаторов обычные карты т15 чем фармить какие плитки ставить какой мастер джадо шпион шпионаж бездна делириум заражённые горы океан лес пустыня трава биом купить трейд">
-          <h2>Мастер — всегда Джадо, плитки — по биому</h2>
-          <p>Для карт, где на Атласе нет значка механики. Плитка добавит её сама.</p>
+      <div data-farm="t15">
+        <article class="topic" id="farm-route" data-title="Стратегии фарма Т15 и Т16" data-terms="план фарм валюты порядок прокачки что фармить первым доход с карты в час сравнение стратегий сколько стоит вход комплекты куда свернуть значок окупится минута короткий замер">
+          <h2>Что фармить первым</h2>
           <table>
-            <thead><tr><th>Биом</th><th>Плитки · мгновенный выкуп</th><th>Камень Т15</th><th>Чистыми с карты</th></tr></thead>
+            <thead><tr><th>Стратегия</th><th>Когда идти</th><th>Вход на 10 карт</th><th>Чистыми с карты</th></tr></thead>
             <tbody>
-              <tr>
-                <td><img class="game-icon" src="assets/passives/MountainBiome.webp" alt=""><strong>Горы</strong><small>+60% к количеству плиток</small></td>
-                <td><img class="game-icon" src="assets/TabletGeneric.webp" alt=""><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QX2rDMAzGrzL8HEritcvaq4xi3EYdgsQJ_lNaQqD0AqVPvUaexlgpu4JyoykNg4zVerD1WT_5s2rhvPbBiUUtyspjacRCOFgHq1c5iCYSfl8Ba3ShtjtQSx_dmW4cbXd6om-60md3pC9qRXRvxZ3e6l9Im4zlDeYe7HCBGcuwq3Jco5_0gJLxy2wWxzKZc-1W5wF6MwWykyRumugxlKaplNNXmfyDnkdQ5SBk5WTYlAnFCqwqNyo4cMpCodGgeX_47rJZjqwPX1KjfHS02qLf_xkhSzy9fv0A4XrAGWIBAAA">3 заражённые ↗</a><small>От 30% к числу камней, от 10% к эффективности монстров<br>9 хаосов на 10 карт</small></td>
-                <td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VQTcrCMBC9SslKQcQKCnqVDwmpTSXQJCU_opSA6NY7uPACIrhQvs8zTG_0Ta1KXZhNMm_mvXkvJbGOOW_JtCS6cEIrMiWWz71hSc5J6BG3LjhicKh21RYucIY7XCO4wQl-sfyr9lEHjtWmH8WjLuk99FDup3wxmUoRzkTuuGkaIkW4sNynut9cVHmZcEN1RlmWiRWVOrXIWrLc89qbFGhsHMIszFpazQ7aqltPw4xw649gCGGmgKkkK77Q6k6iVfMlj7XxYPBkSLYQc_Sm7Hu6HhhOQn3-ARjtvtBMAQAA">Купить Т15 ↗</a><small>Шанс камней от 100%<br>Эффективность от 29%</small></td>
-                <td>≈3 div</td>
-              </tr>
-              <tr>
-                <td><img class="game-icon" src="assets/passives/DesertBiome.webp" alt=""><img class="game-icon" src="assets/passives/ForestBiome.webp" alt=""><img class="game-icon" src="assets/passives/GrassBiome.webp" alt=""><strong>Остальные</strong><small>Лучше пустыня → лес и океан → трава</small></td>
-                <td><img class="game-icon" src="assets/abyss/tablet.webp" alt=""><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VQS2rDMBC9Spm1CZJdxyZXKUEo9qQIbNnoUxqMNtlm1RP0Cl20tLT0DpMbVa5TcEiqzWjezPswA1gnnbewGqDrneo0rMBi5Y3cNAghAbfrMWL0TF_0cdzTJ73c0BO90Tu90vfxAMmvRFS4G_6Wpa4jvFWNQzMNVB3h3qKvu8VUhPbtBo3otsJbtMJgK5VW-j4yH2TjcYzUqpiHsxCSkwQ-9o2qlFuMniIt0rTMeMbYJSkPYT3STpGqzmt3uRWuxDz3uE3zZZ7xkpXwTwrOClbyZcE5RMv1THFyF7N-9jXSKLc7O3yE4s3H9wMPHz8ymAEAAA">2 Бездны ↗</a> + <img class="game-icon" src="assets/items/Delirium_Tablet.webp" alt=""><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQWwrCQAy8iux3KVbxeRWRZWujBNpt2YcopSB6Bf-9gj-CqIeINzK1ChUDIcmEmQwphXXKeSumpcgLh7kWU2Fh4Y2KUxBVINy2AMboRHe6Pvd0o3OHjnR5jzvOAz3oLIK3EOvMyi9F6YThJaYOTLPAhOHCgk_ysClS-ywGI_Ol9BasNJAp1KhXzFyr1ENtLEN2FXWrKvhIwKZIcYEurG_K_rg_HAyiaDL6I_WYNK_mLReNO9maW61RBt325xcM8RvqeAG2aq5yKwEAAA">1&nbsp;Делириум&nbsp;↗</a><small>Глубины от 15%, осколки Симулякра от 20%<br>45 хаосов на 10 карт</small></td>
-                <td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE3VPS0oDQRC9ylArA00wgYD0VSQ0lZkeaZz-0B8xGRpEt97BhRcQIQtFPUPNjaQdoxPE2tTn8T7VQ4gYUwDeg3VRWQMcgqyTx00nITOIWyeBAz0Md8Mt7emZPuilold6ojfa0_twX53Q43AzrxarGbAvvQD8vD8w0TTAoFVdlH4EVAMcXJCpsfOxCZP0RnphW4Ftq66Ftk0ABlfYJVmyaWWAn-W8zuuJ1ughJvtk9OhV3B495tFLyDkz0Oj-oRVE44WqhbYm_FyL_3L1zSw6f-HFAXZYXwa1-w2-PM2lPgHf5h6QbQEAAA">Купить Т15 ↗</a><small>8 свойств<br>Эффективность от 25%</small></td>
-                <td>≈2,5 div</td>
-              </tr>
+              <tr><td><img class="game-icon" src="assets/abyss/tablet.webp" alt=""><a href="#farm-plan"><strong>Бездна</strong></a><small>Т15 · Дориани</small></td><td>Основа. Любой биом, кроме гор</td><td>2–4 div</td><td><strong>2,3–2,7 div</strong><small><a href="https://www.youtube.com/watch?v=tbl85Tygfbs">71 карта&nbsp;↗</a> · <a href="https://www.youtube.com/watch?v=SpQqj1ppUJA">100 карт&nbsp;↗</a></small></td></tr>
+              <tr><td><img class="game-icon" src="assets/items/Fracturing_Orb.webp" alt=""><a href="#farm-cleansed"><strong>Очищенные</strong></a><small>Т15 · Джадо</small></td><td>Рядом белый кристалл → туда в первую очередь</td><td>2,6–5 div</td><td><strong>1,7–2,5 div</strong><small><a href="https://www.youtube.com/watch?v=aVprdKjXqh4">60 карт&nbsp;↗</a> · <a href="https://www.youtube.com/watch?v=xpy3GMqzVOE">40&nbsp;↗</a> · <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml/sheet?headers=false&amp;gid=490903713">30&nbsp;↗</a><br>Засекали: 24–34 div в час</small></td></tr>
+              <tr><td><img class="game-icon" src="assets/TabletExpedition.webp" alt=""><a href="#farm-expedition"><strong>Экспедиция</strong></a><small>Т15 · Дориани</small></td><td>Рядом корабль, а у острова от трёх слухов</td><td>≈ 6 div</td><td><strong>3,4–4,6 div</strong><small><a href="https://www.youtube.com/watch?v=nV6qwdwyiIw">67 карт&nbsp;↗</a> вместе с проходными</small></td></tr>
+              <tr><td><img class="game-icon" src="assets/passives/MountainBiome.webp" alt=""><a href="#farm-plain"><strong>Горы</strong></a><small>Т15 · Джадо</small></td><td>Вокруг только горы</td><td>1,2–1,6 div</td><td><strong>2–3 div</strong><small><a href="https://www.youtube.com/watch?v=QBpjmvO_3sw">Больше 100 карт&nbsp;↗</a>, слова автора</small></td></tr>
+              <tr><td><img class="game-icon" src="assets/passives/CityBiome.webp" alt=""><a href="#city-abyss"><strong>Города</strong></a><small>Т16 · Хильда</small></td><td>Выпало Большое зеркало и туман набрал 200%</td><td>9,3 div</td><td><strong>3,9–4,7 div</strong><small><a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml/sheet?headers=false&amp;gid=490903713">30 карт&nbsp;↗</a></small></td></tr>
+              <tr><td><img class="game-icon" src="assets/TabletBreach.webp" alt=""><a href="#farm-breach"><strong>Разлом</strong></a><small>Т15 · Джадо</small></td><td>Рядом колония улья. Нет её → Бездна</td><td>2–4 div</td><td><strong>2,3–2,4 div</strong><small><a href="https://www.youtube.com/watch?v=yr2-RfaCeHw">50 карт&nbsp;↗</a><br>Без колоний <a href="https://www.youtube.com/watch?v=f2MmeXBpI2o">1,6–2,1&nbsp;↗</a></small></td></tr>
+              <tr><td><img class="game-icon" src="assets/items/Ritual_Tablet.webp" alt=""><a href="#farm-ritual"><strong>Ритуалы</strong></a><small>Т16 · Дориани</small></td><td>По желанию: карта долгая, у автора 7 минут</td><td>4,3 div</td><td><strong>1,7–2,3 div</strong><small><a href="https://www.youtube.com/watch?v=Q_rsExklRmI">50 карт&nbsp;↗</a><br>Засекали: 15–20 div в час</small></td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/castle.webp" alt=""><a href="#farm-sieges"><strong>Осады</strong></a><small>Т15 · Дориани</small></td><td>Кругом по трём сюжетным замкам между картами</td><td>1,6 div и армия</td><td><strong>8,6 div за круг</strong><small>Расчёт. Запись до 1.0.1 — 1,5 div с карты, <a href="https://www.youtube.com/watch?v=sYDEcDuOl4A">12&nbsp;карт&nbsp;↗</a></small></td></tr>
+              <tr><td><img class="game-icon" src="assets/passives/BossNotableDropMoreItems.webp" alt=""><a href="#farm-bosses"><strong>Боссы</strong></a><small>Т15 · Дориани</small></td><td>Цитадель и Хозяин — когда значок рядом. Остальной вход продай</td><td>0,1–9,7 div за бой</td><td><strong>От −5 до +1 div</strong><small>За бой, расчёт. Ксешт с Джадо +6,1, но серией от 50 боёв</small></td></tr>
+              <tr><td><img class="game-icon" src="assets/sekhemas/Djinn_Barya.webp" alt=""><a href="#sekhemas"><strong>Сехемы</strong></a><small>Акт 2</small></td><td>По желанию: доход никто не мерил</td><td>8,6 div один раз</td><td><strong>2,5–6 div</strong><small>За забег, расчёт</small></td></tr>
             </tbody>
           </table>
-          <p class="fine">Доход — чужие замеры, рядом комплекты никто не сравнивал. Цены плиток — 24 декабря. Камни отдельно.</p>
-          <details class="extra-info">
-            <summary>Что собирать в горах</summary>
-            <p>Заражённая плитка добавляет случайную механику. Все плитки, что выпали, — на продажу.</p>
+          <p class="fine">Доход — чужие записи на 1.0 по ценам 25 декабря. Одна запись ошибается на ±1 div: соседние строки почти равны.</p>
+          <p><strong>Держи три комплекта:</strong> Бездна, горы, острова. Вместе с камнями это до 8,7 div. Остальное покупай, когда выпал повод.</p>
+          <p><strong>Скорость важнее плиток.</strong> Карта за 3 минуты и 1,7 div — это 34 div в час, за 7 минут и 2,3 div — только 20.</p>
+          <h2>Ради чего сворачивать с карт</h2>
+          <table>
+            <thead><tr><th>Значок рядом</th><th>Что даёт</th><th>Чистыми</th><th>Окупится, если уйдёт до</th></tr></thead>
+            <tbody>
+              <tr><td><img class="game-icon" src="assets/passives/BossNotableDropMoreItems.webp" alt=""><a href="#boss-tablets">Цитадель</a> после пяти могучих боссов</td><td>Два фрагмента</td><td><strong>5,1 div</strong></td><td>10–14 минут</td></tr>
+              <tr><td><img class="game-icon" src="assets/TabletBreach.webp" alt=""><a href="#farm-breach">Колония улья</a></td><td>Мешок минус Камень Разлома</td><td><strong>4,1 div</strong></td><td>8–11 минут</td></tr>
+              <tr><td><img class="game-icon" src="assets/items/Fracturing_Orb.webp" alt=""><a href="#farm-cleansed">«Замурованная ярость»</a> на белом кристалле</td><td>Раскалывающая сфера</td><td><strong>2,7 div</strong></td><td>5–7 минут</td></tr>
+              <tr><td><img class="game-icon" src="assets/passives/BossNotableDropMoreItems.webp" alt=""><a href="#boss-tablets">Цитадель</a></td><td>Фрагмент</td><td><strong>2,6 div</strong></td><td>5–7 минут</td></tr>
+              <tr><td><img class="game-icon" src="assets/items/Ritual_Tablet.webp" alt=""><a href="#boss-pinnacle">Хозяин в Туманах</a></td><td>Голова минус «Встреча», изредка «Прагматизм»</td><td><strong>1,2–2,2 div</strong></td><td>4–6 минут</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/castle.webp" alt=""><a href="#siege-run">Сюжетный замок</a></td><td>Печатка и сосуд</td><td><strong>3,1 div</strong></td><td>6–8 минут, а уходит 10–12 → только кругом по трём</td></tr>
+            </tbody>
+          </table>
+          <p>«Встречу с Хозяином» и Камень Разлома держи в инвентаре: без них Хозяина и колоний на Атласе не видно.</p>
+          <details>
+            <summary>Короткий замер: сколько стоит твоя минута</summary>
+            <p>Меряй минуты и расход, а не добычу. Одна карта гуляет почти на 5 div, и по 10–20 картам лучший набор угадывается в трёх случаях из четырёх.</p>
             <table>
-              <thead><tr><th>Попалось</th><th>Что делать</th></tr></thead>
+              <thead><tr><th>Серия</th><th>Что записать</th><th>Как решать</th></tr></thead>
               <tbody>
-                <tr><td><img class="game-icon" src="assets/TabletExpedition.webp" alt="">Экспедиция</td><td>Взрывай рунических монстров, а не цепочку реликтов. У автора около 6 плиток с карты</td></tr>
-                <tr><td><img class="game-icon" src="assets/items/Ritual_Tablet.webp" alt="">Ритуал</td><td>Убей монстров у алтарей. Завершать ритуал ради плиток не нужно</td></tr>
-                <tr><td><img class="game-icon" src="assets/TabletBreach.webp" alt="">Разлом</td><td>Нестабильные разломы, ульи и монстры вокруг них</td></tr>
-                <tr><td><img class="game-icon" src="assets/abyss/tablet.webp" alt="">Бездна</td><td>Монстры из провалов. Открылись Глубины → пройди до конца</td></tr>
+                <tr><td>10 карт Бездны</td><td>Минуты от входа до разобранной добычи, золото до и после</td><td>Это твоя минута карты, с ней сравнивай остальное</td></tr>
+                <tr><td>10–15 карт островов вместе с проходными</td><td>То же и журналы</td><td>Дольше Бездны меньше чем в 1,3 раза → острова первые, больше чем вдвое → только по пути</td></tr>
+                <tr><td>20 очищенных карт</td><td>Только раскалывающие сферы</td><td>Меньше 12 → не ходи ради них, больше 20 → ищи их первыми</td></tr>
+                <tr><td>Круг по трём замкам</td><td>Минуты, печатки, припасы</td><td>До 17 минут → оставь серией, дольше 24 → убыток</td></tr>
               </tbody>
             </table>
           </details>
-          <details class="extra-info">
-            <summary>Почему так и что делать, если механика уже есть</summary>
-            <p><strong>На карте уже есть Бездна или Разлом</strong> → BawLoch ставит 3 заражённые. По его словам, плитка Бездны снижает шанс, что выпадут плитки Бездны, а механика от Атласа и заражённых плиток — нет.</p>
-            <p><strong>Океан.</strong> У BawLoch он считается горами. У нас «Возделывание моря» стоит на «Лес» ради Больших экспедиций, поэтому в океане ставь Бездну.</p>
-            <p><strong>Откуда доход.</strong> Заражённые — <a href="https://exilesbase.com/blog/poe2-tablet-farm-1-0">больше 100 карт BawLoch</a> с Джадо, около 40% прибыли дали плитки, их ещё нужно продать. У его персонажа около 100% редкости предметов. Бездна — <a href="https://docs.google.com/spreadsheets/d/11dOJBdIyx-sEVDESv0Wv_42yuePpZP8Q">лог на 71 карту</a> с Дориани, пересчёт по ценам 22 декабря.</p>
-            <p>Порядок биомов для Бездны — <a href="https://exilesbase.com/blog/poe2-abyss-farm-1-0">Redviles</a>. Как проходить Глубины — <a href="#farm-plan">вкладка «Бездна»</a>. Горы на Т16 — <a href="#t16">вкладка «Заражение»</a>.</p>
-          </details>
-        </article>
-      </div>
-      <div data-farm="t15">
-        <article id="farm-route" data-title="Стратегии фарма Т15 и Т16" data-terms="план фарм валюты порядок прокачки">
-          <div class="strategy-head"><span>Стратегия</span><span>Цель</span><span>Что взять</span></div>
-          <a class="strategy" href="#farm-plain">
-            <img src="assets/abyss/t15.webp" alt="">
-            <span><strong>Т15 · Обычные карты</strong><small>Без значков механик · Джадо</small></span>
-            <span>Плитки на продажу и предзнаменования</span><span>В горах 3 заражённые, иначе 2 Бездны + 1&nbsp;Делириум</span>
-            <svg aria-hidden="true"><use href="#east"/></svg>
-          </a>
-          <a class="strategy" href="#t16">
-            <img src="assets/t16.png" alt="">
-            <span><strong>Т16 · Заражение</strong><small>Горы · Джадо</small></span>
-            <span>Плитки на продажу</span><span>3 заражённые плитки</span>
-            <svg aria-hidden="true"><use href="#east"/></svg>
-          </a>
-          <a class="strategy" href="#farm-plan">
-            <img src="assets/abyss/tablet.webp" alt="">
-            <span><strong>Т15 · Бездна</strong><small>Любые карты · Хильда</small></span>
-            <span>Предзнаменования и приглашения из Глубин</span><span>2 на Глубины + 1 Делириум</span>
-            <svg aria-hidden="true"><use href="#east"/></svg>
-          </a>
-          <a class="strategy" href="#city-abyss">
-            <img src="assets/passives/CityBiome.webp" alt="">
-            <span><strong>Т16 · Города</strong><small>Городская Бездна · Хильда</small></span>
-            <span>Только под 200% Делириума</span><span>4 разных типа плиток</span>
-            <svg aria-hidden="true"><use href="#east"/></svg>
-          </a>
-          <a class="strategy" href="#farm-expedition">
-            <img src="assets/TabletExpedition.webp" alt="">
-            <span><strong>Т15 · Экспедиция</strong><small>Острова · Дориани</small></span>
-            <span>Рунические реликты и «Упавшие звёзды»</span><span>Журнал + 3 заражённые плитки</span>
-            <svg aria-hidden="true"><use href="#east"/></svg>
-          </a>
-          <a class="strategy" href="#farm-breach">
-            <img src="assets/TabletBreach.webp" alt="">
-            <span><strong>Т15 · Разлом</strong><small>Любые карты · Джадо</small></span>
-            <span>Катализаторы</span><span>3 плитки на кровь улья</span>
-            <svg aria-hidden="true"><use href="#east"/></svg>
-          </a>
-          <a class="strategy" href="#farm-ritual">
-            <img src="assets/items/Ritual_Tablet.webp" alt="">
-            <span><strong>Т16 · Ритуалы</strong><small>Цепочка на 6 карт · Джадо</small></span>
-            <span>Предзнаменования</span><span>Голова Хозяина + 3 плитки</span>
-            <svg aria-hidden="true"><use href="#east"/></svg>
-          </a>
-          <a class="strategy" href="#farm-cleansed">
-            <img src="assets/items/Fracturing_Orb.webp" alt="">
-            <span><strong>Т16 · Очищенные карты</strong><small>Белый кристалл · Джадо</small></span>
-            <span>Раскалывающие сферы и основы 82 уровня</span><span>1 заражённая + 2 плитки Бездны</span>
-            <svg aria-hidden="true"><use href="#east"/></svg>
-          </a>
-          <a class="strategy" href="#farm-bosses">
-            <img src="assets/passives/BossNotableDropMoreItems.webp" alt="">
-            <span><strong>Т15 · Боссы</strong><small>По пути между картами · Дориани</small></span>
-            <span>Фрагменты цитаделей и Голова Хозяина</span><span>1 плитка Смотрителя + 2 Бездны</span>
-            <svg aria-hidden="true"><use href="#east"/></svg>
-          </a>
-          <a class="strategy" href="#farm-sieges">
-            <img src="assets/siege/castle.webp" alt="">
-            <span><strong>Т15 · Осады замков</strong><small>Замок → угодья вокруг · Джадо</small></span>
-            <span>Царское железо, Бессмертная шкура, Вечное золото</span><span>Войско + 3 заражённые плитки</span>
-            <svg aria-hidden="true"><use href="#east"/></svg>
-          </a>
           <details id="t15-or-t16" data-title="Т15 или Т16" data-terms="какой камень т15 т16 уровень области 79 80 81 82 основы заражение сравнение">
             <summary>Где Т15, а где Т16</summary>
             <p>Т16 поднимает область с 79 до 80, заражённая плитка — ещё на 1. <strong>В области 81 вещи с редких монстров падают 82-го уровня.</strong> На Т16 бывает до 6 свойств, на Т15 — до 8. За ту же цену у Т15 выше эффективность или редкость монстров.</p>
             <table>
               <thead><tr><th>Стратегия</th><th>Камень</th><th>Почему</th></tr></thead>
               <tbody>
-                <tr><td><a href="#t16">Заражение</a></td><td>Т16</td><td>Область 81 с заражёнными плитками</td></tr>
                 <tr><td><a href="#farm-ritual">Ритуалы</a></td><td>Т16</td><td>В тесте до 1.0 Т16 принёс в 1,6 раза больше. Дорогие предзнаменования падают уже с 79</td></tr>
-                <tr><td><a href="#farm-cleansed">Очищенные</a></td><td>Т16 + 1 заражённая</td><td>Много редких монстров → основы 82. Только ради сфер хватит Т15</td></tr>
-                <tr><td><a href="#city-abyss">Города</a></td><td>Т16 + 1 заражённая</td><td>Только под 200% Делириума. От 16 Бездн на карте → основы 82</td></tr>
+                <tr><td><a href="#farm-cleansed">Очищенные</a></td><td>Т15</td><td>Сферы падают с 75 уровня. Т16 и заражённая плитка нужны только ради белых основ 82</td></tr>
+                <tr><td><a href="#city-abyss">Города</a></td><td>Т16 + 1 заражённая</td><td>От 16 Бездн на карте → основы 82</td></tr>
                 <tr><td><a href="#farm-expedition">Экспедиция</a></td><td>Т15</td><td>79 + 1 за Большую экспедицию + 1 за Заражение = уже 81. Восемь свойств усиливают Дориани</td></tr>
-                <tr><td><a href="#farm-plain">Обычные</a></td><td>Т15</td><td>Оба замера дохода сделаны на Т15, с Т16 их не сравнивали</td></tr>
+                <tr><td><a href="#farm-plain">Обычные</a></td><td>Т15</td><td>Оба замера на Т15. Горы на Т16 — ради белых основ 82</td></tr>
                 <tr><td><a href="#farm-plan">Бездна</a></td><td>Т15</td><td>Древние кости падают с 75, боссу Глубин хватает 78</td></tr>
                 <tr><td><a href="#farm-breach">Разлом</a></td><td>Т15</td><td>Катализаторам хватает 79. Каждое свойство карты даёт 5% шанса на дар уровнем выше</td></tr>
-                <tr><td><a href="#farm-sieges">Осады</a></td><td>Т15</td><td>Замок всегда 80 уровня, лучшим материалам хватает 75. Камень нужен только на карты вокруг</td></tr>
+                <tr><td><a href="#farm-sieges">Осады</a></td><td>Т15</td><td>На картах с мечами и в сюжетных замках. Ниже Т15 владыку не призвать</td></tr>
               </tbody>
             </table>
             <p class="links"><a href="https://poe2db.tw/ru/Waystones">Уровни карт</a><a href="https://raiddex.com/en/path-of-exile-2/guides/item-level">Уровень вещей</a><a href="https://poe2db.tw/us/Monster_Effectiveness">Эффективность монстров</a></p>
           </details>
-          <details>
-            <summary>Деревья Атласа и мастера</summary>
-              <ol class="farm-priorities">
-                <li><a href="#masters"><img src="assets/DoryaniKeystone12.webp" alt=""><span><strong>Мастера Атласа · по 4 очка</strong>Джадо, Хильда и Дориани · какие умения взять под каждую стратегию</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
-                <li><a href="#atlas-ritual"><img src="assets/items/Ritual_Tablet.webp" alt=""><span><strong>Ритуал · 36 очков</strong>Обновление даров → отсрочка → 30 · Порочная</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
-                <li><a href="#atlas-genesis"><span class="farm-art breach-art"></span><span><strong>Дерево зарождения · 4 ветки</strong>Катализаторы, кольца, амулеты и пояса за кровь улья</span><svg aria-hidden="true"><use href="#east"/></svg></a></li>
-              </ol>
-          </details>
+          <p class="links"><a href="#masters">Мастера Атласа</a><a href="#atlas-ritual">Дерево Ритуала</a><a href="#atlas-genesis">Дерево зарождения</a></p>
         </article>
       </div>
       <div class="farm-atlas" hidden></div>
@@ -419,19 +350,21 @@
             <svg aria-hidden="true"><use href="#out"/></svg>
           </a>
         </article>
-        <details id="stash-t15" data-title="Поиск Т15 и Т16 в тайнике" data-terms="regex регулярки строки поиска осквернённые путевые камни города обычные карты">
+        <details id="stash-t15" data-title="Поиск Т15 и Т16 в тайнике" data-terms="regex регулярки строки поиска осквернённые путевые камни города обычные карты горы">
           <summary>Найти камни в тайнике</summary>
           <div class="stash-actions">
             <strong><img class="game-icon" src="assets/abyss/t15.webp" alt="">В тайнике</strong>
-            <button type="button" data-stash="stash-city" aria-live="polite">Т16 · 30%+ <span>Копировать</span></button>
             <button type="button" data-stash="stash-normal" aria-live="polite">Т15 · 15%+ <span>Копировать</span></button>
             <button type="button" data-stash="stash-islands" aria-live="polite">Т15 · острова <span>Копировать</span></button>
+            <button type="button" data-stash="stash-mountain" aria-live="polite">Т15 · горы <span>Копировать</span></button>
+            <button type="button" data-stash="stash-city" aria-live="polite">Т16 · 30%+ <span>Копировать</span></button>
+            <button type="button" data-stash="stash-mountain-16" aria-live="polite">Т16 · горы <span>Копировать</span></button>
             <span role="status"></span>
           </div>
           <details>
             <summary>Строки поиска</summary>
-            <p>Вставь строку в поиск вкладки Т15 или Т16. Число свойств проверь вручную — 8 на Т15, 6 на Т16. Размер групп ≥20%, для островов не важен. Эффективность ≥25% на Т15 и ≥15% на Т16.</p>
-            <label>Т16 · города, Ритуалы, очищенные · редкость монстров ≥30%
+            <p>Вставь строку в поиск вкладки Т15 или Т16. Число свойств проверь вручную — 8 на Т15, 6 на Т16. Размер групп ≥20%, для островов и гор не важен. Эффективность ≥25% на Т15 и ≥15% на Т16.</p>
+            <label>Т16 · города и Ритуалы · редкость монстров ≥30%
               <input id="stash-city" readonly value='"групп.*([2-9]\d|\d{3})%" "дкость м.*([3-9]\d|\d{3})%" "вность.*(1[5-9]|[2-9]\d|\d{3})%"'>
             </label>
             <label>Т15 · обычные карты · редкость монстров ≥15%
@@ -440,38 +373,63 @@
             <label>Т15 · острова · редкость монстров ≥15%
               <input id="stash-islands" readonly value='"дкость м.*(1[5-9]|[2-9]\d|\d{3})%" "вность.*(2[5-9]|[3-9]\d|\d{3})%"'>
             </label>
+            <label>Т15 · горы · шанс путевого камня ≥100%, эффективность ≥29%
+              <input id="stash-mountain" readonly value='"адения.*\d{3}%" "вность.*(29|[3-9]\d|\d{3})%"'>
+            </label>
+            <label>Т16 · горы · шанс путевого камня ≥100%, эффективность ≥26%
+              <input id="stash-mountain-16" readonly value='"адения.*\d{3}%" "вность.*(2[6-9]|[3-9]\d|\d{3})%"'>
+            </label>
           </details>
         </details>
       </div>
 
-      <div data-farm="t16">
-        <article class="topic" id="t16" data-title="Т16 · Заражение · закупка на 10 карт" data-terms="t16 фарм плиток горы Джадо заражённые плитки путевые камни трейд">
-          <h2>Что купить на 10 карт</h2>
-          <p><strong>39 хаосов</strong> за серию. Мгновенный выкуп 24 декабря, 18:00 по Алматы, без комиссии.</p>
-          <div class="tablet-set">
-            <div class="tablet-pair">
-              <h3><img class="game-icon" src="assets/t16.png" alt="">Путевой камень Т16 <span>× 10</span></h3>
-              <p>Редкий · от 6 свойств · шанс выпадения путевого камня от 100% · <strong>эффективность монстров от 26%</strong>.</p>
-              <p><strong>30 хаосов</strong> за 10 камней</p>
-              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VQSwrCMBC9SslKQcS6cOFVREJqUwk0SclHlBIQ3XoHF15ABBeKeobpjZxalbowm2TezHvzXkpiHXPeknFJdOGEVmRMLJ95w5Kck9AjblVwxGBfbasNnOEED7hEcIUj3LC8V7uoA4dq3Y_iUZf0XnooNyk_TKZShDORO26ahkgRLiz3qe43F1VeJtxQnVGWZWJJpU4tshYs97z2JgUaG4UwDdOWVrODturW0zAj3OonGEKYKWAqyYo_tLqTaNV8yWttPBi8GZLNxQy9KfudrgeGaAzPE1SjV9ZMAQAA">Купить Т16<svg aria-hidden="true"><use href="#out"/></svg></a></div>
-            </div>
-            <div class="tablet-pair">
-              <h3><img class="game-icon" src="assets/TabletGeneric.webp" alt="">Заражённая плитка <span>× 3</span></h3>
-              <p>Редкая · 10 зарядов · от 30% к количеству путевых камней и от 10% к эффективности монстров.</p>
-              <p><strong>9 хаосов</strong> за 3 плитки</p>
-              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QX2rDMAzGrzL8HEritcvaq4xi3EYdgsQJ_lNaQqD0AqVPvUaexlgpu4JyoykNg4zVerD1WT_5s2rhvPbBiUUtyspjacRCOFgHq1c5iCYSfl8Ba3ShtjtQSx_dmW4cbXd6om-60md3pC9qRXRvxZ3e6l9Im4zlDeYe7HCBGcuwq3Jco5_0gJLxy2wWxzKZc-1W5wF6MwWykyRumugxlKaplNNXmfyDnkdQ5SBk5WTYlAnFCqwqNyo4cMpCodGgeX_47rJZjqwPX1KjfHS02qLf_xkhSzy9fv0A4XrAGWIBAAA">Купить заражённые плитки<svg aria-hidden="true"><use href="#out"/></svg></a></div>
-            </div>
-          </div>
-          <div class="item-strip">
-            <span><img class="game-icon" src="assets/passives/MountainBiome.webp" alt="">«Знание гор» · +60% к количеству плиток</span>
-            <span><img class="game-icon" src="assets/JadoKeystone7.webp" alt=""><a href="#jado">Джадо</a></span>
-            <span><img class="game-icon" src="assets/TabletGeneric.webp" alt="">1 Т16 + 3 плитки → область 81</span>
-          </div>
-          <details>
-            <summary>Как провести серию и оценить прибыль</summary>
-            <p>Выбирай карты горного биома. Одного комплекта плиток хватит на 10 запусков.</p>
-            <p>Заражение поднимает уровень области с 80 до 81 один раз. Проходи случайные механики, собирай плитки на продажу. После серии вычти расходы из выручки и раздели на часы с учётом торговли.</p>
-            <p>Смета по первым 10 камням и 3 плиткам. Цены меняются. <a href="https://www.poe2farm.com/strategy/tablet-farming/">Исходная стратегия</a> рассчитана на Т15. Автор <a href="https://exilesbase.com/blog/poe2-tablet-farm-1-0">требует</a> шанс камней от 100% и эффективность от 29%, без неё добыча скачет. Для Т16 мы взяли порог 26%, у автора его нет. При равной цене бери ближе к 29%. <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VQTcrCMBC9SslKQcQKCnqVDwmpTSXQJCU_opSA6NY7uPACIrhQvs8zTG_0Ta1KXZhNMm_mvXkvJbGOOW_JtCS6cEIrMiWWz71hSc5J6BG3LjhicKh21RYucIY7XCO4wQl-sfyr9lEHjtWmH8WjLuk99FDup3wxmUoRzkTuuGkaIkW4sNynut9cVHmZcEN1RlmWiRWVOrXIWrLc89qbFGhsHMIszFpazQ7aqltPw4xw649gCGGmgKkkK77Q6k6iVfMlj7XxYPBkSLYQc_Sm7Hu6HhhOQn3-ARjtvtBMAQAA">Такие Т15 ↗</a> стоят около 1 хаоса. Т16 даёт вещи 82-го уровня. Сравни по 10 карт, замеров Т15 против Т16 нет.</p>
+      <div id="farm-plain" data-farm="farm-plain">
+        <article class="topic" id="plain-maps" data-title="Обычные карты без механик · что вставить" data-terms="пустая карта пустые карты без значков без механики без модификаторов обычные карты т15 т16 чем фармить плитки на продажу какие плитки ставить какой мастер джадо дориани шпион шпионаж бездна делириум заражённые заражение смотритель фарм плиток горы океан лес пустыня трава биом основы 82 купить трейд">
+          <h2>Горы → Джадо, остальные биомы → Дориани</h2>
+          <table>
+            <thead><tr><th>Биом</th><th>Плитки на 10 карт</th><th>Камень</th><th>Чистыми с карты</th></tr></thead>
+            <tbody>
+              <tr>
+                <td><img class="game-icon" src="assets/passives/MountainBiome.webp" alt=""><strong>Горы</strong><small>+60% к количеству плиток</small></td>
+                <td><img class="game-icon" src="assets/TabletGeneric.webp" alt=""><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QX2rDMAzGrzL8HEritcvaq4xi3EYdgsQJ_lNaQqD0AqVPvUaexlgpu4JyoykNg4zVerD1WT_5s2rhvPbBiUUtyspjacRCOFgHq1c5iCYSfl8Ba3ShtjtQSx_dmW4cbXd6om-60md3pC9qRXRvxZ3e6l9Im4zlDeYe7HCBGcuwq3Jco5_0gJLxy2wWxzKZc-1W5wF6MwWykyRumugxlKaplNNXmfyDnkdQ5SBk5WTYlAnFCqwqNyo4cMpCodGgeX_47rJZjqwPX1KjfHS02qLf_xkhSzy9fv0A4XrAGWIBAAA">3 заражённые&nbsp;↗</a><small>От 30% к числу камней, от 10% к эффективности монстров<br>9 хаосов</small></td>
+                <td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VQS2rDMBC9itGqgRCSQgLJVUoQsiUHgfVBn9JgBCXd9g5Z9AKl0EVCmzOMb9Sx1RZnkZVm3sx7855a4gML0ZNNS4wN0miyIV5U0bGyESRNSdhbgRgcu5fuAJ_wARc4FXCGd_jC9rt7Le7grXueFYvlhEwHPZR7aP-YTHOEa9kE4fJAcoStF5GbWX6ojqoUjpqasrqWT1QZ7pH1yJooem9KorFVStu0HWnlG3TUj0rHnAz7q2AIYaaEqRSzN2j9pDQ6f8lwdjGf_zIU28kKvWn_v90v3K-zpvTVDdHKOBdtEPzKTnBxsJPSD5cQJOiHAQAA">Осквернённый Т15&nbsp;↗</a><small>Шанс камней от 100%, эффективность от 29%<br>У автора 2–3 хаоса за штуку</small></td>
+                <td>2–3 div<small>Слова автора, больше 100 карт</small></td>
+              </tr>
+              <tr>
+                <td><img class="game-icon" src="assets/t16.png" alt=""><strong>Горы на Т16</strong><small>Ради белых основ 82 уровня с лишним гнездом</small></td>
+                <td><img class="game-icon" src="assets/TabletGeneric.webp" alt=""><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QX2rDMAzGrzL8HEritcvaq4xi3EYdgsQJ_lNaQqD0AqVPvUaexlgpu4JyoykNg4zVerD1WT_5s2rhvPbBiUUtyspjacRCOFgHq1c5iCYSfl8Ba3ShtjtQSx_dmW4cbXd6om-60md3pC9qRXRvxZ3e6l9Im4zlDeYe7HCBGcuwq3Jco5_0gJLxy2wWxzKZc-1W5wF6MwWykyRumugxlKaplNNXmfyDnkdQ5SBk5WTYlAnFCqwqNyo4cMpCodGgeX_47rJZjqwPX1KjfHS02qLf_xkhSzy9fv0A4XrAGWIBAAA">1 заражённая&nbsp;↗</a> + <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2WQXQrCMBCEryJ5LqJVqHgVkZDaVRbatORHlFIQL-ARxBv4IoiKZ9jeyK1VqLgv2XxhJsOUwjrlvBXTUuSFw1yLqbCw8EbFKYgqEG5bADM60p2u9Z5udO7RiR70rPf17o0udK8PInhbsdOs_IqUThgvMXVg2gdMGBcWfJL320Nqn8VgZL6U3oKVBjKFGvWKlWuVemiiZci5hoOqCj4WsClSXKDrN3_KMIqiMBxPwuGfaMSieTXvpGjTyc69sxpl0G1_2mDERTTzAkT3wFItAQAA">2 Смотрителя&nbsp;↗</a><small>От 30% к числу камней, на заражённой ещё 10% эффективности<br>≈ 8 хаосов</small></td>
+                <td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VQSwrCMBC9SslKQcS6cOFVREJqUwk0SclHlBIQ3XoHF15ABBeKeobpjZxalbowm2TezHvzXkpiHXPeknFJdOGEVmRMLJ95w5Kck9AjblVwxGBfbasNnOEED7hEcIUj3LC8V7uoA4dq3Y_iUZf0XnooNyk_TKZShDORO26ahkgRLiz3qe43F1VeJtxQnVGWZWJJpU4tshYs97z2JgUaG4UwDdOWVrODturW0zAj3OonGEKYKWAqyYo_tLqTaNV8yWttPBi8GZLNxQy9KfudrgeGaAzPE1SjV9ZMAQAA">Т16&nbsp;↗</a><small>Шанс камней от 100%, эффективность от 26%<br>3 хаоса за штуку</small></td>
+                <td>2,4–2,9 div<small>50 карт вместе с крафтом основ<br>Засекал: 24–29 div в час</small></td>
+              </tr>
+              <tr>
+                <td><img class="game-icon" src="assets/abyss/t15.webp" alt=""><strong>Остальные</strong><small>Любой биом. <a href="#farm-cleansed">Очищенная область</a> рядом важнее</small></td>
+                <td><img class="game-icon" src="assets/abyss/tablet.webp" alt=""><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQSwrCQAy9isy6SFsRpVeRMow2SqCdlvmIUmbj1pUn8AouFEXxDumNnFqFitkkecl7eaRm2ghjNUtqVlYGS8kSpmFhlZjnwFzAzLYCj9GRHnRrdnSn04AOdKErnenZ7FnwlvAKs_q7LGTm4SXmBlQ3wMzDlQablcMucWmLOSheLrnVoLmCQqBEufLMtcgttJYK9H6i0LngIwGbKscFmmF7k8eTOJ6OolEY_pPGzqUu7bno3PFe3yuVUGi2P1_wkH9AGy9Mo38lJQEAAA">2 Бездны&nbsp;↗</a> + <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQWwrCQAy8iux3KVbxeRWRZWujBNpt2YcopSB6Bf-9gj-CqIeINzK1ChUDIcmEmQwphXXKeSumpcgLh7kWU2Fh4Y2KUxBVINy2AMboRHe6Pvd0o3OHjnR5jzvOAz3oLIK3EOvMyi9F6YThJaYOTLPAhOHCgk_ysClS-ywGI_Ol9BasNJAp1KhXzFyr1ENtLEN2FXWrKvhIwKZIcYEurG_K_rg_HAyiaDL6I_WYNK_mLReNO9maW61RBt325xcM8RvqeAG2aq5yKwEAAA"><img class="game-icon" src="assets/items/Delirium_Tablet.webp" alt="">1 Делириум&nbsp;↗</a><small>Глубины от 15%, осколки Симулякра от 20%. <a href="#atlas-delirium-12">Узел на осколки</a> закрыт → третья Бездна<br>До 45 хаосов</small></td>
+                <td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE3VPS0oDQRC9ylArA00wgYD0VSQ0lZkeaZz-0B8xGRpEt97BhRcQIQtFPUPNjaQdoxPE2tTn8T7VQ4gYUwDeg3VRWQMcgqyTx00nITOIWyeBAz0Md8Mt7emZPuilold6ojfa0_twX53Q43AzrxarGbAvvQD8vD8w0TTAoFVdlH4EVAMcXJCpsfOxCZP0RnphW4Ftq66Ftk0ABlfYJVmyaWWAn-W8zuuJ1ughJvtk9OhV3B495tFLyDkz0Oj-oRVE44WqhbYm_FyL_3L1zSw6f-HFAXZYXwa1-w2-PM2lPgHf5h6QbQEAAA">Т15&nbsp;↗</a><small>8 свойств, эффективность от 25%<br>До 5 хаосов за штуку</small></td>
+                <td>2,5–2,7 div<small>71 карта, ошибка ±1,1<br>Половина карт дала меньше 1,2</small></td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>Вход на 10 карт вместе с камнями:</strong> горы 1,2–1,6 div, на Т16 1,5–2, Бездна 2,2–4. Сначала поищи камни в тайнике: выкуп одного Т16 берёт ещё около 25 тысяч золота. Для гор бери готовые, осквернять свои под 100% и 29% ненадёжно.</p>
+          <p class="fine">Доход — чужие записи. Плитки — мгновенный выкуп 24 декабря, набор на Т16 — цены автора 19 декабря.</p>
+          <details class="extra-info">
+            <summary>Что собирать в горах</summary>
+            <p>Заражённая плитка добавляет случайную механику. Плитки Ритуала, Бездны и Делириума продавай всегда, даже белые стоят 0,23–0,25 div. Остальные — пачкой.</p>
+            <table>
+              <thead><tr><th>Попалось</th><th>Что делать</th></tr></thead>
+              <tbody>
+                <tr><td><img class="game-icon" src="assets/TabletExpedition.webp" alt="">Экспедиция</td><td>Взрывай рунических монстров, а не цепочку реликтов. У автора около 6 плиток с карты</td></tr>
+                <tr><td><img class="game-icon" src="assets/items/Ritual_Tablet.webp" alt="">Ритуал</td><td>Убей монстров у алтарей. Завершать ритуал ради плиток не нужно</td></tr>
+                <tr><td><img class="game-icon" src="assets/TabletBreach.webp" alt="">Разлом</td><td>Нестабильные разломы, ульи и монстры вокруг них</td></tr>
+                <tr><td><img class="game-icon" src="assets/abyss/tablet.webp" alt="">Бездна</td><td>Монстры из провалов. Открылись Глубины → пройди до конца</td></tr>
+                <tr><td><img class="game-icon" src="assets/abyss/Incursion.webp" alt="">Храм ваал</td><td>Пройди маяк до конца</td></tr>
+              </tbody>
+            </table>
+          </details>
+          <details class="extra-info">
+            <summary>Почему так и что делать, если механика уже есть</summary>
+            <p><strong>На карте уже есть Бездна или Разлом</strong> → BawLoch ставит 3 заражённые. По его словам, плитка Бездны снижает шанс, что выпадут плитки Бездны, а механика от Атласа и заражённых плиток — нет.</p>
+            <p><strong>Океан.</strong> У BawLoch он считается горами. У нас «Возделывание моря» стоит на «Лес» ради Больших экспедиций, поэтому в океане ставь Бездну.</p>
+            <p><strong>Откуда доход.</strong> Горы — <a href="https://exilesbase.com/blog/poe2-tablet-farm-1-0">BawLoch</a> с Джадо: около 40% прибыли дали плитки, на персонаже 130% редкости предметов. Горы на Т16 — <a href="https://www.youtube.com/watch?v=cZX5fBEzcg0">ChibaTTV</a>, вместо «Непредвиденных угроз» у него «Долгие дни». Бездна — <a href="https://docs.google.com/spreadsheets/d/11dOJBdIyx-sEVDESv0Wv_42yuePpZP8Q">лог на 71 карту</a> с Дориани по ценам 25 декабря. Как проходить Глубины — <a href="#farm-plan">вкладка «Бездна»</a>.</p>
           </details>
         </article>
       </div>
@@ -479,28 +437,28 @@
       <div id="farm-expedition" data-farm="farm-expedition">
         <article class="topic" id="exp-tablets" data-title="Плитки Экспедиции · трейд" data-terms="купить трейд торговля три заражённые заряды острова корабль журнал Экспедиции эффективность монстров количество редких монстров">
           <h2>Купить плитки для островов</h2>
-          <p>Бери 3 редкие плитки по 10 зарядов. При равной цене выбирай большую эффективность. Другие плитки острова не принимают, для одних сундуков плитки не нужны.</p>
+          <p>Бери 3 редкие плитки по 10 зарядов. При равной цене выбирай большую эффективность. Другие плитки острова не принимают.</p>
           <div class="tablet-set exp-set">
             <div class="mod-preview">
               <div><img src="assets/TabletGeneric.webp" alt="">Заражённая плитка</div>
-              <p>Осталось зарядов — <b>10</b></p>
               <p><b>10–15%</b> к эффективности монстров</p>
-              <p><b>25–35%</b> к количеству редких монстров</p>
+              <p><b>25–35%</b> к количеству редких монстров<br>или <b>15–20%</b> к их редкости</p>
             </div>
             <div class="tablet-pair">
               <h3><span>× 3</span> На остров с Т15</h3>
-              <p><strong>87 хаосов, ≈ 3,7 div</strong> за три. Выкуп 24 декабря.</p>
-              <details class="extra-info"><summary>Стоит ли брать +1 случайное свойство</summary><p>Если на каждой плитке и +1, и оба условия, три стоят 53 div. Дешевле взять +1 и одно условие на плитку: эффективность, редкие монстры, редкость предметов — ≈ 16,5 div за три.</p><p>С таким набором <a href="https://farmofexile.com/poe2/article/juiced-grand-expedition-farm">efrything</a> на 67 картах получил 4,7 div чистыми с карты, это около 44 div в час. На карты по пути к островам он ставил заражённые по 8 хаосов. Без +1 такую же серию никто не мерил, поэтому окупаемость доплаты не доказана.</p></details>
-              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QX2rCQBDGryL7HCSJRKtXEVlWM5aBZBP2jyghIL1A8anXyFMRpfQKkxs5MZSmNDsPu_Pt_Ga_nUpYp5y3YlWJonRYaLESFnbeqG0Gog6EO5XAGn1Q056poc_2Ql8cTfs-oW-607V9oxs1Ini24k7r6gdSOmV5j5kD019gyjIcywx36KYdIONwniRhGEdLrj2ozENnJkd2EoV1HYxCs8VyFjH2Ev-D4uQXKi34tJj2m9Q-34KRxV56C1YayBVq1K-j727qzcB6_yU5yAdHowy6058RssTT69YDx0sPt2IBAAA">Найти на трейде<svg aria-hidden="true"><use href="#out"/></svg></a></div>
+              <p><strong>До 87 хаосов, ≈ 3,5 div</strong> за три. Выкуп 24 декабря.</p>
+              <p>За «+1 случайное свойство» плати до 3 div за плитку: прибавку никто не мерил.</p>
+              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_4WR30rDMBTGX0VyXUabLnPbq8gIWXsmgTYp-SOOUhBfQLzyNXolooivkL6RJ3ZiRwcmFzn5cr4vPzgtsU44b8m2JbpxUiuyJRYKb8S-AtIlxB0bQC28hH54CH14HZ7DJ-5-eLoKX-EjvA2P4T30JPmJwqSb9tckVInyQVYOzPggS5ThvqlkId0iGjhNV4ylKc022HsnKg8RppZIkqVdl5xMjQVf6sV4cOXrPRiuD9xbsNxALaSS6vZixC6GnJAK7ZWbd3X_YubXmzxD0DWduSn7wzw3LbMlXbF8nc9NGYtgu8m_IyOf3CelEUa649mYUMIJxfUNwwQf0cYBAAA">Найти на трейде<svg aria-hidden="true"><use href="#out"/></svg></a></div>
             </div>
           </div>
           <div class="item-strip"><span><img class="game-icon" src="assets/items/Expedition_Logbook.webp" alt="">Журнал с биржи → в инвентарь</span><span><img class="game-icon" src="assets/compass.webp" alt="">Корабль · 3+ слуха</span><span><img class="game-icon" src="assets/TabletGeneric.webp" alt="">Плитки → «Большая экспедиция»</span></div>
-          <p class="links"><a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/expedition/expedition-logbook">Цена журнала</a><a href="#doryani">Дориани</a><a href="https://poe2db.tw/ru/Irradiated_Tablet">Заражённая плитка</a></p>
+          <p><strong>3,4–4,6 div чистыми с карты</strong> вместе с проходными — <a href="https://farmofexile.com/poe2/article/juiced-grand-expedition-farm">запись на 67 карт</a> с дорогими плитками. На 10 островов уйдёт около 15 карт и 2 журнала, на проходные ставь заражённые плитки за 1–2 хаоса. Редкие вещи 4–5 ранга опознавай: отдельные вещи по 1–5 div — заметная часть дохода Fubgun.</p>
+          <p class="links"><a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/expedition/expedition-logbook">Цена журнала</a><a href="https://poe2db.tw/ru/Irradiated_Tablet">Заражённая плитка</a></p>
         </article>
 
         <article class="topic" id="exp-maps" data-title="Экспедиция на обычных Т15" data-terms="обычные карты т15 попутная экспедиция плитки экспедиции журналы рунические монстры красные флаги сундуки бездна стоит ли фармить">
           <h2>Экспедиция на обычных Т15</h2>
-          <p><strong>Бери попутно, специально не собирай.</strong> На обычных картах ставь <a href="#farm-plan">Бездну</a>, журналы для островов покупай на бирже.</p>
+          <p><strong>Бери попутно:</strong> ставь <a href="#farm-plan">Бездну</a>, журналы для островов покупай на бирже.</p>
           <table>
             <thead><tr><th>Встретил на карте</th><th>Что делать</th></tr></thead>
             <tbody>
@@ -509,39 +467,21 @@
               <tr><td><img class="game-icon" src="assets/expedition/rune-opulent.webp" alt="">Веризиевый реликт</td><td>Собери его в <a href="#exp-order">калькуляторе</a>, он подскажет награду</td></tr>
             </tbody>
           </table>
-          <details class="extra-info"><summary>Почему не фармить специально</summary><p>Журнал 24 декабря стоит 2,62 хаоса. <a href="https://docs.google.com/spreadsheets/d/11dOJBdIyx-sEVDESv0Wv_42yuePpZP8Q">Лог на 71 карту с Бездной</a> даёт около 2,5 div чистыми с карты, это цена примерно 22 журналов.</p><p>Замеров дохода с Экспедиций на обычных картах в 1.0 мы не нашли, вывод наш. <a href="https://raidrelay.com/poe-2-grand-expedition-farming">Raid Relay</a> советует их только как прибавку журналов между островами.</p></details>
-          <details class="extra-info"><summary>Проверить самому · 10 карт за 10 сфер возвышения</summary>
-            <p>Три плитки Экспедиции, камень Т15 и мастер те же. Запиши выручку и время, затем сравни с 10 картами Бездны.</p>
-            <div class="tablet-set exp-set">
-              <div class="mod-preview">
-                <div><img src="assets/TabletExpedition.webp" alt="">Плитка Экспедиции</div>
-                <p><b>+30–40%</b> к шансу ещё одного реликта</p>
-                <p><b>+30–40%</b> к шансу удвоить рунических монстров</p>
-                <p><b>15–25%</b> к количеству журналов</p>
-              </div>
-              <div class="tablet-pair">
-                <h3><span>× 3</span> Любые два свойства из трёх</h3>
-                <p><strong>2 + 4 сферы возвышения и 1 сфера ваал</strong> за три по 10 зарядов. Выкуп 24 декабря.</p>
-                <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_5VRS2rDMBS8StHahMSyrDhXKUEotlIEtmT0KQlGi3TRa_QEhS5aMOmiV3i5UeWaFhdnE20kzXszb4bXIeu48xZtOqRbJ7VCG2RF6Q3f1QKFBLljKyIGL_AJ_eUJzvB2B69wvpzgCz7gPYLP0EOPkh-pqHTf_ZK4qiK8l7UTZizIKsKtFb7Si_Fiyjc7YZjeM2-FZUY0XCqpHiLzkddeDNYaGX2tliFsQ_KnXmqv3KwrDVcmikNby1K6xWCR4ZxgWmQpITM2jjOSqyRKiyLPSJbfwFkt1xivKU7pPAwZwmwnXsdcbPKfPA030h3_bSlCcUHD-QZWaUPRxQEAAA">Найти на трейде<svg aria-hidden="true"><use href="#out"/></svg></a></div>
-              </div>
-            </div>
-          </details>
-          <p class="links"><a href="https://poe2db.tw/ru/Expedition_Tablet">Плитка Экспедиции</a><a href="https://poe2db.tw/ru/Expedition">Свойства Экспедиции</a></p>
+          <details class="extra-info"><summary>Почему не фармить специально</summary><p>Журнал 25 декабря стоит 1,89 хаоса. <a href="https://docs.google.com/spreadsheets/d/11dOJBdIyx-sEVDESv0Wv_42yuePpZP8Q">Лог на 71 карту с Бездной</a> даёт около 2,5 div чистыми с карты.</p><p>Замеров дохода с Экспедиций на обычных картах в 1.0 мы не нашли, вывод наш. <a href="https://raidrelay.com/poe-2-grand-expedition-farming">Raid Relay</a> советует их только как прибавку журналов между островами.</p></details>
+          <p class="links"><a href="https://poe2db.tw/ru/Expedition">Свойства Экспедиции</a></p>
         </article>
 
-        <article class="topic" id="exp-rumours" data-title="Слухи островов · Упавшие звёзды" data-terms="слухи острова корабль упавшие звёзды пьющий звёзды неизвестные руины причал падших небес совершенный расплав perfect flux утред опустевшая руна маны клич искателя рун fallen stars stardrinker куда плыть">
+        <article class="topic" id="exp-rumours" data-title="Слухи островов · Упавшие звёзды" data-terms="слухи острова корабль упавшие звёзды пьющий звёзды неизвестные руины олрот медведь маноки ворана причал падших небес совершенный расплав perfect flux утред опустевшая руна маны клич искателя рун fallen stars stardrinker куда плыть">
           <h2>Куда плыть</h2>
-          <p>Пройди карту у края открытого океана, рядом появится корабль. Плыви туда, где <strong>3 слуха и больше</strong>. Журнал держи в инвентаре.</p>
+          <p>Пройди карту у края открытого океана, рядом появится корабль. Плыви туда, где <strong>3 слуха и больше</strong>, а «Упавшие звёзды...» бери при любом числе.</p>
           <div class="tablet-set">
             <div class="tablet-pair">
-              <h3><img class="game-icon" src="assets/compass.webp" alt="">«Упавшие звёзды...» <span id="flux-price">25,5 div</span></h3>
-              <p>Причал Падших небес → <a href="https://poe2db.tw/ru/Perfect_Flux">Совершенный расплав</a>. Сначала взорви малые круги рун, они добавят ячейки особому реликту. Затем выбери расплав.</p>
-              <p><strong>Продай сразу.</strong> К 24 декабря цена за неделю выросла в 3,4 раза, только за этот день — на 26%.</p>
+              <h3><img class="game-icon" src="assets/compass.webp" alt="">«Упавшие звёзды...» <span id="flux-price">26,2 div</span></h3>
+              <p>Причал Падших небес → <a href="https://poe2db.tw/ru/Perfect_Flux">Совершенный расплав</a>. Сначала взорви малые круги рун, они добавят ячейки особому реликту. Затем выбери расплав и <strong>сразу продай</strong>.</p>
             </div>
             <div class="tablet-pair">
               <h3><img class="game-icon" src="assets/boss.webp" alt="">«Пьющий звёзды...» <span>1 раз</span></h3>
-              <p>Уединённый храм → убей Утреда. С него изредка падает <a href="https://poe2db.tw/ru/Depleted_Mana_Rune">Опустевшая руна маны</a>. Для зарядки нужно <a href="https://www.shacknews.com/article/149739">10 000 маны разом</a>. Отнеси заряженную руну в 4-й акт — получишь <a href="https://poe2db.tw/ru/Runeseekers_Call">«Клич искателя рун»</a>.</p>
-              <p>Руна падает один раз на персонажа.</p>
+              <p>Уединённый храм → убей Утреда. С него изредка падает <a href="https://poe2db.tw/ru/Depleted_Mana_Rune">Опустевшая руна маны</a>, одна на персонажа. Для зарядки нужно <a href="https://www.shacknews.com/article/149739">10 000 маны разом</a>. Отнеси заряженную руну в 4-й акт — получишь <a href="https://poe2db.tw/ru/Runeseekers_Call">«Клич искателя рун»</a>.</p>
             </div>
           </div>
           <div class="exp-columns">
@@ -552,18 +492,22 @@
                 <li><strong>«Славный малый...»</strong> → торговец со случайной уникальной вещью</li>
                 <li><strong>«Отражающие воды...»</strong> → много редких монстров и отражений, только для сильного персонажа</li>
               </ul>
+              <p class="fine">Два последних советует Raid Relay, Fubgun обходит: они занимают место Большой экспедиции.</p>
             </div>
             <div>
               <h3>Пропускай</h3>
               <ul>
                 <li><strong>«Всё что блестит...»</strong> → вся добыча превращается в золото</li>
                 <li><strong>«Почти рай.»</strong> → только опыт, предметы не падают</li>
-                <li><strong>«Исток падения...»</strong>, <strong>«Последняя из павших...»</strong>, <strong>«Конец круга...»</strong> → один босс без сундуков, <a href="#farm-bosses">решение по боссам</a></li>
+              </ul>
+              <h3>Остров открыт → убей босса</h3>
+              <ul>
+                <li><strong>«Исток падения...»</strong> — Олрот, <strong>«Конец круга...»</strong> — Медведь, <strong>«Обезумевший вождь...»</strong> — Маноки, <strong>«Последняя из павших...»</strong> — Ворана</li>
+                <li>Плитки не ставь, дольше двух минут не бей. <a href="#boss-anomaly">Цены камней</a></li>
               </ul>
             </div>
           </div>
-          <p>«Упавшие звёзды...» бери всегда, даже в регионе с одним или двумя слухами. Журнал стоит 0,1 div.</p>
-          <p class="links"><a href="https://poe2db.tw/ru/Island_Rumours">Все слухи</a><a href="https://raidrelay.com/poe-2-grand-expedition-farming">Разбор стратегии Fubgun</a></p>
+          <p class="links"><a href="https://poe2db.tw/ru/Island_Rumours">Все слухи</a><a href="https://raidrelay.com/poe-2-grand-expedition-farming">Разбор Raid Relay</a></p>
           <details class="extra-info"><summary>Хорошие свойства острова</summary><p>Прочитай их до того, как тратить камень и плитки. Лучшие — у всех реликтов не меньше 5, 6 или 7 ячеек, гарантированная руна силы, ещё один реликт на 7–9 ячеек. Дальше — больше реликтов, взрывчатки, радиуса взрыва и рунических монстров.</p></details>
           <details class="extra-info"><summary>Насколько это надёжно</summary><p>Гарантию расплава называет Fubgun, в базе её нет. Как часто попадается слух, в 1.0 никто не посчитал. Цена poe.ninja обновляется вместе с <a href="#exp-order">ценами наград</a>.</p></details>
         </article>
@@ -594,7 +538,7 @@
             </svg>
             <ol>
               <li><strong>Осмотри миникарту.</strong> Синие звёзды — реликты, яркие золотые значки — лучшие сундуки с валютой.</li>
-              <li><strong>Выбери награды до закладки взрывчатки.</strong> Потом проверь, какая руна стоит в золотой рамке. Она достанется всем следующим монстрам.</li>
+              <li><strong>Выбери награды до закладки взрывчатки.</strong> Потом проверь руну в золотой рамке: она достанется всем следующим монстрам.</li>
               <li><strong>Проложи цепь.</strong> Богатство → сила → смерть → связь. Каких рун нет, пропускай. Повтор руны бонуса не даст. <a href="#exp-order">Посчитать порядок</a></li>
               <li><strong>Реликты от 7 ячеек оставь на конец.</strong> Сундуки бери по пути, группу вместо одиночного.</li>
               <li><strong>Последний взрыв → самая дорогая награда.</strong> Передавать руну уже некому.</li>
@@ -626,7 +570,7 @@
           </div>
           <details class="extra-info"><summary>Ещё опасные руны</summary><p><strong>Небеса</strong> — монстры взрываются после смерти, не беги сразу за наградой. <strong>Колдовство</strong> — энергощит, при его пробитии волна оглушает. <strong>Барьер</strong> — под ним монстры быстрее и бьют сильнее. <strong>Кровопускание</strong> — осквернённая кровь, здоровье с монстров не похитить. <strong>Душа</strong> — каждое убийство усиливает оставшихся.</p></details>
           <details class="extra-info"><summary>Пример, если нет богатства в золотой рамке</summary><p>Сила → смерть → богатство без рамки → лучшая награда. Если лучшая награда у реликта с богатством, закончи на нём.</p><p>«Пан или пропал» в дереве Экспедиции даёт 25% шанса передать ещё одно свойство.</p><p><a href="https://poe2db.tw/ru/Verisium_Remnant">Значки и свойства рун ↗</a> · <a href="https://conquestcapped.com/guides/path-of-exile-2/expedition-remnants-runes/">Как передаются бонусы ↗</a></p></details>
-          <details class="extra-info"><summary><img class="game-icon" src="assets/items/Liquid_Verisium.webp" alt="">Когда тратить жидкий веризий</summary><p>Только на слабый реликт до 5 ячеек в начале длинной цепочки, до закладки взрывчатки. Меняет руны и случайно заменяет награду, одна попытка на реликт. На острове, где у реликтов не меньше 5–7 ячеек, меняй смелее: ниже этого числа не опустится. 10 попыток ≈ 0,7 div на 24 декабря.</p></details>
+          <details class="extra-info"><summary><img class="game-icon" src="assets/items/Liquid_Verisium.webp" alt="">Когда тратить жидкий веризий</summary><p>Только на слабый реликт до 5 ячеек в начале длинной цепочки, до закладки взрывчатки. Меняет руны и случайно заменяет награду, одна попытка на реликт. На острове, где у реликтов не меньше 5–7 ячеек, меняй смелее: ниже этого числа не опустится. 10 попыток ≈ 0,5 div на 25 декабря.</p></details>
           <details class="extra-info" id="exp-chests" data-title="Экспедиция без реликтов · только сундуки" data-terms="умираю сундуки валюта простой режим дерево экспедиции">
             <summary>Умираешь на длинных реликтах → только сундуки</summary>
             <p>Цепочка выгоднее, пока последний реликт умирает почти так же быстро, как первый. Иначе веди взрывы по сундукам, реликты бери только с окупаемой наградой, плитки не ставь. В дереве Экспедиции смени варианты.</p>
@@ -661,22 +605,22 @@
       <div data-farm="city-abyss">
         <article class="topic" id="city-abyss" data-title="Усиленная Бездна в городах" data-terms="город city цитадель ваал фаридун эзомит Уламан Хильда изгнанники Непредвиденные последствия 4 плитки Сердце колодца">
           <h2 id="city-shop">Закупка на 10 городов</h2>
-          <p><strong>Только под 200% Делириума.</strong> Так 21 декабря <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml/sheet?headers=false&amp;gid=490903713">написал автор тактики</a>. Тумана нет или видишь 3 слота? <a href="#tablets">Бери обычный комплект</a>.</p>
-          <p><strong>Т16 + заражённая плитка → область 81.</strong> Вещи с редких монстров падают 82-го уровня. На каждой редкой плитке — <strong>+1 изгнанник · 10 зарядов</strong>.</p>
+          <p><strong>Только под 200% Делириума: 3,9–4,7 div чистыми с карты</strong>, <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml/sheet?headers=false&amp;gid=490903713">записи Redviles</a> по 30 карт. Без тумана 1,9–2,8. Тумана нет или видишь 3 слота → <a href="#tablets">обычный комплект</a>.</p>
+          <p><strong>Т16 + заражённая плитка → область 81</strong>, вещи с редких монстров падают 82-го уровня. Редкие плитки — по 10 зарядов.</p>
           <table>
-            <thead><tr><th>Мгновенный выкуп ↗</th><th>Хаосов за шт.</th><th>Купить</th></tr></thead>
+            <thead><tr><th>Мгновенный выкуп 24 декабря ↗</th><th>Хаосов за шт.</th><th>Купить</th></tr></thead>
             <tbody>
-              <tr><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VPS2rDMBS8itGqhRCSlmSRq5QgXmw5iFqW0KckMYKQbnOHLHKBUOiipe0Znm_UpzptXEq1eXozzLyZhjkPPjg2a5g2XuqazZgTebCwqASLA-bXRhCGh_ax3eEzPuEHvmT4iid8o_W93WdXeGy3w2w8vWaDLz-yu2u-lVAXBJey8sJ2hCwINk6EQg-7weugFsJyXXIoS7niSheOVA9QBZGyKUnBpjHO47zn1d3gvb33tWClX_8qRhB1itRKgflHlhgFS5lThtr9oOn-eHJWJp-_9O3oTBvI753cXILfjGJ6n4BvnOltAQAA" target="_blank" rel="noopener"><img src="assets/t16.png" alt=""><span>Путевой камень Т16 ↗<small>6 свойств · редкость монстров ≥30%</small></span></a></td><td>5–6</td><td>×10</td></tr>
-              <tr><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQXUoDMRC-SpnnpVgs1e1VpIS0m8rAbnbNj7QsAeurD-IBxCuIuFiU2itMbuTE7cOKeZhM5ptvvm_SgnXSeQvzFurGYa1hDlatvJHLUkHIfnGGr1pw20YxKnUBGayxdMr0ABZcbqzyRT3uL6F9tVRG1GvhrbLCqEqiRn3NzFtZepX0KmSxSQjZaYLaNCWu0I2TpDif5meTy4t8mv_nzEJYhMXARG9ODN6D1EiDbvtnQ6_xhgcGPhloWaW96Jk6OsY7ju_0RnuOHR3oEB-oG9GRvuOOvhIYd_E-NcRHdnb6FHphbM_1T3od0RO3fTCfuRB-AB_btHJjAQAA" target="_blank" rel="noopener"><img src="assets/abyss/AbyssUnique1.webp" alt=""><span>Непредвиденные последствия ↗<small>+16 Бездн и больше · 1 заряд</small></span></a></td><td>14–16</td><td>×10</td></tr>
-              <tr><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VSS2rDMBC9StHaBMn6WMpVijGOrRSBf1hSaTBatIteoycodNGCSRe9gnKjKnUKDrG1kWbevPc0wwxAm9xYDbYDaDuj2gZsgZaF7fNdJYGL_vAA3w_AHDoZ0LwpQQT2qjKynwBVhnSnpS3bzXRlja13ss_afWa11Fkv61w1qnkIzMe8svLsV6tghqBz0UVCPnWVKpTZnD0zTClEjMdc3JLWODFkgQVjtMDBzqVn2qWNorWNWVBeaO3aAzECBaOYErDyiyQRghFK2FoBFgwLQihDaxWIMJ7ghLNkVSMmEHFMMV-toBzFAsFgkrp01tc0g2wWz5593itzuNqHkAqrEE70Pzz_5r_9eHrxR_9x59_98fTsf_yX_wzJVz_6EbhfPL3UeFoCAAA" target="_blank" rel="noopener"><img src="assets/TabletExpedition.webp" alt=""><span>Экспедиция ↗<small>+1 изгнанник · эффективность монстров ≥13%</small></span></a></td><td>1</td><td>×1</td></tr>
-              <tr><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQXWrDMAy-SvFzKE1KtrRXKcW4jVoEiRP8M1aCYewCY0-7Rp7GWBm7gnKjKk3LslZ-kPxZ36fPaoR1ynkrlo2oaoeVFkthYeuN2hQgQiTcoQbG6IPa7oVa-uze6YdP271N6JeO9NW90je1IjpLsdKquZKUzhneYeHADA-YMwzPdYFbdNOeIOePi3mcprMs4d4nVXjozZTITpI0hOhCqi34vJoOSWpfbsDIaie9BSsNlAo16v2dRDz7k7iZyzPjhyzJFvekENZhPXI-_EiO7qPSKIPu8G-DDPHy-jgBDRp72WEBAAA" target="_blank" rel="noopener"><img src="assets/TabletGeneric.webp" alt=""><span>Заражённая ↗<small>+1 изгнанник · количество редких монстров ≥25%</small></span></a></td><td>8</td><td>×1</td></tr>
-              <tr><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VSQW7DIBD8SsXZigzYhuQrVWQRm1RINrYMVI0sLv1I-wTfWrVV30B_1HWdSo4SuAA7Ozs7qx2RscI6g3Yj6nqrOo12yMjKDeLQSOSTPxzg-xHZUy8BFbpGCTqqxsphAVQN4d5IV3eb5Sq1aw9yKLtj6Yw05SBbobTSD8B8FI2Ts16rQAyn3ifnEvKpb1Sl7GbWLGmep7jghG-vSTFOhjNS5JRTcs3h3u9n2tlG1Tltb1S-Ye1SgzAGTeUkYyjSBSY4ZUXKMY9lgKmcMp6xbbRGVnAGKUVUhZIsxZyC22hGzjHZ4hQjcL5fGVuGUK7-q-cgBmVPFwsBIdgFOMn_9MJL-AzvP8_hI0x34TVM4Q0C3-ErTMj_AhNtcV9VAgAA" target="_blank" rel="noopener"><img src="assets/TabletBreach.webp" alt=""><span>Разлом ↗<small>+1 изгнанник · редкость монстров ≥18%</small></span></a></td><td>3</td><td>×1</td></tr>
+              <tr><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VPS2rDMBS8itGqhRCSlmSRq5QgXmw5iFqW0KckMYKQbnOHLHKBUOiipe0Znm_UpzptXEq1eXozzLyZhjkPPjg2a5g2XuqazZgTebCwqASLA-bXRhCGh_ax3eEzPuEHvmT4iid8o_W93WdXeGy3w2w8vWaDLz-yu2u-lVAXBJey8sJ2hCwINk6EQg-7weugFsJyXXIoS7niSheOVA9QBZGyKUnBpjHO47zn1d3gvb33tWClX_8qRhB1itRKgflHlhgFS5lThtr9oOn-eHJWJp-_9O3oTBvI753cXILfjGJ6n4BvnOltAQAA" target="_blank" rel="noopener"><img src="assets/t16.png" alt=""><span>Путевой камень Т16 ↗<small>6 свойств · редкость монстров ≥30%</small></span></a></td><td>3–5</td><td>×10</td></tr>
+              <tr><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQXUoDMRC-SpnnpVgs1e1VpIS0m8rAbnbNj7QsAeurD-IBxCuIuFiU2itMbuTE7cOKeZhM5ptvvm_SgnXSeQvzFurGYa1hDlatvJHLUkHIfnGGr1pw20YxKnUBGayxdMr0ABZcbqzyRT3uL6F9tVRG1GvhrbLCqEqiRn3NzFtZepX0KmSxSQjZaYLaNCWu0I2TpDif5meTy4t8mv_nzEJYhMXARG9ODN6D1EiDbvtnQ6_xhgcGPhloWaW96Jk6OsY7ju_0RnuOHR3oEB-oG9GRvuOOvhIYd_E-NcRHdnb6FHphbM_1T3od0RO3fTCfuRB-AB_btHJjAQAA" target="_blank" rel="noopener"><img src="assets/abyss/AbyssUnique1.webp" alt=""><span>Непредвиденные последствия ↗<small>+16 Бездн и больше · 1 заряд</small></span></a></td><td>16–18</td><td>×10</td></tr>
+              <tr><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VSS2rDMBC9StHaBMn6WMpVijGOrRSBf1hSaTBatIteoycodNGCSRe9gnKjKnUKDrG1kWbevPc0wwxAm9xYDbYDaDuj2gZsgZaF7fNdJYGL_vAA3w_AHDoZ0LwpQQT2qjKynwBVhnSnpS3bzXRlja13ss_afWa11Fkv61w1qnkIzMe8svLsV6tghqBz0UVCPnWVKpTZnD0zTClEjMdc3JLWODFkgQVjtMDBzqVn2qWNorWNWVBeaO3aAzECBaOYErDyiyQRghFK2FoBFgwLQihDaxWIMJ7ghLNkVSMmEHFMMV-toBzFAsFgkrp01tc0g2wWz5593itzuNqHkAqrEE70Pzz_5r_9eHrxR_9x59_98fTsf_yX_wzJVz_6EbhfPL3UeFoCAAA" target="_blank" rel="noopener"><img src="assets/TabletExpedition.webp" alt=""><span>Экспедиция ↗<small>+1 изгнанник · эффективность монстров ≥13%</small></span></a></td><td>1–2</td><td>×1</td></tr>
+              <tr><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQXWrDMAy-SvFzKE1KtrRXKcW4jVoEiRP8M1aCYewCY0-7Rp7GWBm7gnKjKk3LslZ-kPxZ36fPaoR1ynkrlo2oaoeVFkthYeuN2hQgQiTcoQbG6IPa7oVa-uze6YdP271N6JeO9NW90je1IjpLsdKquZKUzhneYeHADA-YMwzPdYFbdNOeIOePi3mcprMs4d4nVXjozZTITpI0hOhCqi34vJoOSWpfbsDIaie9BSsNlAo16v2dRDz7k7iZyzPjhyzJFvekENZhPXI-_EiO7qPSKIPu8G-DDPHy-jgBDRp72WEBAAA" target="_blank" rel="noopener"><img src="assets/TabletGeneric.webp" alt=""><span>Заражённая ↗<small>+1 изгнанник · количество редких монстров ≥25%</small></span></a></td><td>1–2</td><td>×1</td></tr>
+              <tr><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VSQW7DIBD8SsXZigzYhuQrVWQRm1RINrYMVI0sLv1I-wTfWrVV30B_1HWdSo4SuAA7Ozs7qx2RscI6g3Yj6nqrOo12yMjKDeLQSOSTPxzg-xHZUy8BFbpGCTqqxsphAVQN4d5IV3eb5Sq1aw9yKLtj6Yw05SBbobTSD8B8FI2Ts16rQAyn3ifnEvKpb1Sl7GbWLGmep7jghG-vSTFOhjNS5JRTcs3h3u9n2tlG1Tltb1S-Ye1SgzAGTeUkYyjSBSY4ZUXKMY9lgKmcMp6xbbRGVnAGKUVUhZIsxZyC22hGzjHZ4hQjcL5fGVuGUK7-q-cgBmVPFwsBIdgFOMn_9MJL-AzvP8_hI0x34TVM4Q0C3-ErTMj_AhNtcV9VAgAA" target="_blank" rel="noopener"><img src="assets/TabletBreach.webp" alt=""><span>Разлом ↗<small>+1 изгнанник · редкость монстров ≥18%</small></span></a></td><td>1–2</td><td>×1</td></tr>
             </tbody>
           </table>
           <div class="city-cost">
             <div>Первая закупка<strong>23 хаоса</strong></div>
             <div>3 карты<strong>69 хаосов</strong></div>
-            <div>10 карт<strong>230 хаосов</strong></div>
+            <div>10 карт<strong>230 хаосов · 9,3 div</strong></div>
           </div>
           <details>
             <summary>Как найти город и настроить Атлас</summary>
@@ -693,24 +637,24 @@
               <a href="#city-shop"><img src="assets/passives/CityBiome.webp" alt=""><span>Биом города + «История Предтеч» №1<small>◆ ◆ ◆ ◆　4 разных типа</small></span></a>
             </div>
             <p>Ищи «цитадель» и открывай башни рядом. Каменная → Ваал, Медная → Фаридун, Железная → Эзомиты.</p>
-            <p>«Знаменитые местные» дают изгнанникам в городах 15% шанса появиться парой. Четвёртая плитка ослабляет добавленные свойства на 25%. <a href="#hilda">Хильда</a> даёт +32% за четыре разных типа.</p>
+            <p>«Знаменитые местные» дают изгнанникам в городах 15% шанса появиться парой. Четвёртая плитка ослабляет добавленные свойства на 25%.</p>
             <p>В дереве Бездны выбери «Баланс сил» → Уламан и «Нечистые сокровища» → Предзнаменования. «Тень несмертия» и «Благословение источника» тоже нужны.</p>
           </details>
           <details>
             <summary>Как набрать 200% Делириума</summary>
+            <p><strong>Разгон → города → обычные карты в тумане → бесплатный Симулякр.</strong></p>
             <p>Туман приходит от <a href="https://poe2db.tw/ru/Grand_Mirror">Большого зеркала</a>. Убей босса и его отражение, нажми на появившееся зеркало и выбери на Атласе карту рядом с городами. Туман накроет её и соседние. Сначала он слабый, около 10%. Город внутри него оставь на потом и запускай комплект выше, когда наберётся 200%.</p>
-            <p>Каждый редкий монстр в тумане добавляет 1%. Чтобы набрать почти всё за одну карту, возьми другую карту внутри тумана, Хильду, камень с редкостью монстров от 45% и три плитки Экспедиции с 2 закопанными ларцами. Ларцы улучши сферами алхимии и возвышения. Босса карты убей последним. Не хватило до 200% — пройди ещё одну. Похожий способ <a href="https://maxroll.gg/poe2/currency/buried-strongbox-farming-strategy">описывает Maxroll</a>, но с Джадо и редкостью от 37%.</p>
-            <p>По 30 картам автора — 7 div добычи с туманом против 5 без него, расходы 2,3 и 1,5 div. Плитки те же, но Сердце колодца тогда стоило дороже. Сейчас жди меньше.</p>
+            <p>Каждый редкий монстр в тумане добавляет 1%. Чтобы набрать почти всё за одну карту, возьми другую карту внутри тумана, Хильду, камень с редкостью монстров от 45% и три плитки Экспедиции с 2 закопанными ларцами. Ларцы улучши сферами алхимии и возвышения. Босса карты убей последним. Не хватило до 200% — пройди ещё одну. У <a href="https://maxroll.gg/poe2/currency/buried-strongbox-farming-strategy">Maxroll</a> — с Джадо и редкостью от 37%.</p>
+            <p>При 100% одна из оставшихся карт станет Симулякром. Его пройди сам: Отражение Ворона за 3,65 div падает всегда, иногда два. После победы над Вороном откроется узел «Повторяющиеся кошмары», возьми в нём +4 карты к туману.</p>
           </details>
           <details>
             <summary>Какие бонусы брать и за что не переплачивать</summary>
             <p>Т16 · редкость монстров ≥30%, размер групп ≥20%, эффективность ≥15%. Основы 82 уровня не нужны? Бери <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VPW2rDMBC8itFXCyGkKYGSq5QgNrYcRCxL6FGSGEFpf3uHfvQCodCPliZnWN-oqzpNHEr0s9oZZnamYc6DD45NG6aNl7pmU-ZEHizMK8HigPm1EYTha_vcPuEHvuMePzP8wi1-07prX7IrfGsfh9nN5JoNfv3I7r75U0JdEFzKygvbEbIg2DgRCj3sBq-DmgvLdcmhLOWKK104Uj1AFUTKpiQFu4txFmc9r-4G7-29rwUr_fqsGEHUKVIrBeaCLDEKFjKnDLU7oun-eHJQJp__9O3oQBvIl05uTsHHo5jeD7nYq31tAQAA" target="_blank" rel="noopener">Т15 с 8 свойствами ↗</a>, эффективность будет от 25%.</p>
-            <p><strong>Бери плитки с +1 изгнанником.</strong> На 24 декабря три такие стоят 4 хаоса, столько же, сколько без него. По норме автора одно Сердце колодца выпадает за две карты. Сколько Сердец добавляет +1, никто не мерил.</p>
-            <p>Сердце сейчас стоит 0,84 div. Если плитки с изгнанником раскупили, бери без него: <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2WQTQrCMBCFryJZF6mKgl5FJEQ7ykCblvyIUrLQhdfwBIILhaILrzDeyKlVqDibTL7wXh6vFNYp562YlCIvHOZaTISFhTdqnoIIkXDbApjRke5UPfd0o3OHTnR77uhBV7owPFBFlYjeVuw0Lb8ipRPGS0wdmOYBE8aFBZ_k3eaQ2mdzMDJfSm_BSgOZQo16xcq1Sj3U0TLkXL04hOhjAZsixQW6bv2n7Mej4TCO-73xv2gQwizMWimadLJ1b61GGXTbnzYYcRH1vADJsh5dLQEAAA" target="_blank" rel="noopener">Экспедиция ↗</a> · <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQ24rCQAz9lWWei3ihrPoriwzTNkqgnZa5iFIGZH9g8cnf6NMiivgL6R-ZWoUumzwkOeGcHFIL65TzVixrUVYOSy2WwkLqjUpyECESbl8BY3Sipj1QQ7_tkW6cTfvzQXe60rn9pgs1InpKsdJX_SYpnTG8xtyB6ReYMVxZ8Fk56ovUvkjAyHItvQUrDRQKNeoNM7cq99BZK5B9TcYhRC8J2FU5puhG3U05-1zMJnE8nk__kaZxCKuwGrjo3cnBPGiNMuj2f77BED-iiwe5MmcjLQEAAA" target="_blank" rel="noopener">Заражённая ↗</a> · <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2WQTQrCMBCFryJZF_Ef8SoiIW1HGWjTkh9RSjZeRI_QnaLiGcYbObUKFWeTmS95L4-phHXKeSsWlShKh4UWC2Eh8UbFGYgQCbcvgRkd6UaX54GuVPfoRDWdGTzoTrWI3ibssay-z5VOGa8xc2DaC0wZlxZ8WvTbQ2qfx2BksZbegpUGcoUa9YaVW5V5aELlyImGgxCijwXsygwTdP3mTzkZTkaz6Xg-Hv2L5iGswqqTok0nO3OnNcqg2__sgRGvoKkXkJoA8CcBAAA" target="_blank" rel="noopener">Разлом ↗</a>, около 4 хаосов за все.</p>
-            <p>Экспедиция · дублирование рунических монстров или больше меток.</p>
-            <p>Разлом · больше крови улья, крупнее группы или выше эффективность редких монстров. Пропускаешь механику? Выбирай алтарь, ларец или духа азмири.</p>
-            <p>Цена +16 Бездн скачет: 20 декабря — от 21 хаоса, 22 декабря за час поднялась с 13 до 17, 24 декабря утром — 14–16, вечером — 16–18. +14 стоят 14–16, +18 — 21–22. Перед закупкой сравни с <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQXUrDQBC-SpnnUCwGNL2KlGXbTGUh2cT9EUtYsL76IB5AvIKIwaLUXmH2Rs6aPqS4D7Oz88033zfbgXXSeQvzDprWqUbDHCyuvJHLCiFkfzjDVx24TYuMSl1CBmtVOTQDoEoutxZ92UyHS2hfL9GIZi28RSsM1lJppa-ZeSsrj0mvViw2CyE7TsC7tlIr5aZJUpznxdns8qLIi_-cPIRFWIxMDObE6D1KjTTKbU429Frd8MDAJwMt67QXvVBPh3jP8YPeacexpz3t4yP1EzrQT9zSdwLjNj6khvjEzo6fQq-M7bj-RW8Teua2T-YzF8IvcDblFmMBAAA" target="_blank" rel="noopener">+14 ↗</a> и <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQXUoDMRC-SpnnpVgstNurSAlpN5WB3eyaH7EsgdZXH8QDiFcQcbEotVeY3MiJ24cV8zCZzDfffN-kBeuk8xYWLdSNw1rDAqxaeyNXpYKQ_eIMX7Xgto1iVOoCMthg6ZTpASy43Fjli3rcX0L7aqWMqDfCW2WFUZVEjfqambey9CrpVchikxCy8wR115S4RjdOkuJyml9M5rN8mv_nzENYhuXARG9ODN6D1EiDbvtnQ6_xhgcGPhloWaW96Jk6OsUdx3d6owPHjo50jA_UjehE33FPXwmM-3ifGuIjOzt_Cr0wduD6J72O6InbPpjPXAg_U19wlGMBAAA" target="_blank" rel="noopener">+18 ↗</a>.</p>
-            <p>Conquerors of Wraeclast · 24 декабря 2026, 18:00, Алматы. На 10 карт — 48 за камни + 178 за Бездну + 4 за редкие. Без золота и сохранённых зарядов.</p>
+            <p><strong>Бери плитки с +1 изгнанником.</strong> Они стоят столько же, сколько без него. По норме автора одно Сердце колодца выпадает за две карты. Сколько Сердец добавляет +1, никто не мерил.</p>
+            <p>Сердце сейчас стоит 0,84 div. Это опознанные, цены закрытого у нас нет.</p>
+            <p>Вторым свойством на Экспедиции бери дублирование рунических монстров или больше меток, на Разломе — кровь улья, размер групп или эффективность редких монстров. Пропускаешь механику? Выбирай алтарь, ларец или духа азмири.</p>
+            <p>За +18 Бездн не доплачивай: число здесь почти не важно, пишет <a href="https://maxroll.gg/poe2/currency/200-delirium-abyss-farming-strategy">Maxroll</a>. Его набор можно взять на пробу: Т15 с редкостью монстров от 55% и три плитки разных типов, на каждой «+1 случайное свойство» и количество редких монстров. Замера нет.</p>
+            <p>На 10 карт — 48 хаосов за камни, 178 за Бездну и 4 за редкие плитки, без золота.</p>
             <p class="city-sources">Источники · <a href="https://farmofexile.com/poe2/article/abyss-city-farm-with-ulaman">Сборка Redviles</a> · <a href="https://exilesbase.com/blog/poe2-abyss-farm-1-0">Сравнение стратегий</a> · <a href="https://www.poe2wiki.net/wiki/List_of_maps">Биомы карт</a> · <a href="https://poe2db.tw/ru/Industrial_Improvements">Четвёртая плитка</a> · <a href="https://poe2db.tw/ru/Atlas_Masters">Хильда</a> · <a href="https://www.reddit.com/r/PathOfExile2/comments/1uftgny/what_the_hell_is_the_city_biome_and_how_do_i/">Поиск City</a></p>
           </details>
           <div class="city-run">
@@ -718,23 +662,22 @@
             <img src="assets/uber/heart.webp" alt=""><span>Убей изгнанников<small>Сердце колодца · 0,84 div</small></span>
             <img src="assets/chest.webp" alt=""><span>Зачисти Глубины<small>Дождись <a href="#ulaman-copies">копий Уламана</a>, открой сундуки</small></span>
           </div>
-          <p>Вне города или без тумана верни Алтари, Вершину могущества и <a href="#tablets">обычный комплект Бездны</a>.</p>
+          <p>Вне города верни Алтари и Вершину могущества.</p>
         </article>
       </div>
 
       <div id="farm-plan" data-farm="farm-plan">
         <article class="topic" id="tablets" data-title="Плитки Бездны · трейд" data-terms="глубины бездны делириум осколки симулякра копии уламана комплект для запуска машина картоходца редкие плитки бездны статы свойства моды аффиксы суффикс окостенение в два раза выше шанс получения наград в провалах Бездны на карте увеличение шанса получения очерняющей валюты из Бездн на карте трейд купить дополнительная бездна">
-          <h2>Обычная Бездна · 2 плитки Бездны + Делириум</h2>
-          <p>Т15 · 8 свойств. Редкие плитки по 10 зарядов — <strong>45 хаосов на 10 карт</strong>. Мгновенный выкуп 24 декабря, 18:00 по Алматы.</p>
+          <h2>2 плитки Бездны + Делириум</h2>
+          <p><strong>До 45 хаосов на 10 карт</strong>, с камнями 2,2–4 div. Редкие, по 10 зарядов, мгновенный выкуп 24 декабря.</p>
           <div class="tablet-set">
             <div class="tablet-pair">
-              <h3><span>× 2</span> На Глубины · по 18 хаосов</h3>
+              <h3><span>× 2</span> На Глубины · до 18 хаосов</h3>
               <div class="mod-preview">
                 <div><img src="assets/abyss/tablet.webp" alt="">Плитка Бездны</div>
                 <p><b>+15–20%</b> к шансу Бездн привести к Глубинам</p>
-                <p>Вдвое выше шанс награды в провалах <b>или</b> +1 Бездна</p>
               </div>
-              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VQS2rDMBC9Spm1CZJdxyZXKUEo9qQIbNnoUxqMNtlm1RP0Cl20tLT0DpMbVa5TcEiqzWjezPswA1gnnbewGqDrneo0rMBi5Y3cNAghAbfrMWL0TF_0cdzTJ73c0BO90Tu90vfxAMmvRFS4G_6Wpa4jvFWNQzMNVB3h3qKvu8VUhPbtBo3otsJbtMJgK5VW-j4yH2TjcYzUqpiHsxCSkwQ-9o2qlFuMniIt0rTMeMbYJSkPYT3STpGqzmt3uRWuxDz3uE3zZZ7xkpXwTwrOClbyZcE5RMv1THFyF7N-9jXSKLc7O3yE4s3H9wMPHz8ymAEAAA">На Глубины<svg aria-hidden="true"><use href="#out"/></svg></a></div>
+              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQSwrCQAy9isy6SFsRpVeRMow2SqCdlvmIUmbj1pUn8AouFEXxDumNnFqFitkkecl7eaRm2ghjNUtqVlYGS8kSpmFhlZjnwFzAzLYCj9GRHnRrdnSn04AOdKErnenZ7FnwlvAKs_q7LGTm4SXmBlQ3wMzDlQablcMucWmLOSheLrnVoLmCQqBEufLMtcgttJYK9H6i0LngIwGbKscFmmF7k8eTOJ6OolEY_pPGzqUu7bno3PFe3yuVUGi2P1_wkH9AGy9Mo38lJQEAAA">На Глубины<svg aria-hidden="true"><use href="#out"/></svg></a></div>
             </div>
             <div class="tablet-pair">
               <h3><span>× 1</span> На осколки · 9 хаосов</h3>
@@ -745,155 +688,146 @@
               <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQWwrCQAy8iux3KVbxeRWRZWujBNpt2YcopSB6Bf-9gj-CqIeINzK1ChUDIcmEmQwphXXKeSumpcgLh7kWU2Fh4Y2KUxBVINy2AMboRHe6Pvd0o3OHjnR5jzvOAz3oLIK3EOvMyi9F6YThJaYOTLPAhOHCgk_ysClS-ywGI_Ol9BasNJAp1KhXzFyr1ENtLEN2FXWrKvhIwKZIcYEurG_K_rg_HAyiaDL6I_WYNK_mLReNO9maW61RBt325xcM8RvqeAG2aq5yKwEAAA">На осколки<svg aria-hidden="true"><use href="#out"/></svg></a></div>
             </div>
           </div>
-          <p>Поставь Хильду и все три плитки. Закрой провалы → спустись в Глубины → дождись копий → открой сундуки.</p>
-          <div class="item-strip" id="ulaman-copies"><span><img class="game-icon" src="assets/passives/AbyssNotable3.webp" alt=""><span><strong>Последний редкий монстр Уламана</strong> · дай ему создать копии, потом убей всех. У каждой копии своя добыча. За 10 секунд не разделился — не жди.</span></span></div>
-          <div class="item-strip"><span><img class="game-icon" src="assets/passives/AbyssNotable4.webp" alt=""><span><strong>«Оружие зла» в дереве Бездны</strong> · с 1.0.1 выбери 10% шанса на два очернённых свойства. Одно добавишь дешёвой костью, два сразу — нет.</span></span></div>
+          <p>Плитка на Глубины дороже 18 хаосов → ставь любую редкую за 2. <a href="#atlas-delirium-12">Узел на осколки</a> закрыт до первого Симулякра → пока ставь третью Бездну.</p>
+          <table>
+            <thead><tr><th>Набор</th><th>Чистыми с карты</th><th>Запись</th></tr></thead>
+            <tbody>
+              <tr><td>2 Бездны + Делириум</td><td>2,5–2,7 div</td><td><a href="https://www.youtube.com/watch?v=tbl85Tygfbs">71 карта ↗</a>, Аманаму. Ошибка ±1,1, половина карт дала меньше 1,2</td></tr>
+              <tr><td>3 Бездны на Глубины<small>До 54 хаосов</small></td><td>2,3–2,4 div</td><td><a href="https://www.youtube.com/watch?v=SpQqj1ppUJA">100 карт ↗</a>, Уламан. 44% выручки — девять Предзнаменований света</td></tr>
+            </tbody>
+          </table>
+          <p>Закрой провалы → спустись в Глубины → дождись копий → открой сундуки.</p>
+          <div class="item-strip" id="ulaman-copies"><span><img class="game-icon" src="assets/passives/AbyssNotable3.webp" alt=""><span><strong>Последний редкий монстр Уламана</strong> · дай ему создать копии, потом убей всех. За 10 секунд не разделился — не жди.</span></span></div>
+          <div class="item-strip"><span><img class="game-icon" src="assets/passives/AbyssNotable4.webp" alt=""><span><strong>«Оружие зла» в дереве Бездны</strong> · с 1.0.1 выбери 10% шанса на два очернённых свойства.</span></span></div>
           <div class="item-strip"><span><img class="game-icon" src="assets/passives/MountainBiome.webp" alt=""><span><strong>Горная карта</strong> · <a href="#farm-plain">ставь 3 заражённые и Джадо</a></span></span></div>
-          <div class="item-strip"><span><img class="game-icon" src="assets/TabletExpedition.webp" alt=""><span><strong>Попалась Экспедиция</strong> · <a href="#exp-maps">флаги и сундуки бери по пути</a></span></span></div>
           <details>
-            <summary>Почему Глубины, а не очерняющая валюта</summary>
-            <p>По словам авторов, дорогие предзнаменования падают в основном в Глубинах. Обычные очерняющие кости подешевели. <a href="https://docs.google.com/spreadsheets/d/11dOJBdIyx-sEVDESv0Wv_42yuePpZP8Q">Лог одного автора на 71 карту</a> с таким комплектом даёт около 2,5 div чистыми с карты по ценам 22 декабря. Четверть выручки — четыре Предзнаменования света. Автор играл с Дориани.</p>
-            <p>Без Делириума поставь третью плитку на Глубины. Какой комплект лучше, никто не сравнивал. Запиши по 10–20 карт каждого.</p>
-            <p>Осколкам нужен узел <a href="#atlas-delirium-12">«Разве дело во мне... или в тебе?»</a> в дереве Делириума. Копии советует <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml/sheet?headers=false&amp;gid=490903713">Redviles</a>, прибавку никто не замерял.</p>
+            <summary>Почему Глубины и Уламан</summary>
+            <p>Дорогие предзнаменования падают в основном в Глубинах. Дерево уже даёт +170% к их шансу, две плитки добавят только 13–17%. С Уламаном почти нет приглашений Кулемака: одно на 120 карт против 19 на 113 с Аманаму. Копии советует <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml/sheet?headers=false&amp;gid=490903713">Redviles</a>, прибавку никто не замерял.</p>
           </details>
-          <p class="links"><a href="#hilda">Хильда</a><a href="https://poe2db.tw/ru/Abyss_Tablet">Свойства плитки</a></p>
+          <p class="links"><a href="https://poe2db.tw/ru/Abyss_Tablet">Свойства плитки</a></p>
         </article>
       </div>
 
       <div id="farm-breach" data-farm="farm-breach">
-        <article class="topic" id="breach-tablets" data-title="Плитки Разлома · трейд" data-terms="купить фарм разломов нестабильный разлом катализаторы обильный дар утробы кровь улья увеличение количества находимой на карте крови улья breach tablet hiveblood lavish wombgift">
-          <h2>Купить плитки Разлома</h2>
-          <p>3 редкие плитки по 10 зарядов → 3 Разлома. При равной цене бери больше даров утробы.</p>
-          <div class="tablet-set exp-set">
-            <div class="mod-preview">
-              <div><img src="assets/TabletBreach.webp" alt="">Плитка Разлома</div>
-              <p>Добавляет Потусторонний Разлом на карту<br>Осталось зарядов — <b>10</b></p>
-              <p><b>55–60%</b> увеличение количества находимой на карте крови улья</p>
+        <article class="topic" id="breach-tablets" data-title="Плитки Разлома · кровь улья и дары утробы" data-terms="купить фарм разломов нестабильный разлом колония улья крепость улья мешок повелителя разлома камень разлома breachstone катализаторы обильный дар утробы кровь улья увеличение количества находимой на карте крови улья breach tablet hiveblood lavish wombgift">
+          <h2>Мешки из колоний улья</h2>
+          <p><strong>2,3–2,4 div чистыми с карты</strong> — <a href="https://www.youtube.com/watch?v=yr2-RfaCeHw">запись на 50 карт</a>, треть добычи — мешки. Колонии рядом нет → <a href="https://www.youtube.com/watch?v=f2MmeXBpI2o">1,6–2,1</a>, выгоднее <a href="#farm-plan">Бездна</a>.</p>
+          <div class="item-strip"><span><img class="game-icon" src="assets/items/Breach_Splinter.webp" alt="">1 · Камень Разлома откроет область на Атласе</span><span><img class="game-icon" src="assets/boss.webp" alt="">2 · Иди к колонии улья → убей Тул и Иш</span><span><img class="game-icon" src="assets/items/Divine_Orb.webp" alt="">3 · Мешок Повелителя Разлома → продай</span></div>
+          <p>Мешок стоит 5,14 div, камень — 1,03. У автора 8 мешков с шести областей. Долгие крепости улья обходи.</p>
+          <h2>Плитки на 10 карт · ≈ 50 хаосов</h2>
+          <p>По 10 зарядов, на каждой ещё эффективность монстров и редкость предметов. Цены автора на 24 декабря, вместе с камнями 2–4 div.</p>
+          <div class="tablet-set">
+            <div class="tablet-pair">
+              <h3><span>× 1</span> На кровь улья · 20 хаосов</h3>
+              <div class="mod-preview">
+                <div><img src="assets/TabletBreach.webp" alt="">Плитка Разлома</div>
+                <p><b>54–60%</b> к количеству крови улья</p>
+              </div>
+              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQTU7DMBCFr4JmHVVuaJrQq1SV5TZTNFLiRP5BraJsehE4QnYgQJxhuBETAlIQqje2P7_3PDMd-GBC9LDpoGkDNRY24PEQndlXCH0C4dyiMH7kN375vPArDzf8xAM_C_jgdx4g-Q6RjG33Kze2FHykKqCbHqgU3HqMZbOYNm1jvUenm6OOHr12WBuyZO_F-WCqiGNRNUlFS9X3yU8EntqKDhQW4586zfMiLbJ0lf8zZaurJrXOMqXS5R1cU9yqtQiKXBS7fjfrZOpQz-6zozOOwvnPLAXJGMf1BUOvoGtrAQAA">На кровь улья<svg aria-hidden="true"><use href="#out"/></svg></a></div>
             </div>
             <div class="tablet-pair">
-              <h3><span>× 3</span> +165–180% к количеству крови улья</h3>
-              <p><img class="game-icon" src="assets/items/Chaos_Orb.webp" alt="">3 × 55% и выше — <strong>13 хаосов</strong> · 3 × 60% — 22. Выкуп 24 декабря, до усилений.</p>
-              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2WQX4rCMBCHr7LkuYgWS8WriIRopzKQpiV_lpWSFy-iR-ibouIZxhs5tS502bwk-TLzy8e0wnnlgxPLVtSNx9qIpXCwDVZtNIiYCL9vgBkd6UaX54Gu1H3RiTo6M3jQnTqRvEM4Y9X-litTMC5Re7DDAxaM4afRuEU_6RtkmueLdJGl85xrv5UO0GtUyA5Zxl8X6HoLbiyVdhCTT0rjIBT1ZNikCdUGrKxLGRw4aaFSaNDs_mXOpjGu43qkNejK0X10tMqi3_8ZDCOeSb9e07yJKTgBAAA">Купить плитки от 55% крови улья<svg aria-hidden="true"><use href="#out"/></svg></a></div>
+              <h3><span>× 2</span> На дары утробы · по 15 хаосов</h3>
+              <div class="mod-preview">
+                <div><img src="assets/TabletBreach.webp" alt="">Плитка Разлома</div>
+                <p><b>54–60%</b> к количеству даров утробы</p>
+              </div>
+              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQTU7DMBCFr4JmHVVOaNK0V0GV5TZTNFLiRP5BVFE2XASOkB0IEGcYbsSEgBSE6o3tz-89z0wPPpgQPex6aLtArYUdeDxGZw41wpBAOHcojB_5jV8-H_iVxyt-4pGfBXzwO4-QfIdIxk3_Kze2EnyiOqCbH6gS3HmMVbuaN21jc0Cn25OOHr122BiyZG_FeWfqiFNRDUlFqRqG5CcC77uajhRW0596vclKtS3T4p8nX1_yZKrIc6WydAuXFNeqEEG5EcV-2C8amRvUi_vi6IyjcP4zSkEyxWl9AR21SGhqAQAA">На дары утробы<svg aria-hidden="true"><use href="#out"/></svg></a></div>
             </div>
           </div>
           <div class="item-strip"><span><img class="game-icon" src="assets/TabletBreach.webp" alt="">1 · Зачисти край</span><span><img class="game-icon" src="assets/passives/BreachNotable1.webp" alt="">2 · После стабилизации добей редких в центре</span><span><img class="game-icon" src="assets/items/Breach_Splinter.webp" alt="">3 · Забери обильные дары и осколки</span></div>
-          <p><a href="#atlas-genesis">Дерево зарождения · валютная утроба</a> · качай 4 ветки, общую кровь трать сначала на обильные дары. Валюта → 6 · только катализаторы → 11 · Дикий рост → 15 · исключи панцирные. Продавай партиями.</p>
+          <p><strong>Трать кровь каждые 10 карт</strong>, предел — 100 тысяч. Сначала обильные дары в <a href="#atlas-genesis">валютной утробе</a>, катализаторы продавай партиями.</p>
           <p class="links"><a href="#jado">Джадо</a><a href="https://poe2db.tw/ru/Breach_Tablet">Свойства плитки</a></p>
         </article>
       </div>
       <div id="farm-ritual" data-farm="farm-ritual">
-        <article class="topic" id="ritual-tablets" data-title="Плитки Ритуала · выкуп на 10 карт" data-terms="цепочка голова хозяина ритуал безымянных напасти путника порочная ритуалы ritual купить трейд предзнаменования обновление откладывание дары дань Свобода веры">
-          <h2>Закупка на 10 карт · <img class="game-icon" src="assets/items/Chaos_Orb.webp" alt="">129 хаосов</h2>
-          <p><strong>Бери Т16.</strong> В <a href="https://farmofexile.com/poe2/article/t16-rite-of-the-nameless-omen-farm">тесте на 42 картах</a> до 1.0 он принёс в 1,6 раза больше Т15. Дорогие предзнаменования падают и на Т15, <a href="https://patchbot.io/games/path-of-exile-2/articles/462-051-hotfix-6">с уровня 79</a>.</p>
-          <p>Поставь три плитки. Когда закончатся пять зарядов, замени «Свободу веры». При равной цене бери больше шанса предзнаменований.</p>
+        <article class="topic" id="ritual-tablets" data-title="Плитки Ритуала · выкуп на 10 карт" data-terms="цепочка голова хозяина ритуал безымянных напасти путника порочная ритуалы ritual купить трейд предзнаменования удачи истирания очищения оттачивания обновление откладывание дары дань Свобода веры">
+          <h2>Закупка на 10 карт · <img class="game-icon" src="assets/items/Chaos_Orb.webp" alt="">107 хаосов, 4,3 div</h2>
+          <p><strong>1,7–2,3 div чистыми с карты</strong> — <a href="https://www.youtube.com/watch?v=Q_rsExklRmI">запись на 50 карт</a>, автор засекал 15–20 div в час. Карта идёт около 7 минут, поэтому Ритуалы — по желанию.</p>
+          <p>Ставь две плитки на обновление и «Свободу веры». Её пять зарядов закончатся → поставь вторую.</p>
           <table>
             <thead><tr><th>Что купить</th><th>Заряды</th><th>За штуку</th><th>Мгновенный выкуп</th></tr></thead>
             <tbody>
               <tr><td><img class="game-icon" src="assets/t16.png" alt="">Путевой камень Т16<small>6 свойств · редкость монстров от 30%, эффективность от 15%, размер групп от 20%</small></td><td>10 × 1</td><td>3–5 хаосов</td><td><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VPS2rDMBS8itGqhRCSlmSRq5QgXmw5iFqW0KckMYKQbnOHLHKBUOiipe0Znm_UpzptXEq1eXozzLyZhjkPPjg2a5g2XuqazZgTebCwqASLA-bXRhCGh_ax3eEzPuEHvmT4iid8o_W93WdXeGy3w2w8vWaDLz-yu2u-lVAXBJey8sJ2hCwINk6EQg-7weugFsJyXXIoS7niSheOVA9QBZGyKUnBpjHO47zn1d3gvb33tWClX_8qRhB1itRKgflHlhgFS5lThtr9oOn-eHJWJp-_9O3oTBvI753cXILfjGJ6n4BvnOltAQAA">Купить 10 шт. ↗</a></td></tr>
+              <tr><td><img class="game-icon" src="assets/items/Ritual_Tablet.webp" alt="">Обновление даров<small>Предзнаменования +50% и выше · обновление дешевле на 20–30%</small></td><td>2 × 10</td><td>25–26 хаосов</td><td><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQTW6DMBCFr1LNmiJwQ0u5ShRZJkyikcAg_0SJEJvkIO0RWFbtJZwbZSitRFTVG888-3t-nh6sU85bKHpoO0ethgIsbr1RZY0wROBOHbIW3sJX-Liew2cYH8L7VF4vYWRxhOjbhD3W_e91pSuWd1Q7NPMBVSx3Fn3VxvMmtW9KNLLdSW_RSoONIk16z-RB1R6nUA1xojQZhujHAo9dTVty8fSmXIn0Nc-e0jz5A2X_QkLkIsnEy-r5DlJHKB4FU5ths8g-_0ku-kVplCF3upseSzy4ad0AtQausl0BAAA">Купить 2 шт. ↗</a></td></tr>
               <tr><td><img class="game-icon" src="assets/items/Ritual_Tablet.webp" alt="">Свобода веры<small>Вдвое больше обновлений. Ищи надбавку ближе к 10%.</small></td><td>2 × 5</td><td>2–6 хаосов</td><td><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE1WQTUrEQBCFryJv3bhz01eRoemxK1KQdGL_CENoGHTpIWa8QRwUxIE5Q-VG0hOEWJt6xXvwPWpETDblCD2iHxL3HhqRHnKw25ZQFLztCBryLie5yIdc5FOmGznJ17yf36CQdsM1cJCzfM8v8lPtY5Xzq0xylgnqSonQ9-Nf3HoHhYbbRGEx2EFjiJRdf7ss43O3pWD6xuRI0QTqLHv2j1B4tm2m2rpjD31XFBzH2tlBN7aNVDZlswIsYLO6VzLYwGn37wfZ81MmlDq_HNQFYiUBAAA">Купить 2 шт. ↗</a></td></tr>
-              <tr><td><img class="game-icon" src="assets/items/Ritual_Tablet.webp" alt="">Обновление даров<small>Предзнаменования +50% и выше · обновление дешевле на 20–30%</small></td><td>1 × 10</td><td>25 хаосов</td><td><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQTW6DMBCFr1LNmiJwQ0u5ShRZJkyikcAg_0SJEJvkIO0RWFbtJZwbZSitRFTVG888-3t-nh6sU85bKHpoO0ethgIsbr1RZY0wROBOHbIW3sJX-Liew2cYH8L7VF4vYWRxhOjbhD3W_e91pSuWd1Q7NPMBVSx3Fn3VxvMmtW9KNLLdSW_RSoONIk16z-RB1R6nUA1xojQZhujHAo9dTVty8fSmXIn0Nc-e0jz5A2X_QkLkIsnEy-r5DlJHKB4FU5ths8g-_0ku-kVplCF3upseSzy4ad0AtQausl0BAAA">Купить 1 шт. ↗</a></td></tr>
-              <tr><td><img class="game-icon" src="assets/items/Ritual_Tablet.webp" alt="">Откладывание даров<small>Предзнаменования +50% и выше · отложить дешевле на 20–30%</small></td><td>1 × 10</td><td>48 хаосов</td><td><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQXarCMBCFtyLz3CvWWmi7FZEQ7SgDbVryc1FKX3QhuoQ-im4i7sipVahcbl4yc5Lv5GQaMFZaZyBroKotVQoyMLhxWq4LhDYAe6iRNX_2d399HP3NdxN_6cvHyXcsdhC8TNhj2XyuS5WzvKXCoh4OKGe5NujyajpsQrlyjVpUW-EMGqGxlKRI7Zj8lYXDPlRJnCictW3wtsB9XdCG7LR_UyzmYZrEUZjM_kDxv1AYLeIkitM0-YLkHrKfOVOrdjXKPvxJjPpRqaUme_iaHks8uH49AZSfz5pdAQAA">Купить 1 шт. ↗</a></td></tr>
             </tbody>
           </table>
-          <p class="links"><a href="#atlas-ritual">Схема Ритуала · 36 очков</a><a href="https://poe2db.tw/ru/Ritual">Свойства Ритуала</a></p>
-          <details>
-            <summary>Как усилить плитки и получить больше дани</summary>
-            <p>С тремя плитками «Сила Матриарха» усиливает их добавленные свойства на 15%, «Божественная сила» даёт 8% шанса сохранить заряд, «Сила Патриарха» усиливает свойства камня на 9%.</p>
-            <p>В дереве Ритуала <a href="#atlas-ritual-20">28 · Древняя вражда</a> даёт на 25% больше дани за одержимых монстров и монстров под влиянием духов. Духи предпочитают круги Ритуала.</p>
-          </details>
-          <details>
-            <summary>Цены плиток 24 декабря 2026 · 8,1 хаоса за карту против 13</summary>
-            <table>
-              <thead><tr><th>Первые три лота · выкуп</th><th>Шанс от 50% · скидка от 20%</th><th>Шанс от 60% · скидка от 25%</th></tr></thead>
-              <tbody>
-                <tr><td>Обновление</td><td>25 / 26 / 26 хаосов</td><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQTWrDMBCFr1Jm7QZbjVPXVwlBKPGkDNiy0U9JMNq0B2mO4GVILqHcqOO6BYdSbTTzSe_paXqwTjlvoeyh7Ry1GkqwuPNGbWuEkIA7dsgsfsZrPN_e4yUOD_E0lrePODAcIPk2YY91_3td6YrxnmqHZjqginFn0VftYtqk9s0WjWz30lu00mCjSJN-ZeWbqj2OoRriRFkaQvJjgYeuph25xfimXIrspcifsiL9I1r9KxKiEGkunperO5E6QPko8hA2YTPLPv1JzvpZaZQhd7ybHiMe3Li-ADojrUNdAQAA">39 / 40 / 40 хаосов ↗</a></td></tr>
-                <tr><td>Откладывание</td><td>48 / 58 / 60 хаосов</td><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WQTW7CMBCFr1LNOiBCSJXkKghZhgzVSIkT-QeBIm_ag8ARsqzKJcyNmBAqBVX1xjOf_Z6fpwNjpXUGig6a1lKjoACDO6fltkLwEdhTi8zCOVzD9-0z_IT-LVyG8vYVeoY9RA8T9lh3v9elKhnvqbKoxwMqGbcGXdnMx00oV29Ri2YvnEEjNNaSFKkPVh5k5XAIVRMnihfeR08LPLYV7cjOhzfFahnnWZrE2eKP6P1fUZys0ixJ8zx7EckjFLNl6v3GbybZxz-JST8ptdRkTy_TY8SDG9YdG7rMa10BAAA">83 / 84 / 85 хаосов ↗</a></td></tr>
-                <tr><td>На 10 карт</td><td>81 хаос</td><td>130 хаосов</td></tr>
-              </tbody>
-            </table>
-            <p>Доплата за дорогой комплект — 49 хаосов на 10 карт. Окупает ли её прибавка, никто не мерил. «Свобода веры» — 2 / 6 / 6 хаосов. В обоих комплектах две по 5 зарядов и две редкие по 10. Сумма по первым лотам без камней, золота и экономии зарядов. Десять Т16 — 48 хаосов, 3 и 9 × 5.</p>
-          </details>
-          <h2 id="ritual-chain">Веди цепочкой · Голова Хозяина на 6 карт</h2>
+          <p class="fine">Выкуп 24 декабря, без золота.</p>
+          <h2>Как проходить карту</h2>
+          <div class="item-strip"><span><img class="game-icon" src="assets/boss.webp" alt="">1 · Убей босса карты внутри первого круга</span><span><img class="game-icon" src="assets/passives/RitualNode1.webp" alt="">2 · Закрой все алтари</span><span><img class="game-icon" src="assets/passives/RitualReduceRerollCost.webp" alt="">3 · Отложи ценное → обнови дары</span></div>
+          <p>Босс вернётся у каждого алтаря, и дань к концу цепочки вырастет втрое. На последней странице выкупи доступные награды, остаток дани предложи Хозяину.</p>
+          <table>
+            <thead><tr><th>Откладывай всегда</th><th>Удачи</th><th>Истирания<br>левши · правши</th><th>Очищения<br>левши · правши</th><th>Оттачивания</th></tr></thead>
+            <tbody><tr><td>Предзнаменование, div</td><td>11,4</td><td>5,6 · 4,6</td><td>5,6 · 4,7</td><td>3,9</td></tr></tbody>
+          </table>
+          <p class="fine">Цены предзнаменований — poe.ninja на 25 декабря. Охоты и тайных отсеков стоят 13,8 и 13,6 div, сделок мало: попались → тоже откладывай.</p>
+          <h2 id="ritual-chain">С Головой Хозяина · цепочка на 6 карт</h2>
+          <p>Второй набор: те же плитки, две Головы <a href="#boss-pinnacle">от Хозяина</a> на 10 карт и <a href="#jado">Джадо</a>. Вход около 8 div, чистыми 1,6–2,9 div с карты — <a href="https://farmofexile.com/poe2/article/ritual-omen-farming-with-head-of-the-king-chains">запись на 10 карт</a>.</p>
           <div class="item-strip">
-            <span><img class="game-icon" src="assets/passives/RitualNotable4.webp" alt="">1 · Вставь <a href="https://poe2db.tw/ru/Head_of_the_King">Голову Хозяина</a> · 1,5 div</span>
+            <span><img class="game-icon" src="assets/passives/RitualNotable4.webp" alt="">1 · Вставь <a href="https://poe2db.tw/ru/Head_of_the_King">Голову Хозяина</a> · 1,8 div</span>
             <span><img class="game-icon" src="assets/passives/RitualReduceRerollCost.webp" alt="">2 · Начни с карт на дань и обновления</span>
             <span><img class="game-icon" src="assets/passives/Ritual.webp" alt="">3 · Их бонус перейдёт на остальные карты</span>
           </div>
-          <p>Голова добавляет около 7 хаосов к цене карты. Её можно <a href="#boss-pinnacle">выбить у Хозяина</a>. Шестую карту открывает <a href="#atlas-ritual-14">18 · Несмолкающие напевы</a>. На <a href="#atlas-ritual-28">шаге 30 · Напасти путника</a> выбери «Порочная» — пояса, обереги и флаконы, там «Волшебная кровь» и «Охотник за головами».</p>
+          <p>Шестую карту открывает <a href="#atlas-ritual-14">18 · Несмолкающие напевы</a>. На <a href="#atlas-ritual-28">шаге 30 · Напасти путника</a> выбери «Порочная»: там «Волшебная кровь» и «Охотник за головами». Нужна и <a href="#atlas-ritual-30">32 · Проникающая тьма</a> за победу над <a href="#boss-pinnacle">Бодахом</a>.</p>
           <details>
-            <summary>Как выбрать путь и сколько это приносит</summary>
-            <p>Ищи путь с дополнительной данью, наградами и дешёвыми обновлениями. По гайду Голову можно вставить заново, чтобы сменить путь. Награды валютой и предметами на другие карты не переходят. На шестую карту оставь запасную «Свободу веры».</p>
-            <p>Две записи, <a href="https://farmofexile.com/poe2/article/ritual-omen-farming-with-head-of-the-king-chains">10 карт</a> и <a href="https://farmofexile.com/poe2/article/ritual-farming-in-cities">6 карт</a>, дают около 1,6 div чистыми с карты по перечисленной добыче и ценам 22 декабря. Вторая сделана в городах на Т15, с четвёртой плиткой за 6 div. За неделю главные предзнаменования подорожали вдвое, продавай их в тот же день. Одиночные карты с цепочкой никто не сравнивал.</p>
+            <summary>Почему Т16 и что с другими наборами</summary>
+            <p>В <a href="https://farmofexile.com/poe2/article/t16-rite-of-the-nameless-omen-farm">тесте на 42 картах</a> до 1.0 Т16 принёс в 1,6 раза больше Т15. Дорогие предзнаменования падают и на Т15, <a href="https://patchbot.io/games/path-of-exile-2/articles/462-051-hotfix-6">с уровня 79</a>.</p>
+            <p>В записи на 50 карт стояли две плитки с размером групп и шансом предзнаменований по 15–20 хаосов, вход выходил около 2 div. У Warlug одна из двух плиток — на обновление и откладывание, без шанса предзнаменований. Такой набор стоит 50–58 хаосов, а предзнаменований по расчёту на 25–29% меньше.</p>
+            <p>Награды валютой и предметами на другие карты цепочки не переходят. По гайду Голову можно вставить заново, чтобы сменить путь. С тремя плитками «Сила Матриарха» усиливает их добавленные свойства на 15%, «Божественная сила» даёт 8% шанса сохранить заряд, «Сила Патриарха» усиливает свойства камня на 9%. <a href="#atlas-ritual-20">28 · Древняя вражда</a> даёт на 25% больше дани за одержимых монстров и монстров под влиянием духов.</p>
           </details>
-          <h2>Как проходить карту</h2>
-          <div class="item-strip"><span><img class="game-icon" src="assets/passives/RitualNotable3.webp" alt="">1 · Начни с плотной группы или босса</span><span><img class="game-icon" src="assets/passives/RitualNode1.webp" alt="">2 · Закрой все алтари</span><span><img class="game-icon" src="assets/passives/RitualReduceRerollCost.webp" alt="">3 · Отложи ценное → обнови дары</span></div>
-          <p>Оставляй дань на отсрочку дорогих предзнаменований. На последней странице выкупи доступные награды, остаток дани предложи Хозяину.</p>
+          <p class="links"><a href="#atlas-ritual">Схема Ритуала · 36 очков</a><a href="https://poe2db.tw/ru/Ritual">Свойства Ритуала</a></p>
         </article>
       </div>
       <div id="farm-cleansed" data-farm="farm-cleansed">
-        <article class="topic" id="cleansed-tablets" data-title="Очищенные карты · закупка и маршрут" data-terms="очищение очищенные карты белый кристалл средоточие порчи раскалывающая сфера cleansed corrupted nexus fracturing orb">
+        <article class="topic" id="cleansed-tablets" data-title="Очищенные карты · раскалывающая сфера" data-terms="очищение очищенные карты белый кристалл средоточие порчи раскалывающая сфера замурованная ярость основы 82 cleansed corrupted nexus fracturing orb immured fury">
+          <h2>Т15 и три Бездны · 65–125 хаосов на 10 карт</h2>
+          <p><strong>2,4–2,5 div чистыми с карты</strong> — записи на <a href="https://www.youtube.com/watch?v=xpy3GMqzVOE">40</a> и <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml/sheet?headers=false&amp;gid=490903713">30 карт</a>, в первой засекли 24 div в час. С плитками Экспедиции вышло 1,7 div, но карта шла 3 минуты: 34 div в час — <a href="https://www.youtube.com/watch?v=aVprdKjXqh4">запись на 60 карт</a>.</p>
+          <p><img class="game-icon" src="assets/items/Fracturing_Orb.webp" alt=""> <a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency/fracturing-orb">Раскалывающая сфера</a> · около 2,73 div на 25 декабря.</p>
+          <div class="tablet-set">
+            <div class="tablet-pair">
+              <h3><img class="game-icon" src="assets/abyss/t15.webp" alt="">Т15 · 8 свойств <span>× 10</span></h3>
+              <p>Редкость монстров от 30%, эффективность от 25%, размер групп от 20%. Проверь опасные свойства до выкупа.</p>
+              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VPW2rDMBC8itFXCyGkKYGSq5QgNrYcRCxL6FGSGEFpf3uHfvQCodCPliZnWN-oqzpNHEr0s9oZZnamYc6DD45NG6aNl7pmU-ZEHizMK8HigPm1EYTha_vcPuEHvuMePzP8wi1-07prX7IrfGsfh9nN5JoNfv3I7r75U0JdEFzKygvbEbIg2DgRCj3sBq-DmgvLdcmhLOWKK104Uj1AFUTKpiQFu4txFmc9r-4G7-29rwUr_fqsGEHUKVIrBeaCLDEKFjKnDLU7oun-eHJQJp__9O3oQBvIl05uTsHHo5jeD7nYq31tAQAA">Купить Т15 · 53 хаоса ↗</a></div>
+            </div>
+            <div class="tablet-pair">
+              <h3><img class="game-icon" src="assets/abyss/tablet.webp" alt="">Плитка Бездны <span>× 3</span></h3>
+              <p>Редкие · по 10 зарядов · от 25% к количеству редких монстров. В записи на 30 карт была ещё редкость монстров, доплату никто не мерил.</p>
+              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE2WQS0oEQQyGryL_uhjmQaPWVWQoaqbTEqiubuohDk1t3LqaE8wVXCiK4h0yN5K2FVrMJglJPj4yICabcoQe0PWJOw-NSPsc7M4RikI69AQNOcmHvJ0f5F2eLuQoL_Iqz_J5foT6RkTom-F32foaCg27RGEacA0Nuu8d7zktxgOzubzerKpqebWGwp11mUaJlj30uioKNcfRoYZurItU1A-lj5TrbjEl43O7o2C6xuRI0QRqLXv2t_-Yq2Up27KdaU26ZtbPymADp8OftwQbCGWMLz6ryTU2AQAA">3 плитки · 12 хаосов ↗</a></div>
+              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_21QTcrCQAy9isy6iG2t-nkVkWG0UQLttMyPKGU2bl15Aq_gQlGU7w7xRt_0K2JFs0nykvd4ScW0EcZqNq5YURosJBszDXOrxCwD5gJmNiV4jA50p-tjSzc6dmhPZ7rQiX4fOxb8S3iFSfVcFjL18AIzA6oZYOphWJcZztF0awKPhz9xmCS9UeR3VyKzUJvI0TuIEueCr6R-2I8GSTyKP0lh9CKVGmxadJvEpc1noHix4FaD5gpygRLl8lOi59zUTVvWm5N4q2-VSig0m7fXech_rY4_-uXXo1oBAAA">С редкостью монстров · 72 хаоса ↗</a></div>
+            </div>
+          </div>
+          <p class="fine">Выкуп 24 декабря, без золота. Средоточие и путь к нему в смету не входят.</p>
           <h2>Как открыть очищенные карты</h2>
-          <p>Нужно «Исцеление земли» в основном Атласе. После Горящего монолита в очищенных областях уровня 75+ оно добавляет 8 групп и даёт шанс получить раскалывающую сферу с очищенных монстров.</p>
+          <p>Нужно «Исцеление земли» в основном Атласе. После Горящего монолита сфера падает с очищенных монстров в областях уровня 75+.</p>
           <div class="item-strip">
             <span><img class="game-icon" src="assets/compass.webp" alt="">1 · Найди Средоточие Порчи</span>
             <span><img class="game-icon" src="assets/boss.webp" alt="">2 · Убей босса и заверши карту</span>
             <span><img class="game-icon" src="assets/passives/ModifierTier.webp" alt="">3 · Ищи белый кристалл рядом</span>
           </div>
-          <p>К Средоточию иди коротким путём. Оставь соседние карты с Порчей на потом. Для входа нужен камень с 4+ свойствами. После победы проверь у соседнего узла статус очищенной области (Cleansed). Если белый кристалл уже есть, начинай с него.</p>
-          <h2>Сферы и основы 82 уровня · 58 хаосов на 10 карт</h2>
-          <div class="tablet-set exp-set">
-            <div class="tablet-pair">
-              <h3><img class="game-icon" src="assets/t16.png" alt="">Т16 · 6 свойств <span>× 10</span></h3>
-              <p>Редкость монстров от 30%, эффективность от 15%, размер групп от 20%. Проверь опасные свойства до выкупа.</p>
-              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VPS2rDMBS8itGqhRCSlmSRq5QgXmw5iFqW0KckMYKQbnOHLHKBUOiipe0Znm_UpzptXEq1eXozzLyZhjkPPjg2a5g2XuqazZgTebCwqASLA-bXRhCGh_ax3eEzPuEHvmT4iid8o_W93WdXeGy3w2w8vWaDLz-yu2u-lVAXBJey8sJ2hCwINk6EQg-7weugFsJyXXIoS7niSheOVA9QBZGyKUnBpjHO47zn1d3gvb33tWClX_8qRhB1itRKgflHlhgFS5lThtr9oOn-eHJWJp-_9O3oTBvI753cXILfjGJ6n4BvnOltAQAA">Купить Т16 · 48 хаосов ↗</a></div>
-            </div>
-            <div class="tablet-pair">
-              <h3><img class="game-icon" src="assets/TabletGeneric.webp" alt=""><img class="game-icon" src="assets/abyss/tablet.webp" alt="">1 заражённая + 2 Бездны</h3>
-              <p>Редкие · по 10 зарядов · от 25% к количеству редких монстров на каждой.</p>
-              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQ24rCQAz9lWWei3ihrPoriwzTNkqgnZa5iFIGZH9g8cnf6NMiivgL6R-ZWoUumzwkOck5HFIL65TzVixrUVYOSy2WwkLqjUpyECESbl8BY3Sipj1QQ7_tkW6cTfvzQXe60rn9pgs1InpKsdJX_SYpnTG8xtyB6ReYMQy7KscU3agjyNnnYjaJ4_F8yrdblXvozBTITqZxCNGLVFnwWTnqi9S-SMDIci29BSsNFAo16s0_ick4hFVYDVz07uRgHrRGGXT7P99giB_RxQMc2gI_LQEAAA">1 заражённая · 2 хаоса ↗</a><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE2WQS0oEQQyGryL_uhjmQaPWVWQoaqbTEqiubuohDk1t3LqaE8wVXCiK4h0yN5K2FVrMJglJPj4yICabcoQe0PWJOw-NSPsc7M4RikI69AQNOcmHvJ0f5F2eLuQoL_Iqz_J5foT6RkTom-F32foaCg27RGEacA0Nuu8d7zktxgOzubzerKpqebWGwp11mUaJlj30uioKNcfRoYZurItU1A-lj5TrbjEl43O7o2C6xuRI0QRqLXv2t_-Yq2Up27KdaU26ZtbPymADp8OftwQbCGWMLz6ryTU2AQAA">2 Бездны · 8 хаосов ↗</a></div>
-            </div>
-          </div>
-          <div class="item-strip">
-            <span><img class="game-icon" src="assets/t16.png" alt="">Т16 → 80</span>
-            <span><img class="game-icon" src="assets/TabletGeneric.webp" alt="">Заражение → 81</span>
-            <span><img class="game-icon" src="assets/chest.webp" alt="">Вещи с редких монстров → <strong>82</strong></span>
-          </div>
-          <p>Перед запуском проверь уровень монстров на карте. Должно быть 81.</p>
+          <p>К Средоточию иди коротким путём, для входа нужен камень с 4+ свойствами. Белый кристалл уже есть → начинай с него.</p>
+          <h2>Что зачищать</h2>
+          <p><strong>«Замурованная ярость» в свойствах узла → на эту карту иди первой.</strong> По гайдам с неё всегда падает сфера. Значок есть на миникарте, убей её до босса карты.</p>
+          <p>Потом очищенные группы → круги призыва → сундуки Бездны. Открылись Глубины → дождись <a href="#ulaman-copies">копий последнего редкого</a> и убей босса.</p>
+          <p>Посчитай сферы за первые 20 карт. Меньше 12 → вернись к <a href="#farm-plan">Бездне</a>, больше 20 → ставь очищенные карты первыми.</p>
           <details>
-            <summary>Только сферы · Т15 с 8 свойствами · 65 хаосов</summary>
-            <p>Сферам хватает области 75+. У Т15 эффективность монстров 26–29% против 15–16% у Т16, это около 6% добычи. Вещи с редких монстров будут 80-го уровня.</p>
-            <div class="tablet-set">
-              <div class="tablet-pair">
-                <h3><img class="game-icon" src="assets/abyss/t15.webp" alt="">Т15 · 8 свойств <span>× 10</span></h3>
-                <p>Редкость монстров от 30%, эффективность от 25%, размер групп от 20%.</p>
-                <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VPW2rDMBC8itFXCyGkKYGSq5QgNrYcRCxL6FGSGEFpf3uHfvQCodCPliZnWN-oqzpNHEr0s9oZZnamYc6DD45NG6aNl7pmU-ZEHizMK8HigPm1EYTha_vcPuEHvuMePzP8wi1-07prX7IrfGsfh9nN5JoNfv3I7r75U0JdEFzKygvbEbIg2DgRCj3sBq-DmgvLdcmhLOWKK104Uj1AFUTKpiQFu4txFmc9r-4G7-29rwUr_fqsGEHUKVIrBeaCLDEKFjKnDLU7oun-eHJQJp__9O3oQBvIl05uTsHHo5jeD7nYq31tAQAA">Купить Т15 · 53 хаоса ↗</a></div>
-              </div>
-              <div class="tablet-pair">
-                <h3><img class="game-icon" src="assets/abyss/tablet.webp" alt="">Плитка Бездны <span>× 3</span></h3>
-                <p>Редкая · 10 зарядов · от 25% к количеству редких монстров. При равной цене бери больше редкости монстров.</p>
-                <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE2WQS0oEQQyGryL_uhjmQaPWVWQoaqbTEqiubuohDk1t3LqaE8wVXCiK4h0yN5K2FVrMJglJPj4yICabcoQe0PWJOw-NSPsc7M4RikI69AQNOcmHvJ0f5F2eLuQoL_Iqz_J5foT6RkTom-F32foaCg27RGEacA0Nuu8d7zktxgOzubzerKpqebWGwp11mUaJlj30uioKNcfRoYZurItU1A-lj5TrbjEl43O7o2C6xuRI0QRqLXv2t_-Yq2Up27KdaU26ZtbPymADp8OftwQbCGWMLz6ryTU2AQAA">Купить 3 плитки · 12 хаосов ↗</a></div>
-              </div>
-            </div>
-          </details>
-          <details>
-            <summary>Сравнение цен · 24 декабря 2026, 18:00, Алматы</summary>
+            <summary>Ради белых основ 82 уровня с лишним гнездом · Т16 · 58 хаосов</summary>
             <table>
-              <thead><tr><th>Белая основа · первые лоты</th><th>Уровень 81</th><th>Уровень 82</th></tr></thead>
+              <thead><tr><th>Белая основа с лишним гнездом</th><th>Ниже 82 уровня</th><th>82 уровень</th></tr></thead>
               <tbody>
-                <tr><td>Лук зачинщика</td><td>до 1 хаоса</td><td>от 16 хаосов</td></tr>
-                <tr><td>Радужное кольцо</td><td>около 4 экзальтов</td><td>5–6 хаосов</td></tr>
+                <tr><td>Фамильная тиара</td><td>14 div</td><td>47 div</td></tr>
+                <tr><td>Сандалии Сехемы</td><td>2 div</td><td>44 div</td></tr>
+                <tr><td>Лук зачинщика</td><td>1 div</td><td>29 div</td></tr>
               </tbody>
             </table>
-            <p>Мгновенный выкуп, без комиссии. Т16 — 3 и 9 × 5 хаосов. Т15 — 4, 5 × 5 и 4 × 6 хаосов. Плитки по 10 зарядов — заражённая от 2 хаосов, Бездны по 4. Средоточие и путь к нему в смету не входят.</p>
-            <p>Плитка Бездны с <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_21QTcrCQAy9isy6iG2t-nkVkWG0UQLttMyPKGU2bl15Aq_gQlGU7w7xRt_0K2JFs0nykvd4ScW0EcZqNq5YURosJBszDXOrxCwD5gJmNiV4jA50p-tjSzc6dmhPZ7rQiX4fOxb8S3iFSfVcFjL18AIzA6oZYOphWJcZztF0awKPhz9xmCS9UeR3VyKzUJvI0TuIEueCr6R-2I8GSTyKP0lh9CKVGmxadJvEpc1noHix4FaD5gpygRLl8lOi59zUTVvWm5N4q2-VSig0m7fXech_rY4_-uXXo1oBAAA">дополнительной редкостью монстров от 12% ↗</a> стоит 24 хаоса. Начни с дешёвых.</p>
-            <p>2% эффективности дают 1% к количеству добычи. <a href="https://poe2db.tw/us/Monster_Effectiveness">Формула</a> · <a href="https://poe2db.tw/ru/Waystones">Уровни карт</a> · <a href="https://raiddex.com/en/path-of-exile-2/guides/item-level">Уровень вещей с монстров</a>. Доход двух комплектов ещё не сравнивали.</p>
+            <p class="fine">Цены продавцов с <a href="https://www.poe2way.com/market/bases?kind=exceptional_normal">poe2way</a> на 25 декабря. На трейде такая тиара стоила от 40 div.</p>
+            <p>Т16 и заражённая плитка поднимают область до 81, вещи с редких монстров падают 82-го уровня. Проверь это перед запуском. Пишет «+1 к уровню монстров» или «вместо снаряжения падают другие предметы» → хватит Т15.</p>
+            <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VPS2rDMBS8itGqhRCSlmSRq5QgXmw5iFqW0KckMYKQbnOHLHKBUOiipe0Znm_UpzptXEq1eXozzLyZhjkPPjg2a5g2XuqazZgTebCwqASLA-bXRhCGh_ax3eEzPuEHvmT4iid8o_W93WdXeGy3w2w8vWaDLz-yu2u-lVAXBJey8sJ2hCwINk6EQg-7weugFsJyXXIoS7niSheOVA9QBZGyKUnBpjHO47zn1d3gvb33tWClX_8qRhB1itRKgflHlhgFS5lThtr9oOn-eHJWJp-_9O3oTBvI753cXILfjGJ6n4BvnOltAQAA">10 × Т16 · 48 хаосов ↗</a> <a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQ24rCQAz9lWWei3ihrPoriwzTNkqgnZa5iFIGZH9g8cnf6NMiivgL6R-ZWoUumzwkOck5HFIL65TzVixrUVYOSy2WwkLqjUpyECESbl8BY3Sipj1QQ7_tkW6cTfvzQXe60rn9pgs1InpKsdJX_SYpnTG8xtyB6ReYMQy7KscU3agjyNnnYjaJ4_F8yrdblXvozBTITqZxCNGLVFnwWTnqi9S-SMDIci29BSsNFAo16s0_ick4hFVYDVz07uRgHrRGGXT7P99giB_RxQMc2gI_LQEAAA">1 заражённая · 2 хаоса ↗</a> <a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE2WQS0oEQQyGryL_uhjmQaPWVWQoaqbTEqiubuohDk1t3LqaE8wVXCiK4h0yN5K2FVrMJglJPj4yICabcoQe0PWJOw-NSPsc7M4RikI69AQNOcmHvJ0f5F2eLuQoL_Iqz_J5foT6RkTom-F32foaCg27RGEacA0Nuu8d7zktxgOzubzerKpqebWGwp11mUaJlj30uioKNcfRoYZurItU1A-lj5TrbjEl43O7o2C6xuRI0QRqLXv2t_-Yq2Up27KdaU26ZtbPymADp8OftwQbCGWMLz6ryTU2AQAA">2 Бездны · 8 хаосов ↗</a></div>
           </details>
-          <h2>Что зачищать</h2>
-          <p>Убей очищенные группы → закрой круги призыва → открой сундуки Бездны. С «Даром очищенных» №2 шанс 5% на сферу есть только у боссов круга с дополнительными свойствами.</p>
-          <p>В дереве Бездны выбери «Баланс сил» → Уламан и «Нечистые сокровища» → Предзнаменования. Если открылись Глубины, дождись <a href="#ulaman-copies">копий последнего редкого</a> и убей босса.</p>
           <details>
-            <summary>Цена сферы и расчёт за серию</summary>
-            <p><img class="game-icon" src="assets/items/Fracturing_Orb.webp" alt=""> <a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency/fracturing-orb">Раскалывающая сфера</a> · около 2,69 div на 24 декабря. Из выручки вычти камни и потраченные заряды. Время считай с поиска Средоточия до продажи добычи.</p>
+            <summary>Дерево Бездны и почему Т15</summary>
+            <p>В дереве Бездны выбери «Баланс сил» → Уламан и «Нечистые сокровища» → Предзнаменования.</p>
+            <p>Сферам хватает области 75+, а у Т15 эффективность монстров 26–29% против 15–16% у Т16. <a href="https://poe2db.tw/us/Monster_Effectiveness">Формула</a> · <a href="https://poe2db.tw/ru/Waystones">Уровни карт</a> · <a href="https://raiddex.com/en/path-of-exile-2/guides/item-level">Уровень вещей с монстров</a></p>
+            <p>Ритуал на такой карте может оживить очищенных монстров, и сфера выпадет снова. Так пишут гайды для 0.5.5, на 1.0 это не подтверждено.</p>
             <p class="links"><a href="https://poe2db.tw/ru/Cleansed">Очищенные области</a><a href="https://www.youtube.com/watch?v=3UTMooWHPpM&amp;t=33s">Значки на Атласе</a><a href="https://exilesbase.com/ru/blog/poe2-abyss-farm-1-0">Фарм с Бездной</a></p>
           </details>
         </article>
@@ -904,62 +838,59 @@
           <div class="item-strip">
             <span><img class="game-icon" src="assets/passives/KiracNotable4.webp" alt="">1 · Цитадель раскрылась</span>
             <span><img class="game-icon" src="assets/passives/BossNotableDropMoreItems.webp" alt="">2 · 5 карт с могучим боссом</span>
-            <span><img class="game-icon" src="assets/passives/BossMapDrops.webp" alt="">3 · Цитадель → <strong>≈ 4,9 div</strong> вместо 2,5</span>
+            <span><img class="game-icon" src="assets/passives/BossMapDrops.webp" alt="">3 · Цитадель → <strong>≈ 5,1 div</strong> вместо 2,6</span>
           </div>
           <div class="tablet-set">
             <div class="tablet-pair">
               <h3><img class="game-icon" src="assets/TabletGeneric.webp" alt="">Плитка Смотрителя <span>× 1</span></h3>
               <p>Делает босса карты могучим. Ставь её с двумя <a href="#tablets">плитками Бездны</a> вместо Делириума.</p>
               <p>Редкая · 10 зарядов · от 10% к эффективности монстров.</p>
-              <p><strong>≈ 1 хаос</strong> · хватит на две цитадели</p>
+              <p><strong>≈ 1 хаос</strong> на 22 декабря · хватит на две цитадели</p>
               <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QXQqCQBSFtxLzLGKCQW0lZBjzGhd0lPmJRIRoAy0h2kEvQVS0huuOGrPAoPsyd76ZczichmkjjNVs0bCyMlhKtmAaVlaJJAfWeszUFThGR7rTtdvTjc4TOtGDnt2-273Rhe7dgXlvK-e0bL4iIVOHM8wNqOEBU4dhW-W4QuP3Ah4GsygKgnA6d383IrfQhynQJZkGbet9RJUGm5b-cHBpiwQULzNuNWiuoBAoUa7_WsRtPEoxpOOj-2hVQqGpf9pwyBXRzwusKS_ZLQEAAA">Купить плитку<svg aria-hidden="true"><use href="#out"/></svg></a></div>
             </div>
             <div class="tablet-pair">
               <h3><img class="game-icon" src="assets/t16.png" alt="">Камень в цитадель и Залы <span>× 1</span></h3>
-              <p>Т16 · 6 свойств · шанс выпадения путевого камня от 100%. Чем он выше, тем больше фрагментов.</p>
-              <p>Такой же шанс на плитках фрагментов не добавляет.</p>
+              <p>Т16 · 6 свойств · шанс выпадения путевого камня от 100%. Он добавляет фрагменты, такой же шанс на плитках — нет.</p>
               <p><strong>3 хаоса</strong> · выкуп 24 декабря</p>
               <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VQSwrCMBC9SslKQcS6cOFVREJqUwk0SclHlBIQ3XoHF15ABBeKeobpjZxalbowm2TezHvzXkpiHXPeknFJdOGEVmRMLJ95w5Kck9AjblVwxGBfbasNnOEED7hEcIUj3LC8V7uoA4dq3Y_iUZf0XnooNyk_TKZShDORO26ahkgRLiz3qe43F1VeJtxQnVGWZWJJpU4tshYs97z2JgUaG4UwDdOWVrODturW0zAj3OonGEKYKWAqyYo_tLqTaNV8yWttPBi8GZLNxQy9KfudrgeGaAzPE1SjV9ZMAQAA">Купить Т16<svg aria-hidden="true"><use href="#out"/></svg></a></div>
             </div>
           </div>
           <details>
             <summary>Сколько стоят фрагменты и что ещё падает</summary>
-            <p>Железная цитадель — древний фрагмент, 2,35 div. Медная — истёртый, 2,31. Каменная — выцветший, 2,69.</p>
-            <p>Залы патриарха дают Искру истока за 0,82 div, Залы матриарха — Колыбель истока за 0,34. Попытка одна.</p>
-            <p>После пяти могучих боссов цитадель даёт ещё один династический камень. Из 18 возможных дороже 1 div только «Желание Диаллы».</p>
+            <p>Железная цитадель — древний фрагмент, 2,44 div. Медная — истёртый, 2,60. Каменная — выцветший, 2,62.</p>
+            <p>Залы патриарха дают Искру истока за 0,88 div, Залы матриарха — Колыбель истока за 0,47. Попытка одна.</p>
+            <p>После пяти могучих боссов цитадель даёт ещё один династический камень. Из 18 возможных дороже 1 div только «Желание Диаллы», 100,4 div. Шанс никто не мерил.</p>
             <p class="links"><a href="https://poe2db.tw/ru/Citadel">Цитадели</a><a href="https://poe2db.tw/ru/Overseer_Tablet">Плитка Смотрителя</a><a href="https://poe2db.tw/us/Version_1.0.0">Изменения 1.0</a><a href="https://rankedboost.com/path-of-exile-2/lineage-support-gems/">Династические камни</a></p>
           </details>
         </article>
 
-        <article class="topic" id="boss-pinnacle" data-title="Верховные боссы · бить или продать вход" data-terms="хозяин в туманах кулемак ксешт севира отродье бодах арбитр пепла божественный ворон симулякр цена входа окупаемость pinnacle xesht arbiter king in the mists">
+        <article class="topic" id="boss-pinnacle" data-title="Верховные боссы · бить или продать вход" data-terms="хозяин в туманах кулемак ксешт севира отродье бодах арбитр пепла божественный ворон симулякр атзири храм ваал причастие цена входа окупаемость pinnacle xesht arbiter king in the mists atziri">
           <h2>Верховные боссы · бить или продать вход</h2>
           <table>
-            <thead><tr><th>Босс и вход</th><th>Вход, div</th><th>Итог, div</th><th>Что делать</th></tr></thead>
+            <thead><tr><th>Босс и вход</th><th>Вход, div</th><th>Что делать</th></tr></thead>
             <tbody>
-              <tr><td><img class="game-icon" src="assets/passives/RitualNotable3.webp" alt="">Хозяин в Туманах<small>Встреча с Хозяином</small></td><td>0,82</td><td><strong>+0,7</strong></td><td><strong>Бить</strong>, когда его значок рядом</td></tr>
-              <tr><td><img class="game-icon" src="assets/abyss/jaw.webp" alt="">Сосуд Кулемака<small>Приглашение Кулемака</small></td><td>3,24</td><td><strong>+0,9</strong></td><td><strong>Бить</strong> партиями по 10</td></tr>
-              <tr><td><img class="game-icon" src="assets/passives/BreachBossClaspedHands.webp" alt="">Ксешт<small>Мешок Повелителя Разлома</small></td><td>4,24</td><td>+2,8</td><td>Лотерея · без камня с шансом 3% будет −2,6</td></tr>
-              <tr><td><img class="game-icon" src="assets/passives/Blood2.webp" alt="">Севира<small>Три печатки</small></td><td>8,11</td><td>?</td><td>Подожди замеров после 1.0.1</td></tr>
-              <tr><td><img class="game-icon" src="assets/passives/ExpeditionNotable1.webp" alt="">Отродье · Бодах<small>Трискелион Перекованный · 5 Зовов теней</small></td><td>0,16 · 0,11</td><td>+0,8 · +0,5</td><td>Если вход уже лежит</td></tr>
-              <tr><td><img class="game-icon" src="assets/passives/StreamOfConsciousnessKeystone.webp" alt="">Божественный арбитр<small>Искра истока + Колыбель истока</small></td><td>1,16</td><td>−0,3</td><td>Продать вход · 98% боёв в минус</td></tr>
-              <tr><td><img class="game-icon" src="assets/passives/KeepersUniqueNotable.webp" alt="">Арбитр пепла<small>Три переломных фрагмента</small></td><td>7,35</td><td>от −5 до −0,4</td><td>Продать вход</td></tr>
-              <tr><td><img class="game-icon" src="assets/passives/DeliriumNotable7.webp" alt="">Ворон-Плут<small>Отражение Ворона</small></td><td>3,89</td><td>+0,7</td><td>Продать вход · плюс держится на шансе 2,5%</td></tr>
-              <tr><td><img class="game-icon" src="assets/passives/DeliriumNode1.webp" alt="">Симулякр</td><td>9,51</td><td>минус</td><td>Продать вход</td></tr>
+              <tr><td><img class="game-icon" src="assets/passives/RitualNotable3.webp" alt="">Хозяин в Туманах<small>Встреча с Хозяином</small></td><td>0,62</td><td><strong>+1,2</strong> за Голову → <strong>бей</strong>, когда его значок рядом</td></tr>
+              <tr><td><img class="game-icon" src="assets/abyss/jaw.webp" alt="">Сосуд Кулемака<small>Приглашение Кулемака</small></td><td>3,16</td><td><strong>Продай.</strong> Бей, когда средняя кость дороже входа на 1,3 div. 25 декабря разница была 0,5</td></tr>
+              <tr><td><img class="game-icon" src="assets/passives/BreachBossClaspedHands.webp" alt="">Ксешт<small>Мешок Повелителя Разлома</small></td><td>5,14</td><td><strong>Продай мешок.</strong> С Джадо бой в среднем даёт +6,1 div, но нужен запас на 50 боёв</td></tr>
+              <tr><td><img class="game-icon" src="assets/passives/Blood2.webp" alt="">Севира<small>Три печатки</small></td><td>8,18</td><td><strong>Продай печатки.</strong> Бей, если «Голод Сайласа» падает хотя бы раз на 20 боёв. До 1.0.1 было раз на 50</td></tr>
+              <tr><td><img class="game-icon" src="assets/passives/ExpeditionNotable1.webp" alt="">Отродье · Бодах<small>Трискелион Перекованный · 5 Зовов теней</small></td><td>0,14 · 0,10</td><td>Карты выгоднее. Бодаха убей один раз: 3 очка и 4 узла дерева Ритуала</td></tr>
+              <tr><td><img class="game-icon" src="assets/passives/KeepersUniqueNotable.webp" alt="">Два арбитра · Ворон-Плут · Симулякр<small>Ядро истока · три переломных фрагмента · Отражение Ворона · Симулякр</small></td><td>1,71 · 7,66 · 3,65 · 9,74</td><td><strong>Продай вход.</strong> Искру и Колыбель сначала собери в Ядро. Ворона и Симулякр первый раз пройди сам ради очков и узлов Делириума</td></tr>
+              <tr><td><img class="game-icon" src="assets/abyss/Incursion.webp" alt="">Атзири<small>Храм ваал</small></td><td>3 плитки Храма</td><td><strong>Попробуй 10 заходов с секундомером.</strong> «Причастие Атзири» за 172,7 div падает только с неё, шанс никто не мерил</td></tr>
             </tbody>
           </table>
-          <p>Итог — средняя добыча минус вход, без комиссии и времени. Цены poe.ninja на 24 декабря 2026, 17:35 по Алматы. 1 div = 23,57 хаоса.</p>
+          <p>Цены poe.ninja на 25 декабря 2026, 11:41 по Алматы. 1 div = 24,70 хаоса.</p>
           <details>
-            <summary>Как идти к Хозяину и Кулемаку</summary>
-            <p><img class="game-icon" src="assets/passives/RitualNotable3.webp" alt=""> Носи с собой 5–10 «Встреч с Хозяином». Пройди карту рядом с его значком на Атласе и потрать одну. Откроется Суть небытия, камень нужен от Т14. Голова Хозяина падает всегда и стоит 1,47 div. Продай её или пусти на <a href="#ritual-chain">цепочку Ритуалов</a>.</p>
-            <p><img class="game-icon" src="assets/abyss/jaw.webp" alt=""> У Кулемака трижды забери силу лича, затем верни палец и добей босса. В 64 боях из 100 кость дешевле входа, прибыль держится на челюстях за 6,62 div.</p>
+            <summary>Как идти к Хозяину, Кулемаку и Атзири</summary>
+            <p><img class="game-icon" src="assets/passives/RitualNotable3.webp" alt=""> Носи с собой 5–10 «Встреч с Хозяином». Пройди карту рядом с его значком на Атласе и потрать одну. Откроется Суть небытия, камень нужен от Т14. С шансом выпадения путевого камня 140% он стоит 2–3 хаоса и, <a href="https://www.youtube.com/watch?v=fhqi5BogdzQ&amp;t=331s">по словам DEADRABB1T</a>, в 40% боёв даёт вторую Голову. Голова Хозяина падает всегда и стоит 1,79 div. Продай её или пусти на <a href="#ritual-chain">цепочку Ритуалов</a>.</p>
+            <p><img class="game-icon" src="assets/abyss/jaw.webp" alt=""> У Кулемака трижды забери силу лича, затем верни палец и добей босса. В 64 боях из 100 кость дешевле входа, прибыль держится на челюстях за 6,12 div.</p>
+            <p><img class="game-icon" src="assets/abyss/Incursion.webp" alt=""> Три плитки Храма дают 5–6 кристаллов с карты, Атзири нужно 12: заход за Архитектором, потом за ней. По гайду для 0.5 это около 10 минут. Первые два захода откроют 6 узлов <a href="#atlas-temple">дерева Храма</a>. Цена камня скачет: за неделю от 110 до 188 div. Гайды — <a href="https://maxroll.gg/poe2/currency/vaal-temple-atziri-farming">Maxroll</a> и <a href="https://exilesbase.com/blog/poe2-atziri-temple-farm-1-0">Exiles Base</a>.</p>
           </details>
           <details>
             <summary>Откуда цифры</summary>
-            <p>Кулемак — запись 100 боёв на 1.0. У остальных шансы редких вещей собраны до 1.0. У Хозяина посчитана только Голова, «Прагматизм» за 17 div с шансом 6% идёт сверху.</p>
-            <p>Севира с 1.0.1 даёт столько же добычи, сколько другие верховные боссы, здоровья у неё на 50% больше, паузы нет. Возрождения без ограничений. Самый дорогой камень, «Голод Сайласа» за 131 div, до патча падал примерно в 2% боёв — это <a href="https://www.poe2wiki.net/wiki/Sevira,_Sovereign_of_Silas">данные вики</a> по 53 боям. Новых замеров нет, а три печатки за 24 декабря подорожали с 5,83 до 8,11 div.</p>
-            <p>У Арбитра пепла итог зависит от версий двух вещей, «Призмы убеждений» и «Мориор Инвиктус»: их цена сильно меняется от свойств.</p>
-            <p>По чужим оценкам на 24 декабря Большие экспедиции приносят до 44 div в час, Ритуалы и Бездна в городах — 22–34, Отродье — 16, Кулемак — 12, Бодах — 9. Поэтому боссов бей по пути, а основой оставляй карты.</p>
-            <p class="links"><a href="https://farmofexile.com/poe2/strategies/boss">Оценки за час</a><a href="https://farmofexile.com/poe2/article/vessel-of-kulemak-empowered">Кулемак</a><a href="https://maxroll.gg/poe2/resources/boss-loot-table-cheat-sheet">Добыча боссов</a><a href="https://pathofkalandra.com/poe2/boss/xesht-we-that-are-one">Ксешт</a><a href="https://pathofkalandra.com/poe2/boss/the-arbiter-of-divinity">Божественный арбитр</a><a href="https://farmofexile.com/poe2/article/the-arbiter-of-ash">Арбитр пепла</a><a href="https://farmofexile.com/poe2/article/the-raven-trickster">Ворон-Плут</a></p>
+            <p>Шансы редких вещей собраны до 1.0, запись 100 боёв с Кулемаком — тоже. У Хозяина посчитана только Голова, «Прагматизм» за 12 div с шансом 6% идёт сверху. Отродье и Бодах — <a href="https://farmofexile.com/poe2/strategies/boss">расчёт Farm of Exile</a>, а не запись боёв.</p>
+            <p>Ксешт с Дориани даёт +2,6 div за бой. С Джадо серия из 10 боёв уходит в минус в 46% случаев, из 50 — в 10%. Почти всё держится на одном династическом камне.</p>
+            <p>Севира с 1.0.1 даёт столько же добычи, сколько другие верховные боссы, но здоровья у неё на 50% больше. Прежний шанс «Голода Сайласа» — <a href="https://www.poe2wiki.net/wiki/Sevira,_Sovereign_of_Silas">данные вики</a> по 53 боям.</p>
+            <p class="links"><a href="https://farmofexile.com/poe2/article/vessel-of-kulemak-empowered">Кулемак</a><a href="https://maxroll.gg/poe2/resources/boss-loot-table-cheat-sheet">Добыча боссов</a><a href="https://pathofkalandra.com/poe2/boss/xesht-we-that-are-one">Ксешт</a></p>
           </details>
         </article>
 
@@ -968,127 +899,114 @@
           <table>
             <thead><tr><th>Где</th><th>Лучший камень</th><th>Цена, div</th><th>Как открыть</th></tr></thead>
             <tbody>
-              <tr><td>Заброшенное поместье</td><td>Свирепость Ригвальда</td><td>60,2</td><td>Пройди карты с огоньками Дриохт</td></tr>
-              <tr><td>Скрытое убежище</td><td>Кровопускание Аталуи</td><td>33,4</td><td>Сосуд Эстазунти на связанной карте</td></tr>
-              <tr><td>Священный водоём</td><td>Оживление Хаталя</td><td>39,0</td><td>Временные привязи на картах рядом</td></tr>
-              <tr><td>Нефритовые острова</td><td>Поток Ракиаты</td><td>19,6</td><td>Маяк каруи на карте рядом</td></tr>
-              <tr><td>Остров с Медведем</td><td>Осада Вораны</td><td>35,2</td><td>Сага Медведя · 0,30 div</td></tr>
-              <tr><td>Остров с Олротом</td><td>Исход Утреда</td><td>45,7</td><td>Сага Олрота · 0,38 div</td></tr>
+              <tr><td>Заброшенное поместье</td><td>Свирепость Ригвальда</td><td>57,8</td><td>Пройди карты с огоньками Дриохт</td></tr>
+              <tr><td>Скрытое убежище</td><td>Кровопускание Аталуи</td><td>28,3</td><td>Сосуд Эстазунти на связанной карте</td></tr>
+              <tr><td>Священный водоём</td><td>Оживление Хаталя</td><td>35,1</td><td>Временные привязи на картах рядом</td></tr>
+              <tr><td>Нефритовые острова</td><td>Поток Ракиаты</td><td>16,4</td><td>Маяк каруи на карте рядом</td></tr>
+              <tr><td>Остров с Медведем</td><td>Осада Вораны</td><td>36,1</td><td>Сага Медведя · 0,20 div</td></tr>
+              <tr><td>Остров с Олротом</td><td>Исход Утреда</td><td>45,2</td><td>Сага Олрота · 0,22 div</td></tr>
             </tbody>
           </table>
-          <p>На карту аномалии даётся одна попытка. Возьми Т15 с 6+ свойствами и Джадо, набор под раскрытием выше.</p>
-          <p>Сагу включай перед журналом, который и так проходишь. Со слухом <a href="#exp-rumours">«Упавшие звёзды»</a> не включай, она может заменить этот остров.</p>
+          <p>На карту аномалии даётся одна попытка. Возьми Т15 с 6+ свойствами и Джадо.</p>
+          <p>Сагу включай перед журналом, но не со слухом <a href="#exp-rumours">«Упавшие звёзды...»</a>: она может заменить этот остров.</p>
           <details>
             <summary>Какой шанс на камень</summary>
-            <p>До 1.0 игроки оценивали лучший камень с карты аномалии примерно в 5%, это 1–3 div за босса. Для Медведя шанса нет, но сага окупится уже при одном камне на 115 боёв. Олрот всегда даёт Расколовшийся Трискелион за 0,10 div.</p>
+            <p>До 1.0 игроки оценивали лучший камень с карты аномалии примерно в 5%, это 1–3 div за босса. В 0.5 за ~70 боёв трёх видов выпало пять династических камней, среди них одна «Осада Вораны». Сага окупится, если камень падает хотя бы раз на 30 боёв, а бой занимает до двух минут. Олрот всегда даёт Расколовшийся Трискелион за 0,10 div.</p>
             <p class="links"><a href="https://poe2db.tw/ru/Anomaly_Map">Карты аномалий</a><a href="https://poe2db.tw/ru/Medveds_Saga">Сага Медведя</a><a href="https://note.com/poe2_sat/n/nbec6a6fa8d5c">Когда сага мешает</a></p>
           </details>
         </article>
       </div>
 
       <div id="farm-sieges" data-farm="farm-sieges">
-        <article class="topic" id="siege-run" data-title="Осада замка · порядок" data-terms="осады замки крепость войско армия сила катапульта трон сокровищница ключ охрана фракция эзомиты маракеты каруи castle siege">
-          <h2>Один круг</h2>
-          <div class="item-strip">
-            <span><img class="game-icon" src="assets/siege/guards.webp" alt="">1 · Охрана на Т15</span>
-            <span><img class="game-icon" src="assets/siege/castle.webp" alt="">2 · Осада → сокровищница</span>
-            <span><img class="game-icon" src="assets/TabletGeneric.webp" alt="">3 · Угодья на Т15 + 3 плитки</span>
-            <span><img class="game-icon" src="assets/items/Divine_Orb.webp" alt="">4 · Материалы на биржу</span>
-          </div>
+        <article class="topic" id="siege-run" data-title="Осада сюжетных замков · три печатки за круг" data-terms="осады замки крепость войско армия сила катапульта сокровищница припасы фракция командир горящие мечи призыв владыки печатки севира ратмир лазарин морокуа castle siege signet warlord">
+          <h2>Три боя → три сюжетных замка</h2>
+          <p><strong>≈ 8,6 div за круг.</strong> Это расчёт на 25 декабря: печатки и сосуды крови минус камни и плитки. Круг за 17 минут → оставь его, дольше 24 → убыток. Доход после 1.0.1 никто не мерил.</p>
           <table>
             <thead><tr><th>Где</th><th>Камень</th><th>Плитки</th><th>Что сделать</th></tr></thead>
             <tbody>
-              <tr><td><img class="game-icon" src="assets/siege/guards.webp" alt="">Охрана замка</td><td>Т15</td><td>Не трать</td><td>Победи всю, иначе осада не откроется</td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/castle.webp" alt="">Осада</td><td>—</td><td>—</td><td>Сбереги катапульту → убей владыку → сядь на трон, он отмечен на миникарте → открой сокровищницу</td></tr>
-              <tr><td><img class="game-icon" src="assets/passives/ForestBiome.webp" alt="">Охотничьи угодья</td><td>Т15 · 8 свойств</td><td><strong>3 заражённые</strong></td><td>Пройди каждое один раз, пока замок у фракции</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/guards.webp" alt="">Бой<small>Горящие мечи на Атласе</small></td><td>Т15 · 6 свойств</td><td>Не трать</td><td>Выиграй бой, карту не чисти, беги к боссу → <strong>призови владыку</strong> в последней комнате</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/castle.webp" alt="">Сюжетный замок<small>Ратмир · Лазарин · Морокуа</small></td><td>Т15 · 6 свойств</td><td><strong>3 заражённые</strong></td><td>Сбереги катапульту → убей владыку → <strong>печатка</strong> → сосуд крови и материалы в сокровищнице</td></tr>
+              <tr><td><img class="game-icon" src="assets/passives/ForestBiome.webp" alt="">Охотничьи угодья</td><td>Т15 · 8 свойств</td><td><strong>3 заражённые</strong></td><td>Пройди каждое один раз, пока замок у твоей фракции</td></tr>
             </tbody>
           </table>
+          <p>Призыв открывает один из трёх замков, поэтому сначала бои, потом замки. Открыты все три → больше не воюй. Обычные мечи дают призыв через раз, камень ниже Т15 — никогда.</p>
           <p><strong>Забери сокровищницу до выхода в портал.</strong> Иначе добыча пропадёт.</p>
           <details>
-            <summary>Сколько войск брать</summary>
-            <p>Атака открывается примерно с 67% силы замка. <strong>Лучше приди с двойной силой.</strong> Один игрок потерял 27% армии при перевесе в 1,1 раза и меньше 1% при 2,1.</p>
-            <p>Щиты и ближний бой вперёд, поддержку в середину, стрелков назад. Мест под отряды восемь, катапульта займёт одно.</p>
-            <p>Боевая карта на Т15 берёт около 3 500 припасов, на Т1 — 750. Припасы ищи на картах «Военные запасы». Элитные отряды на заставах найма вдвое сильнее обычных.</p>
-            <p>Армия погибла — нажми кнопку повтора: битва начнётся сначала со всеми войсками.</p>
-            <p>С 1.0.1 картам командиров нужно меньше силы, и тратится её меньше. Если войск не хватило, очередь продолжится сама, когда пополнишь отряды.</p>
+            <summary>Сколько войск и припасов</summary>
+            <p>Нужны пройденный сюжет лиги, 3–4 тысячи силы на бой и 5–10 тысяч на замок. <strong>Лучше приди с двойной силой.</strong> Один игрок потерял 27% армии при перевесе в 1,1 раза и меньше 1% при 2,1. Враг слишком силён → пройди несколько боёв на Т1 с малым войском, он ослабнет.</p>
+            <p>Бой и замок на Т15 берут по 3 529 припасов, круг — около 21 000. Одной карты Т15 с тремя плитками хватает на один бой, карты «Военные запасы» — на три.</p>
+            <p>Щиты и ближний бой вперёд, поддержку в середину, стрелков назад. Армия погибла → нажми кнопку повтора: битва начнётся сначала со всеми войсками.</p>
+            <p>Силу Ратмира проверь заново: до 1.0.1 игра считала её неверно. Замки игроков не штурмуй, самый слабый просит больше 400 тысяч силы.</p>
           </details>
           <details>
-            <summary>Какой замок выбрать</summary>
-            <p>Открой карту фракций и сними галочку «Only My Castles». Пропускай замки с пометкой «Protected» и те, которые уже атакуют. Смотри на угодья рядом, их свойства у всех игроков одинаковые и не меняются до конца лиги.</p>
-            <p>Замок Ратмир проверь заново. До 1.0.1 игра неверно считала для него нужную силу и уровень карты.</p>
+            <summary>Как быстрее дойти до боёв</summary>
+            <p>Бои стоят только вокруг замков игроков. Подойди к замку своей фракции, который ещё не открывал → начни от его центра и пропусти около 12 узлов дороги → сразу пройди рядом обычную карту. Дорога останется, даже если замок отобьют. Сменить фракцию можно раз в 72 часа.</p>
+          </details>
+          <details>
+            <summary>Командирам на ночь · проба</summary>
+            <p>Дай командиру 10 лишних Т15 с 6 свойствами и армию от 12 тысяч силы. Он пройдёт их сам за 8–14 часов, даже когда ты вышел из игры. Утром сравни добычу с потерями войск. Доход никто не мерил, золото командир не приносит.</p>
+          </details>
+          <details>
+            <summary>Откуда цифры</summary>
+            <p>Печатка упала в 60 замках из 62 у BawLoch. Запись на <a href="https://www.youtube.com/watch?v=sYDEcDuOl4A">12 карт</a> — шесть боёв и шесть замков — дала около 1,5 div с карты, она сделана до 1.0.1.</p>
+            <p class="links"><a href="https://maxroll.gg/poe2/currency/conquerors-of-wraeclast-castle-rushing">Круг по замкам · Maxroll</a><a href="https://exilesbase.com/blog/poe2-conquerors-army-and-castles">Армия и замки</a><a href="https://poexile.com/factions/guide/questline/">Призыв владыки</a><a href="https://poexile.com/factions/battle/">Потери войск</a><a href="https://poexile.com/factions/guide/commanders/">Командиры</a></p>
           </details>
         </article>
 
-        <article class="topic" id="siege-tablets" data-title="Плитки для охотничьих угодий" data-terms="купить трейд торговля осада замок угодья три заражённые плитки заряды эффективность монстров">
-          <h2>Плитки на угодья · 3 штуки</h2>
+        <article class="topic" id="siege-tablets" data-title="Закупка для замков и угодий" data-terms="купить трейд торговля осада замок угодья три заражённые плитка заряды путевые камни">
+          <h2>Закупка · 9 хаосов</h2>
           <div class="tablet-set">
             <div class="tablet-pair">
-              <h3><img class="game-icon" src="assets/TabletGeneric.webp" alt="">Начни с этих <span>× 3</span></h3>
-              <p>Редкие · 10 зарядов · от 10% к эффективности монстров и от 30% к количеству путевых камней.</p>
-              <p><strong>9 хаосов</strong> за три · выкуп 24 декабря</p>
-              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QX2rDMAzGrzL8HEritcvaq4xi3EYdgsQJ_lNaQqD0AqVPvUaexlgpu4JyoykNg4zVerD1WT_5s2rhvPbBiUUtyspjacRCOFgHq1c5iCYSfl8Ba3ShtjtQSx_dmW4cbXd6om-60md3pC9qRXRvxZ3e6l9Im4zlDeYe7HCBGcuwq3Jco5_0gJLxy2wWxzKZc-1W5wF6MwWykyRumugxlKaplNNXmfyDnkdQ5SBk5WTYlAnFCqwqNyo4cMpCodGgeX_47rJZjqwPX1KjfHS02qLf_xkhSzy9fv0A4XrAGWIBAAA">Купить плитки<svg aria-hidden="true"><use href="#out"/></svg></a></div>
+              <h3><img class="game-icon" src="assets/TabletGeneric.webp" alt="">Заражённая плитка <span>× 3</span></h3>
+              <p>Редкие · 10 зарядов · от 10% к эффективности монстров и от 30% к количеству путевых камней. Цена на 24 декабря.</p>
+              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QX2rDMAzGrzL8HEritcvaq4xi3EYdgsQJ_lNaQqD0AqVPvUaexlgpu4JyoykNg4zVerD1WT_5s2rhvPbBiUUtyspjacRCOFgHq1c5iCYSfl8Ba3ShtjtQSx_dmW4cbXd6om-60md3pC9qRXRvxZ3e6l9Im4zlDeYe7HCBGcuwq3Jco5_0gJLxy2wWxzKZc-1W5wF6MwWykyRumugxlKaplNNXmfyDnkdQ5SBk5WTYlAnFCqwqNyo4cMpCodGgeX_47rJZjqwPX1KjfHS02qLf_xkhSzy9fv0A4XrAGWIBAAA">3 плитки · 9 хаосов<svg aria-hidden="true"><use href="#out"/></svg></a></div>
             </div>
             <div class="tablet-pair">
-              <h3><img class="game-icon" src="assets/TabletGeneric.webp" alt="">Если серия окупилась <span>× 3</span></h3>
-              <p>Редкие · 10 зарядов · от 10% к эффективности монстров и от 25% к количеству редких монстров.</p>
-              <p><strong>87 хаосов, ≈ 3,7 div</strong> за три · выкуп 24 декабря</p>
-              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QX2rCQBDGryL7HCSJRKtXEVlWM5aBZBP2jyghIL1A8anXyFMRpfQKkxs5MZSmNDsPu_Pt_Ga_nUpYp5y3YlWJonRYaLESFnbeqG0Gog6EO5XAGn1Q056poc_2Ql8cTfs-oW-607V9oxs1Ini24k7r6gdSOmV5j5kD019gyjIcywx36KYdIONwniRhGEdLrj2ozENnJkd2EoV1HYxCs8VyFjH2Ev-D4uQXKi34tJj2m9Q-34KRxV56C1YayBVq1K-j727qzcB6_yU5yAdHowy6058RssTT69YDx0sPt2IBAAA">Купить дорогие<svg aria-hidden="true"><use href="#out"/></svg></a></div>
+              <h3><img class="game-icon" src="assets/abyss/t15.webp" alt="">Т15 · 6 свойств <span>× 6</span></h3>
+              <p>Возьми лишние из тайника: дополни до 6 свойств сферами возвышения и оскверни сферой ваал. Для угодий покупай Т15 с 8 свойствами кнопкой выше.</p>
             </div>
           </div>
-          <p><strong>До покупки открой угодье и проверь ячейки под плитки.</strong> Гайды о них не пишут. Трёх плиток хватит на 10 угодий, камни Т15 покупай кнопкой выше.</p>
+          <p>Судя по базе игры, угодья принимают любые плитки, кроме уникальной Anoint in Blood.</p>
         </article>
 
-        <article class="topic" id="siege-loot" data-title="Добыча осад · что продавать" data-terms="царское железо бессмертная шкура вечное золото янтарное золото багровое железо сосуд крови перековка sovereign iron undying hide eternal gold forgemark bloodvial цена">
+        <article class="topic" id="siege-loot" data-title="Добыча осад · что продавать" data-terms="идол летучей мыши царское железо бессмертная шкура вечное золото янтарное золото багровое железо сосуд крови перековка sovereign iron undying hide eternal gold forgemark bloodvial цена">
           <h2>Что продавать</h2>
           <table>
             <thead><tr><th>Материал</th><th>Цена, div</th><th>Откуда</th></tr></thead>
             <tbody>
-              <tr><td><img class="game-icon" src="assets/siege/PerfectCrimsonIron.webp" alt="">Царское железо</td><td><strong>4,43</strong></td><td>Сокровищница</td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/PerfectScarletHide.webp" alt="">Бессмертная шкура</td><td><strong>4,39</strong></td><td>Сокровищница</td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/PerfectVermilionGold.webp" alt="">Вечное золото</td><td><strong>4,46</strong></td><td>Сокровищница</td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/RefinedVermilionGold.webp" alt="">Янтарное золото</td><td>1,67</td><td>Сокровищница</td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/RefinedCrimsonIron.webp" alt="">Багровое железо</td><td>0,81</td><td>Сокровищница</td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/RefinedScarletHide.webp" alt="">Неизлечимая шкура</td><td>0,33</td><td>Сокровищница</td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/KaruiBossBloodVial.webp" alt="">Сосуды крови<small>Комаки · Эльдры · Севиры</small></td><td>0,70 · 0,61 · 0,35</td><td>Боссы Завоевателей<small>Владык призывают только на Т15 и выше</small></td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/bat-idol.webp" alt="">Идол летучей мыши</td><td><strong>23,35</strong></td><td>Угодья с «Клятвокровным пожирателем»</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/PerfectCrimsonIron.webp" alt="">Царское железо</td><td><strong>4,77</strong></td><td>Сокровищница</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/PerfectScarletHide.webp" alt="">Бессмертная шкура</td><td><strong>4,66</strong></td><td>Сокровищница</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/PerfectVermilionGold.webp" alt="">Вечное золото</td><td><strong>5,24</strong></td><td>Сокровищница</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/RefinedVermilionGold.webp" alt="">Янтарное золото</td><td>2,34</td><td>Сокровищница</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/RefinedCrimsonIron.webp" alt="">Багровое железо</td><td>0,77</td><td>Сокровищница</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/RefinedScarletHide.webp" alt="">Неизлечимая шкура</td><td>0,30</td><td>Сокровищница</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/KaruiBossBloodVial.webp" alt="">Сосуды крови<small>Комаки · Эльдры · Севиры</small></td><td>0,77 · 0,47 · 0,30</td><td>Замки Морокуа и Ратмир · тайник после Севиры</td></tr>
             </tbody>
           </table>
-          <p>С 1.0.1 сосуд Эльдры подходит щитам, фокусам и баклерам.</p>
-          <p>Продавай сразу. Три верхних материала за неделю подорожали на 24–33%, но за день 24 декабря подешевели на 12–20%. <a href="#loot-filter">Наш фильтр</a> их подсвечивает.</p>
-          <p class="fine">Цены <a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency">poe.ninja</a> на 24 декабря 2026, 17:35 по Алматы.</p>
+          <p>Продавай сразу. <a href="#loot-filter">Наш фильтр</a> их подсвечивает.</p>
+          <p class="fine">Цены <a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency">poe.ninja</a> на 25 декабря 2026, 11:41 по Алматы.</p>
         </article>
 
         <article class="topic" id="siege-grounds" data-title="Охотничьи угодья · свойства" data-terms="восставшие сангуарцы клятвокровные бродяги приверженцы ромиры пожиратель кристаллы крови окровавленные камни багровые тайники владычество алое диколесье hunting grounds">
           <h2>Что ждёт в угодьях</h2>
-          <div class="item-strip"><span><img class="game-icon" src="assets/siege/enriched-bloodstone.webp" alt=""><img class="game-icon" src="assets/siege/enriched-crimson.webp" alt=""><span><strong>Начни с «Клятвокровных бродяг»</strong> · только с их изгнанников падают новые обогащённые амулеты</span></span></div>
-          <p>Цен на амулеты ещё нет, сверь на трейде перед продажей. <a href="#loot-filter">Наш фильтр</a> подаёт на них звук. Остальные свойства никто не сравнивал.</p>
+          <div class="item-strip"><span><img class="game-icon" src="assets/siege/feeder.webp" alt=""><span><strong>Начни с «Клятвокровного пожирателя»</strong> → иди за его стаей → убивай редких и уникальных после неё →</span></span><span><img class="game-icon" src="assets/siege/bat-idol.webp" alt="">Идол летучей мыши</span></div>
+          <p>Идол падает только с тех, кого пожиратель коснулся. Шанс никто не мерил. Потом иди в «Клятвокровных бродяг»: цен на их амулеты ещё нет, сверь на трейде.</p>
           <details>
-            <summary>Восемь свойств и что с ними делать</summary>
-          <table>
-            <thead><tr><th>Свойство</th><th>Что на карте</th><th>Что делать</th></tr></thead>
-            <tbody>
-              <tr><td><img class="game-icon" src="assets/siege/risen.webp" alt="">Владычество клятвокровных</td><td>Любой дополнительный контент может стать сангуарским</td><td>Проходи все механики</td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/feeder.webp" alt="">Клятвокровный пожиратель</td><td>Пожиратель влияет на редких и уникальных монстров</td><td>Убей их всех → <strong>Идол летучей мыши</strong></td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/rogues.webp" alt="">Клятвокровные бродяги</td><td>+2 изгнанника со свойством сангуарцев</td><td>Убей обоих → <strong>Обогащённый амулет</strong></td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/stashes.webp" alt="">Багровые тайники</td><td>+1 ларец с редкими монстрами</td><td>Открой ларец</td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/lattices.webp" alt="">Кристаллы крови</td><td>+2 группы с Сущностью, с 1.0.1 сильнее и щедрее</td><td>Освободи и убей → две новые Сущности</td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/stones.webp" alt="">Окровавленные камни</td><td>+1 круг призыва, у босса свойство сангуарцев</td><td>Призови босса</td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/romira.webp" alt="">Приверженцы Ромиры</td><td>+2 алтаря</td><td>Активируй до боя</td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/risen.webp" alt="">Восставшие сангуарцы</td><td>Кровь убитых призывает сангуарцев</td><td>Убивай плотными группами</td></tr>
-            </tbody>
-          </table>
-          </details>
-        </article>
-
-        <article class="topic" id="siege-worth" data-title="Осады · выгодно ли" data-terms="доход час окупаемость осада сравнение бездна проверка серия">
-          <h2>Когда бросать</h2>
-          <p><strong>Нужен один материал за 4,4–4,5 div на каждые 12 минут.</strong> Реже — возвращайся к <a href="#city-abyss">Бездне в городах</a>, она по чужой оценке даёт 22 div в час.</p>
-          <p>Пройди 5 замков и запиши время, материалы и потраченное золото.</p>
-          <details>
-            <summary>Что проверено, а что нет</summary>
-            <p><strong>Готовой стратегии осад у топовых авторов мы не нашли.</strong> Гайд GuyThatDies на Mobalytics не открылся. Три заражённые плитки ставит на обычные карты BawLoch, автор гайда Maxroll. Перенос на угодья, дорогой набор и умения Джадо — наш расчёт.</p>
-            <p>Уровень замка, свойства угодий и уровни материалов взяты из базы игры. Вход в угодья по камню, припасы и потери войск известны со слов игроков.</p>
-            <p>Не подтверждено, что угодья принимают плитки. Про камень на саму осаду гайды молчат. Влияние камня и плиток на сокровищницу нигде не описано, шансы материалов никто не публиковал.</p>
-            <p class="links"><a href="https://maxroll.gg/poe2/currency/tablet-farming-strategy">Плитки · BawLoch</a><a href="https://www.poe-vault.com/poe2/guides/conquerors-of-wraeclast">Осады · PoE Vault</a><a href="https://poexile.com/factions/guide/take-a-castle/">Как взять замок</a><a href="https://poexile.com/factions/battle/">Войска</a><a href="https://poe2db.tw/ru/Waystones">Свойства угодий</a><a href="https://poe2db.tw/us/Ezomyte_Castle">Уровень замка</a><a href="https://farmofexile.com/poe2/strategies/boss">Оценки за час</a></p>
+            <summary>Остальные свойства угодий</summary>
+            <table>
+              <thead><tr><th>Свойство</th><th>Что на карте</th><th>Что делать</th></tr></thead>
+              <tbody>
+                <tr><td><img class="game-icon" src="assets/siege/risen.webp" alt="">Владычество клятвокровных</td><td>Любой дополнительный контент может стать сангуарским</td><td>Проходи все механики</td></tr>
+                <tr><td><img class="game-icon" src="assets/siege/rogues.webp" alt="">Клятвокровные бродяги</td><td>+2 изгнанника со свойством сангуарцев</td><td>Убей обоих → <strong>Обогащённый амулет</strong></td></tr>
+                <tr><td><img class="game-icon" src="assets/siege/stashes.webp" alt="">Багровые тайники</td><td>+1 ларец с редкими монстрами</td><td>Открой ларец</td></tr>
+                <tr><td><img class="game-icon" src="assets/siege/lattices.webp" alt="">Кристаллы крови</td><td>+2 группы с Сущностью, с 1.0.1 сильнее и щедрее</td><td>Освободи и убей → Клятвокровная Сущность 1,27 div, Сущность сангуарцев 0,31</td></tr>
+                <tr><td><img class="game-icon" src="assets/siege/stones.webp" alt="">Окровавленные камни</td><td>+1 круг призыва, у босса свойство сангуарцев</td><td>Призови босса</td></tr>
+                <tr><td><img class="game-icon" src="assets/siege/romira.webp" alt="">Приверженцы Ромиры</td><td>+2 алтаря</td><td>Активируй до боя</td></tr>
+                <tr><td><img class="game-icon" src="assets/siege/risen.webp" alt="">Восставшие сангуарцы</td><td>Кровь убитых призывает сангуарцев</td><td>Убивай плотными группами</td></tr>
+                <tr><td><img class="game-icon" src="assets/passives/ForestBiome.webp" alt="">Алое Диколесье</td><td>Вход в Алое Диколесье</td><td>Забери путевые камни со свойствами других угодий</td></tr>
+              </tbody>
+            </table>
           </details>
         </article>
       </div>
@@ -1097,23 +1015,19 @@
     <section id="sekhemas" class="wrap chapter" aria-label="Фарм Сехем" data-category="Испытания" data-terms="сихемы секемы сехема бария артефакты зарок sekhemas">
       <div class="sek-entry">
         <img src="assets/sekhemas/Djinn_Barya.webp" alt="">
-        <div><b>Бария Джинна · область 80 · 4 испытания</b><small>Одна на забег. Смотри уровень области, а не предмета.</small></div>
+        <div><b>Бария Джинна · область 80 · 4 испытания</b><small>Одна на забег. С области 80 падают реликвии на 16–20%.</small></div>
         <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VEqqSxIBYpdmHhhw8WGCzsu9itcmHJh24UdF_YC4QYlHbABQP3R1TCliXkpQOG0zJyS1CKQRGxtLBK3Wik3szg5HomPxEwsSk2Mz0ktS82BKAS6xsJARyk3sQLEqAUBALeAEgayAAAA">Трейд · 3 <img src="assets/items/Exalted_Orb.webp" alt="сферы возвышения"> ↗</a>
       </div>
-      <details>
-        <summary>Почему 80 и где искать 82?</summary>
-        <p>Все четыре этажа доступны <a href="https://mobalytics.gg/poe-2/guides/trial-of-the-sekhemas">с 75-го уровня области</a>. Для тренировки бери <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VEqqSxIBYpdmHhhw8WGCzsu9itcmHJh24UdF_YC4QYlHbABQP3R1TCliXkpQOG0zJyS1CKQRGxtLBK3Wik3szg5HomPxEwsSk2Mz0ktS82BKAS6xtxURyk3sQLIsKwFAQAneDhqsgAAAA">75–79 за 1 сферу возвышения ↗</a>. На <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VEqqSxIBYpdmHhhw8WGCzsu9itcmHJh24UdF_YC4QYlHbABQP3R1TCliXkpQOG0zJyS1CKQRGxtLBK3Wik3szg5HomPxEwsSk2Mz0ktS82BKAS6xsJIRyk3sQLEqAUBAC2QXOOyAAAA">82-й уровень ↗</a> при проверке не было мгновенного выкупа.</p>
-      </details>
       <article id="sek-altar">
-        <h2 id="sek-upgrade">Полный алтарь · 18 ячеек</h2>
+        <h2 id="sek-upgrade">Полный алтарь · 8,6 div один раз</h2>
         <div class="city-search">
           <img width="36" height="36" src="assets/compass.webp" alt="">
           <strong>Тайник · Ctrl + F</strong>
-          <button type="button" data-search='"20%.*количества реликвий"'>"20%.*количества реликвий" <small>20% · копировать</small></button>
+          <button type="button" data-search='"(1[6-9]|20)%.*количества реликвий"'>"(1[6-9]|20)%.*количества реликвий" <small>16–20% · копировать</small></button>
           <button type="button" data-search="количества реликвий">количества реликвий <small>Любой % · копировать</small></button>
           <span role="status"></span>
         </div>
-        <p>Вставь строку в поиск. Из подсвеченных реликвий отложи 4 печати и 5 урн с 20%. Докупи только недостающие.</p>
+        <p>Вставь строку в поиск, отложи 4 печати и 5 урн, докупи только недостающие.</p>
         <div class="sek-kit">
           <div class="sek-grid" role="img" aria-label="Сверху две печати слева, посередине пять вертикальных урн, снизу две печати справа">
             <div class="seal" title="Печать"><img src="assets/sekhemas/Seal_Relic.webp" alt=""></div>
@@ -1129,18 +1043,28 @@
             <div class="seal" title="Печать"><img src="assets/sekhemas/Seal_Relic.webp" alt=""></div>
           </div>
           <div class="sek-buy">
-            <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE1WPTQrCMBCF7_LWQWqF0uYqUmRsUgmkacmPUEo2btx4B6_gxnu0N5JYhDqrN7x572MmOE8-OPAJ_eBVb8DhZBMsnbVEZPDjIMExP-f3cp9fy215gH1TDvw4_XwyAgyt0l7a1VAiVZFpfOh26f60L8qsKvJDWYHhSjrIhO2UAc-zyCCUS1QB3pJ2Mtax3lSuqNNm30hLVvnx74uOLqpBTPMBN2PSfeYAAAA"><img src="assets/sekhemas/Seal_Relic.webp" alt=""><span><b>Печать × 4 · Трейд ↗</b><small>20% к количеству реликвий с монстров</small></span><strong>17 <img src="assets/items/Divine_Orb.webp" alt="дивайнов"></strong></a>
-            <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE1WPXQqDMBCE7zLPoVgLorlKEdkmsQRilPwURAK9Sy_QC_QO9kYllYLdp1lmZz52gQ8UogdfME5BjxYcXono6GIUEkOYJwWO9fG-r6_1CfZNePDz8vPISjD02gTlNkPLXENWhDgc8n13rOqiqcpT3YDhRiaqjBy0BS-LxCC1z0QJ3pPxKrWp3VVuqG6376Qjp8P898FAVy2Q8nwA2fbS2OIAAAA"><img src="assets/sekhemas/Urn_Relic.webp" alt=""><span><b>Урна × 5 · Трейд ↗</b><small>20% к количеству реликвий с монстров</small></span><strong>22 <img src="assets/items/Divine_Orb.webp" alt="дивайнов"></strong></a>
-            <div>Разовая покупка <b>39 div</b></div>
+            <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VEqqSxIBYpdmH9h68X2CxsuNl3sUdIB6wJqiq6GySfmpQCF0zJzSlKLIBKZKSCjEvOSS0pz9UDq4w3NLAwszYyMLSyBSssSc0pTQdbmZgLtNDQDWpWSWQyyFagvLTGnOLU2tjYWyUiIVfFIfCRmUWJRZkklii9yE9Mzk5VqQQAATpJJ7uYAAAA"><img src="assets/sekhemas/Seal_Relic.webp" alt=""><span><b>Печать × 4 · Трейд ↗</b><small>16–19% к количеству реликвий</small></span><strong>4 <img src="assets/items/Divine_Orb.webp" alt="дивайнов"></strong></a>
+            <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_1WPbwqDMAzF75LPMuYGRb3KEMm0jkD9Q5sKIoXdZRfYBXYHd6Olk4HLpyTvvfzIAo6RvYNigWFkGnoowOnaW7waDSEBnkctu_Xxvq-v9QnJNyGBy_LTsG9k3ZJhbTeBmngG-5p9d4j-KlXZMVenc5aLdULjdUR2JLxUCaYhF4mSa9E4HcpQ7k5uqGo371qLlnj--6DDG9UQYn0AoAdJS-IAAAA"><img src="assets/sekhemas/Urn_Relic.webp" alt=""><span><b>Урна × 5 · Трейд ↗</b><small>16–19% к количеству реликвий</small></span><strong>4,6 <img src="assets/items/Divine_Orb.webp" alt="дивайнов"></strong></a>
           </div>
           <div class="sek-stats">
-            <span><b>9 × 20%</b>все реликвии</span>
-            <span><b>+180%</b>реликвии с монстров</span>
-            <span><b>Скорость бега</b>при равной цене</span>
+            <span><b>+154%</b>реликвии с монстров</span>
+            <span><b>≈ 2,5 вместо 1</b>уникальных реликвий с Зарока, расчёт</span>
           </div>
         </div>
-        <p>Если легко проходишь все четыре этажа, бери 20% добычи на каждой реликвии. Второе свойство любое. Бонус не увеличивает награды из сундуков. Комплект многоразовый.</p>
-        <small>Цены за 4 печати и 5 урн по первым лотам мгновенного выкупа · 24.12.2026 · Conquerors of Wraeclast</small>
+        <p>При равной цене бери 18–19% и скорость бега. Алтарь на 20% за 39 div даёт +180%.</p>
+        <table>
+          <thead><tr><th>Поставь до старта</th><th>Вместо</th><th>С Зарока</th><th>Чем платишь</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://poe2db.tw/ru/The_Burden_of_Leadership">«Бремя лидерства»</a> · 0,007&nbsp;div</td><td>Двух печатей одного ряда</td><td><strong>Одно из трёх колец</strong> · 5,00, 4,71 или 1,63 div<small>Без двух печатей ≈ +3,3 div за забег, расчёт</small></td><td>Комнаты скрыты, реликвия сгорит</td></tr>
+            <tr><td><a href="https://poe2db.tw/ru/The_Changing_Seasons">«Сменяющиеся сезоны»</a> · 0,007&nbsp;div</td><td>Одной печати</td><td>«Образ песчаной бури» · около 3 div</td><td>Честь не восстановить</td></tr>
+          </tbody>
+        </table>
+        <small>Мгновенный выкуп и poe.ninja · 25.12.2026</small>
+        <details>
+          <summary>Если теряешь честь или хочешь больше ключей</summary>
+          <p>Честь → 2 средние реликвии с сопротивлением чести 36–40% и 6 малых на количество реликвий, это +96–114%. Цену средних мы не снимали.</p>
+          <p>Ключи занимают место количества реликвий. <a href="https://gamerch.com/poe2/1027085">Gamerch</a> ставит реликвии первыми, прибавку от ключей никто не мерил.</p>
+        </details>
       </article>
       <article id="sek-run">
         <h2>Четыре этажа до Зарока</h2>
@@ -1151,19 +1075,16 @@
           <div><small>04 · Зарок</small><b>Песочные часы</b>Собери все часы до полного оборота стрелки.</div>
         </div>
         <p>На развилке смотри на две комнаты вперёд. Не бери замедление, потерю чести и отключение реликвий даже ради золотого ключа.</p>
-        <div class="sek-combo"><strong>На боссе</strong>
-          <span><img src="assets/uber/play/lightning-rod.webp" alt="Громоотвод" title="Громоотвод">I · Q ×6+</span> → <span><img src="assets/uber/play/frost-bomb.webp" alt="Морозная бомба" title="Морозная бомба">II · F</span> → <span><img src="assets/uber/play/voltaic-mark.webp" alt="Громовая метка" title="Громовая метка">E</span> → <span><img src="assets/uber/play/electrocuting-arrow.webp" alt="Стрела-проводник" title="Стрела-проводник">R</span> → <span><img src="assets/uber/play/blazing-vortex.webp" alt="Пылающий вихрь" title="Пылающий вихрь">W</span> → <span><img src="assets/uber/play/lightning-arrow.webp" alt="Стрела молнии" title="Стрела молнии">I · ПКМ</span>
-        </div>
       </article>
       <article id="sek-chests" data-terms="ключи сундуки тайники spectrum time-lost royal arcanist relic">
         <h2>Какие сундуки открывать</h2>
-        <p>Выбери цвет ключа. Открывай первый доступный тайник в списке сверху вниз.</p>
+        <p>Открывай первый доступный сверху вниз. <strong>Золотой ключ — не раньше второго этажа, один береги на сундуки после Зарока.</strong> В конце испытания ключи сгорят.</p>
         <div class="sek-chests">
           <div>
             <h3><img src="assets/sekhemas/Gold_Key.webp" alt="">Золотой ключ</h3>
             <ol>
-              <li>Большой переливчатый тайник<small>Уникальный самоцвет «Великий образ»</small></li>
-              <li>Золотой тайник с утерянными драгоценностями<small>Затерянные во времени самоцветы</small></li>
+              <li>Большой переливчатый тайник<small>Уникальный самоцвет «Великий образ» · 3–32 div</small></li>
+              <li>Золотой тайник с утерянными драгоценностями<small>Утерянные самоцветы</small></li>
               <li>Золотой царский тайник<small>Самоцветы</small></li>
               <li>Золотой тайник колдуна<small>Валюта</small></li>
               <li>Маленький золотой тайник с реликвиями<small>Печати и урны для алтаря</small></li>
@@ -1177,22 +1098,16 @@
               <li>Маленький серебряный тайник с реликвиями<small>Печати и урны для алтаря</small></li>
             </ol>
           </div>
-          <div>
-            <h3><img src="assets/sekhemas/Bronze_Key.webp" alt="">Бронзовый ключ</h3>
-            <ol>
-              <li>Маленький бронзовый тайник с реликвиями<small>Печати и урны для алтаря</small></li>
-              <li>Загадочный бронзовый тайник<small>Случайная награда</small></li>
-              <li>Бронзовый тайник стяжателя<small>Золото</small></li>
-            </ol>
-          </div>
         </div>
+        <p><img class="game-icon" src="assets/sekhemas/Bronze_Key.webp" alt=""> <strong>Бронзовый ключ:</strong> реликвии → загадочный → золото.</p>
         <details>
           <summary>Если тайники одного типа или остались ключи</summary>
-          <p>При одинаковой награде выбирай по качеству. Сначала «Превосходный», затем «Добротный», затем обычный. На последнем этаже потрать оставшиеся ключи на другие реликвии, снаряжение или золото.</p>
+          <p>Награда одинаковая → «Превосходный», потом «Добротный», потом обычный. На последнем этаже потрать остаток на реликвии, снаряжение или золото.</p>
         </details>
         <h2>Что оставить с Зарока</h2>
-        <div class="sek-reward"><div><img src="assets/sekhemas/The_Last_Flame.webp" alt=""><img src="assets/sekhemas/The_Desperate_Alliance.webp" alt=""></div><span><b>Отложи для оценки и продажи</b><small><a href="https://poe2db.tw/ru/The_Last_Flame">Последнее пламя</a> оставляет 1 честь. <a href="https://poe2db.tw/ru/The_Desperate_Alliance">Отчаянный союз</a> усиливает Зарока. Для обычного фарма в алтарь их не ставь.</small></span></div>
-        <p>После 5 забегов сложи стоимость продаж и вычти 5 барий. Для окупаемости первой серии вычти ещё и покупку реликвий.</p>
+        <div class="sek-reward"><div><img src="assets/sekhemas/The_Last_Flame.webp" alt=""><img src="assets/sekhemas/The_Desperate_Alliance.webp" alt=""></div><span><b>Продай, в свой алтарь не ставь</b><small><a href="https://poe2db.tw/ru/The_Last_Flame">Последнее пламя</a> · 2545 div, почти не падает. «Противление тьме» · 4,06 div. <a href="https://poe2db.tw/ru/The_Desperate_Alliance">Отчаянный союз</a> · 3,38 div.</small></span></div>
+        <p>Утерянные самоцветы смотри по одному. Дорогие: наибольшее число в свойстве, готовый набор из 3–4 свойств, шанс и сила крита вместе.</p>
+        <p><strong>Доход никто не мерил</strong>, 2,5–6 div за забег — расчёт. Засеки 5 забегов: продажи минус 5 барий.</p>
       </article>
     </section>
 
@@ -1207,17 +1122,17 @@
       <article id="masters" class="topic" data-terms="мастер мастера атласа 4 очка фарм Т15">
         <h2>Мастера Атласа</h2>
         <p><strong>1 мастер на карту</strong> · у каждого по 4 очка. Мастера и умения можно бесплатно менять перед каждой картой.</p>
-        <div id="jado" class="master-board" data-master="Джадо" data-terms="spycraft исключительные предметы базы осквернение разлом кровь улья заражение ритуал">
+        <div id="jado" class="master-board" data-master="Джадо" data-terms="spycraft исключительные предметы базы осквернение горы разлом кровь улья очищенные верховный босс аномалии">
           <h3>Шпионаж Джадо</h3>
-          <p>Усиливает плитки. Основной мастер для шести стратегий, замена для остальных.</p>
+          <p>Усиливает плитки. Горы, Разлом, очищенные карты, верховные боссы и Ритуалы с Головой Хозяина.</p>
         </div>
         <div id="hilda" class="master-board" data-master="Хильда" data-terms="hunting хильду бездна зачистка">
           <h3>Охота Хильды</h3>
-          <p>Больше редких монстров и плитки сильнее за каждый тип.</p>
+          <p>Больше редких монстров и плитки сильнее за каждый тип. Только города.</p>
         </div>
-        <div id="doryani" class="master-board" data-master="Дориани" data-terms="science цитадель остров верховный босс экспедиция">
+        <div id="doryani" class="master-board" data-master="Дориани" data-terms="science бездна ритуал цитадель остров экспедиция осады замки">
           <h3>Наука Дориани</h3>
-          <p>Монстры опаснее, добычи больше. Острова, цитадели и верховные боссы.</p>
+          <p>Монстры опаснее, добычи больше. Бездна, острова, Ритуалы, цитадели и сюжетные замки.</p>
         </div>
         <p class="links"><a href="https://poe2db.tw/ru/Atlas_Masters">Все 36 умений на PoE2DB</a><a href="https://mobalytics.gg/poe-2/guides/atlas-tree-ascendancy">Распределение очков на Mobalytics</a></p>
       </article>
@@ -1227,10 +1142,10 @@
         <div class="item-strip"><span><img class="game-icon" src="assets/siege/enriched-bloodstone.webp" alt=""><img class="game-icon" src="assets/siege/bat-idol.webp" alt=""><span><strong>Обогащённые амулеты и Идол летучей мыши</strong> → новая добыча <a href="#siege-grounds">охотничьих угодий</a></span></span></div>
         <div class="item-strip"><span><img class="game-icon" src="assets/passives/Blood2.webp" alt=""><span><strong>Севира</strong> → добычу подняли, здоровья на 50% больше · <a href="#boss-pinnacle">Верховные боссы</a></span></span></div>
         <div class="item-strip"><span><img class="game-icon" src="assets/siege/castle.webp" alt=""><span><strong>Осады</strong> → трон на миникарте, повтор битвы кнопкой, картам командиров нужно меньше силы · <a href="#siege-run">Порядок</a></span></span></div>
-        <div class="item-strip"><span><img class="game-icon" src="assets/abyss/Incursion.webp" alt=""><span><strong>Тайны Древних</strong> → лаборатория терраформирования даёт ещё одну особую комнату · <a href="#atlas-temple-20">Храм ваал</a></span></span></div>
+        <div class="item-strip"><span><img class="game-icon" src="assets/abyss/Incursion.webp" alt=""><span><strong>Тайны Древних</strong> → новый эффект временно выключен хотфиксом 25 декабря, сам узел работает · <a href="#atlas-temple-20">Храм ваал</a></span></span></div>
         <div class="item-strip"><span><img class="game-icon" src="assets/items/Divine_Orb.webp" alt=""><span><strong>Лут-фильтр</strong> → перезагрузи в игре, старая версия с 1.0.1 не работает · <a href="#loot-filter">T15 Expedition</a></span></span></div>
         <p class="links"><a href="https://poe2db.tw/us/Version_1.0.1">Все изменения 1.0.1</a></p>
-        <p><a href="https://poe2db.tw/us/Version_1.0.0C">1.0.0c</a>, 18 декабря · Адепт пустынь больше не удваивает эффективность редких. Поэтому в нашем плане для островов теперь Лес · <a href="#farm-expedition">Экспедиция</a></p>
+        <p><a href="https://poe2db.tw/us/Version_1.0.0C">1.0.0c</a>, 17 декабря · Адепт пустынь больше не удваивает эффективность редких. Поэтому в нашем плане для островов теперь Лес · <a href="#farm-expedition">Экспедиция</a></p>
       </details>
       <p class="links"><a href="https://poe2db.tw/ru/Atlas_passive_skill">Свойства узлов</a><a href="#exp-tablets">Плитки для островов</a><a href="#tablets">Плитки Бездны</a><a href="#breach-tablets">Плитки Разлома</a></p>
     </section>
