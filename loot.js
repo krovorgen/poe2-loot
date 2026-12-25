@@ -49,11 +49,15 @@
       }
       if (current?.sha256 !== info.sha256) await verify(info)
       const stale = Date.now() - time > 26 * 3600000
+      // Без свежих цен белых основ сборка оставляет их прошлые правила.
+      const oldBases = info.bases_day < info.updated_at.slice(0, 10)
       download.hidden = false
-      version.toggleAttribute('data-warning', stale)
+      version.toggleAttribute('data-warning', stale || oldBases)
       version.textContent = instant.format(time) + ' по Алматы · Проверено ' +
         current.checked.toLocaleString('ru-RU') + ' позиций · Видны ' +
         current.protected.toLocaleString('ru-RU') + ', дешёвые скрыты' +
+        (oldBases ? ' · Белые основы за ' + new Date(info.bases_day).toLocaleDateString('ru-RU',
+          {timeZone:'UTC', day:'numeric', month:'long'}) : '') +
         (stale ? ' · Новая сборка задерживается' : '')
       copy.disabled = false
       checkAt = Date.now() + 5 * 60000
