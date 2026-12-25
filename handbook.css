@@ -130,25 +130,12 @@ body[data-page=t15] .hero:after{background:linear-gradient(0deg,#0d1013c9,transp
   .shortcuts a:after{background:linear-gradient(0deg,#151a1e 34%,transparent 67%)}
   .tools-list a{font-size:13px;gap:8px;padding:9px 7px;line-height:1.35}
 }
-@media(max-width:374px){
-  .bar .brand{font-size:16px;gap:4px}
-  .bar .brand img{width:23px}
-  .bar .utilities{gap:0}
-  .bar .gold-button{padding-inline:6px}
-  .character{gap:4px;letter-spacing:-.025em}
-  .character svg,#all-sections svg{display:none}
-  .cover .eyebrow{font-size:11px;gap:7px;letter-spacing:.1em}
-  .shelf-title h2{font-size:19px}
-  .shortcuts span{font-size:15px;padding-inline:8px}
-  .tools-list a{font-size:12px;gap:5px}
-}
 
 /* Быстрые ссылки */
-.tools-list svg{color:var(--gold);padding:6px}
-.tools-list img,.tools-list svg{flex:none;width:40px;height:40px}
+.tools-list img{flex:none;width:40px;height:40px}
 .hero-links a,.atlas-foot a,.links a{min-height:26px;display:inline-flex;align-items:center;gap:4px}
 @media(max-width:560px){
-  .tools-list img,.tools-list svg{width:32px;height:32px}
+  .tools-list img{width:32px;height:32px}
   .bar #browse,.bar #find,.contents-head button,.bar .brand,#all-sections,.contents-list a,.bar .gold-button,
   .hero-links a,.atlas-foot a,.links a{min-height:44px}
   .bar #browse,.bar #find,.contents-head button{min-width:44px}
@@ -157,9 +144,4 @@ body[data-page=t15] .hero:after{background:linear-gradient(0deg,#0d1013c9,transp
   .hero-links,.links{row-gap:0}
   summary{padding-block:11px}
   .contents-list a{min-width:44px}
-}
-@media(max-width:369px){
-  .bar .brand{font-size:15px}
-  .bar .gold-button svg{display:none}
-  .bar .brand img{width:20px}
 }

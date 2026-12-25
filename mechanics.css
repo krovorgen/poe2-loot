@@ -8,13 +8,8 @@
 }
 .tree-tabs a[aria-current]{background:#282219;color:#f4d69e;border-color:#9d7944}
 @media(hover:hover){.tree-tabs a:hover{color:var(--ivory);border-color:#9d7944}}
-.tree-tabs a svg{width:22px;height:22px;stroke-width:1.7;filter:drop-shadow(0 0 6px currentColor)}
-.tree-tabs [href="#atlas-delirium"] svg{color:#c7b8ed}
-.tree-tabs [href="#atlas-ritual"] svg{color:#ec988c}
-.tree-tabs [href="#atlas-temple"] svg{color:#ecda98}
 @media(max-width:1100px){
   .tree-tabs a{font-size:14px;gap:6px}
-  .tree-tabs a svg{width:18px;height:18px}
 }
 @media(max-width:970px){
   .tree-tabs{gap:5px}
@@ -24,11 +19,6 @@
   #atlas{padding-top:14px}
   .tree-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:18px}
   .tree-tabs a{min-height:42px;flex-direction:row;gap:6px;font-size:13px}
-  .tree-tabs a svg{filter:none}
-}
-@media(max-width:379px){
-  .tree-tabs a{font-size:11px;gap:4px}
-  .tree-tabs a svg{width:15px;height:15px}
 }
 
 /* У дерева короткая шапка, чтобы на экране поместился и старт внизу. */
@@ -198,18 +188,6 @@ body[data-page=atlas] .hero-links{margin-top:7px}
   #league-panel{--branch-offset:150px}
   #breach-tablets{scroll-margin-top:160px}
 }
-@media(max-width:420px){
-  body[data-page=atlas] .hero-links{font-size:12px}
-  .route-map text{font-size:18px}
-  .route-map .origin text{font-size:12px}
-  .atlas-top h2{font-size:18px}
-  .atlas-top{gap:7px}
-  .tree-legend{gap:8px 12px;font-size:12px}
-  .tree-legend span{gap:5px}
-}
-@media(max-width:370px){
-  .expand-tree{font-size:0;gap:0;padding:9px}
-}
 
 .atlas-jumps{height:auto;flex-wrap:wrap;gap:4px 18px;margin:0 0 14px;font-size:14px;scroll-margin-top:12px}
 .atlas-jumps a{min-height:24px;color:var(--gold)}
@@ -224,5 +202,4 @@ body[data-page=atlas] .hero-links{margin-top:7px}
 .atlas-choice button{margin-left:auto;color:var(--teal);font-size:13px;padding:4px 6px;border:1px solid #385356;border-radius:5px}
 .atlas-choice button:hover,.atlas-choice button:focus-visible{color:var(--ivory);background:#204343}
 .atlas-choice span{width:100%;white-space:pre-line;color:var(--ivory)}
-.atlas-choice span+strong{margin-top:8px}
 .branch-list b{font-weight:inherit}
