@@ -5,7 +5,7 @@
   const groups = [
     ['home', 'Главная', 'book', [['uber-endgame','Переход на Uber Endgame'], ['uber-gear','Осталось купить'], ['freshness','Патч 1.0.1']]],
     ['loot-filter', 'Лут-фильтр', 'down', [['loot-signals','Метки и звуки'], ['loot-install','Установка']]],
-    ['crafts', 'Крафты', 'bolt', [['craft-headhunter','Охотник за головами']]],
+    ['crafts', 'Крафты', 'bolt', [['craft-taming','Укрощение'], ['craft-core','Ядро истока']]],
     ['t15', 'Стратегии фарма', 'map', [['farm-plain','Т15 · Обычные карты'], ['t16','Т16 · Заражение'], ['farm-plan','Т15 · Бездна'], ['city-abyss','Т16 · Города'], ['farm-expedition','Т15 · Экспедиция'], ['exp-maps','Экспедиция на обычных Т15'], ['farm-breach','Т15 · Разлом'], ['farm-ritual','Т16 · Ритуалы'], ['farm-cleansed','Т16 · Очищенные карты'], ['farm-bosses','Боссы'], ['farm-sieges','Осады замков'], ['sekhemas','Фарм Сехем']]],
     ['atlas', 'Атлас', 'compass', [['atlas-ritual','Ритуал'], ['atlas-delirium','Делириум'], ['atlas-temple','Храм ваал']]],
     ['masters', 'Мастера Атласа', 'compass', [['doryani','Дориани'], ['hilda','Хильда'], ['jado','Джадо']]],

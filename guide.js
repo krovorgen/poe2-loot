@@ -5,16 +5,16 @@
     home: ['Стрела молнии', 'База знаний по Path of Exile 2'],
     'uber-endgame': ['Переход на Uber Endgame', 'Камень → руны → дерево → пояс → лук → оберег → жезл.'],
     'loot-filter': ['Лут-фильтр для Т15', 'T15 Expedition · Большие экспедиции, Бездна, Разлом и верховные боссы.'],
-    crafts: ['Крафты', 'Что можно сделать самому, сколько стоит попытка и когда остановиться.'],
+    crafts: ['Крафты', 'Что собрать самому, сколько стоят части и когда остановиться.'],
     t15: ['Стратегии фарма', 'Т15 и Т16 · выбери стратегию, чтобы открыть закупку и порядок запуска.'],
     t16: ['Заражение на Т16', 'Горы · Джадо · собирай плитки случайных механик на продажу.'],
     'city-abyss': ['Бездна в городах на Т16', 'Хильда · четыре слота · только под 200% Делириума.'],
     sekhemas: ['Фарм Сехем', 'Акт 2 → Испытание Сехем → Алтарь реликвий', ['sek-altar','Реликвии'], ['sek-run','Маршрут'], ['sek-chests','Сундуки'], ['t15','Стратегии фарма']],
     'farm-expedition': ['Большие экспедиции', 'Дориани · биом «Лес» · один журнал на цепочку островов.'],
     'farm-plain': ['Обычные карты Т15', 'Джадо · карты без значков механик · плитки по биому.'],
-    'farm-plan': ['Бездна на Т15', 'Обычные карты · Хильда → Уламан → Глубины.', ['city-abyss','В городе с 4 слотами']],
+    'farm-plan': ['Бездна на Т15', 'Обычные карты · Хильда → Уламан → Глубины.'],
     'farm-cleansed': ['Очищенные карты на Т16', 'Белый кристалл на Атласе · раскалывающие сферы и основы 82 уровня.'],
-    'farm-ritual': ['Ритуалы на Т16', 'Джадо · цепочка на 6 карт за предзнаменованиями.', ['atlas-ritual','Дерево Ритуала'], ['jado','Джадо']],
+    'farm-ritual': ['Ритуалы на Т16', 'Джадо · цепочка на 6 карт за предзнаменованиями.'],
     'farm-bosses': ['Боссы', 'Дориани · цитадели и верховные боссы по пути между картами.'],
     'farm-sieges': ['Осады замков', 'Охрана → осада → сокровищница → охотничьи угодья на Т15.'],
     'farm-breach': ['Разлом на Т15', 'Джадо → кровь улья → обильные дары → катализаторы.'],
@@ -180,7 +180,7 @@
       return terms.every(w => e.body.includes(w))
     })
       .sort((a,b) => rank(b) - rank(a))
-      : ['t15','farm-plain','t16','city-abyss','exp-tablets','loot-filter','uber-endgame','craft-headhunter','farm-expedition','exp-order','exp-maps','farm-plan','tablets','farm-breach','breach-tablets','farm-ritual','ritual-tablets','farm-cleansed','cleansed-tablets','farm-bosses','farm-sieges','masters','atlas-ritual','atlas-delirium','atlas-temple','atlas-genesis']
+      : ['t15','farm-plain','t16','city-abyss','exp-tablets','loot-filter','uber-endgame','craft-taming','farm-expedition','exp-order','exp-maps','farm-plan','tablets','farm-breach','breach-tablets','farm-ritual','ritual-tablets','farm-cleansed','cleansed-tablets','farm-bosses','farm-sieges','masters','atlas-ritual','atlas-delirium','atlas-temple','atlas-genesis']
         .map(id => catalogue.find(e => e.id === id)).filter(Boolean)
     $('#matches').textContent = term ? 'Найдено · ' + found.length : 'Быстрые ссылки'
     results.replaceChildren()

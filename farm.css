@@ -262,9 +262,7 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 #plain-maps>table td:last-child{color:var(--teal)}
 
 /* Крафты */
-#crafts h2:not(:first-child){margin-top:28px;font-size:22px}
-#crafts h2 .game-icon{width:60px;height:44px}
-#crafts td small{display:block;color:var(--dim);font-size:14px;margin-top:4px}
+#crafts .topic+.topic{margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}
+#crafts h2 .game-icon{width:44px;height:44px}
 #crafts td strong{color:var(--teal);font-weight:600}
-#crafts .topic>table :is(th,td):nth-child(2){white-space:nowrap}
-#crafts details:last-of-type{border-bottom:0}
+#crafts details{border-bottom:0}
