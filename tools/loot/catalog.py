@@ -67,6 +67,7 @@ _GEAR_CLASSES = {
     "Talisman": "Talismans",
     "Targe": "Targes",
     "Tower Shield": "Tower Shields",
+    "Trap": "Traps",
     "Two Hand Mace": "Two Hand Maces",
     "Two Hand Sword": "Two Hand Swords",
     "Wand": "Wands",

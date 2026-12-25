@@ -307,6 +307,21 @@ class FilterTest(unittest.TestCase):
                 self.assertEqual(json.loads((folder / build.MANIFEST).read_text())["bases_day"],
                                  "2026-12-22" if updated else "2026-12-20")
 
+    def test_unchecked_unique_base_does_not_stop_the_build(self):
+        ring = dict(BASE, Class="Rings", BaseType="Amethyst Ring", Rarity="Unique")
+        quotes = [CHAOS, ("U", "Original Sin", 2.0, ring), ("U", "New", 2.0, dict(ring, BaseType="Blorbo Ring")),
+                  ("U", "Odd", 2.0, dict(ring, BaseType="Heavy Belt"))]
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            (folder / build.FILE).write_text(self.source, encoding="utf-8")
+            with (patch("build.market.read_snapshot"), patch("build.cases", return_value=quotes),
+                  patch("build.reward_names", return_value=[]),
+                  redirect_stderr(StringIO()) as warning, redirect_stdout(StringIO())):
+                build.update(folder, folder, datetime.now(timezone.utc))
+            self.assertIn("Blorbo Ring (Rings, New); Heavy Belt (Rings, Odd)", warning.getvalue())
+            self.assertNotIn("Blorbo", (folder / build.FILE).read_text(encoding="utf-8"))
+            self.assertEqual(json.loads((folder / build.MANIFEST).read_text())["checked"], 2)
+
     def test_reward_prices_follow_the_list_of_the_site(self):
         names = build.reward_names()
         self.assertGreater(len(names), 40)

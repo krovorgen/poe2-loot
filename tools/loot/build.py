@@ -118,6 +118,20 @@ def unique_prices(quotes):
     return prices
 
 
+def usable(quotes):
+    """Leave out uniques on bases nobody has checked: without a price they get the alert to look them up."""
+    good, skipped = [], set()
+    for quote in quotes:
+        _, name, _, item = quote
+        if item["Rarity"] == "Unique" and UNIQUE_BASES.get(item["BaseType"]) != item["Class"]:
+            skipped.add(f"{item['BaseType']} ({item['Class']}, {name})")
+        else:
+            good.append(quote)
+    if skipped:
+        print("WARNING: skipped prices, check these bases against PoE2DB: " + "; ".join(sorted(skipped)), file=sys.stderr)
+    return good
+
+
 def gear_floor(quotes):
     """Price in divines below which uniques and white bases are hidden."""
     for _, name, value, _ in quotes:
@@ -466,7 +480,7 @@ def warn(text, error):
 
 def update(folder, snapshot, now):
     target = folder / FILE
-    quotes = cases(market.read_snapshot(snapshot))
+    quotes = usable(cases(market.read_snapshot(snapshot)))
     source = target.read_text(encoding="utf-8")
     manifest = folder / MANIFEST
     previous = json.loads(manifest.read_bytes()) if manifest.exists() else {}

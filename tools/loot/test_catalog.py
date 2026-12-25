@@ -103,11 +103,13 @@ class CatalogTests(unittest.TestCase):
             "UniqueTablets": stash(dict(tablet, name="Example")),
             "UniqueFlasks": stash(dict(category="[Flask]", baseType="Anemic Flask", name="Example")),
             "UniqueWeapons": stash(dict(category="[Mace|One Hand Mace]", baseType="Club", name="Example")),
+            "UniqueArmours": stash(dict(category="[Trap]", baseType="Basket Trap", name="Example")),
         }
         rows = cases(sample)
         by_category = {cat: item["Class"] for cat, _, _, item in rows}
         self.assertEqual(by_category["UniqueWeapons"], "One Hand Maces")
         self.assertEqual(by_category["UniqueFlasks"], "Mana Flasks")
+        self.assertEqual(by_category["UniqueArmours"], "Traps")
         self.assertCountEqual(
             [item["Rarity"] for _, _, _, item in rows if item["Class"] == "Tablet"],
             ["Normal", "Magic", "Rare", "Unique"],
