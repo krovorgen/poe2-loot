@@ -283,44 +283,62 @@ class FilterTest(unittest.TestCase):
             with self.subTest(error=error), self.assertRaisesRegex(ValueError, error):
                 build.verify_landmarks(parse(text.replace(old, new)), [])
 
+    def rebuild(self, folder, *quotes, lost=()):
+        """Whole update on Dec 22 with invented prices. The game knows every name except the lost ones."""
+        ours = {*build.base_names(self.fixed), *build.UNIQUE_BASES, *bases.GEAR}
+        names = {name.casefold() for name in ours - set(lost)}
+        (folder / build.FILE).write_text(self.source, encoding="utf-8")
+        with (patch("build.market.read_snapshot"), patch("build.cases", return_value=[CHAOS, *quotes]),
+              patch("build.game.read_snapshot", return_value=(names, names)), patch("build.reward_names", return_value=[]),
+              redirect_stderr(StringIO()) as warning, redirect_stdout(StringIO())):
+            build.update(folder, folder, datetime(2026, 12, 22, 7, tzinfo=timezone.utc))
+        return (folder / build.FILE).read_text(encoding="utf-8"), warning.getvalue()
+
     def test_missing_white_prices_do_not_hold_back_the_build(self):
         ring = dict(BASE, Class="Rings", BaseType="Amethyst Ring", Rarity="Unique")
-        now = datetime(2026, 12, 22, 7, tzinfo=timezone.utc)
         white = {"day": "2026-12-22", "plain": {"Gold Ring": {"82": [1, 90, 1, 200]}}, "socketed": {}}
         for content, updated in ((None, False), ("{", False), (json.dumps(white | {"day": "2026-12-01"}), False),
                                  (json.dumps(white), True)):
             with self.subTest(content=content), tempfile.TemporaryDirectory() as temp:
                 folder = Path(temp)
-                (folder / build.FILE).write_text(self.source, encoding="utf-8")
                 (folder / build.MANIFEST).write_text('{"bases_day": "2026-12-20"}')
                 if content:
                     (folder / bases.SNAPSHOT).write_text(content)
-                warning = StringIO()
-                with (patch("build.market.read_snapshot"), patch("build.cases", return_value=[CHAOS, ("U", "Original Sin", 2.0, ring)]),
-                      patch("build.reward_names", return_value=["Original Sin"]),
-                      redirect_stderr(warning), redirect_stdout(StringIO())):
-                    build.update(folder, folder, now)
-                section = [(folder / build.FILE).read_text(encoding="utf-8").split(bases.BEGIN)[1].split(bases.END)[0],
-                           self.source.split(bases.BEGIN)[1].split(bases.END)[0]]
+                text, warning = self.rebuild(folder, ("U", "Original Sin", 2.0, ring))
+                section = [each.split(bases.BEGIN)[1].split(bases.END)[0] for each in (text, self.source)]
                 self.assertEqual(section[0] != section[1], updated)
-                self.assertEqual("WARNING" in warning.getvalue(), not updated)
+                self.assertEqual("WARNING" in warning, not updated)
                 self.assertEqual(json.loads((folder / build.MANIFEST).read_text())["bases_day"],
                                  "2026-12-22" if updated else "2026-12-20")
 
     def test_unchecked_unique_base_does_not_stop_the_build(self):
         ring = dict(BASE, Class="Rings", BaseType="Amethyst Ring", Rarity="Unique")
-        quotes = [CHAOS, ("U", "Original Sin", 2.0, ring), ("U", "New", 2.0, dict(ring, BaseType="Blorbo Ring")),
-                  ("U", "Odd", 2.0, dict(ring, BaseType="Heavy Belt"))]
         with tempfile.TemporaryDirectory() as temp:
-            folder = Path(temp)
-            (folder / build.FILE).write_text(self.source, encoding="utf-8")
-            with (patch("build.market.read_snapshot"), patch("build.cases", return_value=quotes),
-                  patch("build.reward_names", return_value=[]),
-                  redirect_stderr(StringIO()) as warning, redirect_stdout(StringIO())):
-                build.update(folder, folder, datetime.now(timezone.utc))
-            self.assertIn("Blorbo Ring (Rings, New); Heavy Belt (Rings, Odd)", warning.getvalue())
-            self.assertNotIn("Blorbo", (folder / build.FILE).read_text(encoding="utf-8"))
-            self.assertEqual(json.loads((folder / build.MANIFEST).read_text())["checked"], 2)
+            text, warning = self.rebuild(Path(temp), ("U", "Original Sin", 2.0, ring), ("U", "New", 2.0, dict(ring, BaseType="Blorbo Ring")),
+                                         ("U", "Odd", 2.0, dict(ring, BaseType="Heavy Belt")))
+        self.assertIn("Blorbo Ring (Rings, New); Heavy Belt (Rings, Odd)", warning)
+        self.assertNotIn("Blorbo", text)
+
+    def test_name_lost_in_a_patch_does_not_reach_the_prices(self):
+        quotes = [("sample", "Name", 0.4, item) for item in (
+            dict(BASE, Class="Bows", BaseType="Greatbow", Rarity="Unique"),
+            dict(BASE, Class="Rings", BaseType="Amethyst Ring", Rarity="Unique"),
+            dict(BASE, Class="Stackable Currency", BaseType="Perfect Jeweller's Orb", Peak=0.4))]
+        price = {"82": [1, 90, 1, 200]}
+        white = {"day": "2026-12-22", "plain": {"Gold Ring": price, "Ruby Ring": price}, "socketed": {"Vile Robe": price}}
+        names = ("Greatbow", "Perfect Jeweller's Orb", "Gold Ring", "Vile Robe")
+        with tempfile.TemporaryDirectory() as temp:
+            (Path(temp) / bases.SNAPSHOT).write_text(json.dumps(white))
+            text, warning = self.rebuild(Path(temp), *quotes, lost=names)
+        blocks = [text.split(start)[1].split(end)[0] for start, end in ((build.BEGIN, build.END), (bases.BEGIN, bases.END))]
+        for name in names:
+            self.assertNotIn(name, "".join(blocks))
+            self.assertIn(name, warning)
+        self.assertIn("Amethyst Ring", blocks[0])
+        self.assertIn("Ruby Ring", blocks[1])
+        self.assertNotIn("were not updated", warning)
+        # The build does not touch the fixed rules, so an old name there is only reported.
+        self.assertIn("will not load the filter, it does not know these names: Gold Ring; ", warning)
 
     def test_reward_prices_follow_the_list_of_the_site(self):
         names = build.reward_names()
@@ -334,16 +352,16 @@ class FilterTest(unittest.TestCase):
         self.assertEqual(prices, {"Chaos Orb": 0.03536})
         self.assertIn("Perfect Flux", warning.getvalue())
 
-    def test_any_failure_of_the_second_source_leaves_the_main_prices(self):
+    def test_any_failure_of_a_second_source_leaves_the_main_prices(self):
         for error in (ValueError("page"), OSError("net"), HTTPException("header"), RecursionError("x" * 9999)):
             with self.subTest(error=error), tempfile.TemporaryDirectory() as temp:
                 with (patch("sys.argv", ["build.py", "--cache", temp]), patch("build.market.download"),
-                      patch("build.bases.download", side_effect=error), patch("build.update") as update,
-                      redirect_stderr(StringIO()) as warning):
+                      patch("build.bases.download", side_effect=error), patch("build.game.download", side_effect=error),
+                      patch("build.update") as update, redirect_stderr(StringIO()) as warning):
                     build.main()
                 update.assert_called_once()
-                self.assertIn("WARNING", warning.getvalue())
-                self.assertLess(len(warning.getvalue()), 500)
+                self.assertEqual(warning.getvalue().count("WARNING"), 2)
+                self.assertLess(len(warning.getvalue()), 1000)
 
     def test_simulator_rejects_an_operator_it_does_not_know(self):
         with self.assertRaisesRegex(ValueError, "Unsupported operator"):

@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 
 import bases
 from catalog import cases
+import game
 import market
 from probe import BASE, RARITIES, SOUND, narrow, parse, probe
 
@@ -118,17 +119,20 @@ def unique_prices(quotes):
     return prices
 
 
-def usable(quotes):
-    """Leave out uniques on bases nobody has checked: without a price they get the alert to look them up."""
-    good, skipped = [], set()
+def usable(quotes, trade, names):
+    """Leave out unchecked unique bases and names the game does not know. A unique without a price keeps its alert."""
+    good, unchecked, lost = [], set(), set()
     for quote in quotes:
         _, name, _, item = quote
-        if item["Rarity"] == "Unique" and UNIQUE_BASES.get(item["BaseType"]) != item["Class"]:
-            skipped.add(f"{item['BaseType']} ({item['Class']}, {name})")
+        base, unique = item["BaseType"], item["Rarity"] == "Unique"
+        if unique and UNIQUE_BASES.get(base) != item["Class"]:
+            unchecked.add(f"{base} ({item['Class']}, {name})")
+        elif game.lost([base], trade if unique else names):
+            lost.add(base)
         else:
             good.append(quote)
-    if skipped:
-        print("WARNING: skipped prices, check these bases against PoE2DB: " + "; ".join(sorted(skipped)), file=sys.stderr)
+    report("skipped prices, check these bases against PoE2DB", unchecked)
+    report("skipped prices, the game does not know these names", lost)
     return good
 
 
@@ -155,9 +159,9 @@ def unique_styles(quotes):
     return result
 
 
-def base_names(rules):
+def base_names(rules, exact=False):
     return {name for _, _, tests, _ in rules for key, args in tests
-            if key == "BaseType" for name in args if name not in ("=", "==", "!=")}
+            if key == "BaseType" and (args[0] == "==" or not exact) for name in args if name not in ("=", "==", "!=")}
 
 
 def market_prices(quotes):
@@ -468,9 +472,7 @@ def reward_names():
 def reward_prices(quotes):
     prices = {name: price for _, name, price, _ in quotes}
     names = reward_names()
-    missing = [name for name in names if name not in prices]
-    if missing:
-        print("WARNING: no price for Expedition rewards: " + ", ".join(missing), file=sys.stderr)
+    report("no price for Expedition rewards", set(names) - set(prices))
     return {name: float(f"{prices[name]:.4g}") for name in names if name in prices}
 
 
@@ -478,20 +480,36 @@ def warn(text, error):
     print(f"WARNING: {text}: {type(error).__name__}: {str(error)[:300]}", file=sys.stderr)
 
 
+def report(text, names):
+    if names:
+        print(f"WARNING: {text}: " + "; ".join(sorted(names)), file=sys.stderr)
+
+
 def update(folder, snapshot, now):
     target = folder / FILE
-    quotes = usable(cases(market.read_snapshot(snapshot)))
+    try:
+        trade, names = game.read_snapshot(snapshot)
+    except Exception as error:
+        warn("names were not checked against the game", error)
+        trade = names = None
+    quotes = usable(cases(market.read_snapshot(snapshot)), trade, names)
     source = target.read_text(encoding="utf-8")
     manifest = folder / MANIFEST
     previous = json.loads(manifest.read_bytes()) if manifest.exists() else {}
     try:
         whites = bases.read_snapshot(snapshot, now.astimezone(LOCAL).date())
+        lost = game.lost([*whites["plain"], *whites["socketed"]], trade)
+        report("skipped prices, the game does not know these white bases", lost)
+        for kind in ("plain", "socketed"):
+            whites[kind] = {base: bands for base, bands in whites[kind].items() if base not in lost}
         payload, info = generate(source, quotes, now, whites)
     except Exception as error:
         # A second source must not hold back the main prices. Yesterday's bases stay.
         # If the main prices are at fault, the next line fails with the same error.
         warn("white bases were not updated", error)
         payload, info = generate(source, quotes, now, bases_day=previous.get("bases_day"))
+    report("the game will not load the filter, it does not know these names",
+           game.lost(base_names(parse(payload.decode("utf-8")), exact=True), names))
     info["rewards"] = reward_prices(quotes)
     metadata = json.dumps(info, indent=2) + "\n"
     # Finish both writes before replacing either file.
@@ -532,10 +550,11 @@ def main():
         snapshot = args.snapshot or args.cache or Path(temp) / "feed"
         if not args.snapshot:
             market.download(snapshot)
-            try:
-                bases.download(snapshot)
-            except Exception as error:
-                warn("no fresh prices of white bases", error)
+            for name, source in (("prices of white bases", bases), ("names of the game", game)):
+                try:
+                    source.download(snapshot)
+                except Exception as error:
+                    warn(f"no fresh {name}", error)
         update(FOLDER, snapshot, datetime.now(timezone.utc))
 
 
