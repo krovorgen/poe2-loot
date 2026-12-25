@@ -1,4 +1,4 @@
-.sek-link, .sek-entry, .sek-entry a, .sek-buy a, .sek-buy strong, .sek-buy > div,
+.sek-link, .sek-entry, .sek-entry a, .sek-buy a, .sek-buy strong,
 .sek-reward, .sek-stats {display:flex; align-items:center; gap:14px}
 .sek-link img {width:36px; height:36px; object-fit:contain}
 #city-abyss .biome-check a:first-child small {color:#e5ad81}
@@ -25,7 +25,6 @@
 .sek-buy a > img {width:52px; height:60px; object-fit:contain}
 .sek-entry a:hover, .sek-buy a:hover {filter:brightness(1.25); border-color:#ffd389}
 .sek-buy a {margin-bottom:10px}
-.sek-buy > div, .sek-stats {justify-content:space-between}
 .sek-stats {grid-column:1/-1; border-top:1px solid #484337; padding-top:12px; justify-content:space-around; font-size:15px; text-align:center}
 .sek-stats b {display:block; color:#9cdccb; font-size:23px}
 .sek-floors {display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
