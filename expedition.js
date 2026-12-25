@@ -43,7 +43,7 @@
   const complete = ({place,rune}) => place !== null && rune !== null
   // Начальная руна всегда из рецепта такой же длины, как сам реликт.
   const possible = (slots,place,rune) => !dark[slots]?.includes(place) && list.some(({runes}) => runes.length === slots && runes[place] === rune)
-  // Волна — 15 секунд, час — 25 div. При доходе от 1 до 44 div ответ меняется не больше чем на 0,05 div за остров.
+  // Волна — 15 секунд, час — 25 div. При доходе от 5 до 44 div часть советов была бы другой, в среднем это до 0,05 div с острова.
   const waveCost = 25 / 240
 
   function price({bonus,free,value}) {
