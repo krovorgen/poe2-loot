@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="style.css?v=4">
   <link rel="stylesheet" href="guide.css?v=14">
   <link rel="stylesheet" href="mechanics.css?v=12">
-  <link rel="stylesheet" href="farm.css?v=34">
+  <link rel="stylesheet" href="farm.css?v=35">
   <link rel="stylesheet" href="handbook.css?v=10">
   <link rel="stylesheet" href="masters.css?v=5">
   <script src="app.js?v=6" defer></script>
@@ -1254,6 +1254,16 @@
             <button type="button" id="loot-copy" disabled>Скопировать и открыть PoE</button>
           </div>
         </div>
+        <details class="extra-info" id="loot-auto" data-title="Автообновление лут-фильтра на Windows" data-terms="автозагрузка скрипт">
+          <summary>Автообновление файла на Windows</summary>
+          <p>Свежий фильтр с сайта сам попадает в папку игры каждый день в 12:00 и при входе в Windows. Права администратора не нужны, на пару секунд мелькнёт окно.</p>
+          <ol>
+            <li>Правая кнопка по «Пуску» → <strong>Терминал</strong> или <strong>Windows PowerShell</strong></li>
+            <li>Вставь команду и нажми Enter, в конце появится «OK» <code>irm https://krovorgen.github.io/poe2-loot/filters/T15-Expedition.ps1 | iex</code></li>
+            <li>PoE → Настройки → Игра → <strong>T15-Expedition</strong>. С дефисом — файл, без дефиса — подписка</li>
+          </ol>
+          <p>Обновился во время игры → перезагрузи фильтр. Отключить → Планировщик заданий → удали «T15 Expedition». <a href="https://github.com/krovorgen/poe2-loot/blob/main/filters/T15-Expedition.ps1">Код скрипта</a></p>
+        </details>
         <p><strong>Уники и белые основы видны от 2 сфер хаоса</strong> по курсу дня. Уник оцениваем по самому дорогому на базе.</p>
         <dl class="loot-legend" id="loot-signals">
           <dt><span aria-hidden="true">★</span>Красная звезда</dt>

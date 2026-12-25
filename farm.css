@@ -12,6 +12,8 @@
 #loot-copy{background:#192e2c;border:1px solid #49877d}
 #loot-controls button:hover{color:var(--ivory);background:#25413f}
 #loot-controls button:disabled{opacity:.65;cursor:wait}
+#loot-auto ol{padding-left:20px;font-size:14px}
+#loot-auto code{display:block;font:14px/1.5 monospace;color:var(--ivory);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px;margin-top:5px;overflow-wrap:anywhere;user-select:all}
 @media(max-width:760px){
   .loot-sync{flex-direction:column;align-items:stretch;padding:16px;gap:0}
   .loot-sync>div:first-child{display:contents}
