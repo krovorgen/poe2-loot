@@ -74,7 +74,7 @@ const farm = (() => {
     },
     'farm-breach': {
       master:'jado', picks:jado, extra:[52474],
-      swapMaster:'doryani', swapTitle:'Пришёл с Бездны → можно остаться с Дориани', swap:doryani,
+      swapMaster:'doryani', swapSpare:true, swapTitle:'Пришёл с Бездны → можно остаться с Дориани', swap:doryani,
       swapTip:'С ним записаны 50 карт с колониями улья.'
     },
     'farm-ritual': {
