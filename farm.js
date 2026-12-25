@@ -76,7 +76,7 @@ const farm = (() => {
       master:'jado', picks:jado, extra:[52474],
       tip:'Каждое свойство карты даёт 5% шанса на дар уровнем выше, «Неожиданные задания» добавят ещё одно.',
       swapMaster:'doryani', swapTitle:'Пришёл с Бездны → можно остаться с Дориани', swap:doryani,
-      swapTip:'С ним записаны 50 карт с колониями Улья.'
+      swapTip:'С ним записаны 50 карт с колониями улья.'
     },
     'farm-ritual': {
       master:'doryani', mode:'Ритуалы', picks:doryani, extra:[52474],
