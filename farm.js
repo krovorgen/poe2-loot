@@ -154,7 +154,12 @@ const farm = (() => {
     $('#waystone-packs').hidden = islands
     for (const panel of panels) panel.hidden = panel.dataset.farm !== active
     // Плитки покупаешь каждую серию, мастера и Атлас меняешь редко, поэтому они под закупкой.
-    if (!setup.hidden) [...document.querySelectorAll(`[data-farm="${active}"]>article`)].find(card => card.querySelector('a[href*="trade2"]')).after(setup)
+    // Закупка из двух карточек → последнюю помечает data-shop.
+    if (!setup.hidden) {
+      const cards = [...document.querySelectorAll(`[data-farm="${active}"]>article`)]
+      const shop = cards.find(card => 'shop' in card.dataset) || cards.find(card => card.querySelector('a[href*="trade2"]'))
+      shop.after(setup)
+    }
     for (const tab of tabs) {
       if (tab.hash === '#' + active) tab.setAttribute('aria-current','page')
       else tab.removeAttribute('aria-current')

@@ -166,11 +166,11 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 #stash-t15 input{display:block;width:100%;font:14px/1.5 monospace;color:var(--ivory);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px;margin-top:5px}
 
 /* Таблицы обзора, вкладок фарма, Сехем и крафтов */
-:is(#farm-route,#plain-maps,#tablets,#ritual-tablets,#cleansed-tablets,#farm-bosses,#farm-sieges,#sek-altar,#crafts) table{width:100%;border-collapse:collapse;margin:16px 0}
-:is(#farm-route,#plain-maps,#tablets,#ritual-tablets,#cleansed-tablets,#farm-bosses,#farm-sieges,#sek-altar,#crafts) :is(th,td){padding:12px 8px;text-align:left;border-bottom:1px solid var(--line)}
+:is(#farm-route,#plain-maps,#plain-mixes,#tablets,#ritual-tablets,#cleansed-tablets,#farm-bosses,#farm-sieges,#sek-altar,#crafts) table{width:100%;border-collapse:collapse;margin:16px 0}
+:is(#farm-route,#plain-maps,#plain-mixes,#tablets,#ritual-tablets,#cleansed-tablets,#farm-bosses,#farm-sieges,#sek-altar,#crafts) :is(th,td){padding:12px 8px;text-align:left;border-bottom:1px solid var(--line)}
 #ritual-tablets :is(th,td):nth-child(n+2){text-align:right;white-space:nowrap}
-:is(#farm-route,#plain-maps,#tablets,#ritual-tablets,#farm-bosses,#farm-sieges) td small{display:block;color:var(--dim);font-size:14px;margin-top:4px}
-:is(#farm-route,#plain-maps,#tablets,#ritual-tablets,#cleansed-tablets,#farm-bosses,#farm-sieges,#sek-altar,#crafts) th{font-size:14px;color:var(--dim)}
+:is(#farm-route,#plain-maps,#plain-mixes,#tablets,#ritual-tablets,#farm-bosses,#farm-sieges) td small{display:block;color:var(--dim);font-size:14px;margin-top:4px}
+:is(#farm-route,#plain-maps,#plain-mixes,#tablets,#ritual-tablets,#cleansed-tablets,#farm-bosses,#farm-sieges,#sek-altar,#crafts) th{font-size:14px;color:var(--dim)}
 #t15-or-t16 td:nth-child(2){color:var(--teal);white-space:nowrap}
 #ritual-tablets>table:first-of-type td:nth-child(3),#tablets td:nth-child(2){color:var(--teal);white-space:nowrap}
 #ritual-tablets .gold-button{min-height:40px;font-size:14px}
@@ -215,9 +215,9 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 #exp-rumours ul+h3{margin-top:18px}
 
 /* Обычные карты без механик */
-#plain-maps>table :is(th,td):last-child{white-space:nowrap}
-#plain-maps>table td:last-child{color:var(--teal)}
-#plain-maps td a{white-space:nowrap}
+#plain-maps>table :is(th,td):last-child,#plain-mixes>table :is(th,td):nth-child(3){white-space:nowrap}
+:is(#plain-maps,#plain-mixes)>table td:last-child{color:var(--teal)}
+:is(#plain-maps,#plain-mixes) td a{white-space:nowrap}
 
 /* Крафты */
 #crafts .topic+.topic{margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}
