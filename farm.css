@@ -215,7 +215,9 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 #exp-rumours ul+h3{margin-top:18px}
 
 /* Обычные карты без механик */
-#plain-maps>table :is(th,td):last-child,#plain-mixes>table :is(th,td):nth-child(3){white-space:nowrap}
+#plain-maps>table :is(th,td):first-child,#plain-mixes>table :is(th,td):nth-child(3){white-space:nowrap}
+#plain-maps>table th:nth-child(2){width:33%}
+#plain-maps>table th:last-child{width:22%}
 :is(#plain-maps,#plain-mixes)>table td:last-child{color:var(--teal)}
 :is(#plain-maps,#plain-mixes) td a{white-space:nowrap}
 
