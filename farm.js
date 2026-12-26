@@ -146,7 +146,6 @@ const farm = (() => {
   function show(target) {
     const active = target.closest('[data-farm]')?.dataset.farm || 't15'
     showSetup(active)
-    document.querySelector('.farm-tabs').hidden = active === 't15'
     // У этих вкладок своя закупка камней. Поиск в тайнике нужен на всех.
     $('#waystone').hidden = ['farm-plain','city-abyss','farm-ritual','farm-cleansed'].includes(active)
     const islands = active === 'farm-expedition'
