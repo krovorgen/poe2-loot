@@ -16,8 +16,8 @@
 .master-grid [data-step] img{opacity:1;filter:brightness(1.35)}
 .master-grid [data-step]:after,.master-plan li:before{display:grid;place-items:center;border-radius:50%;background:var(--gold);color:#291a0a;font:700 12px/1 Golos,sans-serif}
 .master-grid [data-step]:after{content:attr(data-step);position:absolute;top:-6px;right:-6px;width:18px;height:18px}
-:is(#masters,#t15) .master-plan ol{list-style:none;counter-reset:master;margin:0;padding:0;display:grid;gap:9px}
-:is(#masters,#t15) .master-plan li{counter-increment:master;position:relative;margin:0;padding-left:28px;line-height:1.4;font-size:15px}
+:is(#masters,#t15,#bosses) .master-plan ol{list-style:none;counter-reset:master;margin:0;padding:0;display:grid;gap:9px}
+:is(#masters,#t15,#bosses) .master-plan li{counter-increment:master;position:relative;margin:0;padding-left:28px;line-height:1.4;font-size:15px}
 .master-plan li:before{content:counter(master);position:absolute;left:0;top:1px;width:19px;height:19px}
 .master-plan b{font-weight:550;color:var(--ivory)}
 .master-plan small{display:block;margin-top:2px;font-size:14px;color:#b9c0c1}

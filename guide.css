@@ -118,7 +118,6 @@ body[data-page=uber-endgame] .hero:before{
 
 /* Предметы и короткие последовательности действий */
 .game-icon{display:inline-block;vertical-align:middle;object-fit:contain;width:34px;height:34px;margin-right:8px;flex:none}
-.farm-tabs .game-icon{width:28px;height:28px}
 .tree-tabs .game-icon{width:27px;height:27px;margin:0}
 .branch-list label:has(.passive-icon){grid-template-columns:auto auto minmax(0,1fr) auto;column-gap:9px}
 .passive-icon{width:32px;height:32px;border-radius:50%;background:#101415}
@@ -132,6 +131,5 @@ body[data-page=uber-endgame] .hero:before{
 #loot-signals dt{align-items:center}
 #loot-signals dd img{width:37px;height:37px}
 @media(max-width:1150px){
-  .farm-tabs .game-icon{width:22px;height:22px;margin-right:4px}
   .branch-list .passive-icon{width:26px;height:26px}
 }

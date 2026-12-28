@@ -9,11 +9,11 @@
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/ranger.webp" as="image">
   <link rel="stylesheet" href="style.css?v=5">
-  <link rel="stylesheet" href="guide.css?v=15">
+  <link rel="stylesheet" href="guide.css?v=16">
   <link rel="stylesheet" href="mechanics.css?v=13">
-  <link rel="stylesheet" href="farm.css?v=39">
-  <link rel="stylesheet" href="handbook.css?v=11">
-  <link rel="stylesheet" href="masters.css?v=6">
+  <link rel="stylesheet" href="farm.css?v=40">
+  <link rel="stylesheet" href="handbook.css?v=12">
+  <link rel="stylesheet" href="masters.css?v=7">
   <script src="app.js?v=6" defer></script>
   <script src="passives.js?v=2" defer></script>
   <script src="choices.js?v=6" defer></script>
@@ -21,8 +21,8 @@
   <script src="atlas.js?v=23" defer></script>
   <script src="routes.js?v=14" defer></script>
   <script src="mechanics.js?v=18" defer></script>
-  <script src="farm.js?v=35" defer></script>
-  <script src="handbook.js?v=42" defer></script>
+  <script src="farm.js?v=36" defer></script>
+  <script src="handbook.js?v=43" defer></script>
   <script src="masters.js?v=8" defer></script>
   <script src="uber.js?v=8" defer></script>
   <link rel="stylesheet" href="expedition.css?v=7">
@@ -30,7 +30,9 @@
   <script src="chain.js?v=3" defer></script>
   <script src="expedition.js?v=7" defer></script>
   <link rel="stylesheet" href="sekhemas.css?v=5">
-  <script src="guide.js?v=61" defer></script>
+  <link rel="stylesheet" href="bosses.css?v=1">
+  <script src="bosses.js?v=1" defer></script>
+  <script src="guide.js?v=62" defer></script>
   <script src="loot.js?v=4" defer></script>
 </head>
 <body data-page="home">
@@ -56,6 +58,7 @@
       <nav aria-label="Разделы">
         <a href="#home" aria-current="page">Главная</a>
         <a href="#t15">Фарм Т15/Т16</a>
+        <a href="#bosses">Боссы</a>
         <a href="#sekhemas">Сехемы</a>
         <a href="#atlas">Атлас</a>
         <a href="#loot-filter">Лут-фильтр</a>
@@ -151,8 +154,8 @@
           </li>
         </ol>
         <p class="fine">Сбор за выкуп в тысячах золота: лук ≈ 77–104, сапоги ≈ 29–44, кольцо ≈ 20–28, камень ≈ 12.</p>
-        <p class="fine">Потом по гайду — <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOsQ7DIAxEf6Xy0iVrl6z9g65VFNHUlVDAEGyGCPHvMelCh3ryne-sV4DFSGYYC4QoNhCMwLjkZF4OoQ5AxqN6j0zIiCumK1_uxjkYzqo2nwVkjy1k6K32xzrB1A5TnTr5jc2d7tZkkpX9ByOT3bIyVKXALdvokeRfXfFmDsuKcmpv9cOttjkAzC6wKOMAAAA">«Клич искателя рун» с 5 гнёздами ↗</a> вместо колчана, 300–315 div на poe.ninja 28 декабря. К жезлу нужны <a href="https://poe2db.tw/ru/Saqawals_Rune_of_the_Sky">Руна неба Сакаваля</a> и 4 <a href="https://poe2db.tw/ru/Perfect_Glacial_Rune">Безупречные руны ледника</a>, вместе ≈ 6,5 div на 28 декабря, и смена дерева под Arcane Archery. <a href="#uber-refund">Посчитать золото на возврат</a></p>
-        <p class="fine">Пока копишь, жезл можно выбить самому, но только по пути. <a href="#exp-rumours">Утред на острове «Пьющий звёзды...»</a> изредка роняет руну, из которой делают такой же, с 5 гнёздами. Шанс никто не мерил: <a href="https://www.pathofexile.com/forum/view-thread/3962863">на форуме</a> 0 из 109, 0 из 292 и одна примерно на 15-м бою. Для зарядки нужно 10 000 маны разом: у стрелка столько нет, понадобится отдельная сборка. <a href="https://poe2db.tw/ru/Uhtreds_Saga">«Сага Утреда»</a>, 0,53 div на 28 декабря, гарантирует этот остров в следующей цепочке островов.</p>
+        <p class="fine">Потом по гайду — <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WOsQ7DIAxEf6Xy0iVrl6z9g65VFNHUlVDAEGyGCPHvMelCh3ryne-sV4DFSGYYC4QoNhCMwLjkZF4OoQ5AxqN6j0zIiCumK1_uxjkYzqo2nwVkjy1k6K32xzrB1A5TnTr5jc2d7tZkkpX9ByOT3bIyVKXALdvokeRfXfFmDsuKcmpv9cOttjkAzC6wKOMAAAA">«Клич искателя рун» с 5 гнёздами ↗</a> вместо колчана, 300–315 div на poe.ninja 28 декабря. К жезлу нужны <a href="https://poe2db.tw/ru/Saqawals_Rune_of_the_Sky">Руна неба Сакаваля</a> и 4 <a href="https://poe2db.tw/ru/Perfect_Glacial_Rune">Безупречные руны ледника</a>, вместе ≈ 7,2 div на 28 декабря, и смена дерева под Arcane Archery. <a href="#uber-refund">Посчитать золото на возврат</a></p>
+        <p class="fine">Пока копишь, жезл можно выбить самому, но только по пути. <a href="#exp-rumours">Утред на острове «Пьющий звёзды...»</a> изредка роняет руну, из которой делают такой же, с 5 гнёздами. Шанс никто не мерил: <a href="https://www.pathofexile.com/forum/view-thread/3962863">на форуме</a> 0 из 109, 0 из 292 и одна примерно на 15-м бою. Для зарядки нужно 10 000 маны разом: у стрелка столько нет, понадобится отдельная сборка. <a href="https://poe2db.tw/ru/Uhtreds_Saga">«Сага Утреда»</a>, 0,58 div на 28 декабря, гарантирует этот остров в следующей цепочке островов.</p>
       </article>
 
       <article id="uber-refund" hidden class="topic" data-terms="респек стоимость сброс пассивов золото">
@@ -174,7 +177,7 @@
         <p><strong>Собирай по пути, расчёт — плюс 1–3 div с кольца.</strong> Само кольцо гарантировано, случайны только его свойства.</p>
         <table>
           <thead><tr><th><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE1VOOw6DMAy9CnoLCydgZOkhEKpc6koWNKSOM6CIu5OUJbzJ76fnhGBkMaBP2LzJ5tAj8ByVXivj6ODoy1kbWHlpQ_NQ8ej-rVwaE2z3xSf3zvJHVmMtxnRMFb1iz4pXp5KK7bcPopNfzPMFJ8N95CejAAAA">Уловка Берека ↗</a></th><th><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE1VOOw6DMAy9CnoLCydg5ATsVVS54EoRNFDbGVDE3UnaJbzJ76fnBDWyqOgTtt38FtBDeYpCr5Vxdgj04awNLLy02oykiu7XyqVHgh178SnMWX771ViK4U5X0X_sWfHqFBJvx-2DGPw35vmCC1GTjkqjAAAA">Прыть Берека ↗</a></th><th><a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE1VOOw6DMAy9SvWWLpyAsUdgrVBliitZpSHYzoAi7k7SLumb3ld6GebkydBnrNFlDehh_ExK08I4OgT6cPFurPy-2mVgi-KM7jssu3uG77FWKMzFfsnirDUYj7GRv9qj0Q1VUvH970QKsqXyoOIE_LqfqKYAAAA">Передышка Берека ↗</a></th><th>Вместе</th><th>→ <a href="https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3WNSw6DMAxEr1J5zQk4B7sKITeY1lJ-dZwFinL3BroJC3aeGT-9AklRc4KxQIjKwcMIiUwWfFmCOoBHR62bPvSY0LF_w3AyDXkW0D0eK_q11RtbJTmGuc5d_L8tXe5OQWHdL_7s-ZubvDa942RuSBNEclRaL_CGNp1srT8u-Kca3QAAAA">Укрощение ↗</a></th></tr></thead>
-          <tbody><tr><td>0,28 div</td><td>0,07 div</td><td>0,07 div</td><td><strong>0,42 div</strong></td><td><strong>от 2,55 div</strong></td></tr></tbody>
+          <tbody><tr><td>0,30 div</td><td>0,09 div</td><td>0,09 div</td><td><strong>0,48 div</strong></td><td><strong>от 2,55 div</strong></td></tr></tbody>
         </table>
         <div class="item-strip">
           <span><img class="game-icon" src="assets/crafts/ring.webp" alt="">1 · Купи тройку и носи с собой</span>
@@ -183,14 +186,14 @@
           <span><img class="game-icon" src="assets/items/Divine_Orb.webp" alt="">4 · Опознай → продай</span>
         </div>
         <p>Дверь откроется, только если все три кольца в инвентаре. На миникарте прохода не видно. Уровень карты любой, обмен один на карту. Цену сверь по похожим свойствам.</p>
-        <p><strong>Держи не больше двух троек, это 0,85 div.</strong> Следующую покупай, когда продашь первое «Укрощение»: на трейде больше тысячи лотов, а сколько берут в день, никто не мерил.</p>
+        <p><strong>Держи не больше двух троек, это 0,95 div.</strong> Следующую покупай, когда продашь первое «Укрощение»: на трейде больше тысячи лотов, а сколько берут в день, никто не мерил.</p>
         <details>
           <summary>Как часто попадается карта и кто это проверил</summary>
           <p>«Хребты азмири» — одна из 24 обычных карт в горах и одна из 35 в лесу. Если все встречаются одинаково часто, это 3–4 карты на сотню. Замеров нет, поэтому отдельно её не ищи.</p>
           <p>«Укрощение» не падает, его только собирают. На 1.0 обмен показали в двух роликах. Что он один на карту, пишет гайд poe2fun.</p>
           <p class="links"><a href="https://www.youtube.com/watch?v=4xwUePFUCCY">Где проход · 17 декабря</a><a href="https://www.youtube.com/watch?v=TSFMn8bP5YY">Обмен и продажа · 19 декабря</a><a href="https://poe2db.tw/ru/The_Taming">Рецепт на PoE2DB</a><a href="https://poe2fun.com/guides/atlas-tips">Гайд poe2fun</a></p>
         </details>
-        <p class="fine">Кольца Берека — poe.ninja на 28 декабря, 02:40 по Алматы. «Укрощение» в таблице — самый дешёвый чистый лот с мгновенным выкупом, 28 декабря, 02:30. На poe.ninja оно стоит 3,60 div, за неделю разница с тройкой была от 0,9 до 3,2 div.</p>
+        <p class="fine">Кольца Берека — poe.ninja на 28 декабря, 23:18 по Алматы. «Укрощение» в таблице — самый дешёвый чистый лот с мгновенным выкупом, 28 декабря, 02:30. На poe.ninja оно стоит 2,39 div, за неделю разница с тройкой была от 0,9 до 3,2 div.</p>
       </article>
 
       <article id="craft-core" class="topic" data-title="«Ядро истока» из Искры и Колыбели" data-terms="origin core spark cradle божественный арбитр вход реактор башня истока origin tower залы патриарха матриарха">
@@ -198,14 +201,14 @@
         <p><strong>Лежат обе части — собери Ядро и продай его.</strong> Ради этого части не покупай: запас мал, его съедят курс и золото за обмен.</p>
         <table>
           <thead><tr><th>Искра истока</th><th>Колыбель истока</th><th>Вместе</th><th>→ Ядро истока</th></tr></thead>
-          <tbody><tr><td>1,20 div</td><td>0,72 div</td><td><strong>1,92 div</strong></td><td><strong>2,27 div</strong></td></tr></tbody>
+          <tbody><tr><td>1,58 div</td><td>0,64 div</td><td><strong>2,22 div</strong></td><td><strong>2,74 div</strong></td></tr></tbody>
         </table>
         <div class="item-strip">
           <span><img class="game-icon" src="assets/passives/KiracNotable4.webp" alt="">1 · Закончи задание Башни истока</span>
           <span><img class="game-icon" src="assets/passives/StreamOfConsciousnessKeystone.webp" alt="">2 · Реактор на нижнем этаже → обе части → включи</span>
           <span><img class="game-icon" src="assets/items/Divine_Orb.webp" alt="">3 · Ядро → на биржу</span>
         </div>
-        <p class="fine">poe.ninja на 28 декабря, 02:40 по Алматы. За неделю запас был от 0,1 до 0,4 div. С незаконченным заданием реактор <a href="https://www.pathofexile.com/forum/view-thread/3945528">не принял купленные части</a>.</p>
+        <p class="fine">poe.ninja на 28 декабря, 23:18 по Алматы. За неделю запас был от 0,1 до 0,5 div. С незаконченным заданием реактор <a href="https://www.pathofexile.com/forum/view-thread/3945528">не принял купленные части</a>.</p>
       </article>
 
       <article id="craft-headhunter" class="topic" data-title="Лотерея на белых поясах · не стоит" data-terms="пояс headhunter хедхантер волшебная кровь mageblood сфера удачи orb of chance предзнаменование древних omen of the ancients белый пояс">
@@ -216,17 +219,23 @@
     <section id="t15" class="wrap chapter" aria-label="Стратегии фарма">
       <nav class="farm-tabs" aria-label="Стратегии фарма">
         <a href="#t15">Все стратегии</a>
-        <a href="#farm-plain"><img class="game-icon" src="assets/abyss/t15.webp" alt="">Обычные</a>
-        <a href="#farm-plan"><img class="game-icon" src="assets/abyss/tablet.webp" alt="">Бездна</a>
-        <a href="#city-abyss"><img class="game-icon" src="assets/passives/CityBiome.webp" alt="">Города</a>
-        <a href="#farm-expedition"><img class="game-icon" src="assets/TabletExpedition.webp" alt="">Экспедиция</a>
-        <a href="#farm-breach"><img class="game-icon" src="assets/TabletBreach.webp" alt="">Разлом</a>
-        <a href="#farm-ritual"><img class="game-icon" src="assets/items/Ritual_Tablet.webp" alt="">Ритуалы</a>
-        <a href="#farm-cleansed"><img class="game-icon" src="assets/items/Fracturing_Orb.webp" alt="">Очищенные</a>
-        <a href="#farm-bosses"><img class="game-icon" src="assets/passives/BossNotableDropMoreItems.webp" alt="">Боссы</a>
-        <a href="#farm-sieges"><img class="game-icon" src="assets/siege/castle.webp" alt="">Осады</a>
+        <a href="#farm-plan">Бездна</a>
+        <a href="#farm-plain">Обычные</a>
+        <a href="#farm-ritual">Ритуалы</a>
+        <a href="#farm-cleansed">Очищенные</a>
+        <a href="#farm-expedition">Экспедиция</a>
+        <a href="#farm-breach">Разлом</a>
+        <a href="#city-abyss">Города</a>
+        <a href="#farm-sieges">Осады</a>
+        <a href="#farm-bosses">Боссы</a>
       </nav>
       <div data-farm="farm-expedition">
+        <dl class="facts">
+          <div><dt>Карта на Атласе</dt><dd>Корабль у открытого океана<small>Плыви, где от трёх слухов. Значок Экспедиции не нужен</small></dd></div>
+          <div><dt>Мастер</dt><dd><a href="#doryani">Дориани</a></dd></div>
+          <div><dt>Вход на 10 островов</dt><dd>≈ 4,1 div<small>≈ 15 карт и 2 журнала</small></dd></div>
+          <div><dt>Чистыми с карты</dt><dd><span class="good">3,9–5,2 div</span><small><a href="https://www.youtube.com/watch?v=nV6qwdwyiIw">67 карт&nbsp;↗</a> вместе с проходными, плитки у автора ≈ 17 div</small></dd></div>
+        </dl>
         <article class="topic" id="exp-order" data-title="Калькулятор острова · порядок взрывов и награды" data-terms="калькулятор порядок взрывать реликты цепочка золотая рамка искры передаётся руна взрывчатка очередь какую награду выбрать рецепт руны комбинации божественная сфера зеркало каландры прядь хинекоры наследие альдура совершенный расплав дары remnant reward runeshape">
           <h2>В каком порядке взрывать</h2>
           <div class="relics">
@@ -283,51 +292,53 @@
         </details>
       </div>
       <div data-farm="t15">
-        <article class="topic" id="farm-route" data-title="Стратегии фарма Т15 и Т16" data-terms="план фарм валюты порядок прокачки что фармить первым доход с карты в час сравнение стратегий сколько стоит вход комплекты куда свернуть значок окупится минута короткий замер">
-          <h2>Что фармить первым</h2>
-          <table>
-            <thead><tr><th>Стратегия</th><th>Когда идти</th><th>Вход на 10 карт</th><th>Чистыми с карты</th></tr></thead>
+        <article class="topic" id="farm-route" data-title="Стратегии фарма Т15 и Т16" data-terms="круг кольцо значок механики на карте какая карта нужна план фарм валюты порядок прокачки что фармить первым доход с карты в час сравнение стратегий сколько стоит вход комплекты куда свернуть значок окупится минута короткий замер">
+          <h2>Куда идти</h2>
+          <table class="farm-plan-table">
+            <thead><tr><th>Стратегия</th><th>Какая карта нужна</th><th>Вход на 10 карт</th><th>Чистыми с карты</th></tr></thead>
             <tbody>
-              <tr><td><img class="game-icon" src="assets/abyss/tablet.webp" alt=""><a href="#farm-plan"><strong>Бездна</strong></a><small>Т15 · Дориани</small></td><td>Основа. Любой биом, кроме гор</td><td>≈ 1,2 div</td><td><strong>2,8–2,9 div</strong><small><a href="https://www.youtube.com/watch?v=tbl85Tygfbs">71 карта&nbsp;↗</a> · <a href="https://www.youtube.com/watch?v=SpQqj1ppUJA">100 карт&nbsp;↗</a></small></td></tr>
-              <tr><td><img class="game-icon" src="assets/passives/MountainBiome.webp" alt=""><a href="#farm-plain"><strong>Обычные</strong></a><small>Горы · Т16 · Джадо</small></td><td>Карты без значков, вокруг горы</td><td>≈ 1,5 div</td><td><strong>2,4–2,9 div</strong><small><a href="https://www.youtube.com/watch?v=cZX5fBEzcg0">50 карт&nbsp;↗</a> с крафтом основ<br>Засекал: 24–29 div в час</small></td></tr>
-              <tr><td><img class="game-icon" src="assets/TabletGeneric.webp" alt=""><a href="#plain-mixes"><strong>Обычные · 5 наборов</strong></a><small>Т15 · Джадо</small></td><td>1 заражённая + 2 плитки. Бездна выгоднее</td><td>0,9–1,7 div</td><td><strong>0,7–2,1 div</strong><small>Похожие записи и расчёт</small></td></tr>
-              <tr><td><img class="game-icon" src="assets/items/Fracturing_Orb.webp" alt=""><a href="#farm-cleansed"><strong>Очищенные</strong></a><small>Т15 · Джадо</small></td><td>Рядом белый кристалл → туда в первую очередь</td><td>2,7–3,1 div</td><td><strong>1,9–2,7 div</strong><small><a href="https://www.youtube.com/watch?v=aVprdKjXqh4">60 карт&nbsp;↗</a> · <a href="https://www.youtube.com/watch?v=xpy3GMqzVOE">40&nbsp;↗</a> · <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml/sheet?headers=false&amp;gid=490903713">30&nbsp;↗</a><br>Засекали: 26–38 div в час</small></td></tr>
-              <tr><td><img class="game-icon" src="assets/TabletExpedition.webp" alt=""><a href="#farm-expedition"><strong>Экспедиция</strong></a><small>Т15 · Дориани</small></td><td>Рядом корабль, а у острова от трёх слухов</td><td>≈ 3,4 div</td><td><strong>3,5–4,7 div</strong><small><a href="https://www.youtube.com/watch?v=nV6qwdwyiIw">67 карт&nbsp;↗</a> вместе с проходными, но у автора вход ≈ 20 div</small></td></tr>
-              <tr><td><img class="game-icon" src="assets/passives/CityBiome.webp" alt=""><a href="#city-abyss"><strong>Города</strong></a><small>Т16 · Хильда</small></td><td>Выпало Большое зеркало и туман набрал 200%</td><td>14,9 div</td><td><strong>3,3–4,7 div</strong><small><a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml/sheet?headers=false&amp;gid=490903713">30 карт&nbsp;↗</a></small></td></tr>
-              <tr><td><img class="game-icon" src="assets/TabletBreach.webp" alt=""><a href="#farm-breach"><strong>Разлом</strong></a><small>Т15 · Джадо</small></td><td>Рядом колония улья. Нет её → Бездна</td><td>≈ 1,7 div</td><td><strong>2,5–2,6 div</strong><small><a href="https://www.youtube.com/watch?v=yr2-RfaCeHw">50 карт&nbsp;↗</a><br>Без колоний <a href="https://www.youtube.com/watch?v=f2MmeXBpI2o">1,6–2,1&nbsp;↗</a></small></td></tr>
-              <tr><td><img class="game-icon" src="assets/items/Ritual_Tablet.webp" alt=""><a href="#farm-ritual"><strong>Ритуалы</strong></a><small>Т16 · Дориани</small></td><td>По желанию: 7 минут на карту, Бездна выгоднее</td><td>4,8 div</td><td><strong>1,9 div</strong><small><a href="https://www.youtube.com/watch?v=Q_rsExklRmI">50 карт&nbsp;↗</a><br>Засекали: 16–17 div в час</small></td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/castle.webp" alt=""><a href="#farm-sieges"><strong>Осады</strong></a><small>Т15 · Дориани</small></td><td>По желанию: три сюжетных замка подряд, Бездна выгоднее</td><td>0,8 div за круг и армия</td><td><strong>9,1 div за круг</strong><small>Расчёт. Запись до 1.0.1 — 1,5 div с карты, <a href="https://www.youtube.com/watch?v=sYDEcDuOl4A">12&nbsp;карт&nbsp;↗</a></small></td></tr>
-              <tr><td><img class="game-icon" src="assets/passives/BossNotableDropMoreItems.webp" alt=""><a href="#farm-bosses"><strong>Боссы</strong></a><small>Т15 · Дориани</small></td><td>Цитадель и Хозяин — когда значок рядом. Остальной вход продай</td><td>0,1–10,5 div за бой</td><td><strong>Цитадель 2,9–5,8 div</strong><small>Расчёт. Хозяин — +2,2–2,6 div за бой, остальные верховные — от −5 до +1. Ксешт с Джадо +5,9, но серией от 50 боёв</small></td></tr>
-              <tr><td><img class="game-icon" src="assets/sekhemas/Djinn_Barya.webp" alt=""><a href="#sekhemas"><strong>Сехемы</strong></a><small>Акт 2</small></td><td>По желанию</td><td>8,8 div один раз</td><td><strong>2,8–5 div</strong><small>За забег, расчёт</small></td></tr>
+              <tr><th colspan="4">Подходит любая карта <small>механику добавляют плитки, значок на Атласе не нужен</small></th></tr>
+              <tr><td><a href="#farm-plan"><img class="game-icon" src="assets/abyss/tablet.webp" alt="">Бездна</a></td><td>Любая, кроме гор. <strong>Основа</strong></td><td>≈ 1,4 div</td><td>2,9–3,1 div</td></tr>
+              <tr><td><a href="#farm-plain"><img class="game-icon" src="assets/passives/MountainBiome.webp" alt="">Обычные</a></td><td>Горы на Т16</td><td>≈ 1,8 div</td><td>2,4–2,9 div</td></tr>
+              <tr><td><a href="#plain-mixes"><img class="game-icon" src="assets/TabletGeneric.webp" alt="">Обычные · 5 наборов</a></td><td>Любая, ради другой механики</td><td>1,1–2,0 div</td><td>0,7–2,1 div</td></tr>
+              <tr><td><a href="#farm-ritual"><img class="game-icon" src="assets/items/Ritual_Tablet.webp" alt="">Ритуалы</a></td><td>Любая, но по 7 минут на карту</td><td>5,7 div</td><td>2,1 div</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th colspan="4">Нужно место на Атласе <small>нет его рядом → Бездна</small></th></tr>
+              <tr><td><a href="#farm-cleansed"><img class="game-icon" src="assets/items/Fracturing_Orb.webp" alt="">Очищенные</a></td><td>Белый кристалл. <strong>Увидел → иди первым делом</strong></td><td>3,2–3,8 div</td><td>3,1–3,2 div</td></tr>
+              <tr><td><a href="#farm-expedition"><img class="game-icon" src="assets/TabletExpedition.webp" alt="">Экспедиция</a></td><td>Корабль, а у острова от трёх слухов</td><td>≈ 4,1 div</td><td>3,9–5,2 div<small>У автора плитки ≈ 17 div</small></td></tr>
+              <tr><td><a href="#farm-breach"><img class="game-icon" src="assets/TabletBreach.webp" alt="">Разлом</a></td><td>Колония улья</td><td>≈ 2,0 div</td><td>2,5–2,6 div</td></tr>
+              <tr><td><a href="#city-abyss"><img class="game-icon" src="assets/passives/CityBiome.webp" alt="">Города</a></td><td>Город под туманом Делириума 200%</td><td>17,8 div</td><td>3,2–4,7 div</td></tr>
+              <tr><td><a href="#farm-sieges"><img class="game-icon" src="assets/siege/castle.webp" alt="">Осады</a></td><td>Горящие мечи, потом три замка<small>Нужна армия, а Бездна выгоднее</small></td><td>1,0 div за круг</td><td>9,8 div за круг<small>Расчёт, круг 21–27 минут</small></td></tr>
             </tbody>
           </table>
-          <p class="fine">Доход — чужие записи на 1.0 по ценам 28 декабря, у гор и верха городов — по ценам авторов. Ошибка записи ±1 div. Вход — с камнями, цены 28 декабря.</p>
-          <p><strong>Держи три комплекта:</strong> Бездна, горы, острова — ≈ 6 div с камнями и журналами.</p>
-          <p><strong>Скорость важнее плиток.</strong> Карта за 3 минуты и 1,9 div — это 38 div в час, за 7 минут и 1,9 div — только 17.</p>
-          <h2>Ради чего сворачивать с карт</h2>
-          <table>
-            <thead><tr><th>Значок рядом</th><th>Что даёт</th><th>Чистыми</th><th>Окупится, если уйдёт до</th></tr></thead>
+          <p><strong>Зелёное кольцо на карте</strong> — там Бездна есть и без плиток. Плитки к ней прибавляются, но своего Уламана на такой карте не выбрать. Разлом, Ритуал, Делириум и Экспедицию Атлас кругом не отмечает.</p>
+          <p>Скорость важнее плиток: карта за 3 минуты и 2,4 div — это 48 div в час, за 7 минут и 2,1 div — только 17.</p>
+          <p class="fine">Чистыми, здесь и в таблице ниже, — по ценам 28 декабря. Вход — с камнями, закупка 28 декабря.</p>
+          <h2>Увидел рядом → сверни</h2>
+          <table class="farm-detours">
+            <thead><tr><th>Что рядом</th><th>Что получишь</th><th>Чистыми</th><th>Не дольше</th></tr></thead>
             <tbody>
-              <tr><td><img class="game-icon" src="assets/passives/BossNotableDropMoreItems.webp" alt=""><a href="#boss-tablets">Цитадель</a> после пяти могучих боссов</td><td>Два фрагмента</td><td><strong>5,8 div</strong></td><td>10–13 минут</td></tr>
-              <tr><td><img class="game-icon" src="assets/TabletBreach.webp" alt=""><a href="#farm-breach">Колония улья</a></td><td>Мешок минус Камень Разлома</td><td><strong>5,6 div</strong></td><td>10–12 минут</td></tr>
-              <tr><td><img class="game-icon" src="assets/items/Fracturing_Orb.webp" alt=""><a href="#farm-cleansed">«Замурованная ярость»</a> на белом кристалле</td><td>Раскалывающая сфера</td><td><strong>3,0 div</strong></td><td>5–7 минут</td></tr>
-              <tr><td><img class="game-icon" src="assets/passives/BossNotableDropMoreItems.webp" alt=""><a href="#boss-tablets">Цитадель</a></td><td>Фрагмент</td><td><strong>2,9 div</strong></td><td>5–6 минут</td></tr>
-              <tr><td><img class="game-icon" src="assets/items/Ritual_Tablet.webp" alt=""><a href="#boss-pinnacle">Хозяин в Туманах</a></td><td>Голова минус «Встреча», изредка «Прагматизм»</td><td><strong>2,2–2,6 div</strong></td><td>5–6 минут</td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/castle.webp" alt=""><a href="#siege-run">Сюжетный замок</a></td><td>Печатка и сосуд</td><td><strong>3,2 div</strong></td><td>6–7 минут, а с боем уходит 10–12 → карты выгоднее</td></tr>
+              <tr><td><a href="#boss-citadels"><img class="game-icon" src="assets/passives/KiracNotable4.webp" alt="">Цитадель</a></td><td>Фрагмент для Арбитра пепла</td><td>3,3 div</td><td>6–7 минут</td></tr>
+              <tr><td><a href="#boss-citadels"><img class="game-icon" src="assets/passives/BossMapDrops.webp" alt="">Цитадель после 5 могучих боссов</a></td><td>Два фрагмента</td><td>6,6 div</td><td>12–15 минут</td></tr>
+              <tr><td><a href="#boss-xesht"><img class="game-icon" src="assets/items/Breach_Splinter.webp" alt="">Колония улья</a></td><td>Мешок Повелителя Разлома</td><td>5,5 div</td><td>10–12 минут</td></tr>
+              <tr><td><a href="#farm-cleansed"><img class="game-icon" src="assets/items/Fracturing_Orb.webp" alt="">«Замурованная ярость»</a></td><td>Раскалывающая сфера</td><td>4,3 div</td><td>8–10 минут</td></tr>
+              <tr><td><a href="#boss-king"><img class="game-icon" src="assets/passives/RitualNotable3.webp" alt="">Хозяин в Туманах</a></td><td>Голова Хозяина</td><td>2,4–2,8 div</td><td>5–6 минут</td></tr>
             </tbody>
           </table>
-          <p class="fine">Расчёт по ценам 28 декабря. Минуты — при 27–34 div в час, как в записях Бездны.</p>
           <p>«Встречу с Хозяином» и Камень Разлома держи в инвентаре: без них Хозяина и колоний на Атласе не видно.</p>
           <details>
-            <summary>Короткий замер: сколько стоит твоя минута</summary>
+            <summary>Откуда цифры и сколько стоит твоя минута</summary>
+            <p>Доход — чужие записи на 1.0, ссылки стоят на вкладках. У гор и верха городов — цены авторов. Осады и нижняя граница «5 наборов» — расчёт. Ошибка ±1 div. Минуты на крюк — при 27–34 div в час, как в записях Бездны.</p>
+            <p>Держи три комплекта: Бездна, горы, острова — ≈ 7 div с камнями и журналами.</p>
             <p>Меряй минуты и расход, а не добычу: одна карта гуляет почти на 5 div.</p>
             <table>
               <thead><tr><th>Серия</th><th>Что записать</th><th>Как решать</th></tr></thead>
               <tbody>
                 <tr><td>10 карт Бездны</td><td>Минуты от входа до разобранной добычи, золото до и после</td><td>Это твоя минута карты, с ней сравнивай остальное</td></tr>
                 <tr><td>10–15 карт островов вместе с проходными</td><td>То же и журналы</td><td>Дольше Бездны меньше чем в 1,2 раза → острова первые, больше чем в 1,7 раза → только по пути</td></tr>
-                <tr><td>20 очищенных карт</td><td>Только раскалывающие сферы</td><td>Меньше 12 → не ходи ради них, больше 20 → ищи их первыми</td></tr>
-                <tr><td>Круг по трём замкам</td><td>Минуты, печатки, припасы</td><td>9,1 div за круг: до 16 минут → оставь серией, дольше 20 → убыток</td></tr>
+                <tr><td>20 очищенных карт</td><td>Только раскалывающие сферы</td><td>Меньше 8 → не ходи ради них, больше 15 → ищи их первыми</td></tr>
+                <tr><td>Круг по трём замкам</td><td>Минуты, печатки, припасы</td><td>9,8 div за круг: до 17 минут → оставь серией, дольше 22 → убыток</td></tr>
               </tbody>
             </table>
           </details>
@@ -349,13 +360,13 @@
             </table>
             <p class="links"><a href="https://poe2db.tw/ru/Waystones">Уровни карт</a><a href="https://raiddex.com/en/path-of-exile-2/guides/item-level">Уровень вещей</a><a href="https://poe2db.tw/us/Monster_Effectiveness">Эффективность монстров</a></p>
           </details>
-          <p class="links"><a href="#masters">Мастера Атласа</a><a href="#atlas-ritual">Дерево Ритуала</a><a href="#atlas-genesis">Дерево зарождения</a></p>
+          <p class="links"><a href="#farm-bosses">Все боссы</a><a href="#sekhemas">Сехемы</a><a href="#masters">Мастера Атласа</a><a href="#atlas-ritual">Дерево Ритуала</a><a href="#atlas-genesis">Дерево зарождения</a></p>
         </article>
       </div>
       <div class="farm-atlas" hidden></div>
 
       <div id="farm-plain" data-farm="farm-plain">
-        <article class="topic" id="plain-maps" data-title="Обычные карты без механик · что вставить" data-terms="пустая карта пустые карты без значков без механики без модификаторов обычные карты т15 т16 чем фармить плитки на продажу какие плитки ставить какой мастер джадо дориани шпион шпионаж бездна делириум заражённые заражение смотритель фарм плиток горы океан лес пустыня трава биом основы 82 купить трейд">
+        <article class="topic" id="plain-maps" data-title="Обычные карты · что вставить" data-terms="пустая карта пустые карты без значков без механики без модификаторов обычные карты т15 т16 чем фармить плитки на продажу какие плитки ставить какой мастер джадо дориани шпион шпионаж бездна делириум заражённые заражение смотритель фарм плиток горы океан лес пустыня трава биом основы 82 купить трейд">
           <h2>Что вставлять</h2>
           <table>
             <thead><tr><th>Биом и мастер</th><th>Плитки на 10 карт</th><th>10 камней</th><th>Чистыми с карты</th></tr></thead>
@@ -364,7 +375,7 @@
                 <td><img class="game-icon" src="assets/abyss/tablet.webp" alt=""><strong>Кроме гор</strong><small><a href="#farm-plan">Дориани</a></small></td>
                 <td><img class="game-icon" src="assets/abyss/tablet.webp" alt=""><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_4VR3WrDIBh9leF1KBprlvRVRhGb2CEkGvwZK8Gb3vZqT7BX2MXGxsbewb7RdOkgJaXzRj2eczyHbwDGMusMWA1A9VYoCVbA8Npptmk58Bmwu55HLDyHr_Bx3IfP8HITnsJbeA-v4ft4ANmvRXS4G_7ITDYR3orWcj0-iCbC_LFvRS3sIgloXlYQE1JUReQ-sNbxFKITMUFOvM9Oot5w16jFuFHpug3XVG2pM9xQzTsmpJD3MwsEvV8nk1OkWjlp5yz_f0xYEAJhjqqLf2QXRfi2wijKyvxqt3PREi3zguASz0WIpDbrSdixGJ3cJ0fNtLC7s5lGKI4zrR97m9f68wEAAA">2 Бездны&nbsp;↗</a> + <img class="game-icon" src="assets/items/Delirium_Tablet.webp" alt=""><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQWwrCQAy8iux3KVbxeRWRZWujBNpt2YcopSB6Bf-9gj-CqIeINzK1ChUDIcmEmQwphXXKeSumpcgLh7kWU2Fh4Y2KUxBVINy2AMboRHe6Pvd0o3OHjnR5jzvOAz3oLIK3EOvMyi9F6YThJaYOTLPAhOHCgk_ysClS-ywGI_Ol9BasNJAp1KhXzFyr1ENtLEN2FXWrKvhIwKZIcYEurG_K_rg_HAyiaDL6I_WYNK_mLReNO9maW61RBt325xcM8RvqeAG2aq5yKwEAAA">1 Делириум&nbsp;↗</a><small>От 25% шанса на четыре дополнительные Бездны и свойство на монстров*. От 20% к осколкам Симулякра<br>10 хаосов</small></td>
                 <td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE3VPS0oDQRC9ylArA00wgYD0VSQ0lZkeaZz-0B8xGRpEt97BhRcQIQtFPUPNjaQdoxPE2tTn8T7VQ4gYUwDeg3VRWQMcgqyTx00nITOIWyeBAz0Md8Mt7emZPuilold6ojfa0_twX53Q43AzrxarGbAvvQD8vD8w0TTAoFVdlH4EVAMcXJCpsfOxCZP0RnphW4Ftq66Ftk0ABlfYJVmyaWWAn-W8zuuJ1ughJvtk9OhV3B495tFLyDkz0Oj-oRVE44WqhbYm_FyL_3L1zSw6f-HFAXZYXwa1-w2-PM2lPgHf5h6QbQEAAA">Т15&nbsp;↗</a><small>8 свойств, эффективность от 25%, редкость от 15%, группы от 20%<br>1–2 хаоса за штуку</small></td>
-                <td>2,7–2,9 div<small>71 карта с плитками на Глубины<br>Ошибка ±1,1</small></td>
+                <td>2,9–3,1 div<small>71 карта с плитками на Глубины<br>Ошибка ±1,1</small></td>
               </tr>
               <tr>
                 <td><img class="game-icon" src="assets/t16.png" alt=""><strong>Горы на Т16</strong><small>Джадо</small></td>
@@ -380,12 +391,12 @@
               </tr>
             </tbody>
           </table>
-          <p><strong>Вход на 10 карт с камнями:</strong> Бездна ≈ 1,2 div, горы ≈ 0,9–1,5. Выкуп одного Т16 — ещё ≈ 25 тысяч золота.</p>
-          <p><strong>Делириум третьей плиткой дал ≈ 0,42 div с карты</strong> по ценам 28 декабря. <a href="#atlas-delirium-12">Узел на осколки</a> закрыт → третья Бездна. Заражённая с Дориани не нужна: карты заражены всегда.</p>
+          <p><strong>Вход на 10 карт с камнями:</strong> Бездна ≈ 1,4 div, горы ≈ 1,1–1,8. Выкуп одного Т16 — ещё ≈ 25 тысяч золота.</p>
+          <p><strong>Делириум третьей плиткой дал ≈ 0,41 div с карты</strong> по ценам 28 декабря. <a href="#atlas-delirium-12">Узел на осколки</a> закрыт → третья Бездна. Заражённая с Дориани не нужна: карты заражены всегда.</p>
           <p class="fine">* Эффективность от 10%, число редких монстров от 25% или их редкость от 15%. Плитки — по 10 зарядов, мгновенный выкуп 28 декабря.</p>
           <details class="extra-info">
             <summary>Что собирать в горах</summary>
-            <p>Плитки Ритуала, Бездны и Делириума продавай поштучно, даже белые стоят 0,14–0,34 div на 28 декабря. Остальные — пачкой.</p>
+            <p>Плитки Ритуала, Бездны и Делириума продавай поштучно, даже белые стоят 0,23–0,32 div на 28 декабря. Остальные — пачкой.</p>
             <table>
               <thead><tr><th>Попалось</th><th>Что делать</th></tr></thead>
               <tbody>
@@ -399,7 +410,7 @@
           </details>
           <details class="extra-info">
             <summary>Механика уже на карте, океан, источники</summary>
-            <p><strong>На карте Бездна или Разлом</strong> → 3 заражённые. По словам BawLoch, плитка механики снижает шанс на плитки этой же механики.</p>
+            <p><strong>Фармишь плитки в горах, а карта на трещине Бездны или в области Разлома</strong> → 3 заражённые: по словам BawLoch, плитка механики снижает шанс на плитки этой же механики. В остальных биомах вставляй 2 Бездны и Делириум, как обычно.</p>
             <p><strong>Океан</strong> → набор Бездны: «Возделывание моря» стоит на «Лес», бонуса гор там нет.</p>
             <p class="links"><a href="https://docs.google.com/spreadsheets/d/11dOJBdIyx-sEVDESv0Wv_42yuePpZP8Q">Лог Бездны на 71 карту</a><a href="https://exilesbase.com/blog/poe2-tablet-farm-1-0">BawLoch, горы на Т15</a></p>
           </details>
@@ -415,7 +426,7 @@
                 <td><img class="game-icon" src="assets/abyss/tablet.webp" alt=""><strong>Бездна</strong></td>
                 <td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_4VR3WrDIBh9leF1KBprlvRVRhGb2CEkGvwZK8Gb3vZqT7BX2MXGxsbewb7RdOkgJaXzRj2eczyHbwDGMusMWA1A9VYoCVbA8Npptmk58Bmwu55HLDyHr_Bx3IfP8HITnsJbeA-v4ft4ANmvRXS4G_7ITDYR3orWcj0-iCbC_LFvRS3sIgloXlYQE1JUReQ-sNbxFKITMUFOvM9Oot5w16jFuFHpug3XVG2pM9xQzTsmpJD3MwsEvV8nk1OkWjlp5yz_f0xYEAJhjqqLf2QXRfi2wijKyvxqt3PREi3zguASz0WIpDbrSdixGJ3cJ0fNtLC7s5lGKI4zrR97m9f68wEAAA">2 Бездны&nbsp;↗</a><small>От 25% шанса на четыре дополнительные Бездны</small></td>
                 <td>17 хаосов</td>
-                <td>Записи нет<small>С Делириумом вместо заражённой — 2,7–2,9 div</small></td>
+                <td>Записи нет<small>С Делириумом вместо заражённой — 2,9–3,1 div</small></td>
               </tr>
               <tr>
                 <td><img class="game-icon" src="assets/TabletBreach.webp" alt=""><strong>Разлом</strong><small><a href="https://conquestcapped.com/guides/path-of-exile-2/breach-farming/">Два Разлома</a></small></td>
@@ -427,7 +438,7 @@
                 <td><img class="game-icon" src="assets/items/Ritual_Tablet.webp" alt=""><strong>Ритуал</strong><small>+1 алтарь</small></td>
                 <td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_4WRTW7DIBCFr1KxtiIwJnVylShCxCYVkg0WP1Ujy5vkIO0RvKzaS5AbdahTyZVTlQ3DY77HG9Ej54UPDm17ZDqvjEZb5GQVrDg0Eg0Z8qdOghZf42d8v57jRxwf4lsqr5c4gjii7NsEPHb9T7vQNchH1XhppwtVgyxfukZVyq8SwIucbEpGSYmh91k0QaYYrYIMDA9DdoM6J0NtVtPGdWgP0nJz5MFJx61shdJKPy0sCFjsk8ktUmWC9suu4d-YOV4zhjGEvftGdheijxtKACvzBZSzv6CCFPma0ZIuIcLSNPtZ2GkwPjvPSius8qdfvwoSfGhaX8AfYFb1AQAA">2 Ритуала&nbsp;↗</a><small>От 50% к шансу предзнаменований</small></td>
                 <td>30 хаосов</td>
-                <td>1,9 div<small><a href="https://www.youtube.com/watch?v=Q_rsExklRmI">50 карт&nbsp;↗</a> на Т16 по 7 минут, без заражённой</small></td>
+                <td>2,1 div<small><a href="https://www.youtube.com/watch?v=Q_rsExklRmI">50 карт&nbsp;↗</a> на Т16 по 7 минут, без заражённой</small></td>
               </tr>
               <tr>
                 <td><img class="game-icon" src="assets/items/Delirium_Tablet.webp" alt=""><strong>Делириум</strong><small>Туман гуще</small></td>
@@ -459,15 +470,14 @@
             </div>
             <div class="tablet-pair">
               <h3><span>× 3</span> На остров с Т15</h3>
-              <p><strong>27 хаосов, ≈ 1,1 div</strong> за три. Выкуп 28 декабря.</p>
+              <p><strong>27 хаосов, ≈ 1,4 div</strong> за три. Выкуп 28 декабря.</p>
               <p>«+1 случайное свойство» — до 3 div за плитку, прибавка не измерена.</p>
               <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_4WR30rDMBTGX0VyXUabLnPbq8gIWXsmgTYp-SOOUhBfQLzyNXolooivkL6RJ3ZiRwcmFzn5cr4vPzgtsU44b8m2JbpxUiuyJRYKb8S-AtIlxB0bQC28hH54CH14HZ7DJ-5-eLoKX-EjvA2P4T30JPmJwqSb9tckVInyQVYOzPggS5ThvqlkId0iGjhNV4ylKc022HsnKg8RppZIkqVdl5xMjQVf6sV4cOXrPRiuD9xbsNxALaSS6vZixC6GnJAK7ZWbd3X_YubXmzxD0DWduSn7wzw3LbMlXbF8nc9NGYtgu8m_IyOf3CelEUa649mYUMIJxfUNwwQf0cYBAAA">Найти на трейде<svg aria-hidden="true"><use href="#out"/></svg></a></div>
             </div>
           </div>
           <div class="item-strip"><span><img class="game-icon" src="assets/items/Expedition_Logbook.webp" alt="">Журнал с биржи → в инвентарь</span><span><img class="game-icon" src="assets/compass.webp" alt="">Корабль · 3+ слуха</span><span><img class="game-icon" src="assets/TabletGeneric.webp" alt="">Плитки → «Большая экспедиция»</span></div>
-          <p><strong>3,5–4,7 div чистыми с карты</strong> вместе с проходными — <a href="https://farmofexile.com/poe2/article/juiced-grand-expedition-farm">запись на 67 карт</a>. Плитки у автора — за ≈ 17 div.</p>
-          <p><strong>Вход ≈ 3,4 div на 10 островов:</strong> ≈ 15 карт и 2 журнала, на проходные — заражённые по 1–2 хаоса. Редкие вещи 4–5 ранга опознавай: бывают по 1–5 div.</p>
-          <p class="links"><a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/expedition/expedition-logbook">Цена журнала</a><a href="https://poe2db.tw/ru/Irradiated_Tablet">Заражённая плитка</a></p>
+          <p>На проходные карты — заражённые по 1–2 хаоса. Редкие вещи 4–5 ранга опознавай: бывают по 1–5 div.</p>
+          <p class="links"><a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/expedition/expedition-logbook">Цена журнала</a><a href="https://poe2db.tw/ru/Irradiated_Tablet">Заражённая плитка</a><a href="https://farmofexile.com/poe2/article/juiced-grand-expedition-farm">Разбор записи на 67 карт</a></p>
         </article>
 
         <article class="topic" id="exp-maps" data-title="Экспедиция на обычных Т15" data-terms="обычные карты т15 попутная экспедиция плитки экспедиции журналы рунические монстры красные флаги сундуки бездна стоит ли фармить">
@@ -481,7 +491,7 @@
               <tr><td><img class="game-icon" src="assets/expedition/rune-opulent.webp" alt="">Веризиевый реликт</td><td>Собери его в <a href="#exp-order">калькуляторе</a>, он подскажет награду</td></tr>
             </tbody>
           </table>
-          <p>Журнал 28 декабря стоит 1,30 хаоса. Специально не фармь: <a href="#plain-mixes">≈ 0,7–0,8 div с карты</a> по расчёту, втрое меньше Бездны.</p>
+          <p>Журнал 28 декабря стоит 1,15 хаоса. Специально не фармь: <a href="#plain-mixes">≈ 0,7–0,8 div с карты</a> по расчёту, вчетверо меньше Бездны.</p>
           <p class="links"><a href="https://poe2db.tw/ru/Expedition">Свойства Экспедиции</a></p>
         </article>
 
@@ -490,7 +500,7 @@
           <p>Карта у края открытого океана → рядом появится корабль → плыви, где <strong>3 слуха и больше</strong>. «Упавшие звёзды...» бери всегда.</p>
           <div class="tablet-set">
             <div class="tablet-pair">
-              <h3><img class="game-icon" src="assets/compass.webp" alt="">«Упавшие звёзды...» <span id="flux-price">27,6 div</span></h3>
+              <h3><img class="game-icon" src="assets/compass.webp" alt="">«Упавшие звёзды...» <span id="flux-price">31,4 div</span></h3>
               <p>Причал Падших небес → взорви малые круги рун → выбери <a href="https://poe2db.tw/ru/Perfect_Flux">Совершенный расплав</a> → <strong>сразу продай</strong>. Он там всегда, по словам Fubgun.</p>
             </div>
             <div class="tablet-pair">
@@ -517,7 +527,7 @@
               <h3>Остров открыт → убей босса</h3>
               <ul>
                 <li><strong>«Исток падения...»</strong> — Олрот, <strong>«Конец круга...»</strong> — Медведь, <strong>«Обезумевший вождь...»</strong> — Маноки, <strong>«Последняя из павших...»</strong> — Ворана</li>
-                <li>Плитки не ставь, дольше двух минут не бей. <a href="#boss-anomaly">Цены камней</a></li>
+                <li>Плитки не ставь, дольше двух минут не бей. <a href="#boss-islands">Цены камней</a></li>
               </ul>
             </div>
           </div>
@@ -583,7 +593,7 @@
           </div>
           <details class="extra-info"><summary>Ещё опасные руны</summary><p><strong>Небеса</strong> — монстры взрываются после смерти, не беги сразу за наградой. <strong>Колдовство</strong> — энергощит, при его пробитии волна оглушает. <strong>Барьер</strong> — под ним монстры быстрее и бьют сильнее. <strong>Кровопускание</strong> — осквернённая кровь, здоровье с монстров не похитить. <strong>Душа</strong> — каждое убийство усиливает оставшихся.</p></details>
           <details class="extra-info"><summary>Пример, если нет богатства в золотой рамке</summary><p>Сила → смерть → богатство без рамки → лучшая награда. Если лучшая награда у реликта с богатством, закончи на нём.</p><p>«Пан или пропал» в дереве Экспедиции даёт 25% шанса передать ещё одно свойство.</p><p><a href="https://poe2db.tw/ru/Verisium_Remnant">Значки и свойства рун ↗</a> · <a href="https://conquestcapped.com/guides/path-of-exile-2/expedition-remnants-runes/">Как передаются бонусы ↗</a></p></details>
-          <details class="extra-info"><summary><img class="game-icon" src="assets/items/Liquid_Verisium.webp" alt="">Когда тратить жидкий веризий</summary><p>На слабый реликт до 5 ячеек в начале длинной цепочки, до закладки взрывчатки. Меняет руны и случайно награду, одна попытка на реликт. На острове с минимумом 5–7 ячеек ниже него не опустится. 10 попыток ≈ 0,5 div на 28 декабря.</p></details>
+          <details class="extra-info"><summary><img class="game-icon" src="assets/items/Liquid_Verisium.webp" alt="">Когда тратить жидкий веризий</summary><p>На слабый реликт до 5 ячеек в начале длинной цепочки, до закладки взрывчатки. Меняет руны и случайно награду, одна попытка на реликт. На острове с минимумом 5–7 ячеек ниже него не опустится. 10 попыток ≈ 0,4 div на 28 декабря.</p></details>
           <details class="extra-info" id="exp-chests" data-title="Экспедиция без реликтов · только сундуки" data-terms="умираю сундуки валюта простой режим дерево экспедиции">
             <summary>Умираешь на длинных реликтах → только сундуки</summary>
             <p>Последний реликт умирает заметно дольше первого → веди взрывы по сундукам, реликты бери только с окупаемой наградой, плитки не ставь. В дереве Экспедиции смени варианты.</p>
@@ -610,15 +620,20 @@
             <li><img src="assets/expedition/rune-cyclonic.webp" alt=""><span><strong>Сферы отмены</strong>Вихрь · от 6 ячеек</span></li>
           </ul>
           </details>
-          <details class="extra-info"><summary>Награда «не открыта» и что есть в списке</summary><p>Недостающие рецепты лежат в пещерах на островах. Ищи значок входа на миникарте и взрывай его.</p><p>Награды дешевле 0,07 div, это около 2 хаосов, и вещи без биржевой цены калькулятор сворачивает. Дорогую награду перед продажей сверь с биржей.</p><p><a href="https://poe2db.tw/ru/Runeshape_Combinations">Все комбинации рун ↗</a> · <a href="https://raidrelay.com/poe-2-grand-expedition-farming">Разбор наград и режимов ↗</a></p></details>
+          <details class="extra-info"><summary>Награда «не открыта» и что есть в списке</summary><p>Недостающие рецепты лежат в пещерах на островах. Ищи значок входа на миникарте и взрывай его.</p><p>Награды дешевле 0,07 div, это 1–2 хаоса, и вещи без биржевой цены калькулятор сворачивает. Дорогую награду перед продажей сверь с биржей.</p><p><a href="https://poe2db.tw/ru/Runeshape_Combinations">Все комбинации рун ↗</a> · <a href="https://raidrelay.com/poe-2-grand-expedition-farming">Разбор наград и режимов ↗</a></p></details>
           <p class="links"><a href="https://mobalytics.gg/poe-2/atlas-trees/fubgun-atlas-tree-strats">Стратегия Fubgun</a><a href="https://www.youtube.com/watch?v=dhq32DLp5wM&amp;t=589s">Пример цепочки на видео</a></p>
         </article>
       </div>
 
       <div data-farm="city-abyss">
+        <dl class="facts">
+          <div><dt>Карта на Атласе</dt><dd>Город под туманом 200%<small>Тумана нет → <a href="#farm-plan">обычный комплект</a></small></dd></div>
+          <div><dt>Мастер</dt><dd><a href="#hilda">Хильда</a><small>Четыре разных плитки</small></dd></div>
+          <div><dt>Вход на 10 карт</dt><dd>17,8 div<small>350 хаосов, без золота</small></dd></div>
+          <div><dt>Чистыми с карты</dt><dd><span class="good">3,2–4,7 div</span><small><a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml/sheet?headers=false&amp;gid=490903713">30 карт&nbsp;↗</a> Без тумана 1,1–2,8</small></dd></div>
+        </dl>
         <article class="topic" id="city-abyss" data-title="Усиленная Бездна в городах" data-terms="город city цитадель ваал фаридун эзомит Уламан Хильда изгнанники Непредвиденные последствия 4 плитки Сердце колодца">
           <h2 id="city-shop">Закупка на 10 городов</h2>
-          <p><strong>Только под 200% Делириума: 3,3–4,7 div чистыми с карты</strong>, <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml/sheet?headers=false&amp;gid=490903713">записи Redviles</a> по 30 карт. Без тумана 1,2–2,8. Тумана нет или видишь 3 слота → <a href="#tablets">обычный комплект</a>.</p>
           <p><strong>Т16 + заражённая → область 81</strong>, вещи с редких монстров 82-го уровня. Редкие плитки — по 10 зарядов.</p>
           <table>
             <thead><tr><th>Мгновенный выкуп 28 декабря ↗</th><th>Хаосов за шт.</th><th>Купить</th></tr></thead>
@@ -633,7 +648,7 @@
           <div class="city-cost">
             <div>Первая закупка<strong>38 хаосов</strong></div>
             <div>3 карты<strong>105 хаосов</strong></div>
-            <div>10 карт<strong>350 хаосов · 14,9 div</strong></div>
+            <div>10 карт<strong>350 хаосов · 17,8 div</strong></div>
           </div>
           <details>
             <summary>Как найти город и настроить Атлас</summary>
@@ -658,13 +673,13 @@
             <p><strong>Разгон → города → обычные карты в тумане → бесплатный Симулякр.</strong></p>
             <p><a href="https://poe2db.tw/ru/Grand_Mirror">Большое зеркало</a> → убей босса и его отражение → нажми на появившееся зеркало → выбери карту рядом с городами. Туман накроет её и соседние, сначала ≈ 10%. Город внутри оставь до 200%.</p>
             <p>Каждый редкий монстр в тумане добавляет 1%. Почти всё за одну карту: другая карта в тумане, Хильда, камень с редкостью монстров от 45%, три плитки Экспедиции с 2 закопанными ларцами. Ларцы улучши сферами алхимии и возвышения, босса убей последним. У <a href="https://maxroll.gg/poe2/currency/buried-strongbox-farming-strategy">Maxroll</a> — с Джадо и редкостью от 37%.</p>
-            <p>При 100% одна из карт станет Симулякром → пройди его сам: Отражение Ворона за 3,52 div падает всегда, иногда два. После Ворона откроется узел «Повторяющиеся кошмары» → возьми +4 карты к туману.</p>
+            <p>При 100% одна из карт станет Симулякром → пройди его сам: Отражение Ворона за 3,86 div падает всегда, иногда два. После Ворона откроется узел «Повторяющиеся кошмары» → возьми +4 карты к туману.</p>
           </details>
           <details>
             <summary>Какие бонусы брать и за что не переплачивать</summary>
             <p>Т16 · редкость монстров ≥30%, размер групп ≥20%, эффективность ≥15%. Основы 82 уровня не нужны? Бери <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VPW2rDMBC8itFXCyGkKYGSq5QgNrYcRCxL6FGSGEFpf3uHfvQCodCPliZnWN-oqzpNHEr0s9oZZnamYc6DD45NG6aNl7pmU-ZEHizMK8HigPm1EYTha_vcPuEHvuMePzP8wi1-07prX7IrfGsfh9nN5JoNfv3I7r75U0JdEFzKygvbEbIg2DgRCj3sBq-DmgvLdcmhLOWKK104Uj1AFUTKpiQFu4txFmc9r-4G7-29rwUr_fqsGEHUKVIrBeaCLDEKFjKnDLU7oun-eHJQJp__9O3oQBvIl05uTsHHo5jeD7nYq31tAQAA" target="_blank" rel="noopener">Т15 с 8 свойствами ↗</a>, эффективность будет от 25%.</p>
             <p><strong>Бери плитки с +1 изгнанником</strong>, цена та же. Одно Сердце колодца падает за две карты, по записи автора.</p>
-            <p>Сердце сейчас стоит 0,59 div. Цена опознанного.</p>
+            <p>Сердце сейчас стоит 0,99 div. Цена опознанного.</p>
             <p>Второе свойство: Экспедиция — дублирование рунических монстров или больше меток, Разлом — кровь улья, размер групп или эффективность редких монстров. Не проходишь механику → алтарь, ларец или дух азмири.</p>
             <p>За +18 Бездн не доплачивай: число почти не важно, пишет <a href="https://maxroll.gg/poe2/currency/200-delirium-abyss-farming-strategy">Maxroll</a>.</p>
             <p>На 10 карт — 50 хаосов за камни, 295 за Бездну и 5 за редкие плитки, без золота.</p>
@@ -672,7 +687,7 @@
           </details>
           <div class="city-run">
             <img src="assets/HildaKeystone9.webp" alt=""><span>Хильда + Уламан<small>4 активные плитки</small></span>
-            <img src="assets/uber/heart.webp" alt=""><span>Убей изгнанников<small>Сердце колодца · 0,59 div</small></span>
+            <img src="assets/uber/heart.webp" alt=""><span>Убей изгнанников<small>Сердце колодца · 0,99 div</small></span>
             <img src="assets/chest.webp" alt=""><span>Зачисти Глубины<small>Дождись <a href="#ulaman-copies">копий Уламана</a>, открой сундуки</small></span>
           </div>
           <p>Вне города верни Алтари и Вершину могущества.</p>
@@ -681,9 +696,15 @@
       </div>
 
       <div id="farm-plan" data-farm="farm-plan">
+        <dl class="facts">
+          <div><dt>Карта на Атласе</dt><dd>Любая, кроме гор<small>Значок Бездны не нужен: её добавляют плитки</small></dd></div>
+          <div><dt>Мастер</dt><dd><a href="#doryani">Дориани</a></dd></div>
+          <div><dt>Вход на 10 карт</dt><dd>≈ 1,4 div<small>Плитки 10 хаосов и камни</small></dd></div>
+          <div><dt>Чистыми с карты</dt><dd><span class="good">2,9–3,1 div</span><small><a href="https://www.youtube.com/watch?v=tbl85Tygfbs">71 карта&nbsp;↗</a>, ошибка ±1,1</small></dd></div>
+        </dl>
         <article class="topic" id="tablets" data-title="Плитки Бездны · трейд" data-terms="глубины бездны делириум осколки симулякра копии уламана комплект для запуска машина картоходца редкие плитки бездны статы свойства моды аффиксы суффикс окостенение в два раза выше шанс получения наград в провалах Бездны на карте увеличение шанса получения очерняющей валюты из Бездн на карте трейд купить дополнительная бездна">
           <h2>2 плитки Бездны + Делириум</h2>
-          <p><strong>10 хаосов на 10 карт</strong>, с камнями ≈ 1,2 div. Редкие, по 10 зарядов, мгновенный выкуп 28 декабря.</p>
+          <p><strong>10 хаосов на 10 карт</strong>, с камнями ≈ 1,4 div. Редкие, по 10 зарядов, мгновенный выкуп 28 декабря.</p>
           <div class="tablet-set">
             <div class="tablet-pair">
               <h3><span>× 2</span> Больше Бездн · по 3–4 хаоса</h3>
@@ -707,8 +728,8 @@
           <table>
             <thead><tr><th>Набор</th><th>Чистыми с карты</th><th>Запись</th></tr></thead>
             <tbody>
-              <tr><td>2 Бездны + Делириум</td><td>2,7–2,9 div</td><td><a href="https://www.youtube.com/watch?v=tbl85Tygfbs">71 карта ↗</a>, Аманаму, плитки на Глубины. Ошибка ±1,1, половина карт дала меньше 1,2</td></tr>
-              <tr><td>3 Бездны на Глубины<small>84 хаоса</small></td><td>2,8–2,9 div</td><td><a href="https://www.youtube.com/watch?v=SpQqj1ppUJA">100 карт ↗</a>, Уламан. Больше половины выручки — девять Предзнаменований света</td></tr>
+              <tr><td>2 Бездны + Делириум</td><td>2,9–3,1 div</td><td><a href="https://www.youtube.com/watch?v=tbl85Tygfbs">71 карта ↗</a>, Аманаму, плитки на Глубины. Ошибка ±1,1, половина карт дала меньше 1,2</td></tr>
+              <tr><td>3 Бездны на Глубины<small>84 хаоса</small></td><td>2,9–3,0 div</td><td><a href="https://www.youtube.com/watch?v=SpQqj1ppUJA">100 карт ↗</a>, Уламан. Больше половины выручки — девять Предзнаменований света</td></tr>
             </tbody>
           </table>
           <p>Закрой провалы → спустись в Глубины → дождись копий → открой сундуки.</p>
@@ -725,13 +746,18 @@
       </div>
 
       <div id="farm-breach" data-farm="farm-breach">
+        <dl class="facts">
+          <div><dt>Карта на Атласе</dt><dd>Колония улья<small>Её открывает Камень Разлома. Нет рядом → <a href="#farm-plan">Бездна</a></small></dd></div>
+          <div><dt>Мастер</dt><dd><a href="#jado">Джадо</a></dd></div>
+          <div><dt>Вход на 10 карт</dt><dd>≈ 2,0 div<small>Плитки ≈ 23 хаоса и камни</small></dd></div>
+          <div><dt>Чистыми с карты</dt><dd><span class="good">2,5–2,6 div</span><small><a href="https://www.youtube.com/watch?v=yr2-RfaCeHw">50 карт&nbsp;↗</a>, треть — мешки. Без колоний <a href="https://www.youtube.com/watch?v=f2MmeXBpI2o">1,6–2,1&nbsp;↗</a></small></dd></div>
+        </dl>
         <article class="topic" id="breach-tablets" data-title="Плитки Разлома · кровь улья и дары утробы" data-terms="купить фарм разломов нестабильный разлом колония улья крепость улья мешок повелителя разлома камень разлома breachstone катализаторы обильный дар утробы кровь улья увеличение количества находимой на карте крови улья breach tablet hiveblood lavish wombgift">
           <h2>Мешки из колоний улья</h2>
-          <p><strong>2,5–2,6 div чистыми с карты</strong> — <a href="https://www.youtube.com/watch?v=yr2-RfaCeHw">запись на 50 карт</a>, треть добычи — мешки. Колонии рядом нет → <a href="https://www.youtube.com/watch?v=f2MmeXBpI2o">1,6–2,1</a>, выгоднее <a href="#farm-plan">Бездна</a>.</p>
           <div class="item-strip"><span><img class="game-icon" src="assets/items/Breach_Splinter.webp" alt="">1 · Камень Разлома откроет область на Атласе</span><span><img class="game-icon" src="assets/boss.webp" alt="">2 · Иди к колонии улья → убей Тул и Иш</span><span><img class="game-icon" src="assets/items/Divine_Orb.webp" alt="">3 · Мешок Повелителя Разлома → продай</span></div>
-          <p>Мешок стоит 6,48 div, камень — 0,92. Обе цены — на 28 декабря. У автора 8 мешков с шести областей. Крепости улья обходи.</p>
+          <p>Мешок стоит 6,45 div, камень — 0,95. Обе цены — на 28 декабря. У автора 8 мешков на 50 карт вместе с проходными. Крепости улья обходи.</p>
           <h2>Плитки на 10 карт · ≈ 23 хаоса</h2>
-          <p>По 10 зарядов, на каждой ещё эффективность монстров и редкость предметов. Мгновенный выкуп 28 декабря, с камнями ≈ 1,7 div. Дешёвых лотов по два-три, дальше 12–18 хаосов.</p>
+          <p>По 10 зарядов, на каждой ещё эффективность монстров и редкость предметов. Мгновенный выкуп 28 декабря, с камнями ≈ 2,0 div. Дешёвых лотов по два-три, дальше 12–18 хаосов.</p>
           <div class="tablet-set">
             <div class="tablet-pair">
               <h3><span>× 1</span> На кровь улья · 3–8 хаосов</h3>
@@ -756,9 +782,14 @@
         </article>
       </div>
       <div id="farm-ritual" data-farm="farm-ritual">
+        <dl class="facts">
+          <div><dt>Карта на Атласе</dt><dd>Любая<small>Алтари добавляют плитки, значок не нужен</small></dd></div>
+          <div><dt>Мастер</dt><dd><a href="#doryani">Дориани</a><small>С Головой Хозяина — <a href="#jado">Джадо</a></small></dd></div>
+          <div><dt>Вход на 10 карт</dt><dd>5,7 div<small>112 хаосов, без золота</small></dd></div>
+          <div><dt>Чистыми с карты</dt><dd><span class="good">2,1 div</span><small><a href="https://www.youtube.com/watch?v=Q_rsExklRmI">50 карт&nbsp;↗</a> по 7 минут, ≈ 17 div в час. <a href="#farm-plan">Бездна</a> выгоднее</small></dd></div>
+        </dl>
         <article class="topic" id="ritual-tablets" data-title="Плитки Ритуала · выкуп на 10 карт" data-terms="цепочка голова хозяина ритуал безымянных напасти путника порочная ритуалы ritual купить трейд предзнаменования удачи истирания очищения оттачивания обновление откладывание дары дань Свобода веры">
-          <h2>Закупка на 10 карт · <img class="game-icon" src="assets/items/Chaos_Orb.webp" alt="">112 хаосов, 4,8 div</h2>
-          <p><strong>1,9 div чистыми с карты</strong> — <a href="https://www.youtube.com/watch?v=Q_rsExklRmI">запись на 50 карт</a>, по часам автора это 16–17 div в час. Карта — 7 минут, <a href="#farm-plan">Бездна</a> выгоднее.</p>
+          <h2>Закупка на 10 карт</h2>
           <p>На карту: две плитки на обновление и «Свобода веры».</p>
           <table>
             <thead><tr><th>Что купить</th><th>Заряды</th><th>За штуку</th><th>Мгновенный выкуп</th></tr></thead>
@@ -774,17 +805,17 @@
           <p>Босс вернётся у каждого алтаря, дань к концу вырастет втрое. На последней странице выкупи награды, остаток дани предложи Хозяину.</p>
           <table>
             <thead><tr><th>Откладывай всегда</th><th>Удачи</th><th>Истирания<br>левши · правши</th><th>Очищения<br>левши · правши</th><th>Оттачивания</th></tr></thead>
-            <tbody><tr><td>Предзнаменование, div</td><td>9,4</td><td>6,7 · 5,7</td><td>7,0 · 5,9</td><td>4,9</td></tr></tbody>
+            <tbody><tr><td>Предзнаменование, div</td><td>9,3</td><td>7,3 · 6,3</td><td>7,5 · 6,3</td><td>5,9</td></tr></tbody>
           </table>
-          <p class="fine">Цены предзнаменований — poe.ninja на 28 декабря. Охоты и тайных отсеков стоят 22,3 и 12,8 div, сделок мало → тоже откладывай.</p>
+          <p class="fine">Цены предзнаменований — poe.ninja на 28 декабря. Охоты и тайных отсеков стоят 19,6 и 9,6 div, сделок мало → тоже откладывай.</p>
           <h2 id="ritual-chain">С Головой Хозяина · цепочка на 6 карт</h2>
-          <p>Второй набор: те же плитки, две Головы <a href="#boss-pinnacle">от Хозяина</a> на 10 карт и <a href="#jado">Джадо</a>. Вход около 10 div, чистыми 2,1–3,3 div с карты — <a href="https://farmofexile.com/poe2/article/ritual-omen-farming-with-head-of-the-king-chains">запись на 10 карт</a>.</p>
+          <p>Второй набор: те же плитки, две Головы <a href="#boss-king">от Хозяина</a> на 10 карт и <a href="#jado">Джадо</a>. Вход около 11 div, чистыми 2,4–3,7 div с карты — <a href="https://farmofexile.com/poe2/article/ritual-omen-farming-with-head-of-the-king-chains">запись на 10 карт</a>.</p>
           <div class="item-strip">
-            <span><img class="game-icon" src="assets/passives/RitualNotable4.webp" alt="">1 · Вставь <a href="https://poe2db.tw/ru/Head_of_the_King">Голову Хозяина</a> · 2,6 div на 28 декабря</span>
+            <span><img class="game-icon" src="assets/passives/RitualNotable4.webp" alt="">1 · Вставь <a href="https://poe2db.tw/ru/Head_of_the_King">Голову Хозяина</a> · 2,8 div на 28 декабря</span>
             <span><img class="game-icon" src="assets/passives/RitualReduceRerollCost.webp" alt="">2 · Начни с карт на дань и обновления</span>
             <span><img class="game-icon" src="assets/passives/Ritual.webp" alt="">3 · Их бонус перейдёт на остальные карты</span>
           </div>
-          <p>Шестую карту открывает <a href="#atlas-ritual-14">18 · Несмолкающие напевы</a>. На <a href="#atlas-ritual-28">шаге 30 · Напасти путника</a> выбери «Порочная»: там «Волшебная кровь» и «Охотник за головами». Нужна и <a href="#atlas-ritual-30">32 · Проникающая тьма</a> за победу над <a href="#boss-pinnacle">Бодахом</a>.</p>
+          <p>Шестую карту открывает <a href="#atlas-ritual-14">18 · Несмолкающие напевы</a>. На <a href="#atlas-ritual-28">шаге 30 · Напасти путника</a> выбери «Порочная»: там «Волшебная кровь» и «Охотник за головами». Нужна и <a href="#atlas-ritual-30">32 · Проникающая тьма</a> за победу над <a href="#boss-bodach">Бодахом</a>.</p>
           <details>
             <summary>Т16 и узлы в цифрах</summary>
             <p>В <a href="https://farmofexile.com/poe2/article/t16-rite-of-the-nameless-omen-farm">тесте на 42 картах</a> до 1.0 Т16 принёс в 1,6 раза больше Т15. Дорогие предзнаменования падают и на Т15, <a href="https://patchbot.io/games/path-of-exile-2/articles/462-051-hotfix-6">с уровня 79</a>.</p>
@@ -794,10 +825,15 @@
         </article>
       </div>
       <div id="farm-cleansed" data-farm="farm-cleansed">
+        <dl class="facts">
+          <div><dt>Карта на Атласе</dt><dd>Белый кристалл<small>«Замурованная ярость» → иди туда первой</small></dd></div>
+          <div><dt>Мастер</dt><dd><a href="#jado">Джадо</a></dd></div>
+          <div><dt>Вход на 10 карт</dt><dd>3,2–3,8 div<small>63–74 хаоса, без золота</small></dd></div>
+          <div><dt>Чистыми с карты</dt><dd><span class="good">3,1–3,2 div</span><small><a href="https://www.youtube.com/watch?v=xpy3GMqzVOE">40&nbsp;↗</a> и <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml/sheet?headers=false&amp;gid=490903713">30 карт&nbsp;↗</a>, 31 div в час</small></dd></div>
+        </dl>
         <article class="topic" id="cleansed-tablets" data-title="Очищенные карты · раскалывающая сфера" data-terms="очищение очищенные карты белый кристалл средоточие порчи раскалывающая сфера замурованная ярость основы 82 cleansed corrupted nexus fracturing orb immured fury">
-          <h2>Т15 и три Бездны · 63–74 хаоса на 10 карт</h2>
-          <p><strong>2,6–2,7 div чистыми с карты</strong> — записи на <a href="https://www.youtube.com/watch?v=xpy3GMqzVOE">40</a> и <a href="https://docs.google.com/spreadsheets/d/e/2PACX-1vSyu1v9Q_YJn6Jg0fpsD0iH1oqu2RjxHT5GEZK4hC_ERnvCLO4eAIAz3Eq6Cai63AuEokPwwxpK3QLj/pubhtml/sheet?headers=false&amp;gid=490903713">30 карт</a>, в первой засекли 26 div в час. С плитками Экспедиции вышло 1,9 div, но карта шла 3 минуты: 38 div в час — <a href="https://www.youtube.com/watch?v=aVprdKjXqh4">запись на 60 карт</a>.</p>
-          <p><img class="game-icon" src="assets/items/Fracturing_Orb.webp" alt=""> <a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency/fracturing-orb">Раскалывающая сфера</a> · около 3,04 div на 28 декабря.</p>
+          <h2>Т15 и три Бездны</h2>
+          <p><img class="game-icon" src="assets/items/Fracturing_Orb.webp" alt=""><a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency/fracturing-orb">Раскалывающая сфера</a> · около 4,35 div на 28 декабря.</p>
           <div class="tablet-set">
             <div class="tablet-pair">
               <h3><img class="game-icon" src="assets/abyss/t15.webp" alt="">Т15 · 8 свойств <span>× 10</span></h3>
@@ -811,7 +847,7 @@
               <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_21QTcrCQAy9isy6iG2t-nkVkWG0UQLttMyPKGU2bl15Aq_gQlGU7w7xRt_0K2JFs0nykvd4ScW0EcZqNq5YURosJBszDXOrxCwD5gJmNiV4jA50p-tjSzc6dmhPZ7rQiX4fOxb8S3iFSfVcFjL18AIzA6oZYOphWJcZztF0awKPhz9xmCS9UeR3VyKzUJvI0TuIEueCr6R-2I8GSTyKP0lh9CKVGmxadJvEpc1noHix4FaD5gpygRLl8lOi59zUTVvWm5N4q2-VSig0m7fXech_rY4_-uXXo1oBAAA">С редкостью монстров от 12% · 26 хаосов ↗</a></div>
             </div>
           </div>
-          <p class="fine">Выкуп 28 декабря, без золота.</p>
+          <p class="fine">Выкуп 28 декабря, без золота. С плитками Экспедиции — 2,4 div с карты, но по 3 минуты: 48 div в час, <a href="https://www.youtube.com/watch?v=aVprdKjXqh4">60 карт&nbsp;↗</a></p>
           <h2>Как открыть очищенные карты</h2>
           <p>Нужно «Исцеление земли» в основном Атласе. После Горящего монолита сфера падает с очищенных монстров в областях уровня 75+.</p>
           <div class="item-strip">
@@ -823,7 +859,7 @@
           <h2>Что зачищать</h2>
           <p><strong>«Замурованная ярость» в свойствах узла → на эту карту иди первой.</strong> Сфера падает всегда, по гайдам. Убей её до босса карты.</p>
           <p>Потом очищенные группы → круги призыва → сундуки Бездны. Открылись Глубины → дождись <a href="#ulaman-copies">копий последнего редкого</a> и убей босса.</p>
-          <p>Посчитай сферы за первые 20 карт. Меньше 12 → вернись к <a href="#farm-plan">Бездне</a>, больше 20 → ставь очищенные карты первыми.</p>
+          <p>Посчитай сферы за первые 20 карт. Меньше 8 → вернись к <a href="#farm-plan">Бездне</a>, больше 15 → ставь очищенные карты первыми.</p>
           <details>
             <summary>Ради белых основ 82 уровня с лишним гнездом · Т16 · 61 хаос</summary>
             <table>
@@ -847,98 +883,16 @@
           </details>
         </article>
       </div>
-      <div id="farm-bosses" data-farm="farm-bosses">
-        <article class="topic" id="boss-tablets" data-title="Цитадель · плитка Смотрителя и камень" data-terms="босс боссы цитадель залы патриарха матриарха вершина могущества могучий босс переломные фрагменты overseer tablet citadel">
-          <h2>Цитадель · вдвое больше фрагментов</h2>
-          <div class="item-strip">
-            <span><img class="game-icon" src="assets/passives/KiracNotable4.webp" alt="">1 · Цитадель раскрылась</span>
-            <span><img class="game-icon" src="assets/passives/BossNotableDropMoreItems.webp" alt="">2 · 5 карт с могучим боссом</span>
-            <span><img class="game-icon" src="assets/passives/BossMapDrops.webp" alt="">3 · Цитадель → <strong>≈ 5,8 div</strong> вместо 2,9</span>
-          </div>
-          <div class="tablet-set">
-            <div class="tablet-pair">
-              <h3><img class="game-icon" src="assets/TabletGeneric.webp" alt="">Плитка Смотрителя <span>× 1</span></h3>
-              <p>Делает босса карты могучим. Ставь её с двумя <a href="#tablets">плитками Бездны</a> вместо Делириума.</p>
-              <p>Редкая · 10 зарядов · от 10% к эффективности монстров.</p>
-              <p><strong>≈ 1 хаос</strong> на 28 декабря · хватит на две цитадели</p>
-              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QXQqCQBSFtxLzLGKCQW0lZBjzGhd0lPmJRIRoAy0h2kEvQVS0huuOGrPAoPsyd76ZczichmkjjNVs0bCyMlhKtmAaVlaJJAfWeszUFThGR7rTtdvTjc4TOtGDnt2-273Rhe7dgXlvK-e0bL4iIVOHM8wNqOEBU4dhW-W4QuP3Ah4GsygKgnA6d383IrfQhynQJZkGbet9RJUGm5b-cHBpiwQULzNuNWiuoBAoUa7_WsRtPEoxpOOj-2hVQqGpf9pwyBXRzwusKS_ZLQEAAA">Купить плитку<svg aria-hidden="true"><use href="#out"/></svg></a></div>
-            </div>
-            <div class="tablet-pair">
-              <h3><img class="game-icon" src="assets/t16.png" alt="">Камень в цитадель и Залы <span>× 1</span></h3>
-              <p>Т16 · 6 свойств · шанс выпадения путевого камня от 100%, эффективность монстров от 26%. Шанс на камне добавляет фрагменты, на плитках — нет.</p>
-              <p><strong>3 хаоса</strong> · выкуп 28 декабря</p>
-              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VQSwrCMBC9SslKQcS6cOFVREJqUwk0SclHlBIQ3XoHF15ABBeKeobpjZxalbowm2TezHvzXkpiHXPeknFJdOGEVmRMLJ95w5Kck9AjblVwxGBfbasNnOEED7hEcIUj3LC8V7uoA4dq3Y_iUZf0XnooNyk_TKZShDORO26ahkgRLiz3qe43F1VeJtxQnVGWZWJJpU4tshYs97z2JgUaG4UwDdOWVrODturW0zAj3OonGEKYKWAqyYo_tLqTaNV8yWttPBi8GZLNxQy9KfudrgeGaAzPE1SjV9ZMAQAA">Купить Т16<svg aria-hidden="true"><use href="#out"/></svg></a></div>
-            </div>
-          </div>
-          <p class="fine">Цены добычи — poe.ninja на 28 декабря.</p>
-          <details>
-            <summary>Сколько стоят фрагменты и что ещё падает</summary>
-            <p>Железная цитадель — древний фрагмент, 2,91 div. Медная — истёртый, 2,89. Каменная — выцветший, 2,91.</p>
-            <p>Залы патриарха дают Искру истока за 1,20 div, Залы матриарха — Колыбель истока за 0,72. Попытка одна.</p>
-            <p>После пяти могучих боссов цитадель даёт ещё один династический камень. Из 18 возможных дороже 1 div только «Желание Диаллы», 120,5 div.</p>
-            <p class="links"><a href="https://poe2db.tw/ru/Citadel">Цитадели</a><a href="https://poe2db.tw/ru/Overseer_Tablet">Плитка Смотрителя</a><a href="https://poe2db.tw/us/Version_1.0.0">Изменения 1.0</a><a href="https://rankedboost.com/path-of-exile-2/lineage-support-gems/">Династические камни</a></p>
-          </details>
-        </article>
-
-        <article class="topic" id="boss-pinnacle" data-title="Верховные боссы · Хозяин, Кулемак, Ксешт, Севира, арбитры, Ворон" data-terms="хозяин в туманах кулемак ксешт севира отродье бодах арбитр пепла божественный ворон симулякр атзири храм ваал причастие цена входа окупаемость pinnacle xesht arbiter king in the mists atziri">
-          <h2>Верховные боссы · бить или продать вход</h2>
-          <table>
-            <thead><tr><th>Босс и вход</th><th>Вход, div</th><th>Что делать</th></tr></thead>
-            <tbody>
-              <tr><td><img class="game-icon" src="assets/passives/RitualNotable3.webp" alt="">Хозяин в Туманах<small>Встреча с Хозяином</small></td><td>0,47</td><td><strong>+2,2</strong> за Голову → <strong>бей</strong>, когда его значок рядом</td></tr>
-              <tr><td><img class="game-icon" src="assets/abyss/jaw.webp" alt="">Сосуд Кулемака<small>Приглашение Кулемака</small></td><td>2,87</td><td><strong>Продай.</strong> Бей, когда средняя кость дороже входа на 1,3 div. 28 декабря разница была 0,6</td></tr>
-              <tr><td><img class="game-icon" src="assets/passives/BreachBossClaspedHands.webp" alt="">Ксешт<small>Мешок Повелителя Разлома</small></td><td>6,48</td><td><strong>Продай мешок.</strong> С Джадо бой в среднем даёт +5,9 div, но нужен запас на 50 боёв</td></tr>
-              <tr><td><img class="game-icon" src="assets/passives/Blood2.webp" alt="">Севира<small>Три печатки</small></td><td>8,33</td><td><strong>Продай печатки.</strong> Бей, если «Голод Сайласа» падает хотя бы раз на 20 боёв. До 1.0.1 было раз на 50</td></tr>
-              <tr><td><img class="game-icon" src="assets/passives/ExpeditionNotable1.webp" alt="">Отродье · Бодах<small>Трискелион Перекованный · 5 Зовов теней</small></td><td>0,18 · 0,14</td><td>Карты выгоднее. Бодаха убей один раз: 3 очка и 4 узла дерева Ритуала</td></tr>
-              <tr><td><img class="game-icon" src="assets/passives/KeepersUniqueNotable.webp" alt="">Два арбитра · Ворон-Плут · Симулякр<small>Ядро истока · три переломных фрагмента · Отражение Ворона · Симулякр</small></td><td>2,27 · 8,71 · 3,52 · 10,48</td><td><strong>Продай вход.</strong> Арбитра пепла бей с Дориани и «Головой змеи». Искру и Колыбель сначала <a href="#craft-core">собери в Ядро</a>. Ворона и Симулякр первый раз пройди сам ради очков и узлов Делириума</td></tr>
-              <tr><td><img class="game-icon" src="assets/abyss/Incursion.webp" alt="">Атзири<small>Храм ваал</small></td><td>3 плитки Храма</td><td><strong>По желанию.</strong> «Причастие Атзири» за 198,0 div падает только с неё, шанс никто не мерил</td></tr>
-            </tbody>
-          </table>
-          <p>Цены poe.ninja на 28 декабря 2026, 02:40 по Алматы. 1 div = 23,50 хаоса.</p>
-          <details>
-            <summary>Как идти к Хозяину, Кулемаку и Атзири</summary>
-            <p><img class="game-icon" src="assets/passives/RitualNotable3.webp" alt=""> Носи с собой 5–10 «Встреч с Хозяином». Карта рядом с его значком + одна «Встреча» → Суть небытия, камень от Т14. С шансом выпадения путевого камня 140% он стоит 2–3 хаоса и, <a href="https://www.youtube.com/watch?v=fhqi5BogdzQ&amp;t=331s">по словам DEADRABB1T</a>, в 40% боёв даёт вторую Голову. Голова Хозяина падает всегда и стоит 2,64 div. Продай её или пусти на <a href="#ritual-chain">цепочку Ритуалов</a>.</p>
-            <p><img class="game-icon" src="assets/abyss/jaw.webp" alt=""> У Кулемака трижды забери силу лича, затем верни палец и добей босса. В 64 боях из 100 кость дешевле входа, прибыль держится на челюстях за 6,09 div.</p>
-            <p><img class="game-icon" src="assets/abyss/Incursion.webp" alt=""> Три плитки Храма дают 5–6 кристаллов с карты, Атзири нужно 12: заход за Архитектором, потом за ней. По гайду для 0.5 это около 10 минут. Первые два захода откроют 6 узлов <a href="#atlas-temple">дерева Храма</a>. Цена камня скачет: за неделю от 163 до 198 div. Гайды — <a href="https://maxroll.gg/poe2/currency/vaal-temple-atziri-farming">Maxroll</a> и <a href="https://exilesbase.com/blog/poe2-atziri-temple-farm-1-0">Exiles Base</a>.</p>
-          </details>
-          <details>
-            <summary>Откуда цифры</summary>
-            <p>Шансы редких вещей и 100 боёв с Кулемаком — до 1.0. У Хозяина посчитана Голова, «Прагматизм» за 3 div с шансом 6% идёт сверху. Отродье и Бодах — <a href="https://farmofexile.com/poe2/strategies/boss">расчёт Farm of Exile</a>, а не запись боёв.</p>
-            <p>Ксешт с Дориани даёт +2,0 div за бой. С Джадо серия из 10 боёв уходит в минус чуть чаще, чем в половине случаев, из 50 — примерно в каждом шестом.</p>
-            <p>Арбитр пепла с Дориани даёт на 0,5 div за бой больше, чем с Джадо: ценны его уники, а не камни. Это расчёт по <a href="https://pathofkalandra.com/poe2/boss/the-arbiter-of-ash">шансам Path of Kalandra</a> и ценам на 28 декабря 2026. Вход всё равно дороже добычи.</p>
-            <p>Севира с 1.0.1: добычи столько же, сколько у других верховных боссов, здоровья на 50% больше. Прежний шанс «Голода Сайласа» — <a href="https://www.poe2wiki.net/wiki/Sevira,_Sovereign_of_Silas">данные вики</a> по 53 боям.</p>
-            <p class="links"><a href="https://farmofexile.com/poe2/article/vessel-of-kulemak-empowered">Кулемак</a><a href="https://maxroll.gg/poe2/resources/boss-loot-table-cheat-sheet">Добыча боссов</a><a href="https://pathofkalandra.com/poe2/boss/xesht-we-that-are-one">Ксешт</a></p>
-          </details>
-        </article>
-
-        <article class="topic" id="boss-anomaly" data-title="Карты аномалий и сага Медведя" data-terms="аномалия аномальные карты смертоносный босс династические камни поддержки заброшенное поместье скрытое убежище священный водоём нефритовые острова медведь олрот сага anomaly lineage">
-          <h2>Карты аномалий и острова</h2>
-          <table>
-            <thead><tr><th>Где</th><th>Лучший камень</th><th>Цена, div</th><th>Как открыть</th></tr></thead>
-            <tbody>
-              <tr><td>Заброшенное поместье</td><td>Свирепость Ригвальда</td><td>81,6</td><td>Пройди карты с огоньками Дриохт</td></tr>
-              <tr><td>Скрытое убежище</td><td>Кровопускание Аталуи</td><td>33,6</td><td>Сосуд Эстазунти на связанной карте</td></tr>
-              <tr><td>Священный водоём</td><td>Оживление Хаталя</td><td>40,1</td><td>Временные привязи на картах рядом</td></tr>
-              <tr><td>Нефритовые острова</td><td>Поток Ракиаты</td><td>23,4</td><td>Маяк каруи на карте рядом</td></tr>
-              <tr><td>Остров с Медведем</td><td>Осада Вораны</td><td>36,5</td><td>Сага Медведя · 0,20 div</td></tr>
-              <tr><td>Остров с Олротом</td><td>Исход Утреда</td><td>62,6</td><td>Сага Олрота · 0,32 div</td></tr>
-            </tbody>
-          </table>
-          <p class="fine">Камни и саги — poe.ninja на 28 декабря.</p>
-          <p>На карту аномалии даётся одна попытка. Возьми Т15 с 6+ свойствами и Джадо.</p>
-          <p>Сагу включай перед журналом, но не со слухом <a href="#exp-rumours">«Упавшие звёзды...»</a>: она может заменить этот остров.</p>
-          <details>
-            <summary>Какой шанс на камень</summary>
-            <p>До 1.0 игроки оценивали лучший камень с карты аномалии примерно в 5%, это 1–4 div за босса. Сага окупится, если камень падает хотя бы раз на 30 боёв, а бой занимает до двух минут. Олрот всегда даёт Расколовшийся Трискелион за 0,13 div.</p>
-            <p class="links"><a href="https://poe2db.tw/ru/Anomaly_Map">Карты аномалий</a><a href="https://poe2db.tw/ru/Medveds_Saga">Сага Медведя</a><a href="https://note.com/poe2_sat/n/nbec6a6fa8d5c">Когда сага мешает</a></p>
-          </details>
-        </article>
-      </div>
-
       <div id="farm-sieges" data-farm="farm-sieges">
+        <dl class="facts">
+          <div><dt>Карта на Атласе</dt><dd>Горящие мечи<small>Потом сюжетный замок, который открыл призыв</small></dd></div>
+          <div><dt>Мастер</dt><dd><a href="#doryani">Дориани</a></dd></div>
+          <div><dt>Вход на круг</dt><dd>≈ 1,0 div<small>И армия: 3–4 тысячи силы на бой</small></dd></div>
+          <div><dt>Чистыми за круг</dt><dd><span class="good">≈ 9,8 div</span><small>Расчёт на 28 декабря. До 17 минут — выгодно, дольше 22 — убыток</small></dd></div>
+        </dl>
         <article class="topic" id="siege-run" data-title="Осада сюжетных замков · три печатки за круг" data-terms="осады замки крепость войско армия сила катапульта сокровищница припасы фракция командир горящие мечи призыв владыки печатки севира ратмир лазарин морокуа castle siege signet warlord">
           <h2>Три боя → три сюжетных замка</h2>
-          <p><strong>≈ 9,1 div за круг.</strong> Это расчёт на 28 декабря: печатки и сосуды крови минус камни и плитки. Круг за 16 минут → оставь его, дольше 20 → убыток. По прикидке уходит больше 20.</p>
+          <p>По прикидке круг идёт 21–27 минут, поэтому <a href="#farm-plan">Бездна</a> выгоднее.</p>
           <table>
             <thead><tr><th>Где</th><th>Камень</th><th>Плитки</th><th>Что сделать</th></tr></thead>
             <tbody>
@@ -966,7 +920,7 @@
           </details>
           <details>
             <summary>Откуда цифры</summary>
-            <p>Печатка упала в 60 замках из 62 у BawLoch. <a href="https://www.youtube.com/watch?v=sYDEcDuOl4A">12 карт</a> до 1.0.1, шесть боёв и шесть замков, — ≈ 1,5 div с карты.</p>
+            <p>Доход за круг — печатки и сосуды крови минус камни и плитки. Печатка упала в 60 замках из 62 у BawLoch. <a href="https://www.youtube.com/watch?v=sYDEcDuOl4A">12 карт</a> до 1.0.1, шесть боёв и шесть замков, — ≈ 1,5 div с карты.</p>
             <p class="links"><a href="https://maxroll.gg/poe2/currency/conquerors-of-wraeclast-castle-rushing">Круг по замкам · Maxroll</a><a href="https://exilesbase.com/blog/poe2-conquerors-army-and-castles">Армия и замки</a><a href="https://poexile.com/factions/guide/questline/">Призыв владыки</a><a href="https://poexile.com/factions/battle/">Потери войск</a><a href="https://poexile.com/factions/guide/commanders/">Командиры</a></p>
           </details>
         </article>
@@ -981,7 +935,7 @@
             </div>
             <div class="tablet-pair">
               <h3><img class="game-icon" src="assets/abyss/t15.webp" alt="">Т15 · 6 свойств <span>× 6</span></h3>
-              <p>Лишние из тайника: дополни до 6 свойств сферами возвышения и оскверни сферой ваал. С покупными круг стоит ≈ 0,8 div. Для угодий — Т15 с 8 свойствами, кнопка выше.</p>
+              <p>Лишние из тайника: дополни до 6 свойств сферами возвышения и оскверни сферой ваал. С покупными круг стоит ≈ 1,0 div. Для угодий — Т15 с 8 свойствами, кнопка выше.</p>
             </div>
           </div>
           <p>Судя по базе игры, угодья принимают любые плитки, кроме уникальной Anoint in Blood.</p>
@@ -992,18 +946,18 @@
           <table>
             <thead><tr><th>Материал</th><th>Цена, div</th><th>Откуда</th></tr></thead>
             <tbody>
-              <tr><td><img class="game-icon" src="assets/siege/bat-idol.webp" alt="">Идол летучей мыши</td><td><strong>7,50</strong></td><td>Угодья с «Клятвокровным пожирателем»</td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/PerfectCrimsonIron.webp" alt="">Царское железо</td><td><strong>5,51</strong></td><td>Сокровищница</td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/PerfectScarletHide.webp" alt="">Бессмертная шкура</td><td><strong>5,20</strong></td><td>Сокровищница</td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/PerfectVermilionGold.webp" alt="">Вечное золото</td><td><strong>4,95</strong></td><td>Сокровищница</td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/RefinedVermilionGold.webp" alt="">Янтарное золото</td><td>1,76</td><td>Сокровищница</td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/RefinedCrimsonIron.webp" alt="">Багровое железо</td><td>0,76</td><td>Сокровищница</td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/RefinedScarletHide.webp" alt="">Неизлечимая шкура</td><td>0,26</td><td>Сокровищница</td></tr>
-              <tr><td><img class="game-icon" src="assets/siege/KaruiBossBloodVial.webp" alt="">Сосуды крови<small>Комаки · Эльдры · Севиры</small></td><td>0,77 · 0,79 · 0,21</td><td>Замки Морокуа и Ратмир · тайник после Севиры</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/bat-idol.webp" alt="">Идол летучей мыши</td><td><strong>9,14</strong></td><td>Угодья с «Клятвокровным пожирателем»</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/PerfectCrimsonIron.webp" alt="">Царское железо</td><td><strong>6,49</strong></td><td>Сокровищница</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/PerfectScarletHide.webp" alt="">Бессмертная шкура</td><td><strong>5,85</strong></td><td>Сокровищница</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/PerfectVermilionGold.webp" alt="">Вечное золото</td><td><strong>5,85</strong></td><td>Сокровищница</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/RefinedVermilionGold.webp" alt="">Янтарное золото</td><td>1,93</td><td>Сокровищница</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/RefinedCrimsonIron.webp" alt="">Багровое железо</td><td>0,99</td><td>Сокровищница</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/RefinedScarletHide.webp" alt="">Неизлечимая шкура</td><td>0,36</td><td>Сокровищница</td></tr>
+              <tr><td><img class="game-icon" src="assets/siege/KaruiBossBloodVial.webp" alt="">Сосуды крови<small>Комаки · Эльдры · Севиры</small></td><td>0,93 · 1,07 · 0,26</td><td>Замки Морокуа и Ратмир · тайник после Севиры</td></tr>
             </tbody>
           </table>
           <p>Продавай сразу: Идол летучей мыши за неделю стоил и 24, и 4 div. Всё это подсвечивает <a href="#loot-filter">наш фильтр</a>.</p>
-          <p class="fine">Цены <a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency">poe.ninja</a> на 28 декабря 2026, 02:40 по Алматы.</p>
+          <p class="fine">Цены <a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency">poe.ninja</a> на 28 декабря 2026, 23:18 по Алматы.</p>
         </article>
 
         <article class="topic" id="siege-grounds" data-title="Охотничьи угодья · свойства" data-terms="восставшие сангуарцы клятвокровные бродяги приверженцы ромиры пожиратель кристаллы крови окровавленные камни багровые тайники владычество алое диколесье hunting grounds">
@@ -1019,7 +973,7 @@
                 <tr><td><img class="game-icon" src="assets/siege/risen.webp" alt="">Владычество клятвокровных</td><td>Любой дополнительный контент может стать сангуарским</td><td>Проходи все механики</td></tr>
                 <tr><td><img class="game-icon" src="assets/siege/rogues.webp" alt="">Клятвокровные бродяги</td><td>+2 изгнанника со свойством сангуарцев</td><td>Убей обоих → <strong>Обогащённый амулет</strong></td></tr>
                 <tr><td><img class="game-icon" src="assets/siege/stashes.webp" alt="">Багровые тайники</td><td>+1 ларец с редкими монстрами</td><td>Открой ларец</td></tr>
-                <tr><td><img class="game-icon" src="assets/siege/lattices.webp" alt="">Кристаллы крови</td><td>+2 группы с Сущностью, с 1.0.1 сильнее и щедрее</td><td>Освободи и убей → Клятвокровная Сущность 0,32 div, Сущность сангуарцев 0,13</td></tr>
+                <tr><td><img class="game-icon" src="assets/siege/lattices.webp" alt="">Кристаллы крови</td><td>+2 группы с Сущностью, с 1.0.1 сильнее и щедрее</td><td>Освободи и убей → Клятвокровная Сущность 0,64 div, Сущность сангуарцев 0,13</td></tr>
                 <tr><td><img class="game-icon" src="assets/siege/stones.webp" alt="">Окровавленные камни</td><td>+1 круг призыва, у босса свойство сангуарцев</td><td>Призови босса</td></tr>
                 <tr><td><img class="game-icon" src="assets/siege/romira.webp" alt="">Приверженцы Ромиры</td><td>+2 алтаря</td><td>Активируй до боя</td></tr>
                 <tr><td><img class="game-icon" src="assets/siege/risen.webp" alt="">Восставшие сангуарцы</td><td>Кровь убитых призывает сангуарцев</td><td>Убивай плотными группами</td></tr>
@@ -1028,6 +982,795 @@
             </table>
             <p class="fine">Сущности — poe.ninja на 28 декабря.</p>
           </details>
+        </article>
+      </div>
+    </section>
+
+    <section id="bosses" class="wrap chapter" aria-label="Боссы">
+      <nav class="boss-rail" aria-label="Боссы" hidden></nav>
+      <div id="farm-bosses" data-boss data-heading="Боссы" data-intro="Что собрать для входа, где дверь и что выгоднее: бить или продать вход." data-terms="верховные pinnacle цена входа окупаемость части ключи">
+        <article class="topic">
+          <table>
+            <thead><tr><th>Босс</th><th>Что нужно для входа</th><th class="num">Вход, div</th><th>Что делать</th></tr></thead>
+            <tbody>
+              <tr><th colspan="4">Арбитры и цитадели</th></tr>
+              <tr><td><a href="#boss-ash"><img src="assets/bosses/ancient-fragment.webp" alt=""><span>Арбитр пепла</span></a></td><td>3 разных переломных фрагмента</td><td class="num">9,9</td><td><strong>Продай фрагменты</strong>. Первый раз убей по заданию</td></tr>
+              <tr><td><a href="#boss-citadels"><img src="assets/bosses/weathered-fragment.webp" alt=""><span>Цитадели</span></a></td><td>Камень от Т15</td><td class="num">камень</td><td><strong>Бей, когда рядом</strong> → фрагмент за 3,3 div</td></tr>
+              <tr><td><a href="#boss-divinity"><img src="assets/bosses/origin-core.webp" alt=""><span>Божественный арбитр</span></a></td><td>Ядро истока = Искра + Колыбель</td><td class="num">2,7</td><td>Один раз ради узла и 3 очков, потом <strong>продавай Ядро</strong></td></tr>
+            </tbody>
+            <tbody>
+              <tr><th colspan="4">Механики карт</th></tr>
+              <tr><td><a href="#boss-xesht"><img src="assets/bosses/breachlord-sac.webp" alt=""><span>Ксешт<small>Повелитель Разлома</small></span></a></td><td>Мешок Повелителя Разлома</td><td class="num">6,5</td><td><strong>Продай мешок</strong>. Бей, если есть запас на 50 боёв</td></tr>
+              <tr><td><a href="#boss-king"><img src="assets/bosses/audience.webp" alt=""><span>Хозяин в Туманах<small>Ритуал</small></span></a></td><td>Встреча с Хозяином</td><td class="num">0,45</td><td><strong>Бей, когда значок рядом</strong> → +2,4 div за Голову</td></tr>
+              <tr><td><a href="#boss-bodach"><img src="assets/bosses/call-of-shadows.webp" alt=""><span>Бодах<small>Ритуал</small></span></a></td><td>5 Зовов теней</td><td class="num">0,12</td><td><strong>Бей, пока не заполнишь дерево Ритуала</strong>: 3 очка за бой</td></tr>
+              <tr><td><a href="#boss-kulemak"><img src="assets/bosses/kulemak-invitation.webp" alt=""><span>Сосуд Кулемака<small>Бездна</small></span></a></td><td>Приглашение Кулемака</td><td class="num">3,4</td><td><strong>Продай приглашение</strong></td></tr>
+              <tr><td><a href="#boss-raven"><img src="assets/bosses/raven-reflection.webp" alt=""><span>Ворон-Плут<small>Делириум</small></span></a></td><td>Отражение Ворона</td><td class="num">3,9</td><td>Один раз сам, потом <strong>продавай Отражение</strong></td></tr>
+              <tr><td><a href="#boss-atziri"><img src="assets/bosses/atziri-medallion.webp" alt=""><span>Атзири<small>Храм ваал</small></span></a></td><td>12 кристаллов и Царская приёмная</td><td class="num">не купить</td><td>По желанию, ради «Причастия» за 240 div</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th colspan="4">Экспедиция</th></tr>
+              <tr><td><a href="#boss-aberration"><img src="assets/bosses/triskelion.webp" alt=""><span>Отродье</span></a></td><td>Трискелион Перекованный</td><td class="num">0,19</td><td>Дёшево, но карты выгоднее</td></tr>
+              <tr><td><a href="#boss-islands"><img src="assets/bosses/saga-olroth.webp" alt=""><span>Боссы островов</span></a></td><td>Журнал Экспедиции и сага</td><td class="num">0,1–0,7</td><td><strong>Открылся остров → убей</strong>. Сага — ради дорогого камня</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th colspan="4">Замки и аномалии</th></tr>
+              <tr><td><a href="#boss-sevira"><img src="assets/bosses/first-signet.webp" alt=""><span>Севира</span></a></td><td>3 печатки владык замков</td><td class="num">8,7</td><td><strong>Продай печатки</strong>. Первый бой бесплатный</td></tr>
+              <tr><td><a href="#boss-anomaly"><img src="assets/passives/KiracNotable4.webp" alt=""><span>Карты аномалий</span></a></td><td>Карта аномалии на Атласе</td><td class="num">камень</td><td><strong>Бей, когда рядом</strong> → камень до 102 div</td></tr>
+            </tbody>
+            <tbody>
+              <tr><th colspan="4">Испытания</th></tr>
+              <tr><td><a href="#boss-zarokh"><img src="assets/sekhemas/Djinn_Barya.webp" alt=""><span>Зарок<small>Сехемы</small></span></a></td><td>Бария Джинна на 4 испытания</td><td class="num">≈ 0,01</td><td>Отдельная стратегия → <strong>фарм Сехем</strong></td></tr>
+              <tr><td><a href="#boss-trialmaster"><img src="assets/bosses/victorious-fate.webp" alt=""><span>Мастер испытаний<small>Испытание Хаоса</small></span></a></td><td>Трусливый, Смертельный и Победный конец</td><td class="num">0,9</td><td><strong>Продай части</strong>. Убей ради очков восхождения</td></tr>
+            </tbody>
+          </table>
+          <p class="fine">Цены poe.ninja на 28 декабря 2026, 23:18 по Алматы. 1 div = 19,63 хаоса. «Продай» значит: карты за то же время приносят больше или вся прибыль боя держится на одной редкой вещи.</p>
+        </article>
+      </div>
+      <div id="boss-ash" data-boss="Арбитры" data-heading="Арбитр пепла" data-intro="Три разных фрагмента → дверь Горящего монолита. Камень на арену не нужен." data-icon="bosses/ancient-fragment" data-terms="переломный фрагмент древний истёртый выцветший горящий монолит arbiter of ash burning monolith crisis fragment uber убер" hidden>
+        <dl class="facts">
+          <div><dt>Вход</dt><dd>9,9 div<small>3 фрагмента с биржи</small></dd></div>
+          <div><dt>Что выгоднее</dt><dd><span class="good">Продай фрагменты</span><small>Бой в лучшем случае выходит в ноль</small></dd></div>
+          <div><dt>Мастер</dt><dd><a href="#doryani">Дориани</a><small>«Голова змеи» → 25% на второй уник</small></dd></div>
+          <div><dt>Возрождения</dt><dd>Рассчитывай на 2<small>В задании без лимита, про повтор источники спорят. С «Головой змеи» — ни одного</small></dd></div>
+        </dl>
+        <article class="topic">
+          <h2>Что нужно для входа</h2>
+          <ul class="boss-parts">
+            <li><img src="assets/bosses/ancient-fragment.webp" alt="" loading="lazy"><strong>Древний фрагмент</strong><span>Железная цитадель → Жеонор</span><b>3,44 div</b></li>
+            <li><img src="assets/bosses/faded-fragment.webp" alt="" loading="lazy"><strong>Истёртый фрагмент</strong><span>Медная цитадель → Яманра</span><b>3,28 div</b></li>
+            <li><img src="assets/bosses/weathered-fragment.webp" alt="" loading="lazy"><strong>Выцветший фрагмент</strong><span>Каменная цитадель → Дориани</span><b>3,16 div</b></li>
+            <li class="gate"><img src="assets/passives/BossMapDrops.webp" alt="" loading="lazy"><strong>Горящий монолит</strong><span>Крепость Предтеч, за Древними воротами</span></li>
+          </ul>
+          <p>Фрагменты нужны разные: три одинаковых дверь не откроют. Как найти цитадель и взять с неё два → <a href="#boss-citadels">Цитадели</a>.</p>
+          <h2>Первый раз · по заданию</h2>
+          <ol class="boss-path">
+            <li>Заверши любую башню Предтеч → поднимется крепость Предтеч.</li>
+            <li>Древние ворота → Западные ворота → Западный зал загадок, камень от Т10 → Жеонор → <strong>древний фрагмент</strong>.</li>
+            <li>Восточные ворота → Восточный зал загадок, от Т10 → Дориани → <strong>выцветший</strong>. Истёртый даёт задание.</li>
+            <li>Горящий монолит → три фрагмента в дверь → бой. «Голову змеи» сюда не бери: отнимет бесплатные возрождения.</li>
+          </ol>
+          <p><strong>Повтор:</strong> три фрагмента из цитаделей или с биржи → та же дверь. Открывай сам: 3 очка Атласа получает только владелец области.</p>
+          <p><strong>Первая победа откроет</strong> Башню истока и узлы основного Атласа: «История Предтеч» для цитаделей, «Окружение исключительного» для редких плиток.</p>
+          <h2>Бой</h2>
+          <ul class="boss-fight">
+            <li><strong>Урон</strong> — огонь и физический. Держи 75% к огню. Сам он уязвим к холоду.</li>
+            <li><strong>Луч из скипетра</strong> → отойди вбок.</li>
+            <li><strong>Семя пламени</strong> → забеги <strong>внутрь</strong> отмеченного круга: взрывается всё снаружи.</li>
+            <li><strong>Полосы огня</strong> → сразу в узкую безопасную полосу, потом в следующую.</li>
+            <li><strong>Половина здоровья</strong> → вторая фаза: босс лечится до полного и берёт меч. Не переводи его, пока падают семена.</li>
+            <li><strong>Белая и тёмная сферы</strong> → наступи на противоположную, чтобы снять эффект.</li>
+            <li><strong>Два семени, луч меча, раскол земли</strong> — главный убийца. Жди у края круга, пропусти выпад и только потом заходи.</li>
+          </ul>
+          <h2>Что падает ценного</h2>
+          <table class="boss-loot">
+            <thead><tr><th>Предмет</th><th class="num">Шанс</th><th class="num">div</th></tr></thead>
+            <tbody>
+              <tr><td>Мориор Инвиктус</td><td class="num">48%</td><td class="num">4,44</td></tr>
+              <tr><td>Призма убеждений</td><td class="num">23%</td><td class="num">зависит от умения</td></tr>
+              <tr><td>Священное пламя</td><td class="num">12%</td><td class="num">0,43</td></tr>
+              <tr><td>Воспламенение Арбитра, династический камень</td><td class="num">3%</td><td class="num">0,68</td></tr>
+              <tr><td>Ключ от Реликвария Арбитра</td><td class="num">0,5%</td><td class="num">11,9</td></tr>
+            </tbody>
+          </table>
+          <p class="fine" id="price-ash">Цены — poe.ninja на 28 декабря. Падает один уник из шести. Шансы — 235 боёв до 1.0.</p>
+          <details>
+            <summary>Откуда цифры</summary>
+            <p>На 28 декабря <a href="https://pathofkalandra.com/poe2/boss/the-arbiter-of-ash">Path of Kalandra</a> считает вход в 3280 сфер возвышения против 764 добычи, <a href="https://farmofexile.com/poe2/article/the-arbiter-of-ash">Farm of Exile</a> — почти ноль: у него дороже «Мориор Инвиктус» и «Призма убеждений». Обе цены зависят от свойств вещи.</p>
+            <p>Уровень повторного боя — 82. Про возрождения источники спорят: большинство гайдов пишет «2», Farm of Exile — «без лимита». Рассчитывай на 2.</p>
+            <p>Усиленного Арбитра и «фрагментов бедствия» из старых гайдов больше нет: их убрали в 0.5.0.</p>
+          </details>
+          <details data-master="doryani"><summary>Мастер на этот бой · Дориани</summary></details>
+          <p class="links"><a href="https://poe2db.tw/ru/The_Burning_Monolith">Горящий монолит</a><a href="https://pathofkalandra.com/poe2/boss/the-arbiter-of-ash">Добыча</a><a href="https://maxroll.gg/poe2/resources/boss-loot-table-cheat-sheet">Таблица добычи Maxroll</a></p>
+        </article>
+      </div>
+      <div id="boss-citadels" data-boss="Арбитры" data-heading="Цитадели" data-intro="Три города, три босса, три разных фрагмента для Арбитра пепла." data-icon="bosses/weathered-fragment" data-terms="цитадель железная медная каменная жеонор яманра дориани вершина могущества могучий босс переломные фрагменты плитка смотрителя overseer tablet citadel" hidden>
+        <dl class="facts">
+          <div><dt>Вход</dt><dd>Камень от Т15<small>≈ 3 хаоса, поиск ниже</small></dd></div>
+          <div><dt>Что выгоднее</dt><dd><span class="good">Бей, когда рядом</span><small>Один фрагмент — 3,3 div</small></dd></div>
+          <div><dt>Мастер</dt><dd><a href="#doryani">Дориани</a><small>«Голова змеи»: 5% с могучего босса раскрыть цитадель</small></dd></div>
+          <div><dt>Возрождения</dt><dd>По камню<small>6 свойств → ни одного. Не вышло → зайди с новым камнем</small></dd></div>
+        </dl>
+        <article class="topic">
+          <h2>Какую искать</h2>
+          <table>
+            <thead><tr><th>Цитадель</th><th>Босс</th><th>Как узнать на Атласе</th><th>Фрагмент</th></tr></thead>
+            <tbody>
+              <tr><td>Железная</td><td>Граф Жеонор</td><td><strong class="beam blue">Синий луч</strong>, город эзомитов: соломенные крыши</td><td><img class="game-icon" src="assets/bosses/ancient-fragment.webp" alt="">Древний</td></tr>
+              <tr><td>Медная</td><td>Яманра, Чудовище</td><td><strong class="beam orange">Оранжевый луч</strong>, город фаридунцев: шатры в пустыне</td><td><img class="game-icon" src="assets/bosses/faded-fragment.webp" alt="">Истёртый</td></tr>
+              <tr><td>Каменная</td><td>Дориани, царский волшебник</td><td><strong class="beam red">Красный луч</strong>, город ваал: пирамиды</td><td><img class="game-icon" src="assets/bosses/weathered-fragment.webp" alt="">Выцветший</td></tr>
+            </tbody>
+          </table>
+          <p>Веди путь в одну сторону и заходи в каждую башню Предтеч. Когда цитадель уже доступна, луч у всех синий: наведи и прочитай название.</p>
+          <h2>Вдвое больше фрагментов</h2>
+          <div class="item-strip">
+            <span><img class="game-icon" src="assets/passives/KiracNotable4.webp" alt="">1 · Узел «История Предтеч» → вариант «Цитадели»</span>
+            <span><img class="game-icon" src="assets/passives/BossNotableDropMoreItems.webp" alt="">2 · 5 могучих боссов в городе этой цитадели</span>
+            <span><img class="game-icon" src="assets/passives/BossMapDrops.webp" alt="">3 · Цитадель → <strong>≈ 6,6 div</strong> вместо 3,3</span>
+          </div>
+          <div class="tablet-set">
+            <div class="tablet-pair">
+              <h3><img class="game-icon" src="assets/TabletGeneric.webp" alt="">Плитка Смотрителя <span>× 1</span></h3>
+              <p>Делает босса карты могучим. Ставь её на карты города с двумя <a href="#tablets">плитками Бездны</a> вместо Делириума, не в саму цитадель.</p>
+              <p>Редкая · 10 зарядов · от 10% к эффективности монстров. <strong>≈ 1 хаос</strong> на 28 декабря, хватит на две цитадели.</p>
+              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QXQqCQBSFtxLzLGKCQW0lZBjzGhd0lPmJRIRoAy0h2kEvQVS0huuOGrPAoPsyd76ZczichmkjjNVs0bCyMlhKtmAaVlaJJAfWeszUFThGR7rTtdvTjc4TOtGDnt2-273Rhe7dgXlvK-e0bL4iIVOHM8wNqOEBU4dhW-W4QuP3Ah4GsygKgnA6d383IrfQhynQJZkGbet9RJUGm5b-cHBpiwQULzNuNWiuoBAoUa7_WsRtPEoxpOOj-2hVQqGpf9pwyBXRzwusKS_ZLQEAAA">Купить плитку<svg aria-hidden="true"><use href="#out"/></svg></a></div>
+            </div>
+            <div class="tablet-pair">
+              <h3><img class="game-icon" src="assets/t16.png" alt="">Камень в цитадель и Залы <span>× 1</span></h3>
+              <p>Т16 · 6 свойств · шанс выпадения путевого камня от 100%, эффективность монстров от 26%. Шанс на камне добавляет фрагменты, на плитках — нет.</p>
+              <p><strong>3 хаоса</strong> · выкуп 28 декабря</p>
+              <div class="tablet-search"><a class="gold-button" href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VQSwrCMBC9SslKQcS6cOFVREJqUwk0SclHlBIQ3XoHF15ABBeKeobpjZxalbowm2TezHvzXkpiHXPeknFJdOGEVmRMLJ95w5Kck9AjblVwxGBfbasNnOEED7hEcIUj3LC8V7uoA4dq3Y_iUZf0XnooNyk_TKZShDORO26ahkgRLiz3qe43F1VeJtxQnVGWZWJJpU4tshYs97z2JgUaG4UwDdOWVrODturW0zAj3OonGEKYKWAqyYo_tLqTaNV8yWttPBi8GZLNxQy9KfudrgeGaAzPE1SjV9ZMAQAA">Купить Т16<svg aria-hidden="true"><use href="#out"/></svg></a></div>
+            </div>
+          </div>
+          <h2>Бой</h2>
+          <details>
+            <summary>Граф Жеонор · холод и физический урон</summary>
+            <ul class="boss-fight"><li>Держи 75% к холоду: он сильно замораживает.</li><li><strong>Рывок с мечом</strong> → уходи вбок, не назад. Промахнулся → сразу бьёт за спину, подожди.</li><li><strong>Меч в земле, босс стал волком</strong> → не заходи в ледяную руну у меча.</li><li><strong>Туман вокруг арены</strong> → босс прыгает после каждой реплики. Не стой, перекатывайся в конце фразы.</li><li>Вторая фаза начинается с полным здоровьем: прибереги флаконы.</li></ul>
+          </details>
+          <details>
+            <summary>Яманра · молния, физический урон и огонь</summary>
+            <ul class="boss-fight"><li>Держи 75% к молнии. Сам он уязвим к холоду.</li><li><strong>Столбы-маяки</strong> → никогда не стой между двумя: между ними бьёт молния.</li><li><strong>Песчаная буря</strong> → встань под щит Сехемы Асалы.</li><li><strong>Торнадо по арене</strong> → держи дистанцию и место для отхода.</li><li><strong>Осколки обсидиана в земле</strong> → туда ударит молния, отойди.</li></ul>
+          </details>
+          <details>
+            <summary>Дориани · все стихии и физический урон</summary>
+            <ul class="boss-fight"><li><strong>Оранжевые круги</strong> → уйди: взорвутся, когда заполнятся. Красные кристаллы не задевай.</li><li><strong>Около половины здоровья</strong> он садится в машину с полным здоровьем. Держись у неё за спиной, но не вплотную.</li><li><strong>Вращающиеся лазеры</strong> → беги навстречу лучу, перекатись сквозь него и иди следом.</li><li><strong>Кулак Дориани</strong> убивает сразу → бегай по кругу у края, перекатись, когда машина замедлится.</li></ul>
+          </details>
+          <details>
+            <summary>Что ещё падает</summary>
+            <p>После пяти могучих боссов цитадель даёт ещё и династический камень. Большинство дешёвые, ищи «Желание Диаллы» — 109,9 div.</p>
+            <p>Второй и следующие фрагменты даёт шанс выпадения путевых камней на самом камне. Точных порогов для 1.0 никто не мерил. Чем больше, тем лучше. По Raiddex, в Медную цитадель плитки не вставить.</p>
+            <p>Возрождения на камне: без свойств — 5, с двумя — 4, с четырьмя — 2, с шестью — ни одного. Узел Дориани «Сшивание плоти» даёт ещё одно.</p>
+          </details>
+          <p class="fine" id="price-citadels">Цены — poe.ninja на 28 декабря.</p>
+          <p class="links"><a href="https://poe2db.tw/ru/Citadel">Цитадели</a><a href="https://poe2db.tw/ru/History_of_the_Precursors%3A_Citadels">История Предтеч: Цитадели</a><a href="https://raiddex.com/en/path-of-exile-2/guides/citadels">Гайд Raiddex</a><a href="https://raiddex.com/en/path-of-exile-2/guides/act-bosses">Боссы</a></p>
+        </article>
+        <div class="farm-atlas" data-setup="farm-bosses"></div>
+      </div>
+      <div id="boss-divinity" data-boss="Арбитры" data-heading="Божественный арбитр" data-intro="Искра и Колыбель → Ядро истока → вершина Башни истока." data-icon="bosses/origin-core" data-terms="искра колыбель ядро истока башня истока залы патриарха матриарха фикс файа реактор предтеч arbiter of divinity origin core spark cradle phyx phya" hidden>
+        <dl class="facts">
+          <div><dt>Вход</dt><dd>2,74 div<small>Готовое Ядро истока с биржи</small></dd></div>
+          <div><dt>Что выгоднее</dt><dd><span class="good">Один раз, потом продавай Ядро</span><small>98% боёв в минус по Path of Kalandra</small></dd></div>
+          <div><dt>Мастер</dt><dd><a href="#jado">Джадо</a><small>Вся ценность — в династических камнях</small></dd></div>
+          <div><dt>Возрождения</dt><dd>Рассчитывай на 2<small>В задании без лимита, про повтор источники спорят. С «Головой змеи» — ни одного</small></dd></div>
+        </dl>
+        <article class="topic">
+          <h2>Что нужно для входа</h2>
+          <ul class="boss-parts">
+            <li><img src="assets/bosses/origin-spark.webp" alt="" loading="lazy"><strong>Искра истока</strong><span>Залы патриарха → Фикс</span><b>1,58 div</b></li>
+            <li><img src="assets/bosses/origin-cradle.webp" alt="" loading="lazy"><strong>Колыбель истока</strong><span>Залы матриарха → Файа</span><b>0,64 div</b></li>
+            <li class="then"><img src="assets/bosses/origin-core.webp" alt="" loading="lazy"><strong>Ядро истока</strong><span>Реактор в Башне истока</span></li>
+            <li class="gate"><img src="assets/passives/BossMapDrops.webp" alt="" loading="lazy"><strong>Вершина Башни истока</strong><span>За Горящим монолитом</span></li>
+          </ul>
+          <p>Есть обе части → <a href="#craft-core">собери Ядро и продай его</a>.</p>
+          <h2>Как дойти</h2>
+          <ol class="boss-path">
+            <li>Убей <a href="#boss-ash">Арбитра пепла</a> → спустись на подъёмнике к Башне истока.</li>
+            <li>Найди Залы: <strong>ровный оранжевый луч</strong>, оба обычно рядом. Патриарх — квадратное здание, Матриарх — круглое. Первые стоят у северной стены крепости.</li>
+            <li>Вставь камень от Т15 с шансом выпадения путевых камней. Считай, что <strong>попытка одна</strong>: Залы можно провалить.</li>
+            <li>Убей босса → активируй древнюю диковинку → сразу забери Искру или Колыбель.</li>
+            <li>Башня истока → обе части в реактор Предтеч → включи → подбери Ядро.</li>
+            <li>Выйди наружу → подъёмник на вершину → поставь Ядро. Из боя не выходи: игроки теряли Ядро после обрыва связи.</li>
+          </ol>
+          <p><strong>Каждая победа</strong> даёт 3 очка Атласа, первая ещё и открывает узел «Божественная сила». Вложи в него очко: +1 свойство к максимуму редких плиток и 8% не потратить заряд. Первый бой идёт на Искре и Колыбели из задания: купленные реактор до его конца не принимал.</p>
+          <h2>Бой</h2>
+          <ul class="boss-fight">
+            <li><strong>Урон</strong> — молния и физический. Держи 75% к молнии. Сам он уязвим к огню.</li>
+            <li><strong>Бросок копья и пике</strong> → уйди с места приземления, пережди взмах и импульс, потом стреляй.</li>
+            <li><strong>Шар с потоками молний</strong> → встань в чистый сектор между потоками, не катайся сквозь них.</li>
+            <li><strong>Луч вокруг копья</strong> → беги по кругу вместе с ним, золотых шаров у края не касайся.</li>
+            <li><strong>Первая полоса кончилась</strong> → он лечится до полного и ускоряется. Не трать всё сразу.</li>
+            <li><strong>Молнии по всей арене</strong> → отойди от копий в просвет между кругами, есть около 3 секунд.</li>
+            <li><strong>Копии во второй фазе</strong> → встань на светящийся пьедестал у края: около 6 секунд неуязвимости, и копии можно убить.</li>
+            <li><strong>Три взмаха и луч</strong> → кувырок сквозь каждый взмах, к лучу окажись сбоку.</li>
+          </ul>
+          <h2>Что падает ценного</h2>
+          <table class="boss-loot">
+            <thead><tr><th>Предмет</th><th class="num">Шанс</th><th class="num">div</th></tr></thead>
+            <tbody>
+              <tr><td>Её заявление, династический камень</td><td class="num">1,2%</td><td class="num">125</td></tr>
+              <tr><td>Сердце серафима, династический камень</td><td class="num">1,2%</td><td class="num">14,3</td></tr>
+              <tr><td>Прототип семнадцать, Охват Арбитра</td><td class="num">по 3%</td><td class="num">по 0,3</td></tr>
+            </tbody>
+          </table>
+          <p class="fine" id="price-divinity">Цены — poe.ninja на 28 декабря. Уники почти ничего не стоят. Шансы — 1000 боёв на 0.5.5.</p>
+          <details>
+            <summary>Фикс и Файа · хранители в Залах</summary>
+            <ul class="boss-fight"><li>Не стой на путях: загорелись → едет вагонетка, оглушает и ломает броню.</li><li><strong>Фикс</strong> бьёт физическим и хаосом, уязвим к холоду. Кольцо взрывов кувырком не пройти → отходи. После рывка броня сломана → уйди и подожди.</li><li><strong>Файа</strong> бьёт холодом, уязвима к огню. <strong>Гравитационная ловушка</strong> достаёт по всей арене → беги в безопасную зону. Серия рывков → потом она замирает, бей.</li></ul>
+          </details>
+          <details>
+            <summary>Чего не знаем</summary>
+            <p>Подробного гайда по Фиксу для 1.0 нет: приёмы прочитаны по базе игры. Сколько Искр добавляет шанс на камне, никто не публиковал. Вариант «Цитадели» у «Истории Предтеч» по тексту узла на Залы не действует.</p>
+          </details>
+          <details data-master="jado"><summary>Мастер на этот бой · Джадо</summary></details>
+          <p class="links"><a href="https://poe2db.tw/ru/The_Origin_Tower">Башня истока</a><a href="https://poe2db.tw/ru/Origin_Core">Ядро истока</a><a href="https://pathofkalandra.com/poe2/boss/the-arbiter-of-divinity">Шансы</a></p>
+        </article>
+      </div>
+      <div id="boss-xesht" data-boss="Механики карт" data-heading="Ксешт · Повелитель Разлома" data-short="Ксешт · Разлом" data-intro="Камень Разлома → Колония улья → мешок → Искажённые владения." data-icon="bosses/breachlord-sac" data-terms="повелитель разлома мешок повелителя разлома камень разлома колония улья тул иш спящий искажённые владения руун breachlord sac xesht breachstone hive colony twisted domain" hidden>
+        <dl class="facts">
+          <div><dt>Вход</dt><dd>6,45 div<small>Мешок Повелителя Разлома</small></dd></div>
+          <div><dt>Что выгоднее</dt><dd><span class="good">Продай мешок</span><small>С Джадо бой в среднем +5,8 div, но нужен запас на 50 боёв</small></dd></div>
+          <div><dt>Мастер</dt><dd><a href="#jado">Джадо</a><small>Династические камни в 1,5 раза чаще</small></dd></div>
+          <div><dt>Возрождения</dt><dd>Рассчитывай на 2<small>И в задании, и в повторе источники спорят. С «Головой змеи» — ни одного</small></dd></div>
+        </dl>
+        <article class="topic">
+          <h2>Что нужно для входа</h2>
+          <ul class="boss-parts">
+            <li><img src="assets/bosses/breachstone.webp" alt="" loading="lazy"><strong>Камень Разлома</strong><span>Из 300 осколков или с биржи</span><b>0,95 div</b></li>
+            <li class="then"><img src="assets/passives/BreachNotable1.webp" alt="" loading="lazy"><strong>Колония улья</strong><span>Тул и Иш, камень от Т14</span></li>
+            <li class="then"><img src="assets/bosses/breachlord-sac.webp" alt="" loading="lazy"><strong>Мешок Повелителя Разлома</strong><span>Падает с Тул и Иш</span><b>6,45 div</b></li>
+            <li class="gate"><img src="assets/passives/BreachBossClaspedHands.webp" alt="" loading="lazy"><strong>Искажённые владения</strong><span>Монастырь Хранителей, за Спящим</span></li>
+          </ul>
+          <h2>Как дойти</h2>
+          <ol class="boss-path">
+            <li>Положи Камень Разлома в инвентарь → рядом с открытыми картами Атласа появится скрытая область → клик тратит камень.</li>
+            <li>Иди к центру области. Крепости улья пропускай: мешка в них нет, только кровь улья и дары утробы.</li>
+            <li>Колония улья, камень от Т14 → сожги оборону, пока идёт таймер → убей Тул и Иш → <strong>забери мешок</strong>. Продаёшь → дальше не иди.</li>
+            <li>Монастырь Хранителей на юге Атласа → проход у Дерева зарождения → мешок в приёмник за Спящим.</li>
+            <li>Искажённые владения → коснись руки Разлома и пробивайся: убийства добавляют время. Таймер кончился → боя не будет.</li>
+          </ol>
+          <p><strong>Каждая победа</strong> даёт 3 очка дерева Разлома. Первая, по заданию «Хранители Пламени», открывает «Разрыв в Разломе». Мешок из задания продать нельзя. Как фармить колонии серией → <a href="#farm-breach">Разлом</a>.</p>
+          <h2>Бой</h2>
+          <ul class="boss-fight">
+            <li><strong>Урон</strong> — физический, огонь, холод и молния. Держи 75% ко всем стихиям и подними хаос. К хаосу у босса защиты нет.</li>
+            <li><strong>Удар рукой сверху</strong>, самый сильный → следи за тенью и перекатись вбок от ладони.</li>
+            <li><strong>Рука Тул</strong>: конус ледяных шипов → обходи руку по кругу. Возьми оберег от заморозки.</li>
+            <li><strong>Рука Иш</strong>: растущее кольцо молнии → выйди из него или перекатись сквозь к руке.</li>
+            <li><strong>Ушёл под землю</strong> → бегай широкими кругами до хлопка.</li>
+            <li><strong>Выстрелы из пальца</strong> → держись вплотную и кружи вокруг него.</li>
+            <li><strong>Половина здоровья</strong> → руки бьют из пола. Перекат, когда сгибается локоть. Бьют и после его смерти.</li>
+          </ul>
+          <h2>Что падает ценного</h2>
+          <table class="boss-loot">
+            <thead><tr><th>Предмет</th><th class="num">Шанс</th><th class="num">div</th></tr></thead>
+            <tbody>
+              <tr><td>Объятия Уул-Нетол, династический камень</td><td class="num">≈ 3%</td><td class="num">198</td></tr>
+              <tr><td>Безмолвие Тул, династический камень</td><td class="num">≈ 3%</td><td class="num">42,6</td></tr>
+              <tr><td>Костёр Ксофа, династический камень</td><td class="num">≈ 2%</td><td class="num">28,9</td></tr>
+              <tr><td>Сияние Иш, династический камень</td><td class="num">≈ 2%</td><td class="num">11,5</td></tr>
+              <tr><td>Ключ от Реликвария Ксешта</td><td class="num">1,1%</td><td class="num">11,1</td></tr>
+              <tr><td>Управляемый метаморфоз</td><td class="num">12%</td><td class="num">1,00</td></tr>
+            </tbody>
+          </table>
+          <p class="fine" id="price-xesht">Цены — poe.ninja на 28 декабря. Один уник падает всегда, почти все дешёвые. Шансы — 500 боёв на 0.5.5, без Джадо.</p>
+          <details>
+            <summary>Тул и Иш в Колонии улья</summary>
+            <ul class="boss-fight"><li>Выходят по очереди, в конце — вместе с общей полосой здоровья. Бей Тул первой: её заморозка опаснее.</li><li><strong>Тул</strong>, холод: копья вверх и щит → копья упали → сразу выкатись из круга.</li><li><strong>Иш</strong>, молния и хаос: сферы-ловушки взрываются рядом, а нетронутые стреляют → подрывай короткой пробежкой.</li></ul>
+          </details>
+          <details>
+            <summary>Где взять Камень Разлома</summary>
+            <p>300 осколков Разлома с монстров Разлома на картах от Т11 → Откровенный дар утробы → вырасти на <a href="#atlas-genesis">Дереве зарождения</a>. Первый камень даёт Эйлит по заданию. Купить быстрее.</p>
+          </details>
+          <details>
+            <summary>Откуда цифры</summary>
+            <p>Ксешт с Дориани даёт +1,9 div за бой, с Джадо — больше, но 9 боёв из 10 уходят в минус. Уровень повторного боя — 82. Серия из 10 боёв с Джадо кончается минусом чуть чаще, чем в половине случаев, из 50 — примерно в каждом шестом. Это расчёт, не запись.</p>
+            <p>Мешок с Тул и Иш Game8 называет гарантированным, Farm of Exile — нет: в записи 8 мешков на 50 карт вместе с проходными.</p>
+            <p>На обычных картах с Разломом изредка выходит ещё один босс, Руун, маршал Ксешта. Ключ ему не нужен: стабилизируй Разлом и убей редких монстров.</p>
+          </details>
+          <details data-master="jado"><summary>Мастер на этот бой · Джадо</summary></details>
+          <p class="links"><a href="https://poe2db.tw/ru/Breachlord_Sac">Мешок</a><a href="https://poe2db.tw/ru/Hive_Colony">Колония улья</a><a href="https://game8.co/games/Path-of-Exile-2/archives/604463">Тул и Иш</a><a href="https://pathofkalandra.com/poe2/boss/xesht-we-that-are-one">Шансы</a></p>
+        </article>
+      </div>
+      <div id="boss-king" data-boss="Механики карт" data-heading="Хозяин в Туманах" data-intro="Встреча с Хозяином в инвентаре → значок на Атласе → Суть небытия." data-icon="bosses/audience" data-terms="король в тумане встреча с хозяином голова хозяина суть небытия ритуал king in the mists audience with the king crux of nothingness" hidden>
+        <dl class="facts">
+          <div><dt>Вход</dt><dd>0,45 div<small>Встреча с Хозяином</small></dd></div>
+          <div><dt>Что выгоднее</dt><dd><span class="good">Бей, когда значок рядом</span><small>+2,4 div за бой, в минус не уходит</small></dd></div>
+          <div><dt>Мастер</dt><dd>Как на картах<small>У области нет метки верховного босса</small></dd></div>
+          <div><dt>Возрождения</dt><dd>По камню<small>Точного числа для 1.0.1 нет</small></dd></div>
+        </dl>
+        <article class="topic">
+          <h2>Что нужно для входа</h2>
+          <ul class="boss-parts">
+            <li><img src="assets/bosses/audience.webp" alt="" loading="lazy"><strong>Встреча с Хозяином</strong><span>Ритуалы или биржа</span><b>0,45 div</b></li>
+            <li><img src="assets/abyss/t15.webp" alt="" loading="lazy"><strong>Камень от Т14</strong><span>Обычный камень</span></li>
+            <li class="gate"><img src="assets/passives/RitualNotable3.webp" alt="" loading="lazy"><strong>Суть небытия</strong><span>Значок рядом с открытыми картами</span></li>
+            <li class="then"><img src="assets/bosses/head-of-king.webp" alt="" loading="lazy"><strong>Голова Хозяина</strong><span>Падает всегда</span><b>2,82 div</b></li>
+          </ul>
+          <h2>Как дойти</h2>
+          <ol class="boss-path">
+            <li>Носи 5–10 Встреч в основном инвентаре: без них значков на Атласе не видно.</li>
+            <li>Пройди карту рядом со значком → клик по нему тратит одну Встречу и открывает Суть небытия.</li>
+            <li>Войди с камнем от Т14 → убей Хозяина в обеих формах.</li>
+            <li>Голову продай или пусти на <a href="#ritual-chain">цепочку Ритуалов</a>. Для первого Бодаха отнеси её Ифе в Каэр Тарт.</li>
+          </ol>
+          <h2>Бой</h2>
+          <ul class="boss-fight">
+            <li><strong>Урон</strong> — физический и хаос. Сопротивлений у него нет.</li>
+            <li><strong>Красный знак над тобой</strong> → стой на месте, стрелять можно.</li>
+            <li><strong>Фиолетовый знак</strong> → не останавливайся. Ошибка в любом из двух → корни и удар, от которого не уйти.</li>
+            <li><strong>Красное свечение посоха</strong> → выйди из зоны: перекат и блок не спасут.</li>
+            <li><strong>Чучела на платформах</strong> → сломай и сразу спрыгни.</li>
+            <li><strong>Лабиринт на 25% здоровья</strong> → беги за огоньками, не дерись. Из игры не выходи: бой может сломаться.</li>
+            <li><strong>Вторая форма</strong> → держи дистанцию от кровавого торнадо, кровавые волны проходи перекатом вбок.</li>
+          </ul>
+          <h2>Что падает ценного</h2>
+          <table class="boss-loot">
+            <thead><tr><th>Предмет</th><th class="num">Шанс</th><th class="num">div</th></tr></thead>
+            <tbody>
+              <tr><td>Голова Хозяина</td><td class="num">всегда</td><td class="num">2,82</td></tr>
+              <tr><td>Прагматизм</td><td class="num">6%</td><td class="num">2,31</td></tr>
+              <tr><td>Предзнаменование оттачивания</td><td class="num">3,3%</td><td class="num">5,92</td></tr>
+              <tr><td>Предзнаменование удачи</td><td class="num">0,5%</td><td class="num">9,35</td></tr>
+            </tbody>
+          </table>
+          <p class="fine" id="price-king">Цены — poe.ninja на 28 декабря. Шансы — оценка Path of Kalandra, число боёв сайт не называет.</p>
+          <details>
+            <summary>Вторая Голова</summary>
+            <p>Камень с шансом выпадения путевого камня 140% стоит 2–3 хаоса и, <a href="https://www.youtube.com/watch?v=fhqi5BogdzQ&amp;t=331s">по словам DEADRABB1T</a>, в 40% боёв даёт вторую Голову. Других подтверждений нет.</p>
+          </details>
+          <p class="links"><a href="https://poe2db.tw/ru/An_Audience_with_the_King">Встреча с Хозяином</a><a href="https://poe2db.tw/ru/Crux_of_Nothingness">Суть небытия</a><a href="https://pathofkalandra.com/poe2/boss/the-king-in-the-mists">Шансы</a></p>
+        </article>
+      </div>
+      <div id="boss-bodach" data-boss="Механики карт" data-heading="Бодах" data-intro="Голова Хозяина → 5 карт Ритуала Безымянных → чучело в Каэр Тарте." data-icon="bosses/call-of-shadows" data-terms="зов теней каэр тарт ифа чучело ритуал безымянных наследие маджи bodach call of the shadows caer tarth" hidden>
+        <dl class="facts">
+          <div><dt>Вход</dt><dd>0,12 div<small>5 Зовов теней с биржи</small></dd></div>
+          <div><dt>Что выгоднее</dt><dd><span class="good">Бей ради очков</span><small>3 очка дерева Ритуала за каждую победу. Дерево полное → карты выгоднее</small></dd></div>
+          <div><dt>Мастер</dt><dd><a href="#jado">Джадо</a><small>Дорогое здесь — династические камни</small></dd></div>
+          <div><dt>Возрождения</dt><dd>Рассчитывай на 2<small>В задании без лимита, про повтор источники спорят. С «Головой змеи» — ни одного</small></dd></div>
+        </dl>
+        <article class="topic">
+          <h2>Что нужно для входа</h2>
+          <ul class="boss-parts">
+            <li><img src="assets/bosses/head-of-king.webp" alt="" loading="lazy"><strong>Голова Хозяина</strong><span><a href="#boss-king">Хозяин в Туманах</a></span><b>2,82 div</b></li>
+            <li class="then"><img src="assets/passives/Ritual.webp" alt="" loading="lazy"><strong>Ритуал Безымянных</strong><span>5 карт подряд</span></li>
+            <li class="then"><img src="assets/bosses/call-of-shadows.webp" alt="" loading="lazy"><strong>Зов теней × 5</strong><span>По одному с карты или с биржи</span><b>0,12 div</b></li>
+            <li class="gate"><img src="assets/passives/RitualNotable3.webp" alt="" loading="lazy"><strong>Чучело в Каэр Тарте</strong><span>Западнее старта Атласа</span></li>
+          </ul>
+          <h2>Как дойти</h2>
+          <ol class="boss-path">
+            <li><strong>Первый раз:</strong> отдай Голову Хозяина Ифе в Каэр Тарте → начнётся Ритуал Безымянных.</li>
+            <li>Начинай там, где 5–6 непройденных карт идут подряд. На каждой заверши последний алтарь → подбери часть чучела.</li>
+            <li>Вставь 5 частей в чучело → бой.</li>
+            <li><strong>Повтор:</strong> 5 Зовов теней в то же чучело. Цепочку с Хозяином повторять не нужно.</li>
+          </ol>
+          <h2>Бой</h2>
+          <ul class="boss-fight">
+            <li><strong>Урон</strong> почти весь физический. Сопротивлений у босса нет, бой долгий.</li>
+            <li><strong>Удар головой</strong> надолго оставляет чёрную землю → уводи его к краю.</li>
+            <li><strong>Удары рук и притягивание</strong> → отходи поперёк линии.</li>
+            <li><strong>Тьма</strong> → беги за зелёными огоньками, сферы не трогай.</li>
+            <li><strong>Полное тело</strong> → уходи с красных меток. Когти бьют вперёд и сразу назад: за спину после первого взмаха не заходи.</li>
+          </ul>
+          <h2>Что падает ценного</h2>
+          <table class="boss-loot">
+            <thead><tr><th>Предмет</th><th class="num">Шанс</th><th class="num">div</th></tr></thead>
+            <tbody>
+              <tr><td>Высеченное величие, династический камень</td><td class="num">2%</td><td class="num">14,7</td></tr>
+              <tr><td>Высеченная стойкость, династический камень</td><td class="num">1%</td><td class="num">2,5</td></tr>
+              <tr><td>Проницательность Морриган</td><td class="num">5%</td><td class="num">1,5</td></tr>
+            </tbody>
+          </table>
+          <p class="fine" id="price-bodach">Цены — poe.ninja на 28 декабря. Уники почти ничего не стоят. Шансы — 100 боёв на 0.5.</p>
+          <details>
+            <summary>Откуда вывод</summary>
+            <p>По <a href="https://farmofexile.com/poe2/strategies/boss">расчёту Farm of Exile</a> на 28 декабря Бодах даёт около 7 div в час при трёх минутах на бой. Узлы после первой победы: «Загадочные ритуалы», «Великодушные подношения», «Проникающая тьма», «Оживлённые жертвы».</p>
+          </details>
+          <details data-master="jado"><summary>Мастер на этот бой · Джадо</summary></details>
+          <p class="links"><a href="https://poe2db.tw/ru/Caer_Tarth">Каэр Тарт</a><a href="https://poe2db.tw/ru/Call_of_the_Shadows">Зов теней</a></p>
+        </article>
+      </div>
+      <div id="boss-kulemak" data-boss="Механики карт" data-heading="Сосуд Кулемака" data-intro="Боссы Глубин Бездны → приглашение → Колодец душ." data-icon="bosses/kulemak-invitation" data-terms="приглашение кулемака колодец душ тасгул вандрот бессветная пустота тёмные владения древняя челюсть власть хозяина vessel of kulemak invitation well of souls" hidden>
+        <dl class="facts">
+          <div><dt>Вход</dt><dd>3,37 div<small>Приглашение Кулемака</small></dd></div>
+          <div><dt>Что выгоднее</dt><dd><span class="good">Продай приглашение</span><small>Бей, когда средняя кость дороже входа на 1,3 div. Сейчас разница 0,6</small></dd></div>
+          <div><dt>Мастер</dt><dd>Как на картах<small>Второй уник почти всегда дешёвый</small></dd></div>
+          <div><dt>Возрождения</dt><dd>Рассчитывай на 2<small>И в задании, и в повторе источники спорят. С «Головой змеи» — ни одного</small></dd></div>
+        </dl>
+        <article class="topic">
+          <h2>Что нужно для входа</h2>
+          <ul class="boss-parts">
+            <li><img src="assets/abyss/tablet.webp" alt="" loading="lazy"><strong>Бездна с Аманаму</strong><span>Вход в Глубины на обычной карте</span></li>
+            <li class="then"><img src="assets/abyss/AbyssUnique1.webp" alt="" loading="lazy"><strong>Тасгул или Вандрот</strong><span>Бессветная пустота, Тёмные владения</span></li>
+            <li class="then"><img src="assets/bosses/kulemak-invitation.webp" alt="" loading="lazy"><strong>Приглашение Кулемака</strong><span>Падает с обоих всегда</span><b>3,37 div</b></li>
+            <li class="gate"><img src="assets/abyss/jaw.webp" alt="" loading="lazy"><strong>Колодец душ</strong><span>Восточнее старта Атласа</span></li>
+          </ul>
+          <p>Ради приглашений выбери в «Балансе сил» <strong>Аманаму вместо Уламана</strong>: Уламан не ведёт в области Тасгула и Вандрота. Плитки и камни — как на вкладке <a href="#farm-plan">Бездна</a>.</p>
+          <h2>Как дойти</h2>
+          <ol class="boss-path">
+            <li>Приглашение в инвентарь → Колодец душ → прыгни вниз.</li>
+            <li>Убей Сосуд Кулемака → <strong>укради силу</strong> окаменевшего лича → босс оживёт сильнее. Так трижды.</li>
+            <li>После третьей кражи <strong>верни палец</strong> → добей босса в полной силе.</li>
+            <li>Не тянешь → забери палец после любой победы: кость и кольцо всё равно твои.</li>
+          </ol>
+          <p><strong>Первая победа</strong> по заданию «Сила Бездны» идёт на бесплатном приглашении. Каждая победа даёт 3 очка дерева Бездны.</p>
+          <h2>Бой</h2>
+          <ul class="boss-fight">
+            <li><strong>Урон</strong> — все стихии и физический. Держи 75% к огню, холоду и молнии.</li>
+            <li><strong>Тёмная вся арена, кроме круга</strong> → сразу беги в круг.</li>
+            <li><strong>Волна холода по полосе</strong> → выйди из полосы и дождись второй волны.</li>
+            <li><strong>Луч из глаза</strong> → уходи вбок.</li>
+            <li><strong>Огненное кольцо</strong> идёт за тобой → когда замрёт, будь внутри.</li>
+            <li><strong>Полная сила</strong> → зелёные сферы уводи в угол, порталы по бокам береги для побега.</li>
+          </ul>
+          <h2>Что падает ценного</h2>
+          <table class="boss-loot">
+            <thead><tr><th>Предмет</th><th class="num">Шанс</th><th class="num">div</th></tr></thead>
+            <tbody>
+              <tr><td>Древняя челюсть</td><td class="num">36%</td><td class="num">7,50</td></tr>
+              <tr><td>Древняя ключица</td><td class="num">29%</td><td class="num">2,20</td></tr>
+              <tr><td>Древнее ребро</td><td class="num">35%</td><td class="num">1,85</td></tr>
+              <tr><td>Власть Хозяина · только в полной силе</td><td class="num">≈ 2%</td><td class="num">39</td></tr>
+              <tr><td>Вечная ненависть · только в полной силе</td><td class="num">3–4%</td><td class="num">2,3</td></tr>
+            </tbody>
+          </table>
+          <p class="fine" id="price-kulemak">Цены — poe.ninja на 28 декабря. Одна из трёх костей выпала в 100 боях из 100. «Власть Хозяина» и «Вечная ненависть» — 200 боёв до 1.0.</p>
+          <details>
+            <summary>Почему продать</summary>
+            <p>В 64 боях из 100 кость дешевле входа, прибыль держится на челюстях. Бой занимает 3,5–5 минут: на картах за это время выходит больше. «Власть Хозяина» в записи 100 боёв не упала ни разу.</p>
+          </details>
+          <p class="links"><a href="https://poe2db.tw/ru/Vessel_of_Kulemak">Сосуд Кулемака</a><a href="https://farmofexile.com/poe2/article/vessel-of-kulemak-empowered">Запись 100 боёв</a></p>
+        </article>
+      </div>
+      <div id="boss-raven" data-boss="Механики карт" data-heading="Ворон-Плут и Симулякр" data-short="Ворон-Плут" data-intro="Туман Делириума 100% → Симулякр → Отражение → зеркало в Увядшей иве." data-icon="bosses/raven-reflection" data-terms="тангмазу делириум симулякр отражение ворона увядшая ива мэдокс косис омнифобия большое зеркало raven trickster simulacrum" hidden>
+        <dl class="facts">
+          <div><dt>Вход</dt><dd>3,86 div<small>Отражение Ворона</small></dd></div>
+          <div><dt>Что выгоднее</dt><dd><span class="good">Один раз сам, потом продавай</span><small>19 боёв из 20 в минус: всё держит один осколок</small></dd></div>
+          <div><dt>Мастер</dt><dd>Как на картах<small>Осколок Ворона — не династический камень, Джадо его шанс не поднимет</small></dd></div>
+          <div><dt>Возрождения</dt><dd>Рассчитывай на 2<small>В задании без лимита, про повтор источники спорят. С «Головой змеи» — ни одного</small></dd></div>
+        </dl>
+        <article class="topic">
+          <h2>Что нужно для входа</h2>
+          <ul class="boss-parts">
+            <li><img src="assets/passives/DeliriumNotable1.webp" alt="" loading="lazy"><strong>Туман Делириума 100%</strong><span>Большое зеркало, около 10 карт</span></li>
+            <li class="then"><img src="assets/bosses/simulacrum.webp" alt="" loading="lazy"><strong>Симулякр</strong><span>7 волн, камень от Т14</span></li>
+            <li class="then"><img src="assets/bosses/raven-reflection.webp" alt="" loading="lazy"><strong>Отражение Ворона</strong><span>За 7-ю волну всегда</span><b>3,86 div</b></li>
+            <li class="gate"><img src="assets/passives/DeliriumNotable5.webp" alt="" loading="lazy"><strong>Зеркало у Мэдокса</strong><span>Увядшая ива, юго-запад Атласа</span></li>
+          </ul>
+          <h2>Как дойти</h2>
+          <ol class="boss-path">
+            <li>Плитка Делириума → убей босса карты, пока держится туман → ищи на соседних картах <strong>Большое зеркало</strong>.</li>
+            <li>Убей босса и его отражение → активируй зеркало → туман накроет около 10 карт.</li>
+            <li>Редкие монстры и боссы поднимают бредовость. На 100% одна из карт сама станет Симулякром.</li>
+            <li>Освободи сумку: добыча на полу пропадает со следующей волной. Вставь камень от Т14 → 7 волн → забери Отражение Ворона.</li>
+            <li>Отнеси его к зеркалу у старейшины Мэдокса в Увядшей иве.</li>
+          </ol>
+          <p>Бесплатный Симулякр из тумана проходи всегда. <strong>Купленный за 9,9 div не бери</strong>: он тоже требует 100% тумана, а окупается примерно один заход из ста.</p>
+          <p><strong>Первая победа над Вороном</strong> откроет «Повторяющиеся кошмары»: +30% бредовости или +4 карты в тумане. Каждая даёт 3 очка Делириума.</p>
+          <h2>Бой</h2>
+          <ul class="boss-fight">
+            <li><strong>Урон</strong> всех пяти типов. Держи 75% к стихиям и подними хаос.</li>
+            <li><strong>Загорелось зеркало у края</strong> → оттуда ударит демон. Уходи вбок, не назад.</li>
+            <li><strong>Переход</strong> → он лечится, в центре взрыв. Беги к краю, сильные умения придержи.</li>
+            <li><strong>Огненный шар</strong> отскакивает от стены и летит обратно.</li>
+            <li><strong>Ледяная комета и столбы</strong> — самые сильные удары, перекат перед ними.</li>
+            <li><strong>Пять зеркал за спиной</strong> → иди вбок без остановки.</li>
+            <li><strong>Лучи через всю арену</strong> → лицо за краем показывает, откуда. Сквозь луч можно перекатиться.</li>
+          </ul>
+          <h2>Что падает ценного</h2>
+          <table class="boss-loot">
+            <thead><tr><th>Предмет</th><th class="num">Шанс</th><th class="num">div</th></tr></thead>
+            <tbody>
+              <tr><td>Осколок Ворона, для шлема</td><td class="num">≈ 2,5%</td><td class="num">194</td></tr>
+              <tr><td>Раздвоение личности, самоцвет</td><td class="num">3%</td><td class="num">≈ 7–16</td></tr>
+              <tr><td>Осколок Плута</td><td class="num">4,3%</td><td class="num">0,16</td></tr>
+              <tr><td>Полёт ужаса</td><td class="num">10%</td><td class="num">0,09</td></tr>
+            </tbody>
+          </table>
+          <p class="fine" id="price-raven">Цены — poe.ninja на 28 декабря. Шансы — 234 боя на 0.5. Цена «Раздвоения личности» зависит от свойств, её дают Path of Kalandra и Farm of Exile. Осколок Ворона увидит половина игроков за 28 боёв, девять из десяти — за 91.</p>
+          <details>
+            <summary>Симулякр · волны и добыча</summary>
+            <ul class="boss-fight"><li>Волну запускаешь сам. Каждая добавляет вредное свойство: прочитай список до старта. Хуже всего пробитие 25% сопротивлений.</li><li><strong>Косис</strong>: луч из живота → шаг вбок. Сферы взрываются → не стой рядом.</li><li><strong>Омнифобия</strong>: ближний бой → держи дистанцию и ходи по кругу.</li><li>Сначала мелкие, потом босс. Не дай зажать себя в угол.</li></ul>
+            <p>Ради чего: «Голоса» — 699 div, шанс неизвестен. Ключ от Реликвария Тангмазу — 0,5%, 122 div. «Мания величия» — 6%, около 1,0 div, цена зависит от свойств. Шансы — оценки, число заходов не указано. Возрождения — по числу свойств на камне.</p>
+          </details>
+          <p class="links"><a href="https://poe2db.tw/ru/Ravens_Reflection">Отражение Ворона</a><a href="https://poe2db.tw/ru/Simulacrum">Симулякр</a><a href="https://pathofkalandra.com/poe2/boss/the-raven-trickster">Шансы</a><a href="#atlas-delirium">Дерево Делириума</a></p>
+        </article>
+      </div>
+      <div id="boss-atziri" data-boss="Механики карт" data-heading="Атзири, Красная царица" data-short="Атзири" data-intro="6 кристаллов → Архитектор → ещё 6 → Атзири. Вход купить нельзя." data-icon="bosses/atziri-medallion" data-terms="храм ваал заряженный кристалл царская приёмная архитектор шипокадо медальон причастие атзири маяк ваал atziri temple communion energised crystal" hidden>
+        <dl class="facts">
+          <div><dt>Вход</dt><dd>12 кристаллов<small>Маяки ваал на картах. Купить нельзя</small></dd></div>
+          <div><dt>Что выгоднее</dt><dd><span class="good">По желанию</span><small>Весь доход — «Причастие Атзири» за 240 div</small></dd></div>
+          <div><dt>Мастер</dt><dd><a href="#jado">Джадо</a><small>Дорогое — камень, но бой длиннее</small></dd></div>
+          <div><dt>Возрождения</dt><dd>Есть<small>Умер → остальные комнаты почти пустеют</small></dd></div>
+        </dl>
+        <article class="topic">
+          <h2>Что нужно для входа</h2>
+          <ul class="boss-parts">
+            <li><img src="assets/abyss/Incursion.webp" alt="" loading="lazy"><strong>6 кристаллов</strong><span>Маяки ваал, карты от Т11</span></li>
+            <li class="then"><img src="assets/bosses/access-chamber.webp" alt="" loading="lazy"><strong>Царская приёмная</strong><span>С Архитектора, храм 75+</span></li>
+            <li><img src="assets/abyss/Incursion.webp" alt="" loading="lazy"><strong>Ещё 6 кристаллов</strong><span>Новый заход в храм</span></li>
+            <li class="gate"><img src="assets/bosses/atziri-medallion.webp" alt="" loading="lazy"><strong>Покои Атзири</strong><span>Руины ваал, северо-восток</span></li>
+          </ul>
+          <p>Три <strong>плитки Храма</strong> — не вход, а ускоритель: 5–6 кристаллов с карты. Запас — до 60, это 10 заходов подряд.</p>
+          <h2>Как дойти</h2>
+          <ol class="boss-path">
+            <li>Пульт в Руинах ваал → построй прямую дорогу к Атзири с веткой к Архитектору. Лишние комнаты — по бокам: разрушатся они, а не дорога.</li>
+            <li>Пройди около половины комнат → убей Архитектора → сразу поставь <strong>Царскую приёмную</strong> ближе к Атзири → закрой храм.</li>
+            <li>Ещё 6 кристаллов → почини дорогу → соедини приёмную с Покоями Атзири.</li>
+            <li>Пройди приёмную → убей Атзири в обеих фазах.</li>
+            <li><strong>Подними Медальон Атзири</strong> → открой Сокровищницу и шесть сундуков. Вышел без него → награда пропала.</li>
+          </ol>
+          <p>Добычу из боковых комнат забери до босса. Первые Архитектор и Атзири откроют 6 узлов <a href="#atlas-temple">дерева Храма</a>, каждая Атзири даёт 3 очка.</p>
+          <h2>Бой</h2>
+          <ul class="boss-fight">
+            <li><strong>Урон</strong> — физический, огонь и молния. Рога светятся цветом следующей стихии.</li>
+            <li><strong>Копьё в полу</strong> → кольцо крови: отбеги и пройди в просвет.</li>
+            <li><strong>Огненный круг в центре</strong> → выкатывайся сразу.</li>
+            <li><strong>Почти убита</strong> → уходит в зеркало, вторая фаза с полным здоровьем.</li>
+            <li><strong>Кольцо огня во второй фазе</strong> жжёт всё снаружи → беги внутрь.</li>
+            <li><strong>Красная молния</strong> → встань в узкую полосу посередине.</li>
+            <li><strong>Пузыри плоти</strong> убивают сразу → уходи от них.</li>
+            <li><strong>Последние 20%</strong> → по полу ползёт красная порча. Держи сильные умения на этот момент, отходи к западному краю.</li>
+          </ul>
+          <h2>Что падает ценного</h2>
+          <table class="boss-loot">
+            <thead><tr><th>Предмет</th><th class="num">Шанс</th><th class="num">div</th></tr></thead>
+            <tbody>
+              <tr><td>Причастие Атзири, династический камень</td><td class="num">не мерили</td><td class="num">240</td></tr>
+              <tr><td>Бесславие Зерфи, династический камень</td><td class="num">не мерили</td><td class="num">3,5</td></tr>
+              <tr><td>Горн плоти</td><td class="num">не мерили</td><td class="num">0,23</td></tr>
+              <tr><td>Шесть сундуков и храмовая валюта</td><td class="num">всегда</td><td class="num">≈ 1</td></tr>
+            </tbody>
+          </table>
+          <p class="fine" id="price-atziri">Цены — poe.ninja на 28 декабря. «≈ 1 div» — оценка Exiles Base на 1.0.</p>
+          <details>
+            <summary>Какой шанс на Причастие</summary>
+            <p>На 1.0 его никто не мерил. На 0.5 один автор получил <a href="https://exile.codex-wiki.com/guides/my-atziri-temple-boss-rush-strategy-poe-2-500-divine-drops/">2 штуки за 40 с лишним храмов</a>, и часть из них — заходы за Архитектором. Цена камня скачет: за неделю от 163 до 240 div.</p>
+            <p>Первый круг займёт 30–40 минут, налаженный — быстрее.</p>
+          </details>
+          <details data-master="jado"><summary>Мастер на этот бой · Джадо</summary></details>
+          <p class="links"><a href="https://maxroll.gg/poe2/currency/vaal-temple-atziri-farming">Гайд Maxroll</a><a href="https://exilesbase.com/blog/poe2-atziri-temple-farm-1-0">Гайд Exiles Base</a><a href="https://poe2db.tw/ru/Atziris_Communion">Причастие</a></p>
+        </article>
+      </div>
+      <div id="boss-aberration" data-boss="Экспедиция" data-heading="Отродье" data-intro="Олрот → Расколовшийся Трискелион → перековка → кратер в Кингсмарше." data-icon="bosses/triskelion" data-terms="трискелион перекованный расколовшийся развалины кингсмарша упавшая звезда макору aberration triskelion reforged kingsmarch" hidden>
+        <dl class="facts">
+          <div><dt>Вход</dt><dd>0,19 div<small>Трискелион Перекованный с биржи</small></dd></div>
+          <div><dt>Что выгоднее</dt><dd><span class="good">Карты</span><small>Бой даёт в среднем +0,8 div, расчёт</small></dd></div>
+          <div><dt>Мастер</dt><dd><a href="#jado">Джадо</a><small>Дорогое здесь — династические камни</small></dd></div>
+          <div><dt>Возрождения</dt><dd>Рассчитывай на 2<small>В задании без лимита, про повтор источники спорят. С «Головой змеи» — ни одного</small></dd></div>
+        </dl>
+        <article class="topic">
+          <h2>Что нужно для входа</h2>
+          <ul class="boss-parts">
+            <li><img src="assets/bosses/shattered-triskelion.webp" alt="" loading="lazy"><strong>Расколовшийся Трискелион</strong><span>Олрот, всегда</span><b>0,13 div</b></li>
+            <li class="then"><img src="assets/bosses/triskelion.webp" alt="" loading="lazy"><strong>Трискелион Перекованный</strong><span>Веризиевая наковальня в убежище</span><b>0,19 div</b></li>
+            <li class="gate"><img src="assets/passives/ExpeditionNotable1.webp" alt="" loading="lazy"><strong>Кратер в Развалинах Кингсмарша</strong><span>Побережье южнее старта Атласа</span></li>
+          </ul>
+          <h2>Как дойти</h2>
+          <ol class="boss-path">
+            <li>Пройди задание «Великая экспедиция» до победы над <a href="#boss-islands">Олротом</a>: без неё Отродье закрыто.</li>
+            <li>Развалины Кингсмарша → поговори с Макору → путь к кратеру.</li>
+            <li>Очисти кратер → вставь Трискелион в гнездо → бой.</li>
+          </ol>
+          <h2>Бой</h2>
+          <ul class="boss-fight">
+            <li><strong>Урон</strong> — физический, немного холода и молнии. Сам устойчив к огню и холоду.</li>
+            <li><strong>Босс стоит</strong> → уводи луч из глаза по кругу, не стой под метеоритами.</li>
+            <li><strong>75% здоровья</strong> → лечится до полного и начинает ходить. Не трать всё раньше.</li>
+            <li><strong>Взмах лапами и подъём на дыбы</strong> → держись сбоку, отходи при замахе.</li>
+            <li><strong>Паутина</strong> ближе к концу → урон почти не проходит. Беги по внешнему кругу.</li>
+          </ul>
+          <h2>Что падает ценного</h2>
+          <table class="boss-loot">
+            <thead><tr><th>Предмет</th><th class="num">Шанс</th><th class="num">div</th></tr></thead>
+            <tbody>
+              <tr><td>Зародившаяся сила, династический камень</td><td class="num">0,7%</td><td class="num">14,3</td></tr>
+              <tr><td>Зародившаяся защита, династический камень</td><td class="num">3,5%</td><td class="num">13,8</td></tr>
+              <tr><td>Искажённая твердь</td><td class="num">3%</td><td class="num">8,0</td></tr>
+              <tr><td>Зародившаяся возможность, династический камень</td><td class="num">2%</td><td class="num">6,8</td></tr>
+            </tbody>
+          </table>
+          <p class="fine" id="price-aberration">Цены — poe.ninja на 28 декабря. Чаще всего падает дешёвая подзвёздная руда. Шансы — 562 боя на 0.5.</p>
+          <details>
+            <summary>Откуда вывод</summary>
+            <p><a href="https://farmofexile.com/poe2/strategies/boss">Farm of Exile</a> на 28 декабря считает 22 div в час при 2,5 минуты на забег. Это расчёт, а записи Бездны дают 27–34.</p>
+          </details>
+          <details data-master="jado"><summary>Мастер на этот бой · Джадо</summary></details>
+          <p class="links"><a href="https://poe2db.tw/ru/Ruins_of_Kingsmarch">Развалины Кингсмарша</a><a href="https://poe2db.tw/ru/The_Triskelion_Reforged">Трискелион</a></p>
+        </article>
+      </div>
+      <div id="boss-islands" data-boss="Экспедиция" data-heading="Боссы островов" data-intro="Олрот, Утред, Медведь и Ворана: журнал, слух и дорогие камни." data-icon="bosses/saga-olroth" data-terms="олрот утред медведь ворана маноки стирн сага журнал экспедиции исход утреда осада вораны слухи остров olroth uhtred medved vorana saga logbook" hidden>
+        <dl class="facts">
+          <div><dt>Вход</dt><dd>Журнал и камень<small>Олрот и Утред — от Т14, Медведь и Ворана — от Т11</small></dd></div>
+          <div><dt>Что выгоднее</dt><dd><span class="good">Остров открылся → убей</span><small>Дольше двух минут не бей</small></dd></div>
+          <div><dt>Мастер</dt><dd><a href="#doryani">Дориани</a><small>Умения — как на вкладке <a href="#farm-expedition">Экспедиция</a></small></dd></div>
+          <div><dt>Возрождения</dt><dd>По камню<small>Своего лимита у островов нет</small></dd></div>
+        </dl>
+        <article class="topic">
+          <h2>Кто где</h2>
+          <table>
+            <thead><tr><th>Босс</th><th>Слух на острове</th><th>Сага, div</th><th>Ради чего</th></tr></thead>
+            <tbody>
+              <tr><td><img class="game-icon" src="assets/bosses/saga-olroth.webp" alt="">Олрот</td><td>«Исток падения...»</td><td>0,62</td><td>Исход Утреда · <strong>67,4 div</strong><small>Всегда даёт Расколовшийся Трискелион, 0,13 div</small></td></tr>
+              <tr><td><img class="game-icon" src="assets/bosses/saga-medved.webp" alt="">Медведь</td><td>«Конец круга...»</td><td>0,39</td><td>Осада Вораны · <strong>36,9 div</strong></td></tr>
+              <tr><td><img class="game-icon" src="assets/bosses/saga-uhtred.webp" alt="">Утред</td><td>«Пьющий звёзды...»</td><td>0,58</td><td>Опустевшая руна маны → «Клич искателя рун»<small><a href="#exp-rumours">Как зарядить</a>, одна на персонажа</small></td></tr>
+              <tr><td><img class="game-icon" src="assets/bosses/saga-vorana.webp" alt="">Ворана</td><td>«Последняя из павших...»</td><td>0,08</td><td>Неистовство Медведя · 4,5 div</td></tr>
+            </tbody>
+          </table>
+          <p class="fine" id="price-islands">Цены — poe.ninja на 28 декабря. Имена не перепутаны: камень с именем Вораны падает с Медведя, а с именем Медведя — с Вораны.</p>
+          <h2>Как дойти</h2>
+          <ol class="boss-path">
+            <li>Правая кнопка по саге → она активна. Без саги остров случайный.</li>
+            <li>Используй журнал у Развалин Кингсмарша → откроется кусок океана → найди остров по слуху.</li>
+            <li>Открой его камнем нужного уровня → убей босса.</li>
+          </ol>
+          <p>Виден слух <a href="#exp-rumours">«Упавшие звёзды...»</a> → журнал без саги: <a href="https://note.com/poe2_sat/n/nbec6a6fa8d5c">по записи игрока</a>, она может заменить этот остров.</p>
+          <h2>Бой</h2>
+          <ul class="boss-fight">
+            <li><strong>Олрот</strong> — холод и физический. Бросок меча взрывается на возврате: не стой на линии. Крик «Starfire» → луч через центр. Встаёт один раз.</li>
+            <li><strong>Утред</strong> — только холод. Серебристые знаки под ногами → не останавливайся. От вращающегося луча беги по кругу.</li>
+            <li><strong>Медведь</strong> — только физический. Почти всё бьёт вперёд: держись сбоку или сзади. Лечится, поэтому не затягивай.</li>
+            <li><strong>Ворана</strong> — физический и холод. Чёрный туман → сразу в безопасную зону: снаружи смерть за 1–2 секунды. Красная вспышка → убегай от вихря.</li>
+          </ul>
+          <details>
+            <summary>Окупится ли сага</summary>
+            <p>Шанс на лучший камень на 1.0 никто не мерил. При бое до двух минут сага Медведя окупится, если камень падает раз на 25 боёв, Олрота — раз на 40. Сагу Вораны ради камня не бери: нужен раз на 4.</p>
+            <p>Есть ещё Маноки, слух «Обезумевший вождь...»: саги у него нет.</p>
+            <p>Стирн живёт не на острове, а в Гробнице павшего рыцаря внутри обычной Экспедиции. Встретил вход → зайди: журнал падает всегда. Он уязвим к молнии.</p>
+          </details>
+          <p class="links"><a href="https://poe2db.tw/ru/Olroths_Saga">Сага Олрота</a><a href="https://poe2db.tw/ru/Medveds_Saga">Сага Медведя</a><a href="https://poe2db.tw/ru/Uhtreds_Saga">Сага Утреда</a><a href="https://poe2db.tw/ru/Voranas_Saga">Сага Вораны</a><a href="https://poe2path.com/guides/poe2-ocean-bosses-guide/">Разбор боёв</a></p>
+        </article>
+      </div>
+      <div id="boss-sevira" data-boss="Замки и аномалии" data-heading="Севира, суверен Сайласа" data-short="Севира" data-intro="Три замка → три печатки → стражи Сангуарского святилища." data-icon="bosses/first-signet" data-terms="печатка севиры ратмир лазарин морокуа эльдра ритва лаукото сангуарское святилище голод сайласа sevira signet sanguar sanctuary castle warlord" hidden>
+        <dl class="facts">
+          <div><dt>Вход</dt><dd>8,7 div<small>Три печатки с биржи</small></dd></div>
+          <div><dt>Что выгоднее</dt><dd><span class="good">Продай печатки</span><small>Бой возвращает ≈ 6 div, расчёт по 53 боям до 1.0.1</small></dd></div>
+          <div><dt>Мастер</dt><dd><a href="#jado">Джадо</a><small>«Голод Сайласа» — династический камень</small></dd></div>
+          <div><dt>Возрождения</dt><dd>Без лимита<small>С 1.0.1. С «Головой змеи» — ни одного</small></dd></div>
+        </dl>
+        <article class="topic">
+          <h2>Что нужно для входа</h2>
+          <ul class="boss-parts">
+            <li><img src="assets/bosses/first-signet.webp" alt="" loading="lazy"><strong>Первая печатка</strong><span>Ратмир → Эльдра</span><b>1,59 div</b></li>
+            <li><img src="assets/bosses/second-signet.webp" alt="" loading="lazy"><strong>Вторая печатка</strong><span>Лазарин → Ритва</span><b>3,67 div</b></li>
+            <li><img src="assets/bosses/third-signet.webp" alt="" loading="lazy"><strong>Третья печатка</strong><span>Морокуа → Лаукото</span><b>3,47 div</b></li>
+            <li class="gate"><img src="assets/siege/castle.webp" alt="" loading="lazy"><strong>Сангуарское святилище</strong><span>По печатке каждому стражу</span></li>
+          </ul>
+          <h2>Как дойти</h2>
+          <ol class="boss-path">
+            <li>Скрещённые мечи на Т15 и выше → убей босса → в последней комнате нажми <strong>призыв владыки</strong>. Горящие мечи дают его почти всегда, обычные — через раз.</li>
+            <li>Три призыва → пройди Ратмир, Лазарин и Морокуа. С каждого владыки почти всегда падает своя печатка.</li>
+            <li><strong>Не умирай и не выходи</strong> до его смерти: игроки так теряли печатку на продажу.</li>
+            <li>Сангуарское святилище откроется после всех трёх владык → поднимись к клятвокровным стражам → вложи печатки.</li>
+            <li>После победы подбери ключ → <strong>обойди дверь</strong> в конце арены, не нажимая: игроков она уводила в начало карты → сокровищница дальше.</li>
+          </ol>
+          <p>Первый бой по заданию «Суверен Сайласа» бесплатный. Как крутить замки серией → <a href="#farm-sieges">Осады</a>.</p>
+          <h2>Бой</h2>
+          <ul class="boss-fight">
+            <li><strong>Весь урон физический</strong>: нужны уклонение или броня и запас здоровья. С 1.0.1 у неё на 50% больше здоровья.</li>
+            <li><strong>Укус</strong> раз в 12 секунд, блок не спасает → уйди с места.</li>
+            <li><strong>Серия посохом</strong> → отойди до последнего удара.</li>
+            <li><strong>Кровавый луч</strong> в три ступени → разорви дистанцию на первой.</li>
+            <li><strong>Море крови</strong>, пол сужается до креста → мыши летят вдоль одной перекладины, встань на другую.</li>
+            <li><strong>Серия рывков</strong> → уйди с линии, перекат оставь на последний.</li>
+          </ul>
+          <h2>Что падает ценного</h2>
+          <table class="boss-loot">
+            <thead><tr><th>Предмет</th><th class="num">Шанс</th><th class="num">div</th></tr></thead>
+            <tbody>
+              <tr><td>Голод Сайласа, династический камень</td><td class="num">≈ 2%</td><td class="num">174</td></tr>
+              <tr><td>Наказ Бледного владыки</td><td class="num">13–14%</td><td class="num">лоты от 11</td></tr>
+              <tr><td>Погибель Бельмунда</td><td class="num">не мерили</td><td class="num">3,0</td></tr>
+              <tr><td>Колыбель крови</td><td class="num">не мерили</td><td class="num">1,7</td></tr>
+              <tr><td>Преданность Севиры</td><td class="num">8%</td><td class="num">1,17</td></tr>
+              <tr><td>Сосуд крови Севиры</td><td class="num">первый бой</td><td class="num">0,26</td></tr>
+            </tbody>
+          </table>
+          <p class="fine" id="price-sevira">Цены — poe.ninja на 28 декабря. Шансы — 53 боя до 1.0.1, «Голод» там упал примерно один раз. Падает ли Сосуд крови в повторном бою, источники не пишут.</p>
+          <details>
+            <summary>Владыки замков · бой</summary>
+            <ul class="boss-fight"><li><strong>Эльдра, Ратмир</strong> — физический урон. Удары и рывки идут через порталы: следи, откуда выйдет. Самый слабый замок по силе войска.</li><li><strong>Ритва, Лазарин</strong> — 80% урона в холод. Держи 75% и защиту от заморозки. Ледяные стены взрываются → отходи от них.</li><li><strong>Лаукото, Морокуа</strong> — физические удары топором, прыжки и вращение. Очень медленный → держи дистанцию.</li></ul>
+            <p>Подробных гайдов по владыкам нет, приёмы прочитаны по базе игры.</p>
+          </details>
+          <details>
+            <summary>Когда бить выгодно</summary>
+            <p>Вход окупится, если «Голод Сайласа» падает хотя бы раз на 30 боёв, а «Наказ» — раз на 7. После 1.0.1, где добычу подняли, шансы никто не мерил.</p>
+          </details>
+          <details data-master="jado"><summary>Мастер на этот бой · Джадо</summary></details>
+          <p class="links"><a href="https://poe2db.tw/ru/Sevira%2C_Sovereign_of_Silas">Севира</a><a href="https://poe2db.tw/ru/The_Sanguar_Sanctuary">Святилище</a><a href="https://maxroll.gg/poe2/currency/conquerors-of-wraeclast-castle-rushing">Замки, Maxroll</a></p>
+        </article>
+      </div>
+      <div id="boss-anomaly" data-boss="Замки и аномалии" data-heading="Карты аномалий" data-intro="Четыре особые карты с боссом и дорогим династическим камнем." data-icon="passives/KiracNotable4" data-terms="аномалия аномалии аномальные карты смертоносный босс династические камни поддержки заброшенное поместье скрытое убежище священный водоём нефритовые острова anomaly lineage" hidden>
+        <dl class="facts">
+          <div><dt>Вход</dt><dd>Камень Т15<small>6 свойств и больше</small></dd></div>
+          <div><dt>Что выгоднее</dt><dd><span class="good">Бей, когда рядом</span><small>Расчёт — 2–5 div за босса</small></dd></div>
+          <div><dt>Мастер</dt><dd><a href="#jado">Джадо</a><small>Династические камни чаще</small></dd></div>
+          <div><dt>Попытка</dt><dd>Одна<small>Смерть проваливает карту</small></dd></div>
+        </dl>
+        <article class="topic">
+          <h2>Где какой камень</h2>
+          <table>
+            <thead><tr><th>Карта</th><th>Как открыть</th><th>Лучший камень</th><th class="num">div</th></tr></thead>
+            <tbody>
+              <tr><td>Заброшенное поместье</td><td>Пройди карты с огоньками Дриохт</td><td>Свирепость Ригвальда</td><td class="num"><strong>102,0</strong></td></tr>
+              <tr><td>Нефритовые острова</td><td>Маяк каруи на карте рядом</td><td>Поток Ракиаты</td><td class="num"><strong>41,9</strong></td></tr>
+              <tr><td>Священный водоём</td><td>Временные привязи на картах рядом</td><td>Оживление Хаталя</td><td class="num"><strong>41,3</strong></td></tr>
+              <tr><td>Скрытое убежище</td><td>Сосуд Эстазунти на связанной карте</td><td>Кровопускание Аталуи</td><td class="num"><strong>35,0</strong></td></tr>
+            </tbody>
+          </table>
+          <p class="fine" id="price-anomaly">Цены — poe.ninja на 28 декабря. До 1.0 игроки оценивали шанс на лучший камень примерно в 5%, это 2–5 div за босса. На 1.0 его никто не мерил.</p>
+          <details data-master="jado"><summary>Мастер на этот бой · Джадо</summary></details>
+          <p class="links"><a href="https://poe2db.tw/ru/Anomaly_Map">Карты аномалий</a><a href="https://rankedboost.com/path-of-exile-2/lineage-support-gems/">Династические камни</a></p>
+        </article>
+      </div>
+      <div id="boss-zarokh" data-boss="Испытания" data-heading="Зарок, Вечный" data-short="Зарок" data-intro="Бария Джинна на 4 испытания → конец четвёртого этажа Сехем." data-icon="sekhemas/Djinn_Barya" data-terms="сехемы испытание сехем бария джинна реликвии честь песочные часы zarokh sekhemas djinn barya" hidden>
+        <dl class="facts">
+          <div><dt>Вход</dt><dd>Бария Джинна<small>Бери с 4 испытаниями</small></dd></div>
+          <div><dt>Что выгоднее</dt><dd><span class="good">Отдельная стратегия</span><small>Алтарь, маршрут и цены → <a href="#sekhemas">фарм Сехем</a></small></dd></div>
+          <div><dt>Мастер</dt><dd>Не влияет<small>Узлы Атласа здесь не действуют</small></dd></div>
+          <div><dt>Попытка</dt><dd>Одна<small>Честь 0 → забег окончен</small></dd></div>
+        </dl>
+        <article class="topic">
+          <h2>Как дойти</h2>
+          <ol class="boss-path">
+            <li>Бария Джинна на 4 испытания → Алтарь реликвий у входа в Испытание Сехем, 2-й акт.</li>
+            <li>Пройди три этажа. На четвёртом перед боссом восстанови честь.</li>
+            <li>Убей Зарока → забери реликвию → потрать ключи на сундуки: после выхода они сгорят.</li>
+          </ol>
+          <h2>Бой</h2>
+          <ul class="boss-fight">
+            <li><strong>Урон</strong> только физический.</li>
+            <li><strong>Песочные часы</strong>: босс исчез, центр светится → встань в центр и собери все 6 часов до полного оборота стрелки. Не успел → удар по чести и ещё одна фаза, а не конец забега.</li>
+            <li><strong>Вращающиеся щупальца</strong> → иди по кругу вместе с ними.</li>
+            <li><strong>Сфера времени</strong> останавливает и ранит → уходи сразу.</li>
+            <li><strong>Ниже 40% здоровья</strong> мины идут постоянно → держи путь отхода.</li>
+          </ul>
+          <p class="links"><a href="#sekhemas">Фарм Сехем</a><a href="https://poe2db.tw/ru/Djinn_Barya">Бария Джинна</a><a href="https://maxroll.gg/poe2/bosses/zarohk-the-temporal-boss-guide">Разбор боя Maxroll</a></p>
+        </article>
+      </div>
+      <div id="boss-trialmaster" data-boss="Испытания" data-heading="Мастер испытаний" data-intro="Три разных «конца» → дверь после 10-го раунда Испытания Хаоса." data-icon="bosses/victorious-fate" data-terms="испытание хаоса храм хаоса ультиматум трусливый смертельный победный конец ушмаль бахлак четца trialmaster trial of chaos cowardly deadly victorious fate" hidden>
+        <dl class="facts">
+          <div><dt>Вход</dt><dd>0,9 div<small>Три «конца» с биржи</small></dd></div>
+          <div><dt>Что выгоднее</dt><dd><span class="good">Продай части</span><small>Уники дешёвые, бей ради очков восхождения</small></dd></div>
+          <div><dt>Мастер</dt><dd>Не влияет<small>Узлы Атласа здесь не действуют</small></dd></div>
+          <div><dt>Попытка</dt><dd>Одна<small>Смерть завершает забег</small></dd></div>
+        </dl>
+        <article class="topic">
+          <h2>Что нужно для входа</h2>
+          <ul class="boss-parts">
+            <li><img src="assets/bosses/cowardly-fate.webp" alt="" loading="lazy"><strong>Трусливый конец</strong><span>Ушмаль, 10-й раунд</span><b>0,28 div</b></li>
+            <li><img src="assets/bosses/deadly-fate.webp" alt="" loading="lazy"><strong>Смертельный конец</strong><span>Бахлак, 10-й раунд</span><b>0,31 div</b></li>
+            <li><img src="assets/bosses/victorious-fate.webp" alt="" loading="lazy"><strong>Победный конец</strong><span>Четца, 10-й раунд</span><b>0,30 div</b></li>
+            <li class="gate"><img src="assets/bosses/ultimatum.webp" alt="" loading="lazy"><strong>Дверь справа</strong><span>Комната наград после 10-го раунда</span></li>
+          </ul>
+          <h2>Как дойти</h2>
+          <ol class="boss-path">
+            <li>Начертанный Ультиматум уровня 75+ → Храм Хаоса, 3-й акт.</li>
+            <li>Пройди 10 раундов: босс последнего даёт свою часть.</li>
+            <li>Не выходи → иди до 20-го и 30-го раунда: каждый десяток даёт следующую часть. Или докупи.</li>
+            <li>Все три части → дверь справа в комнате наград → бой.</li>
+          </ol>
+          <p><strong>Первая победа</strong> даёт последние 2 очка восхождения, если не взял их у Зарока.</p>
+          <h2>Бой</h2>
+          <ul class="boss-fight">
+            <li><strong>Урон</strong> в основном физический, есть все стихии.</li>
+            <li><strong>Первые секунды</strong> → сразу перекатись: может начать с тройного удара по земле.</li>
+            <li><strong>Крик «Ultimatum!» или «Entropy!»</strong> останавливает время → запомни, куда он бил, и выкатись в просвет.</li>
+            <li><strong>Копьё в земле</strong> → круг растёт, заранее уводи бой к краю.</li>
+            <li><strong>Кровавые сферы</strong> отскакивают от стен → следи за ними, а не за уроном.</li>
+          </ul>
+          <h2>Что падает ценного</h2>
+          <table class="boss-loot">
+            <thead><tr><th>Предмет</th><th class="num">Шанс</th><th class="num">div</th></tr></thead>
+            <tbody>
+              <tr><td>Ключ от Реликвария Мастера испытаний</td><td class="num">не мерили</td><td class="num">12,5</td></tr>
+              <tr><td>Кузня ненависти</td><td class="num">≈ 2%</td><td class="num">3,0</td></tr>
+              <tr><td>Былой блеск</td><td class="num">≈ 2%</td><td class="num">0,9</td></tr>
+            </tbody>
+          </table>
+          <p class="fine" id="price-trialmaster">Цены — poe.ninja на 28 декабря. Падает один уник из пяти. Шансы — 48 боёв, версия игры не указана.</p>
+          <details>
+            <summary>Доход с полного забега</summary>
+            <p>Farm of Exile записал 10 забегов по 30 раундов: 18,8 div в час при получасе на забег. Свойства копятся до конца, слабому персонажу проще остановиться на десятом.</p>
+          </details>
+          <p class="links"><a href="https://poe2db.tw/ru/The_Trialmaster">Мастер испытаний</a><a href="https://maxroll.gg/poe2/resources/trial-of-chaos">Гайд Maxroll</a></p>
         </article>
       </div>
     </section>
@@ -1075,8 +1818,8 @@
         <table>
           <thead><tr><th>Поставь до старта</th><th>Вместо</th><th>С Зарока</th><th>Чем платишь</th></tr></thead>
           <tbody>
-            <tr><td><a href="https://poe2db.tw/ru/The_Burden_of_Leadership">«Бремя лидерства»</a> · 0,003&nbsp;div</td><td>Двух печатей одного ряда</td><td><strong>Одно из трёх колец</strong> · 3,00, 5,00 или 0,99 div<small>Без двух печатей ≈ +2,4 div за забег, расчёт</small></td><td>Комнаты скрыты, реликвия сгорит</td></tr>
-            <tr><td><a href="https://poe2db.tw/ru/The_Changing_Seasons">«Сменяющиеся сезоны»</a> · 0,006&nbsp;div</td><td>Одной печати</td><td>«Образ песчаной бури» · около 3 div</td><td>Честь не восстановить</td></tr>
+            <tr><td><a href="https://poe2db.tw/ru/The_Burden_of_Leadership">«Бремя лидерства»</a> · 0,003&nbsp;div</td><td>Двух печатей одного ряда</td><td><strong>Одно из трёх колец</strong> · 2,00, 8,00 или 1,00 div<small>Без двух печатей ≈ +2,6 div за забег, расчёт</small></td><td>Комнаты скрыты, реликвия сгорит</td></tr>
+            <tr><td><a href="https://poe2db.tw/ru/The_Changing_Seasons">«Сменяющиеся сезоны»</a> · 0,009&nbsp;div</td><td>Одной печати</td><td>«Образ песчаной бури» · около 4 div</td><td>Честь не восстановить</td></tr>
           </tbody>
         </table>
         <small>Мгновенный выкуп и poe.ninja · 28.12.2026</small>
@@ -1103,7 +1846,7 @@
           <div>
             <h3><img src="assets/sekhemas/Gold_Key.webp" alt="">Золотой ключ</h3>
             <ol>
-              <li>Большой переливчатый тайник<small>Уникальный самоцвет «Великий образ» · 5–55 div, цена за день меняется вдвое</small></li>
+              <li>Большой переливчатый тайник<small>Уникальный самоцвет «Великий образ» · 7–42 div, цена за день меняется вдвое</small></li>
               <li>Золотой тайник с утерянными драгоценностями<small>Утерянные самоцветы</small></li>
               <li>Золотой царский тайник<small>Самоцветы</small></li>
               <li>Золотой тайник колдуна<small>Валюта</small></li>
@@ -1125,7 +1868,7 @@
           <p>Награда одинаковая → «Превосходный», потом «Добротный», потом обычный. На последнем этаже потрать остаток на реликвии, снаряжение или золото.</p>
         </details>
         <h2>Что продать с Зарока</h2>
-        <div class="sek-reward"><div><img src="assets/sekhemas/The_Last_Flame.webp" alt=""><img src="assets/sekhemas/The_Desperate_Alliance.webp" alt=""></div><span><b>Продай, в свой алтарь не ставь</b><small><a href="https://poe2db.tw/ru/The_Last_Flame">Последнее пламя</a> · 3500 div, почти не падает. «Противление тьме» · 3,73 div. <a href="https://poe2db.tw/ru/The_Desperate_Alliance">Отчаянный союз</a> · 3,04 div.</small></span></div>
+        <div class="sek-reward"><div><img src="assets/sekhemas/The_Last_Flame.webp" alt=""><img src="assets/sekhemas/The_Desperate_Alliance.webp" alt=""></div><span><b>Продай, в свой алтарь не ставь</b><small><a href="https://poe2db.tw/ru/The_Last_Flame">Последнее пламя</a> · 3000 div, почти не падает. «Противление тьме» · 3,24 div. <a href="https://poe2db.tw/ru/The_Desperate_Alliance">Отчаянный союз</a> · 2,96 div.</small></span></div>
         <p class="fine">Самоцветы и реликвии — poe.ninja на 28 декабря.</p>
         <p>Утерянные самоцветы смотри по одному. Дорогие: наибольшее число в свойстве, готовый набор из 3–4 свойств, шанс и сила крита вместе.</p>
         <p><strong>Доход никто не мерил</strong>, 2,8–5 div за забег — расчёт. Засеки 5 забегов: продажи минус 5 барий.</p>
@@ -1145,7 +1888,7 @@
         <p><strong>1 мастер на карту</strong> · у каждого по 4 очка. Мастера и умения можно бесплатно менять перед каждой картой.</p>
         <div id="jado" class="master-board" data-master="Джадо" data-terms="spycraft исключительные предметы базы осквернение горы разлом кровь улья очищенные верховный босс аномалии">
           <h3>Шпионаж Джадо</h3>
-          <p>Усиливает плитки. Горы, Разлом, очищенные карты, верховные боссы, кроме Арбитра пепла, и Ритуалы с Головой Хозяина.</p>
+          <p>Усиливает плитки. Горы, Разлом, очищенные карты, верховные боссы с дорогим династическим камнем и Ритуалы с Головой Хозяина.</p>
         </div>
         <div id="hilda" class="master-board" data-master="Хильда" data-terms="hunting хильду бездна зачистка">
           <h3>Охота Хильды</h3>
@@ -1161,7 +1904,7 @@
         <summary>Патч 1.0.1 · 24 декабря 2026</summary>
         <div class="item-strip"><span><img class="game-icon" src="assets/passives/AbyssNotable4.webp" alt=""><span><strong>Оружие зла</strong> → выбери 10% шанса на два очернённых свойства · <a href="#tablets">Бездна</a></span></span></div>
         <div class="item-strip"><span><img class="game-icon" src="assets/siege/enriched-bloodstone.webp" alt=""><img class="game-icon" src="assets/siege/bat-idol.webp" alt=""><span><strong>Обогащённые амулеты и Идол летучей мыши</strong> → новая добыча <a href="#siege-grounds">охотничьих угодий</a></span></span></div>
-        <div class="item-strip"><span><img class="game-icon" src="assets/passives/Blood2.webp" alt=""><span><strong>Севира</strong> → добычу подняли, здоровья на 50% больше · <a href="#boss-pinnacle">Верховные боссы</a></span></span></div>
+        <div class="item-strip"><span><img class="game-icon" src="assets/passives/Blood2.webp" alt=""><span><strong>Севира</strong> → добычу подняли, здоровья на 50% больше · <a href="#boss-sevira">Бой</a></span></span></div>
         <div class="item-strip"><span><img class="game-icon" src="assets/siege/castle.webp" alt=""><span><strong>Осады</strong> → трон на миникарте, повтор битвы кнопкой, картам командиров нужно меньше силы · <a href="#siege-run">Порядок</a></span></span></div>
         <div class="item-strip"><span><img class="game-icon" src="assets/abyss/Incursion.webp" alt=""><span><strong>Тайны Древних</strong> → новый эффект временно выключен хотфиксом 25 декабря, сам узел работает · <a href="#atlas-temple-20">Храм ваал</a></span></span></div>
         <div class="item-strip"><span><img class="game-icon" src="assets/items/Divine_Orb.webp" alt=""><span><strong>Лут-фильтр</strong> → перезагрузи в игре, старая версия с 1.0.1 не работает · <a href="#loot-filter">T15 Expedition</a></span></span></div>

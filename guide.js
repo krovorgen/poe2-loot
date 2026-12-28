@@ -10,15 +10,15 @@
     'city-abyss': ['Бездна в городах на Т16', 'Хильда · четыре слота · только под 200% Делириума.'],
     sekhemas: ['Фарм Сехем', 'Акт 2 → Испытание Сехем → Алтарь реликвий', ['sek-altar','Реликвии'], ['sek-run','Маршрут'], ['sek-chests','Сундуки'], ['t15','Стратегии фарма']],
     'farm-expedition': ['Большие экспедиции', 'Дориани · биом «Лес» · один журнал на цепочку островов.'],
-    'farm-plain': ['Обычные карты', 'Карты без значков механик · горы → Джадо, остальные биомы\u00a0→\u00a0Дориани.'],
+    'farm-plain': ['Обычные карты', 'Механику дают плитки · горы → Джадо, остальные биомы\u00a0→\u00a0Дориани.'],
     'farm-plan': ['Бездна на Т15', 'Любой биом, кроме гор · Дориани → Уламан → Глубины.'],
     'farm-cleansed': ['Очищенные карты на Т15', 'Белый кристалл на Атласе · Джадо · раскалывающие сферы.'],
     'farm-ritual': ['Ритуалы на Т16', 'Дориани · дорогие предзнаменования, без Головы Хозяина или с ней.'],
-    'farm-bosses': ['Боссы', 'Цитадели бей по пути, вход к верховным боссам чаще выгоднее продать.'],
     'farm-sieges': ['Осады замков', 'Три боя → три сюжетных замка → печатки на продажу.'],
     'farm-breach': ['Разлом на Т15', 'Камень Разлома → колония улья → Тул и Иш → мешок на продажу.'],
     atlas: [$('#title').textContent, $('#intro').textContent, ['masters', 'Мастера'], ['t15', 'План фарма']]
   }
+  for (const {id,dataset} of bosses.panels) pages[id] = [dataset.heading, dataset.intro]
   const sections = [...document.querySelectorAll('main > section')]
   const nav = [...document.querySelectorAll('header nav a')]
   const finder = $('#finder')
@@ -48,7 +48,7 @@
     ['stones','atlas-genesis'], ['choices','t15'], ['exp-kit','exp-tablets'], ['farm-build','t15'],
     ['map-tablets','farm-plan'], ['stone-help','farm-plan'], ['tablet-craft','tablets'], ['abyss-sources','tablets'],
     ['abyss-loot','farm-plan'], ['farm','farm-plan'], ['farm-abyss','farm-plan'], ['launch','farm-plan'],
-    ['farm-kulemak','boss-pinnacle'], ['earn','t15'], ['farm-prices','t15'], ['exp-rewards','exp-order']
+    ['farm-kulemak','boss-kulemak'], ['boss-tablets','boss-citadels'], ['boss-pinnacle','farm-bosses'], ['earn','t15'], ['farm-prices','t15'], ['exp-rewards','exp-order']
   ])
 
   // Деревья, которых больше нет в Атласе, открывают вкладку своего фарма.
@@ -83,10 +83,10 @@
       else link.removeAttribute('aria-current')
     }
     $('#uber-refund').hidden = id !== 'uber-refund'
-    const farmTab = page === 't15' && farm.show(target)
-    const [heading, description, ...links] = pages[farmTab || page]
+    const tab = page === 't15' ? farm.show(target) : page === 'bosses' && bosses.show(target)
+    const [heading, description, ...links] = pages[tab || page]
     document.title = heading + ' · База знаний PoE 2'
-    $('#to-top').href = '#' + (farmTab || page)
+    $('#to-top').href = '#' + (tab || page)
     if (page === 'home') {
       window.scrollTo(0,0)
       return
@@ -97,7 +97,7 @@
       `<a href="#${to}">${text} ${icon(section.contains(document.getElementById(to)) ? 'down' : 'arrow')}</a>`).join('')
     const sideTree = page === 'atlas' && mechanics.show(id)
     if (target?.closest('details')) target.closest('details').open = true
-    if (id === farmTab) {
+    if (id === tab) {
       window.scrollTo(0,0)
     } else if (sideTree && sideTree.matches('.genesis-tree')) {
       sideTree.scrollIntoView({block:'start'})
@@ -131,7 +131,7 @@
     .replace(/(ключ|очк|атлас|босс|алтар|карт|лук|узл)[а-я]*/g, '$1')
     .replace(/узел/g, 'узл')
     .replace(/(?<![а-яa-z])[тt][ -]?(?=\d)/g, 'т')
-    .replace(/(эффективност|свойств|заряд|журнал|экспедици|монстр|осколк|сехем)[а-я]*/g, '$1')
+    .replace(/(эффективност|свойств|заряд|журнал|экспедици|монстр|осколк|сехем|цитадел|аномал)[а-я]*/g, '$1')
     .replace(/(валют|деньг|денег)[а-я]*/g, 'валюта')
     .replace(/цен(ы|а|у|ой|е|ам|ах)?(?![а-я])/g, 'цен')
     .replace(/\s+/g, ' ')
@@ -143,12 +143,22 @@
   for (const part of sections) {
     if (part.id === 'home') continue
     const category = part.dataset.category || nav.find(a => a.hash === '#' + part.id).textContent
-    const [name, intro] = pages[part.id]
-    const text = part.dataset.terms ? [intro, part.dataset.terms, part.textContent].join(' ') : intro
-    add({id:part.id, name, category, text})
+    // У «Боссов» первую страницу описывает её собственная панель.
+    if (pages[part.id]) {
+      const [name, intro] = pages[part.id]
+      const text = part.dataset.terms ? [intro, part.dataset.terms, part.textContent].join(' ') : intro
+      add({id:part.id, name, category, text})
+    }
     for (const panel of part.querySelectorAll('[data-farm][id]')) {
       const [name, text] = pages[panel.id]
       add({id:panel.id, name, category, text})
+    }
+    for (const panel of part.querySelectorAll('[data-boss]')) {
+      const {id,dataset} = panel
+      // Умения мастера и узлы Атласа ищутся в своих разделах.
+      const own = panel.cloneNode(true)
+      for (const block of own.querySelectorAll('.farm-atlas,.master-plan')) block.remove()
+      add({id, name:dataset.heading, category, text:[dataset.intro, dataset.terms, own.textContent].join(' ')})
     }
     for (const t of part.querySelectorAll('article[id],details[id]')) {
       add({id:t.id, name:t.dataset.title || t.querySelector('h2,h3,summary').textContent,

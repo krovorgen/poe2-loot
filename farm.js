@@ -86,8 +86,8 @@ const farm = (() => {
     'farm-bosses': {
       master:'doryani', extra:[36527,32649],
       picks:['Голова змеи', 'Эволюционное давление', 'Улучшенная калибровка', 'Неустойчивое соединение'],
-      tip:'Арбитр пепла → оставь Дориани: «Голова змеи» с шансом 25% даст второй уник, но возродиться нельзя. Перед другим верховным боссом переключись на Джадо.',
-      swapTitle:'Для остальных верховных боссов и карт аномалий → Джадо',
+      tip:'Арбитр пепла → оставь Дориани: «Голова змеи» с шансом 25% даст второй уник, но возродиться нельзя. Перед боссом с дорогим династическим камнем переключись на Джадо.',
+      swapTitle:'Босс с дорогим династическим камнем или карта аномалии → Джадо',
       swap:['Нерасказанные истории', 'Непредвиденные угрозы', 'Частичный перевод', 'Не в тех руках'],
       swapTip:'Первые два главные. Бой с верховным боссом станет длиннее.'
     },
@@ -99,13 +99,10 @@ const farm = (() => {
     }
   }
 
-  function showSetup(active) {
-    const strategy = strategies[active]
-    setup.hidden = !strategy
-    if (!strategy) return
-    const {master,mode,extra,picks,tip,swap,swapTip,swapMaster = 'jado',swapTitle = 'Если идёшь с Джадо'} = strategy
-    const board = $('#' + master)
-    const title = board.querySelector('h3').textContent
+  // Мастера и Атлас меняешь редко, поэтому блок свёрнут, а четыре умения видны в заголовке.
+  function setupMarkup(active) {
+    const {master,mode,extra,picks,tip,swap,swapTip,swapMaster = 'jado',swapTitle = 'Если идёшь с Джадо'} = strategies[active]
+    const title = $('#' + master).querySelector('h3').textContent
     const choices = atlas.entries.filter(entry => atlasChoices[entry.skill])
     const main = choices.filter(({skill}) => atlasChoices[skill].length > 1 || extra.includes(skill))
     const rest = choices.filter(entry => !main.includes(entry))
@@ -133,26 +130,34 @@ const farm = (() => {
         <span>${text}</span>
       </div>`
     }
-    setup.innerHTML = `<h2><a href="#${master}">${title}</a> <small>4 очка</small></h2>
+    return `<details class="farm-setup"><summary>Мастер и Атлас <small>${title} · ${picks.join(' · ')}</small></summary>
+    <h2><a href="#${master}">${title}</a> <small>4 очка</small></h2>
     ${masters.plan(master,picks)}
     ${tip ? `<p>${tip}</p>` : ''}
     ${swap ? `<details><summary>${swapTitle}</summary>${masters.plan(swapMaster,swap)}${swapTip ? `<p>${swapTip}</p>` : ''}</details>` : ''}
     <h2>Основной Атлас <small>какие варианты выбрать</small></h2>
     ${main.map(row).join('')}
     <details><summary>Что сменить после другой стратегии</summary><ul>${note}</ul></details>
-    <details><summary>Остальные варианты · везде одинаковые</summary>${rest.map(row).join('')}</details>`
+    <details><summary>Остальные варианты · везде одинаковые</summary>${rest.map(row).join('')}</details></details>`
   }
+
+  const overview = $('[data-farm="t15"]')
+  const toolbar = $('.farm-toolbar')
 
   function show(target) {
     const active = target.closest('[data-farm]')?.dataset.farm || 't15'
-    showSetup(active)
+    setup.hidden = !strategies[active]
+    if (!setup.hidden) setup.innerHTML = setupMarkup(active)
     // У этих вкладок своя закупка камней. Поиск в тайнике нужен на всех.
     $('#waystone').hidden = ['farm-plain','city-abyss','farm-ritual','farm-cleansed'].includes(active)
     const islands = active === 'farm-expedition'
     waystone.href = islands ? waystone.dataset.islands : waystoneSearch
     $('#waystone-packs').hidden = islands
+    // В обзоре сначала ответ, куда идти, потом закупка камней.
+    if (active === 't15') overview.after(toolbar)
+    else overview.before(toolbar)
     for (const panel of panels) panel.hidden = panel.dataset.farm !== active
-    // Плитки покупаешь каждую серию, мастера и Атлас меняешь редко, поэтому они под закупкой.
+    // Плитки покупаешь каждую серию, поэтому они выше мастера.
     // Закупка из двух карточек → последнюю помечает data-shop.
     if (!setup.hidden) {
       const cards = [...document.querySelectorAll(`[data-farm="${active}"]>article`)]
@@ -165,5 +170,5 @@ const farm = (() => {
     }
     return active
   }
-  return {show, strategies}
+  return {show, strategies, setupMarkup}
 })()

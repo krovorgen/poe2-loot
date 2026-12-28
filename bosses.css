@@ -1,0 +1,90 @@
+/* Паспорт стратегии или босса: четыре ответа до всего остального */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin:6px 0 30px;border-block:1px solid var(--line)}
+.facts>div{padding:16px 18px}
+.facts>div:first-child{padding-left:0}
+.facts>div+div{border-left:1px solid var(--line)}
+.facts dt{color:var(--dim);font-size:13px}
+.facts dd{margin:5px 0 0;color:var(--ivory);font-size:17px;font-weight:550;line-height:1.35}
+.facts dd small{display:block;margin-top:4px;color:var(--dim);font-size:14px;font-weight:400;line-height:1.45}
+.facts dd .good{color:var(--teal)}
+
+/* Раздел боссов: список слева, босс справа */
+body[data-page=bosses] .hero:before{
+  background-image:linear-gradient(90deg,#090e0f 45%,transparent 71%,#090e0f 98%),url(assets/boss.webp);
+  background-size:100% 100%,56% auto;background-position:center,100% 40%
+}
+body[data-page=bosses] .hero:after{background:linear-gradient(0deg,#0d1013c9,transparent 55%)}
+body[data-page=bosses] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
+#bosses{display:grid;grid-template-columns:212px minmax(0,1fr);gap:0 44px;align-items:start}
+#bosses>[data-boss]{grid-column:2;min-width:0}
+#bosses>#farm-bosses{grid-column:1/-1}
+/* Прямая ссылка на босса открывает страницу с заголовка, а не с таблицы. */
+#bosses>[data-boss]{scroll-margin-top:3000px}
+.boss-rail{position:sticky;top:calc(var(--offset) + 20px);display:grid;gap:2px;height:auto;align-items:stretch;font-size:15px}
+.boss-rail h2{margin:16px 0 4px;padding-left:10px;font:500 13px/1.4 Golos,sans-serif;color:var(--dim)}
+.boss-rail a{height:auto;min-height:38px;gap:10px;padding:4px 10px;border-radius:7px;color:#c7cccb}
+.boss-rail img{width:26px;height:26px;object-fit:contain;flex:none}
+.boss-rail a:hover{color:var(--ivory);background:#191e21}
+.boss-rail a[aria-current]{color:var(--gold);background:#211d15}
+.boss-rail a[aria-current]:after{content:none}
+.boss-rail .boss-all:before{content:'←';width:26px;text-align:center}
+#bosses h2:not(.boss-rail h2,.farm-atlas h2){font-size:25px}
+#bosses .topic>h2:not(:first-child){margin-top:34px}
+#bosses .topic p{line-height:1.55}
+
+/* Вход складывается из частей, как рецепт */
+.boss-parts{display:flex;align-items:stretch;gap:10px;margin:16px 0 0;padding:0;list-style:none}
+.boss-parts li{position:relative;flex:1 1 0;display:flex;flex-direction:column;gap:3px;padding:16px;background:var(--panel);border:1px solid #333a3c;border-radius:10px;font-size:14px;line-height:1.45;color:#c0c4c5}
+.boss-parts li+li{margin-left:20px}
+.boss-parts li+li:before{content:'+';position:absolute;left:-31px;top:50%;width:30px;transform:translateY(-50%);text-align:center;color:var(--gold);font-size:22px}
+.boss-parts :is(.gate,.then):before{content:'→'}
+.boss-parts li.gate{background:#211c14;border-color:#76603a}
+.boss-parts img{width:52px;height:52px;object-fit:contain;margin-bottom:6px}
+.boss-parts strong{font-size:16px;line-height:1.3}
+.boss-parts b{margin-top:auto;padding-top:8px;color:var(--teal);font-weight:550;font-size:15px}
+
+.boss-path{margin:16px 0 0;padding:0;list-style:none;counter-reset:step}
+.boss-path li{position:relative;counter-increment:step;padding:0 0 16px 40px;line-height:1.5}
+.boss-path li:before{content:counter(step);position:absolute;left:0;top:0;width:25px;height:25px;display:grid;place-items:center;border:1px solid #76603a;border-radius:50%;color:var(--gold);font-size:13px;font-weight:600;background:#17150f}
+.boss-path li:not(:last-child):after{content:'';position:absolute;left:12px;top:29px;bottom:4px;width:1px;background:#4a3f2b}
+.boss-path li:last-child{padding-bottom:0}
+
+.boss-fight{margin:12px 0 0;padding:0;list-style:none}
+.boss-fight li{padding:10px 0;border-bottom:1px solid var(--line);line-height:1.5}
+.boss-fight li:last-child{border-bottom:0}
+
+#bosses table{width:100%;border-collapse:collapse;margin:14px 0}
+#bosses :is(th,td){padding:11px 8px;text-align:left;border-bottom:1px solid var(--line)}
+#bosses th{font-size:14px;color:var(--dim)}
+#bosses td small{display:block;color:var(--dim);font-size:14px;margin-top:3px}
+#bosses td strong{color:var(--teal);font-weight:600}
+#bosses td .beam{color:var(--ivory)}
+#bosses .beam:before{content:'';display:inline-block;width:5px;height:18px;margin-right:9px;border-radius:3px;vertical-align:-3px;background:var(--beam);box-shadow:0 0 9px var(--beam)}
+.beam.blue{--beam:#5b9bff}
+.beam.orange{--beam:#ff9a3c}
+.beam.red{--beam:#ff5147}
+#bosses .boss-loot td:last-child{color:var(--teal)}
+#bosses td:has(>.game-icon){white-space:nowrap}
+#bosses .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#bosses details p{font-size:15px}
+#bosses [data-master] .master-plan{margin-top:14px}
+#farm-bosses td:first-child a{display:flex;align-items:center;gap:12px;font-weight:550;font-size:17px;white-space:nowrap}
+#farm-bosses td small{white-space:normal}
+#farm-bosses td img{width:38px;height:38px;margin:0;object-fit:contain}
+#farm-bosses tbody tr{position:relative}
+#farm-bosses td:first-child a:after{content:'';position:absolute;inset:0}
+#farm-bosses tbody tr:hover{background:#161b1e}
+#farm-bosses tbody:not(:first-of-type) th{padding-top:30px}
+#farm-bosses tbody th{font:600 21px/1.3 Lora,Georgia,serif;color:var(--ivory)}
+
+@media(max-width:1020px){
+  #bosses{grid-template-columns:minmax(0,1fr)}
+  #bosses>[data-boss]{grid-column:1}
+  .boss-rail{position:static;display:flex;flex-wrap:wrap;gap:4px;margin-bottom:22px}
+  .boss-rail h2{display:none}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts>div:nth-child(3){border-left:0;padding-left:0}
+  .facts>div:nth-child(n+3){border-top:1px solid var(--line)}
+  .boss-parts{flex-wrap:wrap}
+  .boss-parts li{flex-basis:220px}
+}
