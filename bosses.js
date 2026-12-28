@@ -11,12 +11,15 @@ const bosses = (() => {
     `<h2>${group}</h2>${list.map(({id,dataset}) =>
       `<a href="#${id}"><img src="assets/${dataset.icon}.webp" alt="">${dataset.short || dataset.heading}</a>`).join('')}`).join('')
 
-  const {picks,swap,tip,swapTip} = farm.strategies['farm-bosses']
-  for (const box of root.querySelectorAll('[data-master]')) {
-    const jado = box.dataset.master === 'jado'
-    box.insertAdjacentHTML('beforeend', masters.plan(box.dataset.master, jado ? swap : picks) + `<p>${jado ? swapTip : tip}</p>`)
+  // Дерево и мастер на бой. У цитаделей — полный набор стратегии, у остальных — деревья из farm.bossTrees.
+  const {picks,swap,tip} = farm.strategies['farm-bosses']
+  for (const box of root.querySelectorAll('[data-setup]')) {
+    const id = box.dataset.setup
+    const plan = farm.bossTrees[id]
+    const own = {doryani:{picks, tip},
+      jado:{picks:swap, tip:'Главное — «Нерасказанные истории»: династические камни чаще, но бой дольше.'}}[plan?.master]
+    box.innerHTML = plan ? farm.treeSetup({...own, ...plan}) : farm.setupMarkup(id)
   }
-  for (const box of root.querySelectorAll('[data-setup]')) box.innerHTML = farm.setupMarkup(box.dataset.setup)
   bindChoiceCopy(root)
 
   function show(target) {

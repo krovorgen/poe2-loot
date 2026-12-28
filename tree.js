@@ -100,16 +100,22 @@ function bindChoiceCopy(root) {
   root.addEventListener('click', async e => {
     const button = e.target.closest('[data-copy-choice]')
     if (!button) return
-    const name = button.closest('li,.farm-choice').querySelector('b')
-    button.dataset.caption ??= button.textContent
+    const name = button.closest('li').querySelector('b')
+    // На вкладках фарма кнопкой служит само название, подпись стоит рядом с ним.
+    const caption = button.querySelector('small') || button
+    button.dataset.caption ??= caption.textContent
     try {
       await navigator.clipboard.writeText(name.textContent)
-      button.textContent = 'Скопировано'
+      caption.textContent = 'Скопировано'
     } catch {
       window.getSelection().selectAllChildren(name)
-      button.textContent = 'Скопируй вручную'
+      caption.textContent = 'Скопируй вручную'
     }
-    setTimeout(() => { button.textContent = button.dataset.caption }, 1800)
+    button.toggleAttribute('data-copied', true)
+    setTimeout(() => {
+      caption.textContent = button.dataset.caption
+      button.removeAttribute('data-copied')
+    }, 1800)
   })
 }
 

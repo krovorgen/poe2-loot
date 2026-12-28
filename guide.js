@@ -9,11 +9,11 @@
     t15: ['Стратегии фарма', 'Что фармить первым, сколько стоит вход и ради чего сворачивать с карт.'],
     'city-abyss': ['Бездна в городах на Т16', 'Хильда · четыре слота · только под 200% Делириума.'],
     sekhemas: ['Фарм Сехем', 'Акт 2 → Испытание Сехем → Алтарь реликвий', ['sek-altar','Реликвии'], ['sek-run','Маршрут'], ['sek-chests','Сундуки'], ['t15','Стратегии фарма']],
-    'farm-expedition': ['Большие экспедиции', 'Дориани · биом «Лес» · один журнал на цепочку островов.'],
-    'farm-plain': ['Обычные карты', 'Механику дают плитки · горы → Джадо, остальные биомы\u00a0→\u00a0Дориани.'],
+    'farm-expedition': ['Большие экспедиции', 'Дориани · биом «Трава» · один журнал на цепочку островов.'],
+    'farm-plain': ['Обычные карты', 'Механику дают плитки · горы → Джадо, Бездна\u00a0→\u00a0Дориани.'],
     'farm-plan': ['Бездна на Т15', 'Любой биом, кроме гор · Дориани → Уламан → Глубины.'],
     'farm-cleansed': ['Очищенные карты на Т15', 'Белый кристалл на Атласе · Джадо · раскалывающие сферы.'],
-    'farm-ritual': ['Ритуалы на Т16', 'Дориани · дорогие предзнаменования, без Головы Хозяина или с ней.'],
+    'farm-ritual': ['Ритуалы на Т16', 'Дориани, с Головой Хозяина — Джадо · дорогие предзнаменования.'],
     'farm-sieges': ['Осады замков', 'Три боя → три сюжетных замка → печатки на продажу.'],
     'farm-breach': ['Разлом на Т15', 'Камень Разлома → колония улья → Тул и Иш → мешок на продажу.'],
     atlas: [$('#title').textContent, $('#intro').textContent, ['masters', 'Мастера'], ['t15', 'План фарма']]
@@ -151,18 +151,19 @@
     }
     for (const panel of part.querySelectorAll('[data-farm][id]')) {
       const [name, text] = pages[panel.id]
-      add({id:panel.id, name, category, text})
+      add({id:panel.id, name, category, text:[text, farm.treeWords(panel.id)].join(' ')})
     }
     for (const panel of part.querySelectorAll('[data-boss]')) {
       const {id,dataset} = panel
-      // Умения мастера и узлы Атласа ищутся в своих разделах.
+      // Умения мастеров ищутся в своём разделе, от дерева берём только названия узлов.
       const own = panel.cloneNode(true)
+      const tree = own.querySelector('[data-setup]') ? farm.treeWords(own.querySelector('[data-setup]').dataset.setup) : ''
       for (const block of own.querySelectorAll('.farm-atlas,.master-plan')) block.remove()
-      add({id, name:dataset.heading, category, text:[dataset.intro, dataset.terms, own.textContent].join(' ')})
+      add({id, name:dataset.heading, category, text:[dataset.intro, dataset.terms, own.textContent, tree].join(' ')})
     }
     for (const t of part.querySelectorAll('article[id],details[id]')) {
       add({id:t.id, name:t.dataset.title || t.querySelector('h2,h3,summary').textContent,
-        category, text:[t.dataset.terms, t.matches('#masters,#farm-route') ? '' : t.textContent].join(' ')})
+        category, text:[t.dataset.terms, t.matches('#masters,#farm-route') ? '' : t.textContent, farm.treeWords(t.id)].join(' ')})
     }
   }
   mechanics.entries.forEach(add)

@@ -63,5 +63,18 @@ const passiveIcons = new Map(Object.entries({
   'AlvaNotable4': [2270, 32210, 13222],
   'DisablingMasterAlva': [1126],
   'AlvaNotable1': [48293, 18154],
-  'AnarchyNotable1': [20160]
+  'AnarchyNotable1': [20160],
+  'AbyssNotable1': [965],
+  'AbyssMonstersSpawn': [35469],
+  'AbyssNotable2': [64878],
+  'AbyssNotable': [43912],
+  'AbyssCrack': [4357],
+  'BreachNotable2': [36793],
+  'BreachNotable3': [24620],
+  'BreachNotable4': [7110, 63846],
+  'MapsAdditionalBreaches': [57514],
+  'ExpeditionNotable3': [12090, 379],
+  'ExpeditionNotable4': [51877],
+  'ExpeditionNotable5': [182],
+  'ExtremeArchaeology': [52933]
 }).flatMap(([icon, ids]) => ids.map(id => [id, icon])))
