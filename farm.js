@@ -50,7 +50,7 @@ const farm = (() => {
   // trees — какие деревья Атласа брать: ключ дерева, узлы [название, номер варианта, что он даёт] и примечание.
   // Номер 0 — выбора в узле нет, он просто должен быть взят. Остальные узлы стоят как в choices.js.
   // minor — узлы, которые отличаются от choices.js, но на доход почти не влияют: они только под раскрытием.
-  // lead — строка над блоком, name — подпись в «Что сменить», если она отличается от вкладки.
+  // name — подпись в «Что сменить», если она отличается от вкладки.
   // keep — своё дерево не нужно, остальное остаётся от прошлой стратегии.
   const effective = ['Путь впереди', 2, '+25% к эффективности монстров']
   const rares = ['Явление немезиды', 1, '+25% к эффективности редких']
@@ -68,25 +68,18 @@ const farm = (() => {
     ['Благословение источника', 0, '5% шанс лишнего свойства на «Сердце колодца»']
   ]
   const strategies = {
-    // Обычные карты, плитки в горах → какое дерево брать
+    // Обычные карты, плитки в горах. Не в горах — узлы Бездны.
+    // Вкладка показывает оба набора рядом, подписи к узлам стоят в plainNodes.
     'farm-plain': {
       master:'jado', picks:jado, name:'Обычные в горах',
-      lead:'<strong>Это набор для гор.</strong> Не в горах → мастер и деревья как на вкладке <a href="#farm-plan">Бездна</a>, другая механика → <a href="#plain-mixes">таблица ниже</a>.',
       trees:[
         ['main', [
-          ['Знание гор', 1, '+60% к числу плиток'],
-          ['История фаридунцев', 2, 'Гора: города фаридунов тоже дают плитки'],
-          rares, effective,
-          ['Избранный путь', 1, 'Ларцы'],
-          ['Влияние Повелителя', 1, 'Ещё ларец на картах с могучим боссом']
+          ['Знание гор', 1], ['История фаридунцев', 2], rares, effective,
+          ['Избранный путь', 1], ['Влияние Повелителя', 1]
         ]],
-        ['expedition', [
-          ['Возделывание моря', 2, 'Горы: океан тоже даёт плитки'],
-          ['Устойчивое развитие', 2, 'Взрывчатка']
-        ]]
+        ['expedition', [['Возделывание моря', 2], ['Устойчивое развитие', 2]]]
       ],
       minor:{'Былинное столкновение':1, 'Дар очищенных':1, 'Кровь на камнях':2, 'Сердце Порчи':3},
-      tip:'Камень бери осквернённый, иначе «Неожиданные задания» не сработают.',
       swapMaster:'doryani', swapTitle:'Не в горах → Дориани', swap:doryani
     },
     // Очищенные карты → какое дерево брать
@@ -224,6 +217,25 @@ const farm = (() => {
     }
   }
 
+  // Узлы, которые на вкладке «Обычные» отличаются: [не гора, гора]. Номера берутся из стратегий.
+  const plainNodes = {
+    'Избранный путь': ['Бродячие изгнанники', 'Ларцы'],
+    'Влияние Повелителя': ['Ещё алтарь на картах с могучим боссом', 'Ещё ларец на картах с могучим боссом'],
+    'История фаридунцев': ['Города фаридунов считаются пустыней', 'Города фаридунов считаются горами'],
+    'Возделывание моря': ['Океан и острова считаются травой', 'Океан и острова считаются горами'],
+    'Устойчивое развитие': ['Ещё веризиевый реликт в Экспедиции', 'Ещё взрывчатка: больше рунических монстров'],
+    'Былинное столкновение': ['Алтарь может усилить босса, за это ещё награда', 'Алтарь может сработать ещё раз на арене босса'],
+    'Дар очищенных': ['В очищенных областях чаще круги призыва', 'В очищенных областях чаще алтари'],
+    'Кровь на камнях': ['Боссы кругов призыва становятся могучими', 'Руны кругов охраняют 2 группы монстров'],
+    'Сердце Порчи': ['В областях с Порчей чаще изгнанники', 'В областях с Порчей чаще ларцы']
+  }
+  // Узлы биомов взяты все сразу: каждый работает только в своём биоме.
+  const biomeNodes = {
+    'Знание гор': '+60% к числу плиток', 'Знание трав': '+20% к эффективности монстров',
+    'Знание пустыни': '+10% к эффективности монстров', 'Знание леса': '+18% редких монстров',
+    'Знание болот': '+8% к размеру групп', 'Знание вод': '+20% валюты в сундуках'
+  }
+
   // Деревья для боссов: сам бой они почти не меняют, а помогают со входом и добычей.
   // Без master подойдёт мастер, с которым идёшь по картам. Общие подсказки к мастерам стоят в bosses.js, tip их заменяет.
   const bossTrees = {
@@ -329,11 +341,10 @@ const farm = (() => {
   }
 
   // Мастер, деревья механик и основной Атлас — по столбцу.
-  function treeSetup({master,picks,tip,lead,trees}) {
+  function treeSetup({master,picks,tip,trees}) {
     const main = trees.filter(([key]) => key === 'main')
     const other = trees.filter(([key]) => key !== 'main')
     return `<h2>Какое дерево брать <small>название узла копируется по клику</small></h2>
-    ${lead ? `<p class="tree-lead">${lead}</p>` : ''}
     <div class="tree-setup">
       ${master ? `<div><h3><a href="#${master}">${$('#' + master).querySelector('h3').textContent}</a> <small>мастер</small></h3>${masters.plan(master,picks,true)}${tip ? `<p>${tip}</p>` : ''}</div>` : ''}
       ${[other,main].filter(list => list.length).map(list => `<div>${list.map(treePart).join('')}</div>`).join('')}
@@ -346,10 +357,11 @@ const farm = (() => {
     return own?.[1] || (key === 'main' && minor[title]) || atlasChoices[treeNodes[key].find(node => node.title === title).skill]?.[0][0]
   }
 
-  function changes(active) {
+  // done — узлы, которые переставляешь отдельно.
+  function changes(active, twin, done = []) {
     const now = strategies[active]
-    return Object.entries(strategies).filter(([id,{keep}]) => id !== active && !keep).map(([id,before]) => {
-      const steps = now.trees.flatMap(([key]) => treeNodes[key].filter(({title}) => choice(now,key,title) !== choice(before,key,title))
+    return Object.entries(strategies).filter(([id,{keep}]) => id !== active && id !== twin && !keep).map(([id,before]) => {
+      const steps = now.trees.flatMap(([key]) => treeNodes[key].filter(({title}) => !done.includes(title) && choice(now,key,title) !== choice(before,key,title))
         .map(({title}) => `${title}&nbsp;№${choice(now,key,title)}`))
       const name = before.name || document.querySelector(`.farm-tabs a[href="#${id}"]`).textContent
       return `<li>После «${name}» → ${steps.join(', ') || 'ничего'}</li>`
@@ -362,20 +374,63 @@ const farm = (() => {
     return trees.length ? ['какое дерево брать', ...trees.map(([key,nodes]) => [treeNames[key], ...nodes.map(([title]) => title)].join(' '))].join(' ') : ''
   }
 
-  function setupMarkup(active) {
-    const now = strategies[active]
-    const {keep,swap,swapTip,swapMaster = 'jado',swapTitle = 'Если идёшь с Джадо'} = now
-    const named = now.trees.find(([key]) => key === 'main')[1].map(([title]) => title)
+  // Узлы основного Атласа, которые блок ещё не назвал.
+  function restNodes(now, named) {
     const rest = atlas.entries.filter(({skill,title}) => atlasChoices[skill] && !named.includes(title)).map(({skill,title}) => {
       const number = choice(now,'main',title)
       return [title, number, atlasChoices[skill].find(([n]) => n === number)[1]]
     })
+    return `<details><summary>Остальные узлы основного Атласа с выбором</summary><ul class="tree-rest">${rest.map(node => treeNode('main',node)).join('')}</ul></details>`
+  }
+
+  // Вкладка «Обычные»: в таблице узлы, которые у горы свои, под ней — общие для любой карты.
+  const mountain = strategies['farm-plain']
+  const usual = strategies['farm-plan']
+  const plainDiff = Object.keys(plainNodes).map(title => {
+    const key = treeNodes.main.some(node => node.title === title) ? 'main' : 'expedition'
+    return {key, title, numbers:[choice(usual,key,title), choice(mountain,key,title)]}
+  })
+
+  function plainRows(minor) {
+    return plainDiff.filter(({title}) => title in mountain.minor === minor).map(({key,title,numbers}) => {
+      const {skill} = treeNodes[key].find(node => node.title === title)
+      return `<tr><th scope="row" class="node"><img src="assets/passives/${passiveIcons.get(skill)}.webp" alt="">
+        <button type="button" data-copy-choice title="Копировать название"><b>${title}</b><small>копировать</small></button>
+        ${key === 'main' ? '' : `<small>${treeNames[key]}</small>`}</th>
+        ${numbers.map((number,i) => `<td><strong>№${number}</strong> ${plainNodes[title][i]}</td>`).join('')}</tr>`
+    }).join('')
+  }
+
+  function plainMarkup() {
+    const biomes = Object.entries(biomeNodes).map(([title,text]) => [title, choice(mountain,'main',title), text])
+    const named = [...Object.keys(biomeNodes), ...Object.keys(plainNodes), effective[0], rares[0], exile[0]]
+    return `<h2>Остальное дерево одинаковое <small>и для горы, и для не горы</small></h2>
+    <div class="tree-setup">
+      <div><h3>Узлы биомов <small>возьми все</small></h3><ul>${biomes.map(node => treeNode('main',node)).join('')}</ul>
+        <p>Каждый работает только в своём биоме, переключать их не нужно.</p></div>
+      <div>${treePart(['main', [effective, rares, exile]])}</div>
+      <div>${usual.trees.filter(([key]) => key !== 'main').map(treePart).join('')}</div>
+    </div>
+    <details><summary>Ещё ${Object.keys(mountain.minor).length} узла для горы, на доход почти не влияют</summary>
+      <table class="biome-table"><thead><tr><th>Узел</th><th>Не гора</th><th>Гора</th></tr></thead><tbody>${plainRows(true)}</tbody></table></details>
+    <details><summary>Что сменить после другой стратегии</summary>
+      <p>Узлы из своего столбца и ещё эти:</p><ul>${changes('farm-plan','farm-plain',Object.keys(plainNodes))}</ul></details>
+    ${restNodes(mountain, named)}`
+  }
+
+  function setupMarkup(active) {
+    if (active === 'farm-plain') return plainMarkup()
+    const now = strategies[active]
+    const {keep,swap,swapTip,swapMaster = 'jado',swapTitle = 'Если идёшь с Джадо'} = now
+    const named = now.trees.find(([key]) => key === 'main')[1].map(([title]) => title)
     return `${treeSetup(now)}
     ${swap ? `<details><summary>${swapTitle}</summary>${masters.plan(swapMaster,swap)}${swapTip ? `<p>${swapTip}</p>` : ''}</details>` : ''}
     ${keep ? '' : `<details><summary>Что сменить после другой стратегии</summary><ul>${changes(active)}</ul></details>
-    <details><summary>Остальные узлы основного Атласа с выбором</summary><ul class="tree-rest">${rest.map(node => treeNode('main',node)).join('')}</ul></details>`}`
+    ${restNodes(now, named)}`}`
   }
 
+  $('#plain-nodes').innerHTML = `<tr><th>Узлы Атласа<small>Переставь эти ${plainDiff.length - Object.keys(mountain.minor).length}, название копируется по клику</small></th><th>Не гора</th><th>Гора</th></tr>${plainRows(false)}`
+  bindChoiceCopy($('#plain-nodes'))
   const overview = $('[data-farm="t15"]')
   const toolbar = $('.farm-toolbar')
 
@@ -383,6 +438,10 @@ const farm = (() => {
     const active = target.closest('[data-farm]')?.dataset.farm || 't15'
     setup.hidden = !strategies[active]
     if (!setup.hidden) setup.innerHTML = setupMarkup(active)
+    if (active === 'farm-plain') for (const cell of document.querySelectorAll('[data-plan]')) {
+      const {master,picks} = strategies[cell.dataset.plan]
+      cell.innerHTML = masters.plan(master,picks,true)
+    }
     // У этих вкладок своя закупка камней. Поиск в тайнике нужен на всех.
     $('#waystone').hidden = ['farm-plain','city-abyss','farm-ritual','farm-cleansed'].includes(active)
     const islands = active === 'farm-expedition'
@@ -393,10 +452,12 @@ const farm = (() => {
     else overview.before(toolbar)
     for (const panel of panels) panel.hidden = panel.dataset.farm !== active
     // Дерево переставляешь до закупки, поэтому блок стоит сразу под паспортом, а на островах — под калькулятором.
+    // У «Обычных» главные узлы уже в таблице, под ней — общие.
     if (!setup.hidden) {
       const panel = $(`[data-farm="${active}"]`)
-      const top = active === 'farm-expedition' ? $('#exp-tree') : panel.querySelector('.facts')
-      if (top) top.after(setup)
+      const top = {'farm-expedition':'#exp-tree', 'farm-plain':'#plain-tree'}[active]
+      const place = top ? $(top) : panel.querySelector('.facts')
+      if (place) place.after(setup)
       else panel.prepend(setup)
     }
     for (const tab of tabs) {

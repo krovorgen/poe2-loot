@@ -11,17 +11,17 @@
   <link rel="stylesheet" href="style.css?v=5">
   <link rel="stylesheet" href="guide.css?v=16">
   <link rel="stylesheet" href="mechanics.css?v=13">
-  <link rel="stylesheet" href="farm.css?v=42">
+  <link rel="stylesheet" href="farm.css?v=43">
   <link rel="stylesheet" href="handbook.css?v=12">
   <link rel="stylesheet" href="masters.css?v=7">
   <script src="app.js?v=6" defer></script>
   <script src="passives.js?v=3" defer></script>
   <script src="choices.js?v=7" defer></script>
-  <script src="tree.js?v=15" defer></script>
+  <script src="tree.js?v=16" defer></script>
   <script src="atlas.js?v=24" defer></script>
   <script src="routes.js?v=15" defer></script>
   <script src="mechanics.js?v=18" defer></script>
-  <script src="farm.js?v=37" defer></script>
+  <script src="farm.js?v=38" defer></script>
   <script src="handbook.js?v=44" defer></script>
   <script src="masters.js?v=8" defer></script>
   <script src="uber.js?v=8" defer></script>
@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="sekhemas.css?v=5">
   <link rel="stylesheet" href="bosses.css?v=2">
   <script src="bosses.js?v=2" defer></script>
-  <script src="guide.js?v=65" defer></script>
+  <script src="guide.js?v=66" defer></script>
   <script src="loot.js?v=4" defer></script>
 </head>
 <body data-page="home">
@@ -361,7 +361,7 @@
             <tbody>
               <tr><th colspan="4">Подходит любая карта <small>механику добавляют плитки, значок на Атласе не нужен</small></th></tr>
               <tr><td><a href="#farm-plan"><img class="game-icon" src="assets/abyss/tablet.webp" alt="">Бездна</a></td><td>Любая, кроме гор. <strong>Основа</strong></td><td>≈ 1,4 div</td><td>2,9–3,1 div</td></tr>
-              <tr><td><a href="#farm-plain"><img class="game-icon" src="assets/passives/MountainBiome.webp" alt="">Обычные</a></td><td>Горы на Т16</td><td>≈ 1,8 div</td><td>2,4–2,9 div</td></tr>
+              <tr><td><a href="#farm-plain"><img class="game-icon" src="assets/passives/MountainBiome.webp" alt="">Обычные</a></td><td>Горы на Т16<small>Не гора → набор Бездны</small></td><td>≈ 1,8 div</td><td>2,4–2,9 div</td></tr>
               <tr><td><a href="#plain-mixes"><img class="game-icon" src="assets/TabletGeneric.webp" alt="">Обычные · 5 наборов</a></td><td>Любая, ради другой механики</td><td>1,1–2,0 div</td><td>0,7–2,1 div</td></tr>
               <tr><td><a href="#farm-ritual"><img class="game-icon" src="assets/items/Ritual_Tablet.webp" alt="">Ритуалы</a></td><td>Любая, но по 7 минут на карту</td><td>5,7 div</td><td>2,1 div</td></tr>
             </tbody>
@@ -428,34 +428,63 @@
       <div class="farm-atlas" hidden></div>
 
       <div id="farm-plain" data-farm="farm-plain">
-        <article class="topic" id="plain-maps" data-title="Обычные карты · что вставить" data-terms="пустая карта пустые карты без значков без механики без модификаторов обычные карты т15 т16 чем фармить плитки на продажу какие плитки ставить какой мастер джадо дориани шпион шпионаж бездна делириум заражённые заражение смотритель фарм плиток горы океан лес пустыня трава биом основы 82 купить трейд">
-          <h2>Что вставлять</h2>
-          <table>
-            <thead><tr><th>Биом и мастер</th><th>Плитки на 10 карт</th><th>10 камней</th><th>Чистыми с карты</th></tr></thead>
+        <article class="topic" id="plain-maps" data-title="Обычные карты · гора и не гора" data-terms="пустая карта пустые карты без значков без механики без модификаторов обычные карты т15 т16 чем фармить плитки на продажу какие плитки ставить какой мастер джадо дориани шпион шпионаж бездна делириум заражённые заражение смотритель фарм плиток горы океан лес пустыня трава биом основы 82 купить трейд что вставить какое дерево брать узлы атласа для гор переставить болото вода города фаридунов">
+          <h2>Гора или не гора</h2>
+          <p>Найди у карты на Атласе строку <strong>«Биом»</strong> и читай свой столбец сверху вниз. Нужна другая механика → <a href="#plain-mixes">пять наборов ниже</a>.</p>
+          <table class="biome-table">
+            <thead><tr><td></td><th scope="col"><img class="game-icon" src="assets/passives/GrassBiome.webp" alt="">Не гора</th><th scope="col"><img class="game-icon" src="assets/passives/MountainBiome.webp" alt="">Гора</th></tr></thead>
             <tbody>
               <tr>
-                <td><img class="game-icon" src="assets/abyss/tablet.webp" alt=""><strong>Кроме гор</strong><small><a href="#farm-plan">Дориани</a></small></td>
-                <td><img class="game-icon" src="assets/abyss/tablet.webp" alt=""><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_4VR3WrDIBh9leF1KBprlvRVRhGb2CEkGvwZK8Gb3vZqT7BX2MXGxsbewb7RdOkgJaXzRj2eczyHbwDGMusMWA1A9VYoCVbA8Npptmk58Bmwu55HLDyHr_Bx3IfP8HITnsJbeA-v4ft4ANmvRXS4G_7ITDYR3orWcj0-iCbC_LFvRS3sIgloXlYQE1JUReQ-sNbxFKITMUFOvM9Oot5w16jFuFHpug3XVG2pM9xQzTsmpJD3MwsEvV8nk1OkWjlp5yz_f0xYEAJhjqqLf2QXRfi2wijKyvxqt3PREi3zguASz0WIpDbrSdixGJ3cJ0fNtLC7s5lGKI4zrR97m9f68wEAAA">2 Бездны&nbsp;↗</a> + <img class="game-icon" src="assets/items/Delirium_Tablet.webp" alt=""><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQWwrCQAy8iux3KVbxeRWRZWujBNpt2YcopSB6Bf-9gj-CqIeINzK1ChUDIcmEmQwphXXKeSumpcgLh7kWU2Fh4Y2KUxBVINy2AMboRHe6Pvd0o3OHjnR5jzvOAz3oLIK3EOvMyi9F6YThJaYOTLPAhOHCgk_ysClS-ywGI_Ol9BasNJAp1KhXzFyr1ENtLEN2FXWrKvhIwKZIcYEurG_K_rg_HAyiaDL6I_WYNK_mLReNO9maW61RBt325xcM8RvqeAG2aq5yKwEAAA">1 Делириум&nbsp;↗</a><small>От 25% шанса на четыре дополнительные Бездны и свойство на монстров*. От 20% к осколкам Симулякра<br>10 хаосов</small></td>
-                <td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE3VPS0oDQRC9ylArA00wgYD0VSQ0lZkeaZz-0B8xGRpEt97BhRcQIQtFPUPNjaQdoxPE2tTn8T7VQ4gYUwDeg3VRWQMcgqyTx00nITOIWyeBAz0Md8Mt7emZPuilold6ojfa0_twX53Q43AzrxarGbAvvQD8vD8w0TTAoFVdlH4EVAMcXJCpsfOxCZP0RnphW4Ftq66Ftk0ABlfYJVmyaWWAn-W8zuuJ1ughJvtk9OhV3B495tFLyDkz0Oj-oRVE44WqhbYm_FyL_3L1zSw6f-HFAXZYXwa1-w2-PM2lPgHf5h6QbQEAAA">Т15&nbsp;↗</a><small>8 свойств, эффективность от 25%, редкость от 15%, группы от 20%<br>1–2 хаоса за штуку</small></td>
-                <td>2,9–3,1 div<small>71 карта с плитками на Глубины<br>Ошибка ±1,1</small></td>
+                <th scope="row">Биом</th>
+                <td>Трава, лес, пустыня, болото, вода</td>
+                <td>Горы<small>С узлами из этого столбца — ещё океан и города фаридунов</small></td>
               </tr>
               <tr>
-                <td><img class="game-icon" src="assets/t16.png" alt=""><strong>Горы на Т16</strong><small>Джадо</small></td>
-                <td><img class="game-icon" src="assets/TabletGeneric.webp" alt=""><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QX2rDMAzGrzL8HEritcvaq4xi3EYdgsQJ_lNaQqD0AqVPvUaexlgpu4JyoykNg4zVerD1WT_5s2rhvPbBiUUtyspjacRCOFgHq1c5iCYSfl8Ba3ShtjtQSx_dmW4cbXd6om-60md3pC9qRXRvxZ3e6l9Im4zlDeYe7HCBGcuwq3Jco5_0gJLxy2wWxzKZc-1W5wF6MwWykyRumugxlKaplNNXmfyDnkdQ5SBk5WTYlAnFCqwqNyo4cMpCodGgeX_47rJZjqwPX1KjfHS02qLf_xkhSzy9fv0A4XrAGWIBAAA">1 заражённая&nbsp;↗</a> + <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2WQXQrCMBCEryJ5LqJVqHgVkZDaVRbatORHlFIQL-ARxBv4IoiKZ9jeyK1VqLgv2XxhJsOUwjrlvBXTUuSFw1yLqbCw8EbFKYgqEG5bADM60p2u9Z5udO7RiR70rPf17o0udK8PInhbsdOs_IqUThgvMXVg2gdMGBcWfJL320Nqn8VgZL6U3oKVBjKFGvWKlWuVemiiZci5hoOqCj4WsClSXKDrN3_KMIqiMBxPwuGfaMSieTXvpGjTyc69sxpl0G1_2mDERTTzAkT3wFItAQAA">2 Смотрителя&nbsp;↗</a><small>От 30% к числу камней, на заражённой ещё 10% эффективности<br>5 хаосов</small></td>
-                <td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VQS2rDMBC9itEqhRCSLrzIVUoQsiUXgfVBn5BgBKHd9g5d5AKh0EVL2zOMb9SxlQRnkZVm3sx785464gML0ZN1R4wN0miyJl7U0bGqFSTNSdhbgRi896_9C3zCB_zBVwHfcIIfbH_7t2IGx_6wKFblA5mPeij31F2YTHOEG9kG4fJAcoStF5GbRX6ojqoSjpqGsqaRO6oM98jasjaKwZuSaKxMaZM2E618g076SemYk2F_EwwhzJQwlWL2Dm2YVEbnLxnPrpbLM0OxZ1mjN-2v28PCY5k1pa_viNbGuWiD4Dd2goujnZT-AZ8jGfeHAQAA">Осквернённый Т16&nbsp;↗</a><small>6 свойств, шанс камней от 100%, эффективность от 26%<br>3 хаоса за штуку</small></td>
-                <td>2,4–2,9 div<small><a href="https://www.youtube.com/watch?v=cZX5fBEzcg0">50 карт&nbsp;↗</a> вместе с крафтом основ<br>Засекал: 24–29 div в час</small></td>
+                <th scope="row">Ради чего</th>
+                <td>Предзнаменования Бездны, осколки Симулякра</td>
+                <td>Плитки на продажу, на Т16 ещё белые основы 82</td>
               </tr>
               <tr>
-                <td><img class="game-icon" src="assets/passives/MountainBiome.webp" alt=""><strong>Горы на Т15</strong><small>Джадо</small></td>
-                <td><img class="game-icon" src="assets/TabletGeneric.webp" alt=""><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QX2rDMAzGrzL8HEritcvaq4xi3EYdgsQJ_lNaQqD0AqVPvUaexlgpu4JyoykNg4zVerD1WT_5s2rhvPbBiUUtyspjacRCOFgHq1c5iCYSfl8Ba3ShtjtQSx_dmW4cbXd6om-60md3pC9qRXRvxZ3e6l9Im4zlDeYe7HCBGcuwq3Jco5_0gJLxy2wWxzKZc-1W5wF6MwWykyRumugxlKaplNNXmfyDnkdQ5SBk5WTYlAnFCqwqNyo4cMpCodGgeX_47rJZjqwPX1KjfHS02qLf_xkhSzy9fv0A4XrAGWIBAAA">3 заражённые&nbsp;↗</a><small>От 30% к числу камней, от 10% к эффективности монстров<br>12 хаосов</small></td>
-                <td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VQS2rDMBC9itGqgRCSQgLJVUoQsiUHgfVBn9JgBCXd9g5Z9AKl0EVCmzOMb9Sx1RZnkZVm3sx7855a4gML0ZNNS4wN0miyIV5U0bGyESRNSdhbgRgcu5fuAJ_wARc4FXCGd_jC9rt7Le7grXueFYvlhEwHPZR7aP-YTHOEa9kE4fJAcoStF5GbWX6ojqoUjpqasrqWT1QZ7pH1yJooem9KorFVStu0HWnlG3TUj0rHnAz7q2AIYaaEqRSzN2j9pDQ6f8lwdjGf_zIU28kKvWn_v90v3K-zpvTVDdHKOBdtEPzKTnBxsJPSD5cQJOiHAQAA">Осквернённый Т15&nbsp;↗</a><small>6 свойств, шанс камней от 100%, эффективность от 29%<br>1 хаос за штуку</small></td>
-                <td>2–3 div<small>Слова автора, больше 100 карт</small></td>
+                <th scope="row">Чистыми с карты</th>
+                <td><b>2,9–3,1 div</b><small><a href="https://docs.google.com/spreadsheets/d/11dOJBdIyx-sEVDESv0Wv_42yuePpZP8Q">71 карта&nbsp;↗</a> с плитками на Глубины, ошибка ±1,1</small></td>
+                <td><b>2,4–2,9 div</b><small><a href="https://www.youtube.com/watch?v=cZX5fBEzcg0">50 карт&nbsp;↗</a> вместе с крафтом основ, 24–&NoBreak;29&nbsp;div в час</small></td>
+              </tr>
+              <tr>
+                <th scope="row">Вход<small>10 карт с камнями</small></th>
+                <td>≈ 1,4 div</td>
+                <td>≈ 1,8 div<small>Выкуп каждого Т16 — ещё ≈ 25 тысяч золота</small></td>
+              </tr>
+              <tr>
+                <th scope="row">Плитки<small>На 10 карт</small></th>
+                <td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_4VR3WrDIBh9leF1KBprlvRVRhGb2CEkGvwZK8Gb3vZqT7BX2MXGxsbewb7RdOkgJaXzRj2eczyHbwDGMusMWA1A9VYoCVbA8Npptmk58Bmwu55HLDyHr_Bx3IfP8HITnsJbeA-v4ft4ANmvRXS4G_7ITDYR3orWcj0-iCbC_LFvRS3sIgloXlYQE1JUReQ-sNbxFKITMUFOvM9Oot5w16jFuFHpug3XVG2pM9xQzTsmpJD3MwsEvV8nk1OkWjlp5yz_f0xYEAJhjqqLf2QXRfi2wijKyvxqt3PREi3zguASz0WIpDbrSdixGJ3cJ0fNtLC7s5lGKI4zrR97m9f68wEAAA"><img class="game-icon" src="assets/abyss/tablet.webp" alt="">2 Бездны&nbsp;↗</a> + <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2VQWwrCQAy8iux3KVbxeRWRZWujBNpt2YcopSB6Bf-9gj-CqIeINzK1ChUDIcmEmQwphXXKeSumpcgLh7kWU2Fh4Y2KUxBVINy2AMboRHe6Pvd0o3OHjnR5jzvOAz3oLIK3EOvMyi9F6YThJaYOTLPAhOHCgk_ysClS-ywGI_Ol9BasNJAp1KhXzFyr1ENtLEN2FXWrKvhIwKZIcYEurG_K_rg_HAyiaDL6I_WYNK_mLReNO9maW61RBt325xcM8RvqeAG2aq5yKwEAAA"><img class="game-icon" src="assets/items/Delirium_Tablet.webp" alt="">1 Делириум&nbsp;↗</a> <b>10 хаосов</b><small>Бездна: от 25% шанса на четыре дополнительные Бездны и одно из трёх — эффективность монстров от 10%, число редких от 25%, их редкость от 15%</small><small>Делириум: от 20% к осколкам Симулякра</small></td>
+                <td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QX2rDMAzGrzL8HEritcvaq4xi3EYdgsQJ_lNaQqD0AqVPvUaexlgpu4JyoykNg4zVerD1WT_5s2rhvPbBiUUtyspjacRCOFgHq1c5iCYSfl8Ba3ShtjtQSx_dmW4cbXd6om-60md3pC9qRXRvxZ3e6l9Im4zlDeYe7HCBGcuwq3Jco5_0gJLxy2wWxzKZc-1W5wF6MwWykyRumugxlKaplNNXmfyDnkdQ5SBk5WTYlAnFCqwqNyo4cMpCodGgeX_47rJZjqwPX1KjfHS02qLf_xkhSzy9fv0A4XrAGWIBAAA"><img class="game-icon" src="assets/TabletGeneric.webp" alt="">1 заражённая&nbsp;↗</a> + <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_2WQXQrCMBCEryJ5LqJVqHgVkZDaVRbatORHlFIQL-ARxBv4IoiKZ9jeyK1VqLgv2XxhJsOUwjrlvBXTUuSFw1yLqbCw8EbFKYgqEG5bADM60p2u9Z5udO7RiR70rPf17o0udK8PInhbsdOs_IqUThgvMXVg2gdMGBcWfJL320Nqn8VgZL6U3oKVBjKFGvWKlWuVemiiZci5hoOqCj4WsClSXKDrN3_KMIqiMBxPwuGfaMSieTXvpGjTyc69sxpl0G1_2mDERTTzAkT3wFItAQAA">2 Смотрителя&nbsp;↗</a> <b>5 хаосов</b><small>На каждой: от 30% к числу путевых камней, от него зависит и число плиток</small><small>На заражённой ещё от 10% к эффективности монстров</small></td>
+              </tr>
+              <tr>
+                <th scope="row">Камень</th>
+                <td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAAE3VPS0oDQRC9ylArA00wgYD0VSQ0lZkeaZz-0B8xGRpEt97BhRcQIQtFPUPNjaQdoxPE2tTn8T7VQ4gYUwDeg3VRWQMcgqyTx00nITOIWyeBAz0Md8Mt7emZPuilold6ojfa0_twX53Q43AzrxarGbAvvQD8vD8w0TTAoFVdlH4EVAMcXJCpsfOxCZP0RnphW4Ftq66Ftk0ABlfYJVmyaWWAn-W8zuuJ1ughJvtk9OhV3B495tFLyDkz0Oj-oRVE44WqhbYm_FyL_3L1zSw6f-HFAXZYXwa1-w2-PM2lPgHf5h6QbQEAAA"><img class="game-icon" src="assets/abyss/t15.webp" alt="">Т15&nbsp;↗</a> <b>1–2 хаоса</b><small>8 свойств, эффективность от 25%, редкость монстров от 15%, группы от 20%</small></td>
+                <td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VQS2rDMBC9itEqhRCSLrzIVUoQsiUXgfVBn5BgBKHd9g5d5AKh0EVL2zOMb9SxlQRnkZVm3sx785464gML0ZN1R4wN0miyJl7U0bGqFSTNSdhbgRi896_9C3zCB_zBVwHfcIIfbH_7t2IGx_6wKFblA5mPeij31F2YTHOEG9kG4fJAcoStF5GbRX6ojqoSjpqGsqaRO6oM98jasjaKwZuSaKxMaZM2E618g076SemYk2F_EwwhzJQwlWL2Dm2YVEbnLxnPrpbLM0OxZ1mjN-2v28PCY5k1pa_viNbGuWiD4Dd2goujnZT-AZ8jGfeHAQAA"><img class="game-icon" src="assets/t16.png" alt="">Осквернённый Т16&nbsp;↗</a> <b>3 хаоса</b><small>6 свойств, шанс камней от 100%, эффективность от 26%</small></td>
+              </tr>
+              <tr>
+                <th scope="row">Мастер</th>
+                <td><a href="#doryani">Дориани</a><div data-plan="farm-plan"></div><small>Карты заражены всегда, заражённая плитка не нужна</small></td>
+                <td><a href="#jado">Джадо</a><div data-plan="farm-plain"></div><small>Первые два главные. «Неожиданные задания» работают только с осквернённым камнем</small></td>
               </tr>
             </tbody>
+            <tbody id="plain-nodes"></tbody>
           </table>
-          <p><strong>Вход на 10 карт с камнями:</strong> Бездна ≈ 1,4 div, горы ≈ 1,1–1,8. Выкуп одного Т16 — ещё ≈ 25 тысяч золота.</p>
-          <p><strong>Делириум третьей плиткой дал ≈ 0,41 div с карты</strong> по ценам 28 декабря. <a href="#atlas-delirium-12">Узел на осколки</a> закрыт → третья Бездна. Заражённая с Дориани не нужна: карты заражены всегда.</p>
-          <p class="fine">* Эффективность от 10%, число редких монстров от 25% или их редкость от 15%. Плитки — по 10 зарядов, мгновенный выкуп 28 декабря.</p>
+          <p class="fine">Плитки — по 10 зарядов, мгновенный выкуп 28 декабря.</p>
+          <div id="plain-tree"></div>
+          <h2>Другие случаи</h2>
+          <table class="biome-cases">
+            <tbody>
+              <tr><th scope="row">Гора, а камни только Т15</th><td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_22QX2rDMAzGrzL8HEritcvaq4xi3EYdgsQJ_lNaQqD0AqVPvUaexlgpu4JyoykNg4zVerD1WT_5s2rhvPbBiUUtyspjacRCOFgHq1c5iCYSfl8Ba3ShtjtQSx_dmW4cbXd6om-60md3pC9qRXRvxZ3e6l9Im4zlDeYe7HCBGcuwq3Jco5_0gJLxy2wWxzKZc-1W5wF6MwWykyRumugxlKaplNNXmfyDnkdQ5SBk5WTYlAnFCqwqNyo4cMpCodGgeX_47rJZjqwPX1KjfHS02qLf_xkhSzy9fv0A4XrAGWIBAAA">3 заражённые&nbsp;↗</a> за 12 хаосов и <a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VQS2rDMBC9itGqgRCSQgLJVUoQsiUHgfVBn9JgBCXd9g5Z9AKl0EVCmzOMb9Sx1RZnkZVm3sx7855a4gML0ZNNS4wN0miyIV5U0bGyESRNSdhbgRgcu5fuAJ_wARc4FXCGd_jC9rt7Le7grXueFYvlhEwHPZR7aP-YTHOEa9kE4fJAcoStF5GbWX6ojqoUjpqasrqWT1QZ7pH1yJooem9KorFVStu0HWnlG3TUj0rHnAz7q2AIYaaEqRSzN2j9pDQ6f8lwdjGf_zIU28kKvWn_v90v3K-zpvTVDdHKOBdtEPzKTnBxsJPSD5cQJOiHAQAA">осквернённый Т15&nbsp;↗</a> по 1 хаосу, остальное из столбца «Гора»<small>На плитках от 30% к числу камней и от 10% к эффективности. Камень: 6 свойств, шанс камней от 100%, эффективность от 29%. Вход ≈ 1,1 div, чистыми 2–3 div — <a href="https://exilesbase.com/blog/poe2-tablet-farm-1-0">слова автора&nbsp;↗</a>, больше 100 карт</small></td></tr>
+              <tr><th scope="row">Одна гора по пути</th><td>Иди с набором «Не гора»: «Знание гор» и так даст +60% к числу плиток<small>Столбец «Гора» — когда проходишь горы серией</small></td></tr>
+              <tr><th scope="row">Океан</th><td>«Возделывание моря» №2 → столбец «Гора», №3 → «Не гора»<small>Большие экспедиции ради плиток не бери: других механик там нет</small></td></tr>
+              <tr><th scope="row">Открыл гору, попал в другую область</th><td>Так работают «Неожиданные задания». Бонус горы остаётся</td></tr>
+              <tr><th scope="row">На горе уже есть Бездна или Разлом</th><td>Набор тот же. Плитку этой механики не добавляй: с ней такие же плитки падают реже</td></tr>
+              <tr><th scope="row">Не взят <a href="#atlas-delirium-12">узел на осколки</a></th><td>Вместо Делириума третья Бездна<small>С узлом Делириум дал ≈ 0,41 div с карты по ценам 28 декабря</small></td></tr>
+            </tbody>
+          </table>
           <details class="extra-info">
             <summary>Что собирать в горах</summary>
             <p>Плитки Ритуала, Бездны и Делириума продавай поштучно, даже белые стоят 0,23–0,32 div на 28 декабря. Остальные — пачкой.</p>
@@ -470,58 +499,56 @@
               </tbody>
             </table>
           </details>
-          <details class="extra-info">
-            <summary>Механика уже на карте, океан, источники</summary>
-            <p><strong>Фармишь плитки в горах, а карта на трещине Бездны или в области Разлома</strong> → 3 заражённые: по словам BawLoch, плитка механики снижает шанс на плитки этой же механики. В остальных биомах вставляй 2 Бездны и Делириум, как обычно.</p>
-            <p><strong>Океан</strong> → набор для гор, пока «Возделывание моря» стоит на «Горы». Поставил «Траву» ради островов → набор Бездны.</p>
-            <p class="links"><a href="https://docs.google.com/spreadsheets/d/11dOJBdIyx-sEVDESv0Wv_42yuePpZP8Q">Лог Бездны на 71 карту</a><a href="https://exilesbase.com/blog/poe2-tablet-farm-1-0">BawLoch, горы на Т15</a></p>
-          </details>
         </article>
         <article class="topic" id="plain-mixes" data-title="Обычные карты · 1 заражённая + 2 плитки механики" data-terms="смесь смеси наборы несколько стратегий заражённая и две плитки экспедиции два разлома две бездны два делириума два ритуала что попробовать обычная карта">
           <h2>Другая механика · 1 заражённая + 2 плитки</h2>
-          <p><strong>По записям все слабее таблицы выше</strong>, бери для смены механики. Мастер во всех пяти — Джадо, на вкладке по ссылке смотри только деревья. Камень — осквернённый Т15 от 6 свойств.</p>
-          <p><img class="game-icon" src="assets/TabletGeneric.webp" alt=""><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_4WRTWrDMBCFr1K0NkGWYsfJVUoQiq0UgS0Z_ZQGYwi5QOmq1_CqlJbSK8g36rhOqYMbKi0kjeZ7vJlpkHXceYs2DdK1k1qhDbIi94bvSoHaCLlDLSAWnkPXH0MXXvqn8AG76x9vwmd4D6_9KbyFDkXfUqB02_xAXBUQ3svSCTN-yALC4qEuZS7dYgAYwWmSYEziNeTe89KLwUwlwUmM2zY6Q7UVvtCL8WDKVzthmN4zb4VlRlRcKqnu_pTYDiJnS7n2ys2z2n9t0tWaxmA0IzOaJL82L6FlvCRpQjM6h-KrEKE4hX5kq3lDsqGY7cTrWBebvCdXw410h4vRQgimOqwvM4kjNPoBAAA">Заражённая&nbsp;↗</a> одна на все наборы, <strong>10 хаосов</strong>: эффективность от 10% и свойство на монстров* или редкость предметов от 8%. Это <a href="https://poe2db.tw/ru/Irradiated">+1 к уровню монстров</a> и, <a href="https://exilesbase.com/blog/poe2-tablet-farm-1-0">по словам BawLoch</a>, случайная механика.</p>
+          <dl class="facts">
+            <div><dt>Карта на Атласе</dt><dd>Любая<small>По записям все пять слабее таблицы выше</small></dd></div>
+            <div><dt>Мастер</dt><dd><a href="#jado">Джадо</a><small>Умения из столбца «Гора»</small></dd></div>
+            <div><dt>Камень</dt><dd><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_3VQS2rDMBC9itGqgRCSQgLJVUoQsiUHgfVBn9JgBCXd9g5Z9AKl0EVCmzOMb9Sx1RZnkZVm3sx7855a4gML0ZNNS4wN0miyIV5U0bGyESRNSdhbgRgcu5fuAJ_wARc4FXCGd_jC9rt7Le7grXueFYvlhEwHPZR7aP-YTHOEa9kE4fJAcoStF5GbWX6ojqoUjpqasrqWT1QZ7pH1yJooem9KorFVStu0HWnlG3TUj0rHnAz7q2AIYaaEqRSzN2j9pDQ6f8lwdjGf_zIU28kKvWn_v90v3K-zpvTVDdHKOBdtEPzKTnBxsJPSD5cQJOiHAQAA">Осквернённый Т15&nbsp;↗</a><small>1 хаос. 6 свойств, шанс камней от 100%, эффективность от 29%</small></dd></div>
+            <div><dt>Первая плитка, общая для всех</dt><dd><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_4WRTWrDMBCFr1K0NkGWYsfJVUoQiq0UgS0Z_ZQGYwi5QOmq1_CqlJbSK8g36rhOqYMbKi0kjeZ7vJlpkHXceYs2DdK1k1qhDbIi94bvSoHaCLlDLSAWnkPXH0MXXvqn8AG76x9vwmd4D6_9KbyFDkXfUqB02_xAXBUQ3svSCTN-yALC4qEuZS7dYgAYwWmSYEziNeTe89KLwUwlwUmM2zY6Q7UVvtCL8WDKVzthmN4zb4VlRlRcKqnu_pTYDiJnS7n2ys2z2n9t0tWaxmA0IzOaJL82L6FlvCRpQjM6h-KrEKE4hX5kq3lDsqGY7cTrWBebvCdXw410h4vRQgimOqwvM4kjNPoBAAA">Заражённая&nbsp;↗</a><small>10 хаосов. Эффективность от 10% и свойство на монстров* или редкость предметов от 8%</small></dd></div>
+          </dl>
           <table>
-            <thead><tr><th>Набор</th><th>Какое дерево</th><th>2 плитки по 10 зарядов</th><th>Все три</th><th>Чистыми с карты</th></tr></thead>
+            <thead><tr><th>Набор</th><th>Дерево с вкладки</th><th>2 плитки по 10 зарядов</th><th>Все три</th><th>Чистыми с карты</th></tr></thead>
             <tbody>
               <tr>
                 <td><img class="game-icon" src="assets/abyss/tablet.webp" alt=""><strong>Бездна</strong></td>
-                <td><a href="#farm-plan">Как на вкладке Бездна</a></td>
+                <td><a href="#farm-plan">Бездна</a></td>
                 <td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_4VR3WrDIBh9leF1KBprlvRVRhGb2CEkGvwZK8Gb3vZqT7BX2MXGxsbewb7RdOkgJaXzRj2eczyHbwDGMusMWA1A9VYoCVbA8Npptmk58Bmwu55HLDyHr_Bx3IfP8HITnsJbeA-v4ft4ANmvRXS4G_7ITDYR3orWcj0-iCbC_LFvRS3sIgloXlYQE1JUReQ-sNbxFKITMUFOvM9Oot5w16jFuFHpug3XVG2pM9xQzTsmpJD3MwsEvV8nk1OkWjlp5yz_f0xYEAJhjqqLf2QXRfi2wijKyvxqt3PREi3zguASz0WIpDbrSdixGJ3cJ0fNtLC7s5lGKI4zrR97m9f68wEAAA">2 Бездны&nbsp;↗</a><small>От 25% шанса на четыре дополнительные Бездны</small></td>
                 <td>17 хаосов</td>
                 <td>Записи нет<small>С Делириумом вместо заражённой — 2,9–3,1 div</small></td>
               </tr>
               <tr>
                 <td><img class="game-icon" src="assets/TabletBreach.webp" alt=""><strong>Разлом</strong><small><a href="https://conquestcapped.com/guides/path-of-exile-2/breach-farming/">Два Разлома</a></small></td>
-                <td><a href="#farm-breach">Как на вкладке Разлом</a></td>
+                <td><a href="#farm-breach">Разлом</a></td>
                 <td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_4WRXU7EIBSFt2J4biZAS6edrZgJYVrGkLTQ8GOcNLy4EV1C3zRqXAPuSLBjUtOZyAtwuN_h3NwRGMusM2A3AjVYoSTYAcMbp9mh48BnwJ4GHrXwFN7D69djeAvTTXgOU3iJwmf4CBPIfkyix-34W85kG-Wj6CzX84Noo8wfhk40wm4SQIstrmBdoTKW3rPO8ZSiFzFCQbzPzsxguGvVZt6odP2Ba6qO1BluqOY9E1LIu5UFgt7vk8k5UaOctOsq_29KDEtCIMSovvhHdhHKt3WOIlbhFYTJNahABS5JXuVrCJHUzX4Rdm6MLu6Lo2Za2NOfoUYpzjOtb3Pv2uP0AQAA">2 Разлома&nbsp;↗</a><small>От 45% к числу <a href="#atlas-genesis">даров утробы</a></small></td>
                 <td>14 хаосов</td>
                 <td>1,6–2,1 div<small><a href="https://www.youtube.com/watch?v=yr2-RfaCeHw">50 карт&nbsp;↗</a> и <a href="https://www.youtube.com/watch?v=f2MmeXBpI2o">ещё 50&nbsp;↗</a>, без заражённой</small></td>
               </tr>
               <tr>
                 <td><img class="game-icon" src="assets/items/Ritual_Tablet.webp" alt=""><strong>Ритуал</strong><small>+1 алтарь</small></td>
-                <td><a href="#farm-ritual">Как на вкладке Ритуалы</a></td>
+                <td><a href="#farm-ritual">Ритуалы</a></td>
                 <td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_4WRTW7DIBCFr1KxtiIwJnVylShCxCYVkg0WP1Ujy5vkIO0RvKzaS5AbdahTyZVTlQ3DY77HG9Ej54UPDm17ZDqvjEZb5GQVrDg0Eg0Z8qdOghZf42d8v57jRxwf4lsqr5c4gjii7NsEPHb9T7vQNchH1XhppwtVgyxfukZVyq8SwIucbEpGSYmh91k0QaYYrYIMDA9DdoM6J0NtVtPGdWgP0nJz5MFJx61shdJKPy0sCFjsk8ktUmWC9suu4d-YOV4zhjGEvftGdheijxtKACvzBZSzv6CCFPma0ZIuIcLSNPtZ2GkwPjvPSius8qdfvwoSfGhaX8AfYFb1AQAA">2 Ритуала&nbsp;↗</a><small>От 50% к шансу предзнаменований</small></td>
                 <td>30 хаосов</td>
                 <td>2,1 div<small><a href="https://www.youtube.com/watch?v=Q_rsExklRmI">50 карт&nbsp;↗</a> на Т16 по 7 минут, без заражённой</small></td>
               </tr>
               <tr>
                 <td><img class="game-icon" src="assets/items/Delirium_Tablet.webp" alt=""><strong>Делириум</strong><small>Туман гуще</small></td>
-                <td><a href="#boss-raven">Как для Ворона</a></td>
+                <td><a href="#boss-raven">Ворон</a></td>
                 <td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_4VRW2rDMBC8StG3CZYdJXGuUoJQ7E0R2JLRozQYQ0iv0P9eIT-F0vYQ6o26ilNwcUIFQtrRzmhG6oh1wnlL1h3RrZNakTWxUHojtjWQPiFu3wJi4TV8hvfvY_gIp7vwEt7O5QHnc_gKJ5KchVDnvvulCFUhvJO1AzMcyApheGprWUo3iwSer_IFY5QWS-x9FLWHaKWR6CNL-z65kFoLvtKzYeHKN1swXO-4t2C5gUZIJdXDRIKixCaKXCyV2is37er_tZml6DJNM1pcvSO5nm1Z5BRpq2yajd0izek8WzB8limJsphmMzI7BOOjerQ1wki3__OzCOGnxvEDmHbTEPkBAAA">2 Делириума&nbsp;↗</a><small>От 20% к осколкам Симулякра. Нужен <a href="#atlas-delirium-12">узел на осколки</a></small></td>
                 <td>14 хаосов</td>
                 <td>Записей нет</td>
               </tr>
               <tr>
                 <td><img class="game-icon" src="assets/TabletExpedition.webp" alt=""><strong>Экспедиция</strong><small><a href="https://www.pathofexile.com/forum/view-thread/4000864">+1 реликт, +35% плотности</a></small></td>
-                <td><a href="#farm-expedition">Как для островов</a><small>«Расширение территории» → №2</small></td>
+                <td><a href="#farm-expedition">Экспедиция</a><small>«Расширение территории» → №2</small></td>
                 <td><a href="https://ru.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAAC_4WSTUrEMBiGryJZl6FNk3Y6V5ESMm1GAm1a8iMOpQtdeA1PILhQKOPCK2Ru5Fer2KEVs0nyJs_7_fB1yFhunUG7DjWtlY1CO2RE4TTfVwL1AbLHVoDmn_y7H84P_uRfrvyzP53v_Yd_868gPvrBDyj4sgKn6-4H4qoE-SArK_T0IEuQxV1byULazQiwNM2yhFCSwNdbXjkx5lJLSCQO-z5YZaKEhFlCY0oWUER_odYIVzabaWPK1XuhWXNgzgjDtKi5VFLdLC0gbj6afJdRNE7Z5a_-39JwmFAahjjKVmOs1xanWRwBtsULCNO_IBIRDP3Yxni1IXmfz5KdCmOz--youZb2eDEPIMEojOsT8iLu9C8CAAA">2 Экспедиции&nbsp;↗</a><small>От 30% к дублированию рунических монстров, от 15% к числу меток</small></td>
                 <td>≈ 10 хаосов</td>
                 <td>≈ 0,7–0,8 div<small>Расчёт: <a href="https://www.youtube.com/watch?v=aVprdKjXqh4">60 очищенных карт&nbsp;↗</a> без раскалывающих сфер</small></td>
               </tr>
             </tbody>
           </table>
-          <p class="fine">* На каждой плитке: эффективность от 10%, число редких монстров от 25% или их редкость от 15%. Мгновенный выкуп 28 декабря, за плитку ещё 10–15 тысяч золота.</p>
+          <p class="fine">* На каждой плитке: эффективность от 10%, число редких монстров от 25% или их редкость от 15%. Мгновенный выкуп 28 декабря, за плитку ещё 10–15 тысяч золота. Заражённая даёт <a href="https://poe2db.tw/ru/Irradiated">+1 к уровню монстров</a> и, <a href="https://exilesbase.com/blog/poe2-tablet-farm-1-0">по словам BawLoch</a>, случайную механику.</p>
         </article>
       </div>
 

@@ -178,8 +178,7 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 
 /* Какое дерево брать: мастер, дерево механики и основной Атлас рядом */
 .farm-atlas:not([hidden]){display:flex;flex-wrap:wrap;gap:0 28px;container-type:inline-size}
-.farm-atlas>:is(h2,.tree-lead,.tree-setup,details[open]){flex:0 0 100%}
-:is(#t15,#bosses) .farm-atlas>.tree-lead{margin:0 0 12px;font-size:16px}
+.farm-atlas>:is(h2,.tree-setup,details[open]){flex:0 0 100%}
 .farm-atlas>h2{margin:0 0 14px}
 #exp-tree{scroll-margin-top:22px}
 #exp-tree+.farm-atlas{margin-top:28px}
@@ -219,10 +218,29 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 #exp-rumours ul+h3{margin-top:18px}
 
 /* Обычные карты */
-#plain-maps>table :is(th,td):first-child,#plain-mixes>table :is(th,td):nth-child(4){white-space:nowrap}
-#plain-maps>table th:nth-child(2){width:33%}
-#plain-maps>table th:last-child{width:22%}
-:is(#plain-maps,#plain-mixes)>table td:last-child{color:var(--teal)}
+/* Два столбца «Не гора» и «Гора», свой читаешь сверху вниз */
+#t15 .biome-table{width:100%;table-layout:fixed;border-collapse:collapse;margin:16px 0}
+#t15 .biome-table :is(th,td){padding:12px 18px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line);font-size:15px;line-height:1.45}
+#t15 .biome-table :is(th,td):first-child{width:23%;padding-left:0}
+#t15 .biome-table :is(th,td):nth-child(n+2){border-left:1px solid var(--line)}
+#t15 .biome-table :is(th,td):nth-child(3){background:var(--panel)}
+#t15 .biome-table :is(th,td)>small{display:block;margin-top:4px;color:var(--dim);font-size:14px;font-weight:400}
+#t15 .biome-table tbody th{color:var(--ivory);font-weight:550}
+#t15 .biome-table thead th{font-size:19px;font-weight:600;color:var(--ivory)}
+#t15 .biome-table td :is(b,strong){color:var(--teal);font-weight:600}
+#t15 .biome-table .master-plan{grid-template-columns:auto minmax(0,1fr);gap:16px;margin:10px 0 8px}
+#t15 .biome-table .master-plan b{color:var(--ivory);font-weight:550}
+#t15 .biome-table .master-grid{grid-template-columns:repeat(3,30px);gap:5px}
+#t15 .biome-table .master-plan li{font-size:14px}
+#t15 #plain-nodes tr:first-child>*{padding-top:26px;color:var(--gold)}
+#t15 .biome-table .node:first-child{position:relative;padding-left:41px}
+.biome-table .node>img{position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:#101415;object-fit:contain}
+#t15 .biome-cases{width:100%;margin:12px 0}
+#t15 .biome-cases th{width:30%;padding-left:0;color:var(--ivory);font-size:15px;font-weight:550;vertical-align:top}
+#plain-maps>h2:not(:first-child),#plain-maps>.farm-atlas{margin-top:34px}
+#plain-mixes>table :is(th,td):nth-child(4){white-space:nowrap}
+#plain-mixes>table td:last-child{color:var(--teal)}
+#plain-mixes>.facts{margin-top:18px}
 :is(#plain-maps,#plain-mixes) td a{white-space:nowrap}
 
 /* Крафты */
