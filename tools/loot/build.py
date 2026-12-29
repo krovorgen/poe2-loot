@@ -412,10 +412,11 @@ def verify_gear(rules, whites, least):
                 if kind == "socketed" and not extra:
                     continue
                 # A blue item follows only the price of a white one with the same extra socket.
-                expected = {} if (kind, rarity) == ("plain", "Magic") else bases.styles(kind, whites[kind].get(base, {}), least)
+                expected = {} if (kind, rarity) == ("plain", "Magic") else bases.signals(
+                    kind, base, whites[kind].get(base, {}), least)
                 if (kind, rarity) == ("socketed", "Normal"):
                     # An extra socket never makes the same base worse, and a cheap plain copy says nothing about it.
-                    plain = bases.styles("plain", whites["plain"].get(base, {}), least)
+                    plain = bases.signals("plain", base, whites["plain"].get(base, {}), least)
                     expected = {level: max((style, plain[level]), key=bases.RANK.get)
                                 if plain[level] != "cheap" else style for level, style in expected.items()}
                 for level in (75, *AREAS):

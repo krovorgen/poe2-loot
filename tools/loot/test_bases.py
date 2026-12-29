@@ -71,6 +71,19 @@ class WhiteBaseTest(unittest.TestCase):
         rare = self.rules({"Vile Robe": {"80": stats(60), "81": stats(1, recent=9)}})
         self.assertEqual(self.signal(rare, "Vile Robe", 80), "loud")
 
+    def test_owner_exceptions_are_visible_at_any_price(self):
+        levels = (82, 83, 84)
+        for name in ("Ultimate Life Flask", "Ultimate Mana Flask"):
+            for rows, expected in (({"82": stats(1), "83+": stats(1)}, ["hidden", "quiet", "quiet"]),
+                                   ({"82": stats(1), "83+": stats(60)}, ["hidden", "loud", "loud"]),
+                                   ({"82": stats(1)}, ["hidden", "quiet", "quiet"])):
+                rules = self.rules({name: rows})
+                self.assertEqual([self.signal(rules, name, level) for level in levels], expected, (name, rows))
+            # No row on the page at all, and a blue copy that the exception does not cover.
+            self.assertEqual([self.signal(self.rules(), name, level) for level in levels], ["hidden", "quiet", "quiet"])
+            self.assertEqual(self.signal(self.rules(), name, 83, Rarity="Magic"), "hidden")
+            self.assertEqual(self.signal(self.rules(), name, 83, Quality=21), "quiet")
+
     def test_only_clean_white_items_get_the_signal(self):
         rules = self.rules({"Gold Ring": {"82": stats(340)}})
         for changes in (dict(Rarity="Magic"), dict(Corrupted=True), dict(Mirrored=True)):

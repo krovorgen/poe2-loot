@@ -55,6 +55,8 @@ MinimapIcon 2 White Pentagon""",
     "cheap": "Quality <= 20\nDisableDropSound True",
 }
 RANK = {None: 0, "cheap": 1, "quiet": 2, "loud": 3}
+# Owner's exceptions: from this item level a plain base is never hidden, whatever its price.
+ALWAYS = {"Ultimate Life Flask": 83, "Ultimate Mana Flask": 83}
 
 
 def read_page(html, kind, exalted):
@@ -195,6 +197,16 @@ def styles(kind, bands, least):
     return result
 
 
+def signals(kind, name, bands, least):
+    """Styles of a named base with the owner's exceptions. A sound still needs a price."""
+    result = styles(kind, bands, least)
+    if kind == "plain" and name in ALWAYS:
+        for level, style in result.items():
+            if level >= ALWAYS[name]:
+                result[level] = max(style, "quiet", key=RANK.get)
+    return result
+
+
 def _ranges(levels):
     """Join neighbouring item levels with the same style."""
     merged = []
@@ -210,9 +222,11 @@ def _ranges(levels):
 def section(snapshot, least):
     groups = defaultdict(set)
     for kind in _KINDS:
-        for name, bands in snapshot[kind].items():
+        # An exception stays visible even on a day when the page has no row for it.
+        rows = dict.fromkeys(ALWAYS, {}) | snapshot[kind] if kind == "plain" else snapshot[kind]
+        for name, bands in rows.items():
             sockets = GEAR[name][1] if kind == "socketed" else 0
-            for style, first, last in _ranges(styles(kind, bands, least)):
+            for style, first, last in _ranges(signals(kind, name, bands, least)):
                 # Plain junk falls through to the hide layer below. Only good jewellery has a rule on the way there.
                 if style != "cheap" or sockets or not GEAR[name][1]:
                     groups[style, sockets, first, last or 0].add(name)
