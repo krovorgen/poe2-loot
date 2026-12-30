@@ -163,12 +163,12 @@ body[data-page=t15] .hero h1{max-width:65%;font-size:clamp(32px,3.6vw,52px)}
 #stash-t15 input{display:block;width:100%;font:14px/1.5 monospace;color:var(--ivory);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px;margin-top:5px}
 
 /* Таблицы обзора, вкладок фарма, Сехем и крафтов */
-:is(#farm-route,#plain-maps,#plain-mixes,#tablets,#ritual-tablets,#cleansed-tablets,#farm-sieges,#sek-altar,#crafts) table{width:100%;border-collapse:collapse;margin:16px 0}
-:is(#farm-route,#plain-maps,#plain-mixes,#tablets,#ritual-tablets,#cleansed-tablets,#farm-sieges,#sek-altar,#crafts) :is(th,td){padding:12px 8px;text-align:left;border-bottom:1px solid var(--line)}
+:is(#farm-route,#plain-maps,#plain-mixes,#tablets,#ritual-tablets,#cleansed-tablets,#farm-sieges,#sek-altar,#crafts,#uber-gear) table{width:100%;border-collapse:collapse;margin:16px 0}
+:is(#farm-route,#plain-maps,#plain-mixes,#tablets,#ritual-tablets,#cleansed-tablets,#farm-sieges,#sek-altar,#crafts,#uber-gear) :is(th,td){padding:12px 8px;text-align:left;border-bottom:1px solid var(--line)}
 #ritual-tablets :is(th,td):nth-child(n+2){text-align:right;white-space:nowrap}
 :is(#farm-route,#plain-maps,#plain-mixes,#tablets,#ritual-tablets,#farm-sieges) td small{display:block;color:var(--dim);font-size:14px;margin-top:4px}
-:is(#farm-route,#plain-maps,#plain-mixes,#tablets,#ritual-tablets,#cleansed-tablets,#farm-sieges,#sek-altar,#crafts) th{font-size:14px;color:var(--dim)}
-#t15-or-t16 td:nth-child(2){color:var(--teal);white-space:nowrap}
+:is(#farm-route,#plain-maps,#plain-mixes,#tablets,#ritual-tablets,#cleansed-tablets,#farm-sieges,#sek-altar,#crafts,#uber-gear) th{font-size:14px;color:var(--dim)}
+:is(#t15-or-t16,#uber-gear) td:nth-child(2){color:var(--teal);white-space:nowrap}
 #ritual-tablets>table:first-of-type td:nth-child(3),#tablets td:nth-child(2){color:var(--teal);white-space:nowrap}
 #ritual-tablets .gold-button{min-height:40px;font-size:14px}
 :is(#farm-route,#breach-tablets,#ritual-tablets,#cleansed-tablets) h2:not(:first-child){margin-top:26px}
