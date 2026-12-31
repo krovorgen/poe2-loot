@@ -5,7 +5,7 @@
   const groups = [
     ['home', 'Главная', 'book', [['uber-endgame','Переход на Uber Endgame'], ['uber-gear','Осталось купить'], ['freshness','Патч 1.0.1']]],
     ['loot-filter', 'Лут-фильтр', 'down', [['loot-signals','Метки и звуки'], ['loot-install','Установка']]],
-    ['crafts', 'Крафты', 'bolt', [['craft-taming','Укрощение'], ['craft-core','Ядро истока']]],
+    ['crafts', 'Крафты', 'bolt', [['craft-gloves','Перчатки на энергощит']]],
     ['t15', 'Стратегии фарма', 'map', [['farm-plain','Обычные карты'], ['plain-mixes','Обычные · наборы плиток'], ['farm-plan','Т15 · Бездна'], ['city-abyss','Т16 · Города'], ['farm-expedition','Т15 · Экспедиция'], ['exp-maps','Экспедиция на обычных Т15'], ['farm-breach','Т15 · Разлом'], ['farm-ritual','Т16 · Ритуалы'], ['farm-cleansed','Т15 · Очищенные карты'], ['farm-sieges','Осады замков'], ['sekhemas','Фарм Сехем']]],
     ['farm-bosses', 'Боссы', 'compass', [['boss-ash','Арбитр пепла'], ['boss-citadels','Цитадели'], ['boss-divinity','Божественный арбитр'], ['boss-xesht','Ксешт · Разлом'], ['boss-king','Хозяин в Туманах'], ['boss-bodach','Бодах'], ['boss-kulemak','Сосуд Кулемака'], ['boss-raven','Ворон-Плут'], ['boss-atziri','Атзири'], ['boss-aberration','Отродье'], ['boss-islands','Боссы островов'], ['boss-sevira','Севира'], ['boss-anomaly','Карты аномалий'], ['boss-zarokh','Зарок'], ['boss-trialmaster','Мастер испытаний']]],
     ['atlas', 'Атлас', 'compass', [['atlas-ritual','Ритуал'], ['atlas-delirium','Делириум'], ['atlas-temple','Храм ваал']]],
