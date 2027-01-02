@@ -6,14 +6,14 @@
     'uber-endgame': ['Переход на Uber Endgame', 'Сначала 5–10 карт, потом крупные покупки.'],
     'loot-filter': ['Лут-фильтр для Т15', 'T15 Expedition · Большие экспедиции, Бездна, Разлом и верховные боссы.'],
     crafts: ['Крафты', 'Что сделать самому, сколько стоит партия и когда остановиться.'],
-    t15: ['Стратегии фарма', 'Что фармить первым, сколько стоит вход и ради чего сворачивать с карт.'],
-    'city-abyss': ['Бездна в городах на Т16', 'Хильда · четыре слота · только под 200% Делириума.'],
+    t15: ['Стратегии фарма', 'Какой камень и какие плитки ставить. Строка — одна карта.'],
+    'city-abyss': ['Города под Делириумом 200%', 'Четыре плитки: Экспедиция с Джадо или Бездна с\u00a0Хильдой.'],
     sekhemas: ['Фарм Сехем', 'Акт 2 → Испытание Сехем → Алтарь реликвий', ['sek-altar','Реликвии'], ['sek-run','Маршрут'], ['sek-chests','Сундуки'], ['t15','Стратегии фарма']],
     'farm-expedition': ['Большие экспедиции', 'Дориани · биом «Трава» · один журнал на цепочку островов.'],
     'farm-plain': ['Обычные карты', 'Гора → Джадо и плитки на продажу · не гора → Дориани и\u00a0Бездна.'],
     'farm-plan': ['Бездна на Т15', 'Любой биом, кроме гор · Дориани → Уламан → Глубины.'],
     'farm-cleansed': ['Очищенные карты на Т15', 'Белый кристалл на Атласе · Джадо · раскалывающие сферы.'],
-    'farm-ritual': ['Ритуалы на Т16', 'Дориани, с Головой Хозяина — Джадо · дорогие предзнаменования.'],
+    'farm-ritual': ['Ритуалы на Т15', 'Дориани, с Головой Хозяина — Джадо · дорогие предзнаменования.'],
     'farm-sieges': ['Осады замков', 'Три боя → три сюжетных замка → печатки на продажу.'],
     'farm-breach': ['Разлом на Т15', 'Камень Разлома → колония улья → Тул и Иш → мешок на продажу.'],
     atlas: [$('#title').textContent, $('#intro').textContent, ['masters', 'Мастера'], ['t15', 'План фарма']]
@@ -191,7 +191,7 @@
       return terms.every(w => e.body.includes(w))
     })
       .sort((a,b) => rank(b) - rank(a))
-      : ['t15','farm-plain','city-abyss','exp-tablets','loot-filter','uber-endgame','craft-gloves','farm-expedition','exp-order','exp-maps','farm-plan','tablets','farm-breach','breach-tablets','farm-ritual','ritual-tablets','farm-cleansed','cleansed-tablets','farm-bosses','farm-sieges','masters','atlas-ritual','atlas-delirium','atlas-temple','atlas-genesis']
+      : ['t15','farm-plain','city-abyss','nuked-zone','exp-tablets','loot-filter','uber-endgame','craft-gloves','farm-expedition','exp-order','exp-maps','farm-plan','tablets','farm-breach','breach-tablets','farm-ritual','ritual-tablets','farm-cleansed','cleansed-tablets','farm-bosses','farm-sieges','masters','atlas-ritual','atlas-delirium','atlas-temple','atlas-genesis']
         .map(id => catalogue.find(e => e.id === id)).filter(Boolean)
     $('#matches').textContent = term ? 'Найдено · ' + found.length : 'Быстрые ссылки'
     results.replaceChildren()

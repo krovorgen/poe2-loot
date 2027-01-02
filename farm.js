@@ -15,31 +15,42 @@ const farm = (() => {
       }
     })
   }
-  const stash = document.querySelector('#stash-t15')
-  const feedback = stash.querySelector('[role="status"]')
-  for (const button of stash.querySelectorAll('[data-stash]')) {
-    const input = document.getElementById(button.dataset.stash)
-    const caption = button.querySelector('span')
-    let timer
-    input.addEventListener('click', () => input.select())
-    button.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(input.value)
-        feedback.textContent = ''
-        caption.textContent = '✓ Готово'
-        clearTimeout(timer)
-        timer = setTimeout(() => { caption.textContent = 'Копировать' }, 1800)
-      } catch {
-        caption.textContent = 'Копировать'
-        stash.querySelector('details').open = true
-        input.select()
-        feedback.textContent = 'Скопируй выделенную строку вручную'
-      }
-    })
+  // Камень и плитки каждой стратегии стоят в обзоре, на вкладке — копия той же строки, чтобы цены не расходились.
+  for (const place of document.querySelectorAll('[data-kits]')) {
+    place.append(...place.dataset.kits.split(' ').map(id => {
+      const kit = document.getElementById(id).cloneNode(true)
+      kit.removeAttribute('id')
+      const link = kit.querySelector('h3 a')
+      link.replaceWith(...link.childNodes)
+      return kit
+    }))
   }
-  // Для островов размер групп не нужен, поэтому у общей кнопки свой поиск.
-  const waystone = $('.waystone-trade')
-  const waystoneSearch = waystone.href
+  // Строка поиска для инвентаря и тайника. Буфер недоступен → показываем её, чтобы скопировать вручную.
+  $('#t15').addEventListener('click', async e => {
+    const button = e.target.closest('[data-find]')
+    if (!button) return
+    const state = button.querySelector('span')
+    const done = () => {
+      state.textContent = '✓ Скопировано'
+      setTimeout(() => { state.textContent = 'Копировать' }, 1800)
+    }
+    try {
+      await navigator.clipboard.writeText(button.dataset.find)
+      done()
+    } catch {
+      // Буфер закрыт — копируем через поле, а если и это запрещено, поле остаётся вместо кнопки.
+      const field = document.createElement('input')
+      field.readOnly = true
+      field.value = button.dataset.find
+      field.setAttribute('aria-label', 'Строка поиска: скопируй её сам')
+      button.replaceWith(field)
+      field.select()
+      if (!document.execCommand('copy')) return
+      field.replaceWith(button)
+      button.focus()
+      done()
+    }
+  })
   const setup = $('.farm-atlas')
   bindChoiceCopy(setup)
   // Умения мастеров — по названиям из masterSkills, первыми самые важные для стратегии.
@@ -433,8 +444,6 @@ const farm = (() => {
 
   $('#plain-nodes').innerHTML = `<tr><th>Узлы Атласа<small>Переставь эти ${plainDiff.length - Object.keys(mountain.minor).length}, название копируется по клику</small></th><th>Не гора</th><th>Гора</th></tr>${plainRows(false)}`
   bindChoiceCopy($('#plain-nodes'))
-  const overview = $('[data-farm="t15"]')
-  const toolbar = $('.farm-toolbar')
 
   function show(target) {
     const active = target.closest('[data-farm]')?.dataset.farm || 't15'
@@ -444,21 +453,13 @@ const farm = (() => {
       const {master,picks} = strategies[cell.dataset.plan]
       cell.innerHTML = masters.plan(master,picks,true)
     }
-    // У этих вкладок своя закупка камней. Поиск в тайнике нужен на всех.
-    $('#waystone').hidden = ['farm-plain','city-abyss','farm-ritual','farm-cleansed'].includes(active)
-    const islands = active === 'farm-expedition'
-    waystone.href = islands ? waystone.dataset.islands : waystoneSearch
-    $('#waystone-packs').hidden = islands
-    // В обзоре сначала ответ, куда идти, потом закупка камней.
-    if (active === 't15') overview.after(toolbar)
-    else overview.before(toolbar)
     for (const panel of panels) panel.hidden = panel.dataset.farm !== active
-    // Дерево переставляешь до закупки, поэтому блок стоит сразу под паспортом, а на островах — под калькулятором.
+    // Дерево переставляешь до закупки, поэтому блок стоит сразу под камнем и плитками, а на островах — под калькулятором. В городах дерево — для Бездны.
     // У «Обычных» главные узлы уже в таблице, под ней — общие.
     if (!setup.hidden) {
       const panel = $(`[data-farm="${active}"]`)
-      const top = {'farm-expedition':'#exp-tree', 'farm-plain':'#plain-tree'}[active]
-      const place = top ? $(top) : panel.querySelector('.facts')
+      const top = {'farm-expedition':'#exp-tree', 'farm-plain':'#plain-tree', 'city-abyss':'[data-kits="kit-city"]'}[active]
+      const place = top ? $(top) : panel.querySelector('[data-kits]')
       if (place) place.after(setup)
       else panel.prepend(setup)
     }
