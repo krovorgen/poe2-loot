@@ -24,6 +24,10 @@ const farm = (() => {
       link.replaceWith(...link.childNodes)
       return kit
     }))
+    const date = document.createElement('p')
+    date.className = 'fine'
+    date.textContent = $('#kits-date').textContent
+    place.append(date)
   }
   // Строка поиска для инвентаря и тайника. Буфер недоступен → показываем её, чтобы скопировать вручную.
   $('#t15').addEventListener('click', async e => {
